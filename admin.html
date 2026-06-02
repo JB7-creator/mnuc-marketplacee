@@ -1130,6 +1130,329 @@ Object.assign(window, {
 });
 
 init();
+
+// ============================================================
+// MNUC Admin — Strike System patch
+// Drop this ENTIRE block inside the existing <script type="module">
+// in admin.html, AFTER the existing Object.assign(window, {...})
+// call at the bottom. It adds:
+//   • "⚡ Strikes" sidebar link  (auto-injected via JS)
+//   • loadAdminStrikes()         (renders strikes tab)
+//   • issueStrike()              (modal confirm → RPC)
+//   • removeStrike()             (one-click appeal)
+//   • liftSuspension()           (lift early)
+//   • openStrikeModal()          (pre-filled modal)
+// The strikes tab panel HTML is also injected automatically.
+// ============================================================
+
+/* ── Inject sidebar link ──────────────────────────────────── */
+(function injectStrikeSidebarLink() {
+  const sidebar = document.querySelector('.sidebar');
+  if (!sidebar || document.getElementById('asl-strikes')) return;
+  const link = document.createElement('a');
+  link.className = 'sidebar-link';
+  link.id = 'asl-strikes';
+  link.setAttribute('onclick', "showAdminTab('strikes')");
+  link.innerHTML = '<span class="si">⚡</span> Strikes';
+  // Insert before the Reports link
+  const reportsLink = document.getElementById('asl-reports');
+  if (reportsLink) reportsLink.parentNode.insertBefore(link, reportsLink);
+  else sidebar.appendChild(link);
+})();
+
+/* ── Inject strikes tab panel HTML ───────────────────────── */
+(function injectStrikesPanel() {
+  if (document.getElementById('atab-strikes')) return;
+  const main = document.querySelector('.dashboard-main');
+  if (!main) return;
+  const panel = document.createElement('div');
+  panel.className = 'tab-panel';
+  panel.id = 'atab-strikes';
+  panel.innerHTML = `
+    <div class="admin-header">
+      <div>
+        <h2 class="admin-title">Strike & Penalty System</h2>
+        <p style="color:var(--text2);font-size:.9rem;margin-top:6px">
+          Strike 1 = Warning · Strike 2 = 14-day suspension · Strike 3+ = Permanent ban
+        </p>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid" style="margin-bottom:24px">
+      <div class="stat-card"><div class="stat-label">Total Strikes</div><div class="stat-val" id="strike-stat-total">—</div></div>
+      <div class="stat-card"><div class="stat-label">Warnings</div><div class="stat-val" id="strike-stat-warnings">—</div></div>
+      <div class="stat-card"><div class="stat-label">Suspended</div><div class="stat-val" id="strike-stat-suspended">—</div></div>
+      <div class="stat-card"><div class="stat-label">Banned</div><div class="stat-val" id="strike-stat-banned">—</div></div>
+    </div>
+
+    <!-- Issue new strike -->
+    <div class="card" style="margin-bottom:20px;max-width:680px">
+      <div style="font-family:var(--ff-head);font-weight:700;margin-bottom:14px;font-size:1rem">⚡ Issue a Strike</div>
+      <div class="form-grid" style="margin-bottom:12px">
+        <div class="form-group">
+          <label class="form-label">User ID or Username</label>
+          <input class="form-input" id="strike-user-input" placeholder="Paste user UUID or @username">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Linked Listing (optional)</label>
+          <input class="form-input" id="strike-listing-input" placeholder="Listing UUID (optional)">
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:12px">
+        <label class="form-label">Reason *</label>
+        <select class="form-select" id="strike-reason-select">
+          <option value="">— Select reason —</option>
+          <option value="scam">Scam or fraud</option>
+          <option value="fake_listing">Fake or misleading listing</option>
+          <option value="prohibited_item">Selling prohibited items</option>
+          <option value="counterfeit">Counterfeit goods</option>
+          <option value="harassment">Harassment or abuse</option>
+          <option value="low_quality">Repeatedly low-quality listings</option>
+          <option value="policy_violation">General policy violation</option>
+          <option value="other">Other (add notes below)</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom:14px">
+        <label class="form-label">Admin Notes (shown in strike log, not to user)</label>
+        <textarea class="form-textarea" id="strike-notes" rows="2" style="min-height:0" placeholder="Optional context for the record…"></textarea>
+      </div>
+      <button class="btn btn-danger" onclick="issueStrike()" style="font-weight:800">⚡ Issue Strike</button>
+    </div>
+
+    <!-- Strike log table -->
+    <div id="admin-strikes-table"><div class="loading-screen"><div class="loader"></div></div></div>
+  `;
+  main.appendChild(panel);
+})();
+
+/* ── Strike helper functions ─────────────────────────────── */
+
+async function loadAdminStrikes() {
+  const el = document.getElementById('admin-strikes-table');
+  if (!el) return;
+  el.innerHTML = '<div class="loading-screen"><div class="loader"></div></div>';
+
+  try {
+    // Stats
+    const [allStrikes, suspended, banned] = await Promise.all([
+      sb.from('strikes').select('*', { count: 'exact', head: true }),
+      sb.from('profiles').select('*', { count: 'exact', head: true }).not('suspended_until', 'is', null).gt('suspended_until', new Date().toISOString()),
+      sb.from('profiles').select('*', { count: 'exact', head: true }).eq('is_banned', true)
+    ]);
+
+    const { data: rows } = await sb.from('strikes')
+      .select('*, profiles!strikes_user_id_fkey(full_name,username,email,strike_count,is_banned,suspended_until), listings(title)')
+      .order('created_at', { ascending: false })
+      .limit(200);
+
+    const warnings   = (rows||[]).filter(r => r.action_taken === 'warning').length;
+    document.getElementById('strike-stat-total').textContent     = allStrikes.count || 0;
+    document.getElementById('strike-stat-warnings').textContent  = warnings;
+    document.getElementById('strike-stat-suspended').textContent = suspended.count || 0;
+    document.getElementById('strike-stat-banned').textContent    = banned.count || 0;
+
+    el.innerHTML = tableHTML(
+      ['User', 'Strike #', 'Reason', 'Action', 'Listing', 'Issued', 'Admin Actions'],
+      (rows||[]).map(r => {
+        const profile = r.profiles || {};
+        const name    = h(profile.full_name || profile.username || profile.email || r.user_id.slice(0,8));
+        const uid     = h(r.user_id);
+        const sc      = profile.strike_count || 0;
+        const isBanned = profile.is_banned;
+        const isSuspended = profile.suspended_until && new Date(profile.suspended_until) > new Date();
+
+        const statusPill = isBanned
+          ? '<span class="badge badge-red">Banned</span>'
+          : isSuspended
+            ? '<span class="badge badge-amber">Suspended</span>'
+            : sc > 0
+              ? `<span class="badge badge-navy">${sc} strike${sc!==1?'s':''}</span>`
+              : '<span class="badge badge-green">Active</span>';
+
+        const actionBadge = {
+          warning:   '<span class="badge badge-amber">⚠ Warning</span>',
+          suspended: '<span class="badge badge-navy">⏸ Suspended</span>',
+          banned:    '<span class="badge badge-red">🚫 Banned</span>'
+        }[r.action_taken] || h(r.action_taken);
+
+        const listingTitle = r.listings?.title ? h(r.listings.title.slice(0,30)) : '—';
+        const date = new Date(r.created_at).toLocaleDateString('en-KE', { day:'numeric', month:'short', year:'numeric' });
+
+        return `
+          <tr>
+            <td>
+              <strong>${name}</strong> ${statusPill}
+              <div style="font-size:.72rem;color:var(--text2);margin-top:2px">${h(r.user_id.slice(0,14))}…</div>
+            </td>
+            <td style="font-weight:800;color:var(--red);font-size:1.1rem">#${r.strike_number}</td>
+            <td>${h(r.reason)}</td>
+            <td>${actionBadge}</td>
+            <td style="font-size:.82rem">${listingTitle}</td>
+            <td style="font-size:.8rem">${date}</td>
+            <td style="display:flex;gap:6px;flex-wrap:wrap">
+              <button class="btn btn-sm btn-secondary" onclick="removeStrikeForUser('${uid}')">Remove Strike</button>
+              ${isSuspended ? `<button class="btn btn-sm btn-secondary" onclick="liftSuspensionForUser('${uid}')">Lift Suspension</button>` : ''}
+              ${!isBanned ? `<button class="btn btn-sm btn-danger" onclick="banUserDirect('${uid}')">Ban</button>` : `<button class="btn btn-sm btn-secondary" onclick="unbanUserDirect('${uid}')">Unban</button>`}
+            </td>
+          </tr>`;
+      }),
+      'No strikes issued yet.'
+    );
+  } catch (err) {
+    el.innerHTML = `<div class="empty-state"><h3>${h(err.message)}</h3></div>`;
+  }
+}
+
+async function issueStrike() {
+  const input   = document.getElementById('strike-user-input')?.value.trim();
+  const reason  = document.getElementById('strike-reason-select')?.value;
+  const notes   = document.getElementById('strike-notes')?.value.trim();
+  const listing = document.getElementById('strike-listing-input')?.value.trim() || null;
+
+  if (!input) { notify('Enter a user ID or username.', 'error'); return; }
+  if (!reason) { notify('Select a reason.', 'error'); return; }
+
+  // Resolve username → id
+  let userId = input;
+  if (!input.includes('-')) {
+    const uname = input.replace('@','');
+    const { data: p } = await sb.from('profiles').select('id,full_name').eq('username', uname).single();
+    if (!p) { notify('User not found. Try pasting the UUID directly.', 'error'); return; }
+    userId = p.id;
+    if (!confirm(`Issue strike to ${p.full_name || uname}?\nReason: ${reason}`)) return;
+  } else {
+    const { data: p } = await sb.from('profiles').select('full_name,username').eq('id', userId).single();
+    if (!confirm(`Issue strike to ${p?.full_name || p?.username || userId}?\nReason: ${reason}`)) return;
+  }
+
+  try {
+    const { data, error } = await sb.rpc('issue_strike', {
+      p_user_id:    userId,
+      p_issued_by:  currentUser.id,
+      p_reason:     reason,
+      p_notes:      notes || null,
+      p_listing_id: listing || null
+    });
+    if (error) throw error;
+
+    const result = data;
+    const msgs = {
+      warning:   '⚠️ Strike 1 issued — user warned.',
+      suspended: '⏸ Strike 2 issued — user suspended for 14 days.',
+      banned:    '🚫 Strike 3+ — user permanently banned.'
+    };
+    notify(msgs[result.action] || `Strike issued (${result.action}).`, 'success');
+
+    // Clear form
+    document.getElementById('strike-user-input').value = '';
+    document.getElementById('strike-reason-select').value = '';
+    document.getElementById('strike-notes').value = '';
+    document.getElementById('strike-listing-input').value = '';
+
+    loadAdminStrikes();
+  } catch (err) {
+    notify(err.message, 'error');
+  }
+}
+
+async function removeStrikeForUser(userId) {
+  if (!confirm('Remove one strike from this user?')) return;
+  try {
+    const { error } = await sb.rpc('remove_strike', { p_user_id: userId });
+    if (error) throw error;
+    notify('Strike removed.', 'success');
+    loadAdminStrikes();
+  } catch (err) {
+    notify(err.message, 'error');
+  }
+}
+
+async function liftSuspensionForUser(userId) {
+  if (!confirm('Lift suspension early for this user?')) return;
+  try {
+    const { error } = await sb.rpc('lift_suspension', { p_user_id: userId });
+    if (error) throw error;
+    notify('Suspension lifted.', 'success');
+    loadAdminStrikes();
+  } catch (err) {
+    notify(err.message, 'error');
+  }
+}
+
+async function banUserDirect(userId) {
+  if (!confirm('Permanently ban this user?')) return;
+  try {
+    const { error } = await sb.from('profiles').update({ is_banned: true }).eq('id', userId);
+    if (error) throw error;
+    notify('User banned.', 'success');
+    loadAdminStrikes();
+  } catch (err) {
+    notify(err.message, 'error');
+  }
+}
+
+async function unbanUserDirect(userId) {
+  try {
+    const { error } = await sb.from('profiles').update({ is_banned: false }).eq('id', userId);
+    if (error) throw error;
+    notify('User unbanned.', 'success');
+    loadAdminStrikes();
+  } catch (err) {
+    notify(err.message, 'error');
+  }
+}
+
+/* ── Wire into showAdminTab ──────────────────────────────── */
+const _origShow = window.showAdminTab;
+window.showAdminTab = function(tabName) {
+  _origShow(tabName);
+  if (tabName === 'strikes') {
+    document.querySelectorAll('.tab-panel').forEach(p => { p.classList.remove('active'); p.style.display = 'none'; });
+    document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+    const panel = document.getElementById('atab-strikes');
+    if (panel) { panel.classList.add('active'); panel.style.display = 'block'; }
+    document.getElementById('asl-strikes')?.classList.add('active');
+    loadAdminStrikes();
+  }
+};
+
+/* ── Also add "Issue Strike" button to Users table ────────── */
+const _origRenderUsers = window.renderAdminUsersTable;
+window.renderAdminUsersTable = function() {
+  _origRenderUsers();
+  // Re-patch each row's action cell to include a quick-strike button
+  // (done via delegation — clicking the button opens the strike panel pre-filled)
+  document.querySelectorAll('#admin-users-table td:last-child').forEach(td => {
+    if (td.querySelector('.quick-strike-btn')) return;
+    const row = td.closest('tr');
+    if (!row) return;
+    // Extract user id from existing ban button onclick
+    const banBtn = td.querySelector('[onclick*="adminToggleBan"]');
+    if (!banBtn) return;
+    const match = banBtn.getAttribute('onclick').match(/'([a-f0-9\-]{36})'/);
+    if (!match) return;
+    const uid = match[1];
+    const strikeBtn = document.createElement('button');
+    strikeBtn.className = 'btn btn-sm btn-danger quick-strike-btn';
+    strikeBtn.textContent = '⚡ Strike';
+    strikeBtn.onclick = () => {
+      document.getElementById('strike-user-input').value = uid;
+      showAdminTab('strikes');
+    };
+    td.appendChild(strikeBtn);
+  });
+};
+
+/* ── Expose globals ──────────────────────────────────────── */
+Object.assign(window, {
+  loadAdminStrikes,
+  issueStrike,
+  removeStrikeForUser,
+  liftSuspensionForUser,
+  banUserDirect,
+  unbanUserDirect
+});
 </script>
 </body>
 </html>
