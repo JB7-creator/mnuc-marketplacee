@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login - MNUC Market | Mama Ngina University College Marketplace</title>
+<meta name="description" content="Login to MNUC Market to buy, sell, save listings and manage student marketplace activity near Mama Ngina University College Juja.">
+<meta name="keywords" content="MNUC Market, Mama Ngina University College marketplace, campus buy sell Juja, student marketplace Kenya, MNUC Juja, fresher essentials Juja, student accommodation Juja">
+<meta name="robots" content="index, follow">
+<meta name="author" content="JBEE Creations">
+<link rel="canonical" href="https://mnuc-marketplacee.netlify.app/login.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MNUC Market">
+<meta property="og:title" content="Login - MNUC Market | Mama Ngina University College Marketplace">
+<meta property="og:description" content="Login to MNUC Market to buy, sell, save listings and manage student marketplace activity near Mama Ngina University College Juja.">
+<meta property="og:url" content="https://mnuc-marketplacee.netlify.app/login.html">
+<meta property="og:image" content="https://mnu.ac.ke/wp-content/uploads/2022/02/cropped-mamangina_1.png">
+<meta property="og:locale" content="en_KE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Login - MNUC Market | Mama Ngina University College Marketplace">
+<meta name="twitter:description" content="Login to MNUC Market to buy, sell, save listings and manage student marketplace activity near Mama Ngina University College Juja.">
+<meta name="twitter:image" content="https://mnu.ac.ke/wp-content/uploads/2022/02/cropped-mamangina_1.png">
+<meta name="geo.region" content="KE-110">
+<meta name="geo.placename" content="Juja, Kiambu County, Kenya">
+<meta name="geo.position" content="-1.0982;37.0146">
+<meta name="ICBM" content="-1.0982, 37.0146">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://res.cloudinary.com">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230E1B3D'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-size='46' font-family='Arial' font-weight='700' fill='%23D4AF37'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="https://mnu.ac.ke/wp-content/uploads/2022/02/cropped-mamangina_1.png">
+<meta name="theme-color" content="#1a1a2e">
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "mnuc-navy": "#0E1B3D",
+        "electric-blue": "#0052FF",
+        "campus-gold": "#D4AF37",
+        "whatsapp-green": "#25D366",
+        "status-success": "#10B981",
+        "status-warning": "#F59E0B",
+        "surface": "#f8f9fa",
+        "on-surface": "#191c1d",
+        "surface-container": "#edeeef",
+        "outline": "#76767f",
+        "primary": "#00020e",
+        "secondary": "#003ec6",
+        "secondary-container": "#0052fe",
+      },
+      fontFamily: {
+        sans: ["Plus Jakarta Sans", "sans-serif"],
+      },
+      borderRadius: {
+        lg: "1rem",
+        xl: "1.5rem",
+        full: "9999px",
+      }
+    }
+  }
+}
+</script>
+<!-- Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/style.css?v=20260601-mvp">
+</head>
+<body>
+<nav class="navbar" id="navbar"></nav>
+<div class="auth-split-page auth-login-page">
+  <aside class="auth-visual-panel auth-login-visual" aria-hidden="true">
+    <div class="auth-visual-overlay"></div>
+    <div class="auth-visual-content">
+      <img src="https://mnu.ac.ke/wp-content/uploads/2022/02/cropped-mamangina_1.png" alt="MNUC" class="auth-visual-logo" onerror="this.style.display='none'">
+      <p class="auth-visual-kicker">MNUC Market</p>
+      <h1>The #1 Student Marketplace at MNUC, Juja</h1>
+      <div class="auth-trust-list">
+        <span><strong>&#10003;</strong> Verified student accounts</span>
+        <span><strong>&#10003;</strong> Safer MNUC gate meetups</span>
+        <span><strong>&#10003;</strong> Listings, shop products and deals in one place</span>
+      </div>
+    </div>
+  </aside>
+  <main class="auth-form-panel">
+    <div class="auth-card stitch-auth-card">
+      <div class="auth-logo-wrap">
+        <img src="https://mnu.ac.ke/wp-content/uploads/2022/02/cropped-mamangina_1.png" alt="MNUC" class="auth-brand-logo" onerror="this.style.display='none'">
+        <div class="auth-logo">MNUC Market</div>
+      </div>
+      <p class="auth-sub">Welcome back - sign in to your campus account</p>
+
+      <button class="btn-google" id="google-btn" type="button">
+        <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z"/></svg>
+        Continue with Google
+      </button>
+
+      <div class="auth-divider">or sign in with email</div>
+      <div id="auth-status" class="auth-status hidden" role="status" aria-live="polite"></div>
+
+      <div class="auth-field-stack">
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address</label>
+          <input type="email" class="form-input" id="email" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <input type="password" class="form-input" id="password" placeholder="Password" autocomplete="current-password">
+        </div>
+        <div class="auth-forgot-row">
+          <a id="forgot-link" href="#">Forgot password?</a>
+        </div>
+        <button class="btn btn-primary btn-full" id="login-btn" type="button">Sign In</button>
+      </div>
+
+      <div class="auth-switch">Don't have an account? <a href="signup.html">Create one free -></a></div>
+    </div>
+  </main>
+</div>
+
+<div id="toast-container"></div>
+
+<!-- Load Supabase first, then config (creates window._sb), then app -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="js/config.js?v=20260601-mvp"></script>
+<script src="js/app.js?v=20260601-mvp"></script>
+<script>
+// Wait for window._sb to be ready (in case CDN is slow)
+(function waitForSb() {
+  if (!window._sb) { setTimeout(waitForSb, 50); return; }
+
+  // ── If already logged in, skip login page ──────────────────
+  window._sb.auth.getSession().then(function(res) {
+    if (res.data && res.data.session) window.location.href = 'index.html';
+  });
+
+  // ── Auth status helper ─────────────────────────────────────
+  function setAuthStatus(msg, type) {
+    var box = document.getElementById('auth-status');
+    if (!box) return;
+    box.textContent = msg || '';
+    box.className = 'auth-status ' + (msg ? (type || 'info') : 'hidden');
+  }
+
+  // ── Friendly error messages ────────────────────────────────
+  function authErrorMessage(err) {
+    var msg = String(err && err.message || '').toLowerCase();
+    if (msg.includes('invalid login') || msg.includes('invalid credentials') || msg.includes('user not found'))
+      return 'That email or password is not correct. Check it or use Forgot password.';
+    if (msg.includes('email not confirmed'))
+      return 'Please confirm your email first. Check your inbox for a verification link.';
+    if (msg.includes('too many requests') || msg.includes('rate limit'))
+      return 'Too many login attempts. Wait a few minutes and try again.';
+    if (msg.includes('network'))
+      return 'Network error. Check your connection and try again.';
+    return (err && err.message) || 'Login failed. Please try again.';
+  }
+
+  // ── Email / password sign-in ───────────────────────────────
+  document.getElementById('login-btn').onclick = async function() {
+    var email = document.getElementById('email').value.trim().toLowerCase();
+    var pass  = document.getElementById('password').value;
+    if (!email || !pass) { window.toast('Please fill in all fields.', 'error'); return; }
+    var btn = document.getElementById('login-btn');
+    btn.disabled = true; btn.textContent = 'Signing in...';
+    setAuthStatus('Checking your account...', 'info');
+    try {
+      var result = await window._sb.auth.signInWithPassword({ email: email, password: pass });
+      if (result.error) throw result.error;
+      setAuthStatus('Login successful! Taking you to MNUC Market...', 'success');
+      window.location.href = 'index.html';
+    } catch(e) {
+      var message = authErrorMessage(e);
+      setAuthStatus(message, 'error');
+      window.toast(message, 'error', 6500);
+      btn.disabled = false; btn.textContent = 'Sign In';
+    }
+  };
+
+  // ── Google OAuth ───────────────────────────────────────────
+  document.getElementById('google-btn').onclick = async function() {
+    setAuthStatus('Opening Google sign-in...', 'info');
+    var result = await window._sb.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: 'https://mnuc-marketplacee.netlify.app/index.html'
+      }
+    });
+    if (result.error) {
+      var msg = authErrorMessage(result.error);
+      setAuthStatus(msg, 'error');
+      window.toast(msg, 'error', 6500);
+    }
+  };
+
+  // ── Forgot password ────────────────────────────────────────
+  document.getElementById('forgot-link').onclick = async function(e) {
+    e.preventDefault();
+    var email = document.getElementById('email').value.trim().toLowerCase();
+    if (!email) { window.toast('Enter your email first.', 'info'); return; }
+    try {
+      var result = await window._sb.auth.resetPasswordForEmail(email, {
+        redirectTo: 'https://mnuc-marketplacee.netlify.app/login.html'
+      });
+      if (result.error) throw result.error;
+      setAuthStatus('Reset email sent. Check your inbox or spam folder.', 'success');
+      window.toast('Reset email sent! Check your inbox.', 'success');
+    } catch(e) {
+      var msg = authErrorMessage(e);
+      setAuthStatus(msg, 'error');
+      window.toast(msg, 'error', 6500);
+    }
+  };
+
+})();
+</script>
+</body>
+</html>

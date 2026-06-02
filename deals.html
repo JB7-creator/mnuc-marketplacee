@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Today's Campus Deals Near MNUC Juja | MNUC Market</title>
+<meta name="description" content="Affordable food, drinks, printing, laundry, barber and student service deals near Mama Ngina University College Juja.">
+<link rel="canonical" href="https://mnuc-marketplacee.netlify.app/deals.html">
+<meta property="og:image" content="https://mnu.ac.ke/wp-content/uploads/2022/02/cropped-mamangina_1.png">
+<meta name="twitter:image" content="https://mnu.ac.ke/wp-content/uploads/2022/02/cropped-mamangina_1.png">
+<!-- CODEX FIX: Adds canonical and share image metadata for deals. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://res.cloudinary.com">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%92%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="https://mnu.ac.ke/wp-content/uploads/2022/02/cropped-mamangina_1.png">
+<meta name="theme-color" content="#1a1a2e">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css?v=20260601-mvp">
+<!-- CODEX FIX: HTML metadata uses working favicon/OG assets and deferred shared scripts. -->
+<!-- CODEX FIX: Bumped asset query string so localhost pulls updated JS/CSS. -->
+<!-- CODEX FIX: Repaired mojibake in rendered text. -->
+<!-- CODEX FIX: Replaced remaining double-encoded icon fragments. -->
+<!-- CODEX FIX: Bumped asset version after rendered mojibake cleanup. -->
+</head>
+<body>
+<nav class="navbar" id="navbar"></nav>
+
+<main class="container campus-board-page">
+  <section class="section-sm">
+    <div class="admin-header">
+      <div>
+        <h1 class="admin-title">Today's Campus Deals</h1>
+        <p style="color:var(--text2);margin-top:6px">Affordable food, services and offers near MNUC - updated daily</p>
+        <p style="color:var(--text3);font-size:.84rem;margin-top:4px" id="today-date"></p>
+      </div>
+      <a href="https://wa.me/254716356483" class="btn btn-wa" target="_blank">Register your business</a>
+    </div>
+    <div class="board-tabs" id="deal-tabs">
+      <button class="board-tab active" data-filter="all">All</button>
+      <button class="board-tab" data-filter="Food">Food</button>
+      <button class="board-tab" data-filter="Drinks">Drinks</button>
+      <button class="board-tab" data-filter="Printing">Printing</button>
+      <button class="board-tab" data-filter="services">Services</button>
+    </div>
+    <div class="deals-grid" id="deals-grid">
+      <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line"></div><div class="skeleton-line short"></div></div></div>
+      <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line"></div><div class="skeleton-line short"></div></div></div>
+      <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line"></div><div class="skeleton-line short"></div></div></div>
+    </div>
+  </section>
+  <section class="channel-join-strip">
+    <div><strong>Want your business featured here?</strong><p style="color:var(--text2);font-size:.9rem;margin-top:4px">WhatsApp us: 0716356483</p></div>
+    <a href="https://wa.me/254716356483" target="_blank" class="btn btn-wa">WhatsApp JBEE</a>
+  </section>
+</main>
+
+<footer class="footer" id="footer"></footer>
+<div id="toast-container"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="js/config.js?v=20260601-mvp"></script>
+<script src="js/app.js?v=20260601-mvp" defer></script>
+<script type="module">
+const sb = window._sb;
+sb.auth.onAuthStateChange((_event, session) => {
+  const navUser = session?.user ? sbUserToNavUser(session.user) : null;
+  if (typeof renderNavbar === "function") renderNavbar(navUser);
+  if (typeof renderFooter === "function") renderFooter();
+});
+window.doLogout = async function() {
+  await sb.auth.signOut();
+  window.location.href = "login.html";
+};
+</script>
+</body>
+</html>

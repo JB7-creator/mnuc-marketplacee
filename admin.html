@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Panel - MNUC Market</title>
+<meta name="description" content="Admin tools for MNUC Market, the student marketplace around Mama Ngina University College Juja.">
+<meta name="keywords" content="MNUC Market, Mama Ngina University College marketplace, campus buy sell Juja, student marketplace Kenya, MNUC Juja, fresher essentials Juja, student accommodation Juja">
+<meta name="robots" content="index, follow">
+<meta name="author" content="JBEE Creations">
+<link rel="canonical" href="https://mnuc-marketplacee.netlify.app/admin.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MNUC Market">
+<meta property="og:title" content="Admin Panel - MNUC Market">
+<meta property="og:description" content="Admin tools for MNUC Market, the student marketplace around Mama Ngina University College Juja.">
+<meta property="og:url" content="https://mnuc-marketplacee.netlify.app/admin.html">
+<meta property="og:image" content="https://mnu.ac.ke/wp-content/uploads/2022/02/cropped-mamangina_1.png">
+<meta property="og:locale" content="en_KE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Admin Panel - MNUC Market">
+<meta name="twitter:description" content="Admin tools for MNUC Market, the student marketplace around Mama Ngina University College Juja.">
+<meta name="twitter:image" content="https://mnu.ac.ke/wp-content/uploads/2022/02/cropped-mamangina_1.png">
+<meta name="geo.region" content="KE-110">
+<meta name="geo.placename" content="Juja, Kiambu County, Kenya">
+<meta name="geo.position" content="-1.0982;37.0146">
+<meta name="ICBM" content="-1.0982, 37.0146">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://res.cloudinary.com">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%92%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="https://mnu.ac.ke/wp-content/uploads/2022/02/cropped-mamangina_1.png">
+<meta name="theme-color" content="#1a1a2e">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css?v=20260601-mvp">
+<!-- CODEX FIX: HTML metadata uses working favicon/OG assets and deferred shared scripts. -->
+<!-- CODEX FIX: Bumped asset query string so localhost pulls updated JS/CSS. -->
+<!-- CODEX FIX: Repaired mojibake in rendered text. -->
+<!-- CODEX FIX: Replaced remaining double-encoded icon fragments. -->
+<!-- CODEX FIX: Bumped asset version after rendered mojibake cleanup. -->
+</head>
+<body>
+<nav class="navbar" id="navbar"></nav>
+
+<div id="auth-gate" style="display:none;padding:80px 20px;text-align:center">
+  <h2 style="font-family:var(--ff-head);color:var(--red);margin-bottom:10px">⛔ Unauthorized</h2>
+  <p style="color:var(--text2)">This page is restricted to the platform admin.</p>
+  <a href="index.html" class="btn btn-primary mt-2">Back to Home</a>
+</div>
+
+<div id="admin-panel" style="display:none">
+  <div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-user">
+        <div style="font-size:1.8rem;margin-bottom:6px">Admin</div>
+        <div class="sidebar-user-name">Admin Panel</div>
+        <div class="sidebar-user-role" style="color:var(--gold)">MNUC Market</div>
+      </div>
+      <a class="sidebar-link active" onclick="showAdminTab('overview')" id="asl-overview"><span class="si">📊</span> Overview</a>
+      <a class="sidebar-link" onclick="showAdminTab('products')" id="asl-products"><span class="si">SKU</span> Products</a>
+      <a class="sidebar-link" href="admin-shop.html"><span class="si">🛍️</span> My Store</a>
+      <a class="sidebar-link" onclick="showAdminTab('listings')" id="asl-listings"><span class="si">📦</span> All Listings</a>
+      <a class="sidebar-link" onclick="showAdminTab('users')" id="asl-users"><span class="si">👥</span> All Users</a>
+      <a class="sidebar-link" onclick="showAdminTab('verification')" id="asl-verification"><span class="si">✓</span> Pending Verification</a>
+      <a class="sidebar-link" onclick="showAdminTab('reports')" id="asl-reports"><span class="si">🚩</span> Reports</a>
+      <a class="sidebar-link" onclick="showAdminTab('support')" id="asl-support"><span class="si">&#127915;</span> Support</a>
+      <a class="sidebar-link" onclick="showAdminTab('payments')" id="asl-payments"><span class="si">KES</span> Payments</a>
+      <a class="sidebar-link" onclick="showAdminTab('payouts')" id="asl-payouts"><span class="si">KES</span> Payouts</a>
+      <a class="sidebar-link" onclick="showAdminTab('banners')" id="asl-banners"><span class="si">Ad</span> Banners</a>
+      <a class="sidebar-link" onclick="showAdminTab('deals')" id="asl-deals"><span class="si">Deal</span> Deals</a>
+      <a class="sidebar-link" onclick="showAdminTab('events')" id="asl-events"><span class="si">🎉</span> Events</a>
+      <a class="sidebar-link" onclick="showAdminTab('matches')" id="asl-matches"><span class="si">⚽</span> Match Days</a>
+      <a class="sidebar-link" onclick="showAdminTab('announcements')" id="asl-announcements"><span class="si">📢</span> Announcements</a>
+      <hr style="border:none;border-top:1px solid var(--border);margin:8px 16px">
+      <a class="sidebar-link" href="index.html"><span class="si">Home</span> View Site</a>
+      <a class="sidebar-link" onclick="doLogout()" style="color:var(--red)"><span class="si">🚪</span> Logout</a>
+    </aside>
+
+    <!-- Main -->
+    <div class="dashboard-main">
+
+      <!-- Overview -->
+      <div class="tab-panel active" id="atab-overview">
+        <div class="admin-header"><h2 class="admin-title">Platform Overview</h2><span class="badge badge-green">Live Live</span></div>
+        <div class="stats-grid" id="admin-stats">
+          <div class="stat-card"><div class="stat-label">Total Listings</div><div class="stat-val" id="as-listings">—</div></div>
+          <div class="stat-card"><div class="stat-label">Total Users</div><div class="stat-val" id="as-users">—</div></div>
+          <div class="stat-card"><div class="stat-label">Active Listings</div><div class="stat-val" id="as-active">—</div></div>
+          <div class="stat-card"><div class="stat-label">Exam Papers</div><div class="stat-val" id="as-papers">—</div></div>
+          <div class="stat-card"><div class="stat-label">Reports</div><div class="stat-val" id="as-reports">—</div></div>
+          <div class="stat-card"><div class="stat-label">Payments</div><div class="stat-val" id="as-payments">—</div></div>
+        </div>
+
+        <!-- Revenue chart placeholder -->
+        <div class="card" style="margin-top:8px">
+          <div class="section-title" style="margin-bottom:16px;font-size:1.1rem">💰 Revenue This Month (KES)</div>
+          <div id="revenue-chart-container"></div>
+          <!-- CODEX FIX: Replaces fake revenue bars with an SVG chart rendered from Supabase payment records. -->
+          <div style="margin-top:16px;display:flex;gap:16px;flex-wrap:wrap">
+            <div><div style="font-size:.75rem;color:var(--text2)">Listing Fees</div><div style="font-family:var(--ff-head);font-weight:700;color:var(--gold)" id="rev-fees">KES 0</div></div>
+            <div><div style="font-size:.75rem;color:var(--text2)">Promotions</div><div style="font-family:var(--ff-head);font-weight:700;color:var(--gold)" id="rev-promo">KES 0</div></div>
+            <div><div style="font-size:.75rem;color:var(--text2)">Banners</div><div style="font-family:var(--ff-head);font-weight:700;color:var(--gold)" id="rev-banners">KES 0</div></div>
+            <div><div style="font-size:.75rem;color:var(--text2)">Total</div><div style="font-family:var(--ff-head);font-weight:700;color:var(--green)" id="rev-total">KES 0</div></div>
+          </div>
+        </div>
+
+        <!-- Categories breakdown -->
+        <div class="card" style="margin-top:16px">
+          <div style="font-family:var(--ff-head);font-weight:700;margin-bottom:14px">Listings by Category</div>
+          <div id="cat-breakdown"></div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <div style="font-family:var(--ff-head);font-weight:700;margin-bottom:14px">Recent Activity</div>
+          <div class="form-grid">
+            <div>
+              <div class="section-title" style="font-size:1rem;margin-bottom:10px">Recent Users</div>
+              <div id="admin-recent-profiles"><div class="loading-screen"><div class="loader"></div></div></div>
+            </div>
+            <div>
+              <div class="section-title" style="font-size:1rem;margin-bottom:10px">Recent Listings</div>
+              <div id="admin-recent-listings"><div class="loading-screen"><div class="loader"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Catalog -->
+      <div class="tab-panel" id="atab-products">
+        <div class="admin-header">
+          <div>
+            <h2 class="admin-title">Product Catalog</h2>
+            <p style="color:var(--text2);font-size:.9rem;margin-top:6px">Manage stock, SKUs, published products, and featured marketplace offers from one producer workspace.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openProductEditor()">+ Add Product</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-label">Catalog Products</div><div class="stat-val" id="prod-total">—</div><div class="stat-sub">Managed SKUs</div></div>
+          <div class="stat-card"><div class="stat-label">Published</div><div class="stat-val" id="prod-published">—</div><div class="stat-sub">Visible to shoppers</div></div>
+          <div class="stat-card"><div class="stat-label">Low Stock</div><div class="stat-val" id="prod-low-stock">—</div><div class="stat-sub">5 units or less</div></div>
+          <div class="stat-card"><div class="stat-label">Featured</div><div class="stat-val" id="prod-featured">—</div><div class="stat-sub">Promoted controls</div></div>
+        </div>
+
+        <div class="card" style="margin-bottom:18px">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Search products or SKU</label>
+              <input class="form-input" id="product-search" placeholder="Search title, SKU, category..." oninput="renderProductsTable()">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Category</label>
+              <select class="form-select" id="product-category-filter" onchange="renderProductsTable()">
+                <option value="">All categories</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Status</label>
+              <select class="form-select" id="product-status-filter" onchange="renderProductsTable()">
+                <option value="">All statuses</option>
+                <option value="active">Published</option>
+                <option value="draft">Draft</option>
+                <option value="out_of_stock">Out of stock</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:18px">
+          <div style="font-family:var(--ff-head);font-weight:700;margin-bottom:8px">Bulk SKU Upload</div>
+          <p style="color:var(--text2);font-size:.84rem;margin-bottom:12px">Paste CSV rows as: SKU, title, price, stock, category. This creates draft products so you can review before publishing.</p>
+          <textarea class="form-textarea" id="sku-bulk-input" rows="5" placeholder="BED-001,Duvet Bundle,1800,12,beddings"></textarea>
+          <button class="btn btn-secondary" style="margin-top:10px" onclick="bulkCreateProducts()">Import SKUs as Drafts</button>
+        </div>
+
+        <div id="admin-products-table"><div class="loading-screen"><div class="loader"></div></div></div>
+      </div>
+
+      <!-- All Listings -->
+      <div class="tab-panel" id="atab-listings">
+        <div class="admin-header">
+          <h2 class="admin-title">All Listings</h2>
+          <div style="display:flex;gap:8px;align-items:center">
+            <select class="form-select" id="admin-listing-filter" style="width:auto;padding:8px 12px;font-size:.85rem" onchange="loadAdminListings()">
+              <option value="all">All Status</option>
+              <option value="active">Active</option>
+              <option value="pending">Pending</option>
+              <option value="sold">Sold</option>
+              <option value="deleted">Deleted</option>
+              <option value="rejected">Rejected</option>
+            </select>
+            <button class="btn btn-secondary btn-sm" onclick="adminBulkListings('active')">Bulk Approve</button>
+            <button class="btn btn-danger btn-sm" onclick="adminBulkListings('deleted')">Bulk Delete</button>
+          </div>
+        </div>
+        <div id="admin-listings-table"><div class="loading-screen"><div class="loader"></div></div></div>
+      </div>
+
+      <!-- All Users -->
+      <div class="tab-panel" id="atab-users">
+        <div class="admin-header">
+          <h2 class="admin-title">All Users</h2>
+          <input class="form-input" id="admin-user-search" style="max-width:320px" placeholder="Search users..." oninput="renderAdminUsersTable()">
+        </div>
+        <div id="admin-users-table"><div class="loading-screen"><div class="loader"></div></div></div>
+      </div>
+
+      <!-- Verification -->
+      <div class="tab-panel" id="atab-verification">
+        <div class="admin-header"><h2 class="admin-title">Pending Verification</h2></div>
+        <div id="admin-verification-table"><div class="loading-screen"><div class="loader"></div></div></div>
+      </div>
+
+      <!-- Reports -->
+      <div class="tab-panel" id="atab-reports">
+        <div class="admin-header"><h2 class="admin-title">Reports</h2></div>
+        <div id="admin-reports-table"><div class="loading-screen"><div class="loader"></div></div></div>
+      </div>
+
+      <div class="tab-panel" id="atab-support">
+        <div class="admin-header">
+          <h2 class="admin-title">Support Tickets</h2>
+          <span class="badge badge-blue">Student help desk</span>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-label">Open tickets</div><div class="stat-val" id="support-open-count">0</div></div>
+          <div class="stat-card"><div class="stat-label">In Progress</div><div class="stat-val" id="support-progress-count">0</div></div>
+          <div class="stat-card"><div class="stat-label">Resolved today</div><div class="stat-val" id="support-resolved-today">0</div></div>
+          <div class="stat-card"><div class="stat-label">Avg response time</div><div class="stat-val" id="support-avg-response">0 hours</div></div>
+        </div>
+        <div class="card" style="margin-bottom:18px">
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label class="form-label">Status</label>
+              <select class="form-select" id="support-status-filter" onchange="renderSupportTicketsTable()">
+                <option value="">All</option>
+                <option value="open">Open</option>
+                <option value="in_progress">In Progress</option>
+                <option value="resolved">Resolved</option>
+                <option value="closed">Closed</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Category</label>
+              <select class="form-select" id="support-category-filter" onchange="renderSupportTicketsTable()"><option value="">All</option></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Priority</label>
+              <select class="form-select" id="support-priority-filter" onchange="renderSupportTicketsTable()">
+                <option value="">All</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div id="admin-support-table"><div class="loading-screen"><div class="loader"></div></div></div>
+      </div>
+      <!-- Payments -->
+      <div class="tab-panel" id="atab-payments">
+        <div class="admin-header">
+          <h2 class="admin-title">Payments</h2>
+          <select class="form-select" id="admin-payment-filter" style="width:auto;padding:8px 12px;font-size:.85rem" onchange="loadAdminPayments()">
+            <option value="all">All Status</option>
+            <option value="completed">Completed</option>
+            <option value="pending">Pending</option>
+            <option value="failed">Failed</option>
+          </select>
+        </div>
+        <div id="admin-revenue-overview"><div class="loading-screen"><div class="loader"></div></div></div>
+        <div id="admin-payments-table"><div class="loading-screen"><div class="loader"></div></div></div>
+      </div>
+
+      <div class="tab-panel" id="atab-payouts">
+        <div class="admin-header"><h2 class="admin-title">Seller Payouts</h2><button class="btn btn-secondary" onclick="exportPayoutsCSV()">Export CSV</button></div>
+        <div id="admin-payouts-table"><div class="loading-screen"><div class="loader"></div></div></div>
+      </div>
+      <!-- CODEX FIX: Adds real revenue overview and seller payout admin surfaces. -->
+
+      <!-- Banners -->
+      <div class="tab-panel" id="atab-banners">
+        <div class="admin-header"><h2 class="admin-title">Banner Ads</h2></div>
+        <div class="card" style="max-width:720px;margin-bottom:20px">
+          <div class="form-grid">
+            <div class="form-group"><label class="form-label">Business Name</label><input class="form-input" id="banner-business"></div>
+            <div class="form-group"><label class="form-label">Duration (weeks)</label><input type="number" min="1" class="form-input" id="banner-weeks" value="1"></div>
+          </div>
+          <div class="form-group"><label class="form-label">Image URL</label><input class="form-input" id="banner-image" placeholder="https://..."></div>
+          <div class="form-group"><label class="form-label">Link URL</label><input class="form-input" id="banner-link" placeholder="https://..."></div>
+          <button class="btn btn-primary" onclick="addBanner()">Add Banner</button>
+        </div>
+        <div class="card" style="max-width:720px;margin-bottom:20px">
+          <div style="font-family:var(--ff-head);font-weight:700;margin-bottom:12px">Partner Affiliate Banner</div>
+          <div class="form-grid">
+            <input class="form-input" id="partner-name" placeholder="Partner name e.g. Jumia Kenya">
+            <input class="form-input" id="partner-category" placeholder="Category">
+          </div>
+          <input class="form-input" id="partner-logo" placeholder="Logo URL" style="margin-top:12px">
+          <input class="form-input" id="partner-banner" placeholder="Banner image URL" style="margin-top:12px">
+          <input class="form-input" id="partner-link" placeholder="Affiliate link" style="margin-top:12px">
+          <div class="form-grid" style="margin-top:12px">
+            <input type="number" class="form-input" id="partner-fee" value="500" min="0" placeholder="Weekly fee KES">
+            <button class="btn btn-primary" onclick="addPartner()">Add Partner</button>
+          </div>
+        </div>
+        <!-- CODEX FIX: Adds partner controls for active affiliate banners in browse.html. -->
+        <div id="admin-banners-table"><div class="loading-screen"><div class="loader"></div></div></div>
+      </div>
+
+      <div class="tab-panel" id="atab-deals">
+        <div class="admin-header"><h2 class="admin-title">Deals Management</h2><span class="badge badge-green">KES 100 basic / KES 200 featured</span></div>
+        <div class="card" style="margin-bottom:18px">
+          <div class="form-grid">
+            <input class="form-input" id="deal-business" placeholder="Business Name">
+            <input class="form-input" id="deal-title" placeholder="Deal Title">
+            <select class="form-select" id="deal-category"><option>Food</option><option>Drinks</option><option>Printing</option><option>Laundry</option><option>Barber</option><option>Other</option></select>
+            <select class="form-select" id="deal-duration"><option value="1">Today only</option><option value="3">3 days</option><option value="7">1 week</option><option value="14">2 weeks</option></select>
+            <input type="number" class="form-input" id="deal-price" placeholder="Price">
+            <input type="number" class="form-input" id="deal-original" placeholder="Original Price">
+          </div>
+          <textarea class="form-textarea" id="deal-description" rows="3" placeholder="Description" style="margin-top:12px"></textarea>
+          <div class="form-grid" style="margin-top:12px">
+            <input class="form-input" id="deal-whatsapp" placeholder="WhatsApp">
+            <input class="form-input" id="deal-location" placeholder="Location">
+          </div>
+          <input class="form-input" id="deal-image" placeholder="Image URL" style="margin-top:12px">
+          <label class="filter-check" style="margin-top:10px"><input type="checkbox" id="deal-featured"> Featured deal</label>
+          <button class="btn btn-primary" style="margin-top:10px" onclick="adminAddDeal()">Add Deal</button>
+        </div>
+        <div id="admin-deals-table"><div class="loading-screen"><div class="loader"></div></div></div>
+      </div>
+
+      <div class="tab-panel" id="atab-events">
+        <div class="admin-header"><h2 class="admin-title">Events Management</h2></div>
+        <div id="admin-events-table"><div class="loading-screen"><div class="loader"></div></div></div>
+      </div>
+
+      <div class="tab-panel" id="atab-matches">
+        <div class="admin-header"><h2 class="admin-title">Match Days</h2><span class="badge badge-amber">Venue owners can pay KES 50-100</span></div>
+        <div class="card" style="margin-bottom:18px">
+          <div class="form-grid">
+            <input class="form-input" id="match-home" placeholder="Home Team">
+            <input class="form-input" id="match-away" placeholder="Away Team">
+            <select class="form-select" id="match-competition"><option>EPL</option><option>AFCON</option><option>KPL</option><option>UCL</option><option>Other</option></select>
+            <input type="datetime-local" class="form-input" id="match-time">
+            <input class="form-input" id="match-venue" placeholder="Watch venue">
+            <input type="number" class="form-input" id="match-fee" placeholder="Entry fee">
+          </div>
+          <div class="form-grid" style="margin-top:12px">
+            <input class="form-input" id="match-whatsapp" placeholder="WhatsApp">
+            <input class="form-input" id="match-image" placeholder="Image URL optional">
+          </div>
+          <label class="filter-check" style="margin-top:10px"><input type="checkbox" id="match-active" checked> Active</label>
+          <button class="btn btn-primary" style="margin-top:10px" onclick="adminAddMatch()">Add Match Day</button>
+        </div>
+        <div id="admin-matches-table"><div class="loading-screen"><div class="loader"></div></div></div>
+      </div>
+
+      <!-- Announcements -->
+      <div class="tab-panel" id="atab-announcements">
+        <div class="admin-header"><h2 class="admin-title">Announcements</h2></div>
+        <div style="max-width:560px">
+          <div class="card">
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div class="form-group">
+                <label class="form-label">Message Title</label>
+                <input type="text" class="form-input" id="bc-title" placeholder="e.g. Fresher Season is Open!">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Message Body</label>
+                <textarea class="form-textarea" id="bc-body" rows="4" placeholder="Write your message to all MNUC Market users…"></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Type</label>
+                <select class="form-select" id="bc-type">
+                  <option value="info">Announcement</option>
+                  <option value="celebration">Celebration</option>
+                  <option value="warning">Warning</option>
+                  <option value="deal">Deal</option>
+                </select>
+              </div>
+              <button class="btn btn-primary" onclick="createAnnouncement()">Create Announcement</button>
+            </div>
+          </div>
+          <div style="margin-top:20px">
+            <div class="section-title" style="font-size:1rem;margin-bottom:12px">Recent Announcements</div>
+            <div id="bc-history"><div class="loading-screen"><div class="loader"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Modal -->
+<div class="modal-overlay hidden" id="confirm-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="confirm-title">Confirm Action</div>
+      <button class="modal-close" onclick="document.getElementById('confirm-modal').classList.add('hidden')">✕</button>
+    </div>
+    <p id="confirm-body" style="color:var(--text2);margin-bottom:20px"></p>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-danger" id="confirm-yes">Confirm</button>
+      <button class="btn btn-ghost" onclick="document.getElementById('confirm-modal').classList.add('hidden')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="product-modal">
+  <div class="modal payment-modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="product-modal-title">Add Product</div>
+        <p class="payment-modal-sub">Products are stored with SKU metadata for bulk management and can be published to shoppers.</p>
+      </div>
+      <button class="modal-close" onclick="closeProductEditor()">×</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <input type="hidden" id="product-id">
+      <div class="form-grid">
+        <div class="form-group"><label class="form-label">SKU *</label><input class="form-input" id="product-sku" placeholder="BED-001"></div>
+        <div class="form-group"><label class="form-label">Stock *</label><input type="number" min="0" class="form-input" id="product-stock" placeholder="10"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Title *</label><input class="form-input" id="product-title" placeholder="Duvet and bedsheet bundle"></div>
+      <div class="form-group"><label class="form-label">Description</label><textarea class="form-textarea" id="product-description" rows="4" placeholder="Clear buyer-friendly product details..."></textarea></div>
+      <div class="form-grid">
+        <div class="form-group"><label class="form-label">Price (KES) *</label><input type="number" min="0" class="form-input" id="product-price" placeholder="1500"></div>
+        <div class="form-group"><label class="form-label">Category *</label><select class="form-select" id="product-category"></select></div>
+      </div>
+      <div class="form-group"><label class="form-label">Images</label><textarea class="form-textarea" id="product-images" rows="3" placeholder="Paste image URLs, one per line"></textarea></div>
+      <div class="form-grid">
+        <label class="filter-check"><input type="checkbox" id="product-published"> Publish to marketplace</label>
+        <label class="filter-check"><input type="checkbox" id="product-featured"> Feature/promote product</label>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="saveProduct()">Save Product</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="support-ticket-modal">
+  <div class="modal payment-modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">Support Ticket</div>
+        <p class="payment-modal-sub" id="support-modal-sub">Review the student issue and send a response.</p>
+      </div>
+      <button class="modal-close" onclick="closeSupportTicketModal()">x</button>
+    </div>
+    <div id="support-modal-body"></div>
+    <div style="display:flex;flex-direction:column;gap:14px;margin-top:16px">
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <select class="form-select" id="support-modal-status">
+            <option value="open">Open</option>
+            <option value="in_progress">In Progress</option>
+            <option value="resolved">Resolved</option>
+            <option value="closed">Closed</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Priority</label>
+          <select class="form-select" id="support-modal-priority">
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <div style="display:flex;justify-content:space-between;gap:12px">
+          <label class="form-label">Response</label>
+          <span class="form-hint" id="support-response-counter">0/500</span>
+        </div>
+        <textarea class="form-textarea" id="support-response-text" rows="5" maxlength="500" placeholder="Type your response to the student here..."></textarea>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-ghost" onclick="saveSupportTicketMeta()">Save Status &amp; Priority</button>
+        <button class="btn btn-primary" onclick="resolveSupportTicket()">Send Response &amp; Mark Resolved</button>
+        <button class="btn btn-secondary" onclick="markSupportTicketInProgress()">Mark as In Progress</button>
+        <button class="btn btn-danger" onclick="closeSupportTicketStatus()">Close Ticket</button>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="footer" id="footer"></footer>
+<div id="toast-container"></div>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+if (window.emailjs && window.EMAILJS_PUBLIC_KEY) emailjs.init(window.EMAILJS_PUBLIC_KEY);
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="js/config.js?v=20260601-mvp"></script>
+<script src="js/app.js?v=20260601-mvp" defer></script>
+<script type="module">
+const sb = window._sb;
+let currentUser = null;
+let adminUserRows = [];
+let adminListingCounts = {};
+
+const tabAliases = { revenue: 'payments', broadcast: 'announcements' };
+
+function h(value = '') {
+  const raw = value === null || value === undefined ? '' : String(value);
+  if (typeof window.escapeHTML === 'function') return window.escapeHTML(raw);
+  return raw.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function money(value = 0) {
+  if (typeof window.formatKES === 'function') return window.formatKES(value || 0);
+  return `KES ${Number(value || 0).toLocaleString('en-KE')}`;
+}
+
+function notify(message, type = 'info') {
+  if (typeof window.toast === 'function') window.toast(message, type);
+  else console[type === 'error' ? 'error' : 'log'](message);
+}
+
+function dateShort(value) {
+  if (!value) return '-';
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? '-' : date.toLocaleDateString('en-KE');
+}
+
+function badge(status = '') {
+  const cls = status === 'active' || status === 'completed' || status === 'reviewed' || status === 'verified'
+    ? 'green'
+    : status === 'pending'
+      ? 'amber'
+      : status === 'deleted' || status === 'failed' || status === 'dismissed' || status === 'banned'
+        ? 'red'
+        : 'navy';
+  return `<span class="badge badge-${cls}">${h(status || '-')}</span>`;
+}
+
+function setText(id, value) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = value ?? '0';
+}
+
+function tableHTML(headers, rows, emptyText = 'Nothing to show yet.') {
+  if (!rows.length) return `<div class="empty-state"><h3>${h(emptyText)}</h3></div>`;
+  return `
+    <div class="table-responsive">
+      <table class="data-table">
+        <thead><tr>${headers.map(head => `<th>${head}</th>`).join('')}</tr></thead>
+        <tbody>${rows.join('')}</tbody>
+      </table>
+    </div>
+  `;
+}
+
+async function countRows(table, configure = query => query) {
+  try {
+    const { count, error } = await configure(sb.from(table).select('*', { count: 'exact', head: true }));
+    if (error) throw error;
+    return count || 0;
+  } catch (error) {
+    console.warn(`Could not count ${table}:`, error.message);
+    return 0;
+  }
+}
+
+async function selectRows(table, columns = '*', configure = query => query, fallbackColumns = '*') {
+  try {
+    const { data, error } = await configure(sb.from(table).select(columns));
+    if (error) throw error;
+    return data || [];
+  } catch (error) {
+    if (fallbackColumns === columns) throw error;
+    const { data, error: fallbackError } = await configure(sb.from(table).select(fallbackColumns));
+    if (fallbackError) throw fallbackError;
+    return data || [];
+  }
+}
+
+function loginRedirectUrl() {
+  const next = window.location.pathname + window.location.search;
+  return `login.html?next=${encodeURIComponent(next)}`;
+}
+
+function renderAccessDenied() {
+  const gate = document.getElementById('auth-gate');
+  const panel = document.getElementById('admin-panel');
+  if (panel) panel.style.display = 'none';
+  if (!gate) return;
+  gate.innerHTML = `
+    <h2 style="font-family:var(--ff-head);color:var(--red);margin-bottom:10px">Access Denied</h2>
+    <p style="color:var(--text2)">This page is restricted to platform admins.</p>
+    <a href="index.html" class="btn btn-primary mt-2">Back to Home</a>
+  `;
+  gate.style.display = 'block';
+}
+
+async function init() {
+  if (!sb?.auth) {
+    renderAccessDenied();
+    notify('Supabase is not configured for this page.', 'error');
+    return;
+  }
+
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) {
+    window.location.href = loginRedirectUrl();
+    return;
+  }
+  currentUser = session.user;
+
+  const { data: profile, error } = await sb.from('profiles').select('is_admin').eq('id', currentUser.id).single();
+  if (error || !profile?.is_admin) {
+    renderAccessDenied();
+    return;
+  }
+
+  document.getElementById('auth-gate').style.display = 'none';
+  document.getElementById('admin-panel').style.display = 'block';
+  if (typeof window.sbUserToNavUser === 'function' && typeof window.renderNavbar === 'function') window.renderNavbar(window.sbUserToNavUser(currentUser));
+  if (typeof window.renderFooter === 'function') window.renderFooter();
+  showAdminTab('overview');
+}
+
+function showAdminTab(tabName) {
+  const tab = tabAliases[tabName] || tabName;
+  document.querySelectorAll('.tab-panel').forEach(panel => {
+    panel.classList.remove('active');
+    panel.style.display = 'none';
+  });
+  document.querySelectorAll('.sidebar-link').forEach(link => link.classList.remove('active'));
+  const panel = document.getElementById(`atab-${tab}`);
+  if (panel) {
+    panel.classList.add('active');
+    panel.style.display = 'block';
+  }
+  document.getElementById(`asl-${tab}`)?.classList.add('active');
+
+  if (tab === 'overview') loadAdminOverview();
+  if (tab === 'listings') loadAdminListings();
+  if (tab === 'users') loadAdminUsers();
+  if (tab === 'reports') loadAdminReports();
+  if (tab === 'payments') loadAdminPayments();
+  if (tab === 'announcements') loadAdminAnnouncements();
+}
+
+async function loadAdminOverview() {
+  const paymentRowsPromise = selectRows('payments', 'id, amount, type, status, created_at', query => query.order('created_at', { ascending: false }).limit(1000)).catch(() => []);
+  const recentProfilesPromise = selectRows('profiles', 'id, full_name, username, email, is_verified, is_banned, created_at', query => query.order('created_at', { ascending: false }).limit(10)).catch(() => []);
+  const recentListingsPromise = selectRows('listings', 'id, title, price, status, category, created_at, seller_name', query => query.order('created_at', { ascending: false }).limit(10)).catch(() => []);
+  const categoryRowsPromise = selectRows('listings', 'category, status', query => query.limit(1000)).catch(() => []);
+  const [
+    totalUsers, totalListings, activeListings, examPapers, reportCount, paymentCount,
+    paymentRows, recentProfiles, recentListings, categoryRows
+  ] = await Promise.all([
+    countRows('profiles'),
+    countRows('listings'),
+    countRows('listings', query => query.eq('status', 'active')),
+    countRows('exam_papers'),
+    countRows('reports'),
+    countRows('payments'),
+    paymentRowsPromise,
+    recentProfilesPromise,
+    recentListingsPromise,
+    categoryRowsPromise
+  ]);
+
+  setText('as-users', totalUsers);
+  setText('as-listings', totalListings);
+  setText('as-active', activeListings);
+  setText('as-papers', examPapers);
+  setText('as-reports', reportCount);
+  setText('as-payments', paymentCount);
+  renderRevenueSummary(paymentRows);
+  renderRecentProfiles(recentProfiles);
+  renderRecentListings(recentListings);
+  renderCategoryBreakdown(categoryRows);
+}
+
+function renderRevenueSummary(payments = []) {
+  const completed = payments.filter(payment => payment.status === 'completed');
+  const totals = completed.reduce((acc, payment) => {
+    const type = payment.type || 'other';
+    const amount = Number(payment.amount || 0);
+    acc[type] = (acc[type] || 0) + amount;
+    acc.total += amount;
+    return acc;
+  }, { total: 0 });
+
+  setText('rev-fees', money(totals.listing_fee || 0));
+  setText('rev-promo', money(totals.promotion || 0));
+  setText('rev-banners', money(totals.banner || 0));
+  setText('rev-total', money(totals.total || 0));
+
+  const now = new Date();
+  const monthTotal = completed
+    .filter(payment => {
+      const date = new Date(payment.created_at);
+      return date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
+    })
+    .reduce((sum, payment) => sum + Number(payment.amount || 0), 0);
+  const chart = document.getElementById('revenue-chart-container');
+  if (chart) {
+    chart.innerHTML = `
+      <div style="display:flex;align-items:end;gap:10px;min-height:96px">
+        <div style="height:${Math.max(14, Math.min(96, monthTotal / 25))}px;width:64px;background:var(--gold);border-radius:6px 6px 0 0"></div>
+        <div><div style="color:var(--text2);font-size:.8rem">Completed this month</div><div style="font-family:var(--ff-head);font-size:1.4rem;font-weight:800">${money(monthTotal)}</div></div>
+      </div>
+    `;
+  }
+}
+
+function renderRecentProfiles(rows = []) {
+  const el = document.getElementById('admin-recent-profiles');
+  if (!el) return;
+  el.innerHTML = tableHTML(['Name', 'Status', 'Joined'], rows.map(user => `
+    <tr><td>${h(user.full_name || user.username || user.email || '-')}</td><td>${user.is_banned ? badge('banned') : user.is_verified ? badge('verified') : badge('active')}</td><td>${dateShort(user.created_at)}</td></tr>
+  `), 'No users yet.');
+}
+
+function renderRecentListings(rows = []) {
+  const el = document.getElementById('admin-recent-listings');
+  if (!el) return;
+  el.innerHTML = tableHTML(['Listing', 'Status', 'Created'], rows.map(listing => `
+    <tr><td>${h(listing.title || '-')}</td><td>${badge(listing.status)}</td><td>${dateShort(listing.created_at)}</td></tr>
+  `), 'No listings yet.');
+}
+
+function renderCategoryBreakdown(rows = []) {
+  const el = document.getElementById('cat-breakdown');
+  if (!el) return;
+  const counts = rows.reduce((acc, row) => {
+    const category = row.category || 'other';
+    acc[category] = (acc[category] || 0) + 1;
+    return acc;
+  }, {});
+  const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+  el.innerHTML = entries.length
+    ? entries.map(([category, count]) => `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)"><span>${h(category)}</span><strong>${count}</strong></div>`).join('')
+    : '<p style="color:var(--text2)">No listing categories yet.</p>';
+}
+
+async function loadAdminListings() {
+  const el = document.getElementById('admin-listings-table');
+  if (!el) return;
+  el.innerHTML = '<div class="loading-screen"><div class="loader"></div></div>';
+  try {
+    const filter = document.getElementById('admin-listing-filter')?.value || 'all';
+    const rows = await selectRows(
+      'listings',
+      'id, title, price, status, is_promoted, promoted_until, created_at, category, seller_name, seller_id, profiles(full_name, email)',
+      query => {
+        let next = query.order('created_at', { ascending: false }).limit(150);
+        if (filter !== 'all') next = next.eq('status', filter);
+        return next;
+      },
+      'id, title, price, status, is_promoted, promoted_until, created_at, category, seller_name, seller_id'
+    );
+    el.innerHTML = tableHTML(
+      ['<input type="checkbox" id="admin-listing-select-all" onchange="toggleAllListingChecks(this.checked)">', 'Title', 'Seller', 'Price', 'Status', 'Promoted', 'Created', 'Actions'],
+      rows.map(listing => {
+        const seller = listing.profiles?.full_name || listing.seller_name || 'Unknown';
+        const id = h(listing.id);
+        return `
+          <tr>
+            <td><input type="checkbox" class="admin-listing-check" value="${id}"></td>
+            <td>${h(listing.title || '-')}</td>
+            <td>${h(seller)}</td>
+            <td>${money(listing.price || 0)}</td>
+            <td>${badge(listing.status)}</td>
+            <td>${listing.is_promoted ? badge('active') : '-'}</td>
+            <td>${dateShort(listing.created_at)}</td>
+            <td>
+              <button class="btn btn-sm btn-secondary" onclick="adminSetListingStatus('${id}','active')">Approve</button>
+              <button class="btn btn-sm btn-secondary" onclick="adminPromoteListing('${id}')">Promote</button>
+              <button class="btn btn-sm btn-secondary" onclick="adminViewListing('${id}')">View</button>
+              <button class="btn btn-sm btn-danger" onclick="adminSetListingStatus('${id}','deleted')">Delete</button>
+            </td>
+          </tr>
+        `;
+      }),
+      'No listings match this filter.'
+    );
+  } catch (error) {
+    el.innerHTML = `<div class="empty-state"><h3>${h(error.message)}</h3></div>`;
+  }
+}
+
+function selectedListingIds() {
+  return [...document.querySelectorAll('.admin-listing-check:checked')].map(input => input.value).filter(Boolean);
+}
+
+function toggleAllListingChecks(checked) {
+  document.querySelectorAll('.admin-listing-check').forEach(input => {
+    input.checked = checked;
+  });
+}
+
+async function adminSetListingStatus(id, status) {
+  try {
+    const { error } = await sb.from('listings').update({ status }).eq('id', id);
+    if (error) throw error;
+    notify(`Listing set to ${status}.`, 'success');
+    await Promise.all([loadAdminListings(), loadAdminOverview()]);
+  } catch (error) {
+    notify(error.message, 'error');
+  }
+}
+
+async function adminBulkListings(status) {
+  const ids = selectedListingIds();
+  if (!ids.length) {
+    notify('Select at least one listing first.', 'error');
+    return;
+  }
+  if (!confirm(`Set ${ids.length} listing(s) to ${status}?`)) return;
+  try {
+    const { error } = await sb.from('listings').update({ status }).in('id', ids);
+    if (error) throw error;
+    notify(`Updated ${ids.length} listing(s).`, 'success');
+    await Promise.all([loadAdminListings(), loadAdminOverview()]);
+  } catch (error) {
+    notify(error.message, 'error');
+  }
+}
+
+async function adminPromoteListing(id) {
+  const promotedUntil = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
+  try {
+    const { error } = await sb.from('listings').update({ is_promoted: true, promoted_until: promotedUntil }).eq('id', id);
+    if (error) throw error;
+    notify('Listing promoted for 7 days.', 'success');
+    loadAdminListings();
+  } catch (error) {
+    notify(error.message, 'error');
+  }
+}
+
+function adminViewListing(id) {
+  window.open(`listing.html?id=${encodeURIComponent(id)}`, '_blank', 'noopener');
+}
+
+async function loadAdminUsers() {
+  const el = document.getElementById('admin-users-table');
+  if (!el) return;
+  el.innerHTML = '<div class="loading-screen"><div class="loader"></div></div>';
+  try {
+    const [users, listingRows] = await Promise.all([
+      selectRows('profiles', '*', query => query.order('created_at', { ascending: false }).limit(250)),
+      selectRows('listings', 'seller_id', query => query.limit(10000)).catch(() => [])
+    ]);
+    adminUserRows = users;
+    adminListingCounts = listingRows.reduce((acc, listing) => {
+      if (listing.seller_id) acc[listing.seller_id] = (acc[listing.seller_id] || 0) + 1;
+      return acc;
+    }, {});
+    renderAdminUsersTable();
+  } catch (error) {
+    el.innerHTML = `<div class="empty-state"><h3>${h(error.message)}</h3></div>`;
+  }
+}
+
+function renderAdminUsersTable() {
+  const el = document.getElementById('admin-users-table');
+  if (!el) return;
+  const term = (document.getElementById('admin-user-search')?.value || '').trim().toLowerCase();
+  const rows = adminUserRows.filter(user => {
+    const haystack = [user.full_name, user.username, user.email, user.course].join(' ').toLowerCase();
+    return !term || haystack.includes(term);
+  });
+  el.innerHTML = tableHTML(
+    ['Name', 'Email', 'Course', 'Verified', 'Listings', 'Status', 'Actions'],
+    rows.map(user => {
+      const id = h(user.id);
+      const count = adminListingCounts[user.id] ?? user.listing_count ?? 0;
+      return `
+        <tr>
+          <td>${h(user.full_name || user.username || '-')} ${user.is_admin ? '<span class="badge badge-gold">Admin</span>' : ''}</td>
+          <td>${h(user.email || '-')}</td>
+          <td>${h(user.course || '-')}</td>
+          <td>${user.is_verified ? badge('verified') : badge('pending')}</td>
+          <td>${count}</td>
+          <td>${user.is_banned ? badge('banned') : badge('active')}</td>
+          <td>
+            <button class="btn btn-sm btn-secondary" onclick="adminToggleVerified('${id}', ${!user.is_verified})">${user.is_verified ? 'Unverify' : 'Verify'}</button>
+            <button class="btn btn-sm btn-${user.is_banned ? 'secondary' : 'danger'}" onclick="adminToggleBan('${id}', ${!user.is_banned})">${user.is_banned ? 'Unban' : 'Ban'}</button>
+            ${user.is_admin ? '' : `<button class="btn btn-sm btn-secondary" onclick="adminMakeAdmin('${id}')">Make Admin</button>`}
+          </td>
+        </tr>
+      `;
+    }),
+    'No users match this search.'
+  );
+}
+
+async function adminToggleVerified(userId, isVerified) {
+  try {
+    const { error } = await sb.from('profiles').update({ is_verified: isVerified }).eq('id', userId);
+    if (error) throw error;
+    notify(isVerified ? 'User verified.' : 'User verification removed.', 'success');
+    loadAdminUsers();
+  } catch (error) {
+    notify(error.message, 'error');
+  }
+}
+
+async function adminToggleBan(userId, ban = true) {
+  try {
+    const { error } = await sb.from('profiles').update({ is_banned: ban }).eq('id', userId);
+    if (error) throw error;
+    notify(ban ? 'User banned.' : 'User unbanned.', 'success');
+    loadAdminUsers();
+  } catch (error) {
+    notify(error.message, 'error');
+  }
+}
+
+async function adminMakeAdmin(userId) {
+  if (!confirm('Make this user an admin?')) return;
+  try {
+    const { error } = await sb.from('profiles').update({ is_admin: true }).eq('id', userId);
+    if (error) throw error;
+    notify('User is now an admin.', 'success');
+    loadAdminUsers();
+  } catch (error) {
+    notify(error.message, 'error');
+  }
+}
+
+async function loadAdminReports() {
+  const el = document.getElementById('admin-reports-table');
+  if (!el) return;
+  el.innerHTML = '<div class="loading-screen"><div class="loader"></div></div>';
+  try {
+    const rows = await selectRows(
+      'reports',
+      'id, listing_id, paper_id, reason, status, created_at, profiles(full_name, email), listings(id, title, status), exam_papers(id, title)',
+      query => query.order('created_at', { ascending: false }).limit(150),
+      'id, listing_id, paper_id, reported_by, reason, status, created_at'
+    );
+    el.innerHTML = tableHTML(
+      ['Item', 'Reporter', 'Reason', 'Status', 'Created', 'Actions'],
+      rows.map(report => {
+        const itemTitle = report.listings?.title || report.exam_papers?.title || report.listing_id || report.paper_id || '-';
+        const reporter = report.profiles?.full_name || report.profiles?.email || '-';
+        return `
+          <tr>
+            <td>${h(itemTitle)}</td>
+            <td>${h(reporter)}</td>
+            <td>${h(report.reason || '-')}</td>
+            <td>${badge(report.status)}</td>
+            <td>${dateShort(report.created_at)}</td>
+            <td>
+              <button class="btn btn-sm btn-secondary" onclick="adminViewReport('${h(report.listing_id || '')}', '${h(report.paper_id || '')}')">View</button>
+              <button class="btn btn-sm btn-secondary" onclick="adminDismissReport('${h(report.id)}')">Dismiss</button>
+              ${report.listing_id ? `<button class="btn btn-sm btn-danger" onclick="adminDeleteReportedListing('${h(report.id)}','${h(report.listing_id)}')">Delete Listing</button>` : ''}
+            </td>
+          </tr>
+        `;
+      }),
+      'No reports yet.'
+    );
+  } catch (error) {
+    el.innerHTML = `<div class="empty-state"><h3>${h(error.message)}</h3></div>`;
+  }
+}
+
+async function adminDismissReport(reportId) {
+  try {
+    const { error } = await sb.from('reports').update({ status: 'dismissed' }).eq('id', reportId);
+    if (error) throw error;
+    notify('Report dismissed.', 'success');
+    await Promise.all([loadAdminReports(), loadAdminOverview()]);
+  } catch (error) {
+    notify(error.message, 'error');
+  }
+}
+
+async function adminDeleteReportedListing(reportId, listingId) {
+  if (!confirm('Mark this listing as deleted?')) return;
+  try {
+    const listingUpdate = await sb.from('listings').update({ status: 'deleted' }).eq('id', listingId);
+    if (listingUpdate.error) throw listingUpdate.error;
+    const reportUpdate = await sb.from('reports').update({ status: 'reviewed' }).eq('id', reportId);
+    if (reportUpdate.error) throw reportUpdate.error;
+    notify('Listing deleted and report reviewed.', 'success');
+    await Promise.all([loadAdminReports(), loadAdminOverview()]);
+  } catch (error) {
+    notify(error.message, 'error');
+  }
+}
+
+function adminViewReport(listingId, paperId) {
+  if (listingId) adminViewListing(listingId);
+  else if (paperId) notify('This report is for an exam paper; no paper detail page is available here.', 'info');
+}
+
+async function loadAdminPayments() {
+  const el = document.getElementById('admin-payments-table');
+  const summary = document.getElementById('admin-revenue-overview');
+  if (!el) return;
+  el.innerHTML = '<div class="loading-screen"><div class="loader"></div></div>';
+  try {
+    const filter = document.getElementById('admin-payment-filter')?.value || 'all';
+    const rows = await selectRows(
+      'payments',
+      'id, amount, type, phone, mpesa_ref, status, created_at, profiles(full_name, email)',
+      query => {
+        let next = query.order('created_at', { ascending: false }).limit(200);
+        if (filter !== 'all') next = next.eq('status', filter);
+        return next;
+      },
+      'id, amount, type, phone, mpesa_ref, status, created_at, user_id'
+    );
+    const visibleTotal = rows.reduce((sum, payment) => sum + Number(payment.amount || 0), 0);
+    const visibleCompleted = rows.filter(payment => payment.status === 'completed').reduce((sum, payment) => sum + Number(payment.amount || 0), 0);
+    if (summary) {
+      summary.innerHTML = `
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-label">Filtered Revenue</div><div class="stat-val">${money(visibleTotal)}</div></div>
+          <div class="stat-card"><div class="stat-label">Completed Revenue</div><div class="stat-val">${money(visibleCompleted)}</div></div>
+          <div class="stat-card"><div class="stat-label">Payment Records</div><div class="stat-val">${rows.length}</div></div>
+        </div>
+      `;
+    }
+    el.innerHTML = tableHTML(
+      ['User', 'Type', 'Amount', 'Status', 'M-Pesa Ref', 'Created'],
+      rows.map(payment => `
+        <tr>
+          <td>${h(payment.profiles?.full_name || payment.profiles?.email || payment.user_id || '-')}</td>
+          <td>${h(payment.type || '-')}</td>
+          <td>${money(payment.amount || 0)}</td>
+          <td>${badge(payment.status)}</td>
+          <td>${h(payment.mpesa_ref || payment.phone || '-')}</td>
+          <td>${dateShort(payment.created_at)}</td>
+        </tr>
+      `),
+      'No payments match this filter.'
+    );
+  } catch (error) {
+    el.innerHTML = `<div class="empty-state"><h3>${h(error.message)}</h3></div>`;
+  }
+}
+
+async function loadAdminAnnouncements() {
+  const el = document.getElementById('bc-history');
+  if (!el) return;
+  el.innerHTML = '<div class="loading-screen"><div class="loader"></div></div>';
+  try {
+    const rows = await selectRows('announcements', 'id, title, body, type, is_active, expires_at, created_at', query => query.order('created_at', { ascending: false }).limit(100));
+    el.innerHTML = tableHTML(
+      ['Title', 'Type', 'Active', 'Created', 'Actions'],
+      rows.map(item => `
+        <tr>
+          <td><strong>${h(item.title)}</strong><div style="color:var(--text2);font-size:.82rem">${h(item.body || '')}</div></td>
+          <td>${h(item.type || 'info')}</td>
+          <td>${item.is_active ? badge('active') : badge('inactive')}</td>
+          <td>${dateShort(item.created_at)}</td>
+          <td><button class="btn btn-sm btn-danger" onclick="deleteAnnouncement('${h(item.id)}')">Delete</button></td>
+        </tr>
+      `),
+      'No announcements yet.'
+    );
+  } catch (error) {
+    el.innerHTML = `<div class="empty-state"><h3>${h(error.message)}</h3></div>`;
+  }
+}
+
+async function createAnnouncement() {
+  const title = document.getElementById('bc-title')?.value.trim() || '';
+  const body = document.getElementById('bc-body')?.value.trim() || '';
+  const type = document.getElementById('bc-type')?.value || 'info';
+  if (!title || !body) {
+    notify('Fill in title and message.', 'error');
+    return;
+  }
+  try {
+    const { error } = await sb.from('announcements').insert({ title, body, type, is_active: true, created_by: currentUser?.id || null });
+    if (error) throw error;
+    notify('Announcement created.', 'success');
+    document.getElementById('bc-title').value = '';
+    document.getElementById('bc-body').value = '';
+    await loadAdminAnnouncements();
+  } catch (error) {
+    notify(error.message, 'error');
+  }
+}
+
+async function deleteAnnouncement(id) {
+  if (!confirm('Delete this announcement?')) return;
+  try {
+    const { error } = await sb.from('announcements').delete().eq('id', id);
+    if (error) throw error;
+    notify('Announcement deleted.', 'success');
+    loadAdminAnnouncements();
+  } catch (error) {
+    notify(error.message, 'error');
+  }
+}
+
+async function doLogout() {
+  await sb.auth.signOut();
+  window.location.href = 'login.html';
+}
+
+Object.assign(window, {
+  showAdminTab,
+  switchAdminTab: showAdminTab,
+  loadStats: loadAdminOverview,
+  loadAdminOverview,
+  loadAdminListings,
+  loadAdminUsers,
+  renderAdminUsersTable,
+  loadAdminReports,
+  loadAdminPayments,
+  loadAdminAnnouncements,
+  adminSetListingStatus,
+  adminToggleListing: adminSetListingStatus,
+  adminBulkListings,
+  adminPromoteListing,
+  adminViewListing,
+  toggleAllListingChecks,
+  adminToggleVerified,
+  adminToggleBan,
+  adminMakeAdmin,
+  adminDismissReport,
+  adminDeleteReportedListing,
+  adminViewReport,
+  createAnnouncement,
+  sendBroadcast: createAnnouncement,
+  deleteAnnouncement,
+  doLogout
+});
+
+init();
+</script>
+</body>
+</html>

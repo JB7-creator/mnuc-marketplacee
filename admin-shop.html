@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Store Admin - MNUC Market</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://res.cloudinary.com">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%92%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#1a1a2e">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css?v=20260601-mvp">
+</head>
+<body>
+<nav class="navbar" id="navbar"></nav>
+
+<div class="admin-shop-shell" id="admin-panel" style="display:none">
+  <div class="admin-header">
+    <div>
+      <h1 class="admin-title">JBEE Store Admin</h1>
+      <p class="text-muted">Upload CBD-sourced products, protect the 45% margin, and manage WhatsApp-ready stock.</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a href="admin.html" class="btn btn-secondary">Admin Panel</a>
+      <a href="shop.html" class="btn btn-primary">View Shop</a>
+    </div>
+  </div>
+
+  <div class="stats-grid admin-shop-stats">
+    <div class="stat-card"><div class="stat-label">Total Products</div><div class="stat-val" id="store-count">0</div></div>
+    <div class="stat-card"><div class="stat-label">Active</div><div class="stat-val" id="store-active">0</div></div>
+    <div class="stat-card"><div class="stat-label">Out of Stock</div><div class="stat-val" id="store-out">0</div></div>
+    <div class="stat-card"><div class="stat-label">Units Sold</div><div class="stat-val" id="store-sold">0</div></div>
+    <div class="stat-card"><div class="stat-label">Estimated Revenue</div><div class="stat-val" id="store-revenue">KES 0</div></div>
+    <div class="stat-card"><div class="stat-label">Estimated Profit</div><div class="stat-val" id="store-profit">KES 0</div></div>
+  </div>
+  <div class="card" style="margin-bottom:22px">
+    <strong id="store-running-count">You have 0 products in your store</strong>
+  </div>
+
+  <div class="admin-shop-grid">
+    <section class="card">
+      <div class="admin-header" style="margin-bottom:16px">
+        <div>
+          <h2 class="section-title" style="margin-bottom:0">Add New Product</h2>
+          <p class="text-muted" id="form-mode-label">Create a live JBEE Store product.</p>
+        </div>
+      </div>
+      <form class="admin-shop-form" id="product-form">
+        <input type="hidden" id="product-id">
+        <div class="form-group">
+          <label class="form-label">Product Name *</label>
+          <input class="form-input" id="product-name" required maxlength="90">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category *</label>
+          <select class="form-select" id="product-category" required></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea class="form-textarea" id="product-description" maxlength="300" rows="4"></textarea>
+          <span class="form-hint" id="desc-count">0/300</span>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Buying Price — KES *</label>
+            <input class="form-input" id="buying-price" type="number" min="1" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Stock Quantity</label>
+            <input class="form-input" id="product-stock" type="number" min="0" value="1">
+          </div>
+        </div>
+        <div class="admin-price-preview" id="selling-price-preview">Selling price (45% markup): KES 0</div>
+        <div class="form-group">
+          <label class="form-label">Delivery Info</label>
+          <input class="form-input" id="delivery-info" value="Delivered to MNUC Gate · 1-3 days">
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Badge</label>
+            <select class="form-select" id="product-badge">
+              <option value="">None</option>
+              <option>Fresher Pick</option>
+              <option>Hot</option>
+              <option>New</option>
+              <option>Limited</option>
+            </select>
+          </div>
+          <label class="filter-check" style="align-self:end"><input type="checkbox" id="product-active" checked> Active</label>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Product Images *</label>
+          <div class="product-image-inputs" id="product-image-inputs"></div>
+          <div class="product-preset-bank" id="product-preset-bank"></div>
+        </div>
+        <button class="btn btn-primary btn-full btn-lg" id="product-submit" type="submit">Add Product to Store</button>
+        <button class="btn btn-secondary btn-full hidden" id="product-cancel" type="button">Cancel Edit</button>
+      </form>
+    </section>
+
+    <section>
+      <div class="card" style="margin-bottom:16px">
+        <div class="form-group">
+          <label class="form-label">Search Products</label>
+          <input class="form-input" id="product-search" placeholder="Search by name or category">
+        </div>
+      </div>
+      <div id="products-table"><div class="loading-screen"><div class="loader"></div></div></div>
+    </section>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/app.js?v=20260601-mvp" defer></script>
+<script type="module">
+const sb = window._sb;
+sb.auth.onAuthStateChange((_event, session) => {
+  const navUser = session?.user ? sbUserToNavUser(session.user) : null;
+  if (typeof renderNavbar === "function") renderNavbar(navUser);
+  if (typeof renderFooter === "function") renderFooter();
+});
+window.doLogout = async function() {
+  await sb.auth.signOut();
+  window.location.href = "login.html";
+};
+</script>
+</body>
+</html>

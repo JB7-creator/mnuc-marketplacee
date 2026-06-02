@@ -1,0 +1,31 @@
+This file was for Firebase Storage - replaced by Supabase Storage
+
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isLoggedIn() {
+      return request.auth != null;
+    }
+    function isAdmin() {
+      return isLoggedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in [
+          'billyelcie7@gmail.com',
+          'info@jbeecreations.co.ke'
+        ];
+    }
+
+    match /study-notes/{userId}/{fileName} {
+      allow read: if isLoggedIn() && (request.auth.uid == userId || isAdmin());
+      allow create, update: if isLoggedIn()
+        && request.auth.uid == userId
+        && request.resource.size < 10 * 1024 * 1024
+        && request.resource.contentType == 'application/pdf';
+      allow delete: if isLoggedIn() && (request.auth.uid == userId || isAdmin());
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

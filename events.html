@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campus Events Near MNUC Juja | MNUC Market</title>
+<meta name="description" content="Find parties, sports watch parties, food events, music nights and academic plans near Mama Ngina University College Juja.">
+<link rel="canonical" href="https://mnuc-marketplacee.netlify.app/events.html">
+<meta property="og:image" content="https://mnu.ac.ke/wp-content/uploads/2022/02/cropped-mamangina_1.png">
+<meta name="twitter:image" content="https://mnu.ac.ke/wp-content/uploads/2022/02/cropped-mamangina_1.png">
+<!-- CODEX FIX: Adds canonical and share image metadata for events. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://res.cloudinary.com">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%92%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="https://mnu.ac.ke/wp-content/uploads/2022/02/cropped-mamangina_1.png">
+<meta name="theme-color" content="#1a1a2e">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css?v=20260601-mvp">
+<!-- CODEX FIX: HTML metadata uses working favicon/OG assets and deferred shared scripts. -->
+<!-- CODEX FIX: Bumped asset query string so localhost pulls updated JS/CSS. -->
+<!-- CODEX FIX: Bumped asset version after rendered mojibake cleanup. -->
+</head>
+<body>
+<nav class="navbar" id="navbar"></nav>
+
+<main class="container campus-board-page">
+  <section class="events-pulse-hero">
+    <div class="events-pulse-copy">
+      <div class="event-date-line" id="event-date-line">Today at MNUC Market</div>
+      <h1>What's moving around MNUC today?</h1>
+      <p>Food drops, match watch parties, pop-ups, gigs, study breaks and weekend plans before they disappear.</p>
+      <div class="events-hero-actions">
+        <button class="btn btn-primary btn-lg" onclick="openEventModal()">Post what's happening</button>
+        <a class="btn btn-secondary btn-lg" href="deals.html">See campus deals</a>
+      </div>
+      <div class="event-hook-strip">
+        <span class="hook-dot"></span>
+        <span id="daily-hook">Campus radar loading...</span>
+      </div>
+    </div>
+
+    <div class="events-spotlight">
+      <div class="events-spotlight-photo" aria-hidden="true"></div>
+      <div class="todays-move-card">
+        <div class="mini-label">Today's Move</div>
+        <h2 id="todays-move-title">Find a plan before evening class</h2>
+        <p id="todays-move-meta">Events, food, football and student hangouts near campus.</p>
+        <div class="todays-move-bottom">
+          <span class="badge badge-green" id="todays-move-price">FREE or student budget</span>
+          <a class="btn btn-wa btn-sm" id="todays-move-action" href="#events-grid">Check it out</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="events-quick-grid" aria-label="Quick campus event ideas">
+    <article class="event-quick-card">
+      <span>Under 100 bob</span>
+      <strong>Food, snacks and quick offers</strong>
+      <small>Perfect for broke-student evenings.</small>
+    </article>
+    <article class="event-quick-card">
+      <span>Match day</span>
+      <strong>Football watch parties</strong>
+      <small>EPL, UCL, school games and big finals.</small>
+    </article>
+    <article class="event-quick-card">
+      <span>Tonight</span>
+      <strong>After-class plans</strong>
+      <small>Music, games, open mic and chill spots.</small>
+    </article>
+    <article class="event-quick-card event-quick-cta" onclick="openEventModal()">
+      <span>Got a plan?</span>
+      <strong>Post it for free</strong>
+      <small>Promote for KES 100 when you need the crowd.</small>
+    </article>
+  </section>
+
+  <div class="board-tabs" id="event-tabs">
+    <button class="board-tab active" data-filter="all">All</button>
+    <button class="board-tab" data-filter="weekend">This Weekend</button>
+    <button class="board-tab" data-filter="Party">Parties</button>
+    <button class="board-tab" data-filter="Sports">Sports</button>
+    <button class="board-tab" data-filter="Food">Food</button>
+    <button class="board-tab" data-filter="free">Free Events</button>
+  </div>
+
+  <div class="events-section-head">
+    <div>
+      <div class="section-title">Happening Around Campus</div>
+      <p class="text-muted">Quick plans students can actually afford around MNUC and Juja.</p>
+    </div>
+    <span class="countdown-pill" id="weekend-countdown">Weekend loading...</span>
+  </div>
+
+  <div class="event-grid" id="events-grid">
+    <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line"></div><div class="skeleton-line short"></div></div></div>
+    <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line"></div><div class="skeleton-line short"></div></div></div>
+    <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line"></div><div class="skeleton-line short"></div></div></div>
+  </div>
+
+  <section class="events-post-strip">
+    <div>
+      <h2>Got a deal, gig, match, sale or hangout?</h2>
+      <p>Post it for free. Promote it for KES 100 when you need more people to see it first.</p>
+    </div>
+    <button class="btn btn-primary" onclick="openEventModal()">Add your event</button>
+  </section>
+
+  <section class="section-sm" id="campus-feed-full">
+    <div class="section-title">Campus Updates</div>
+    <p style="color:var(--text2)">Use the homepage Campus Feed to post quick updates, lost items and event announcements.</p>
+  </section>
+</main>
+
+<div class="modal-overlay hidden" id="event-modal">
+  <div class="modal payment-modal">
+    <div class="modal-header">
+      <div class="modal-title">Post Event</div>
+      <button class="modal-close" onclick="closeEventModal()">x</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <input class="form-input" id="event-title" placeholder="Event title">
+      <div class="form-grid">
+        <select class="form-select" id="event-category"><option>Party</option><option>Sports</option><option>Music</option><option>Food</option><option>Academic</option><option>Other</option></select>
+        <input class="form-input" id="event-venue" placeholder="Venue">
+      </div>
+      <div class="form-grid">
+        <input type="date" class="form-input" id="event-date">
+        <input type="time" class="form-input" id="event-time">
+      </div>
+      <textarea class="form-textarea" id="event-description" rows="4" placeholder="Description"></textarea>
+      <div class="form-grid">
+        <input class="form-input" id="event-whatsapp" placeholder="WhatsApp 0712345678">
+        <input type="number" class="form-input" id="event-price" placeholder="Ticket price, 0 for free" min="0">
+      </div>
+      <input type="file" class="form-input" id="event-image" accept="image/*">
+      <button class="btn btn-primary btn-full" onclick="submitEvent()">Post Event</button>
+      <div class="hidden" id="event-promote-box">
+        <p style="color:var(--text2);margin:10px 0">Your event is live! Want to promote it for KES 100 to appear at the top?</p>
+        <input class="form-input" id="event-promo-phone" placeholder="M-Pesa phone">
+        <button class="btn btn-primary btn-full" style="margin-top:8px" onclick="promoteLastEvent()">Promote via M-Pesa</button>
+        <a class="btn btn-wa btn-full" style="margin-top:8px" target="_blank" href="https://whatsapp.com/channel/0029VbCZJsl3AzNNgRpd7u31">Share to Channel</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer" id="footer"></footer>
+<div id="toast-container"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="js/config.js?v=20260601-mvp"></script>
+<script src="js/app.js?v=20260601-mvp" defer></script>
+<script type="module">
+const sb = window._sb;
+sb.auth.onAuthStateChange((_event, session) => {
+  const navUser = session?.user ? sbUserToNavUser(session.user) : null;
+  if (typeof renderNavbar === "function") renderNavbar(navUser);
+  if (typeof renderFooter === "function") renderFooter();
+});
+window.doLogout = async function() {
+  await sb.auth.signOut();
+  window.location.href = "login.html";
+};
+</script>
+</body>
+</html>

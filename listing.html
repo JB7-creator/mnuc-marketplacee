@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Listing - MNUC Market | Student Marketplace Juja Kenya</title>
+<meta name="description" content="View a student marketplace listing near Mama Ngina University College Juja with seller details, verification status and safe contact options.">
+<meta name="keywords" content="MNUC Market, Mama Ngina University College marketplace, campus buy sell Juja, student marketplace Kenya, MNUC Juja, fresher essentials Juja, student accommodation Juja">
+<meta name="robots" content="index, follow">
+<meta name="author" content="JBEE Creations">
+<link rel="canonical" href="https://mnuc-marketplacee.netlify.app/listing.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MNUC Market">
+<meta property="og:title" content="Listing - MNUC Market | Student Marketplace Juja Kenya">
+<meta property="og:description" content="View a student marketplace listing near Mama Ngina University College Juja with seller details, verification status and safe contact options.">
+<meta property="og:url" content="https://mnuc-marketplacee.netlify.app/listing.html">
+<meta property="og:image" content="https://mnu.ac.ke/wp-content/uploads/2022/02/cropped-mamangina_1.png">
+<meta property="og:locale" content="en_KE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Listing - MNUC Market | Student Marketplace Juja Kenya">
+<meta name="twitter:description" content="View a student marketplace listing near Mama Ngina University College Juja with seller details, verification status and safe contact options.">
+<meta name="twitter:image" content="https://mnu.ac.ke/wp-content/uploads/2022/02/cropped-mamangina_1.png">
+<meta name="geo.region" content="KE-110">
+<meta name="geo.placename" content="Juja, Kiambu County, Kenya">
+<meta name="geo.position" content="-1.0982;37.0146">
+<meta name="ICBM" content="-1.0982, 37.0146">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://res.cloudinary.com">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%92%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="https://mnu.ac.ke/wp-content/uploads/2022/02/cropped-mamangina_1.png">
+<meta name="theme-color" content="#1a1a2e">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css?v=20260601-mvp">
+<!-- CODEX FIX: HTML metadata uses working favicon/OG assets and deferred shared scripts. -->
+<!-- CODEX FIX: Bumped asset query string so localhost pulls updated JS/CSS. -->
+<!-- CODEX FIX: Repaired mojibake in rendered text. -->
+<!-- CODEX FIX: Bumped asset version after rendered mojibake cleanup. -->
+</head>
+<body>
+<nav class="navbar" id="navbar"></nav>
+
+<div class="listing-page" id="listing-page">
+  <div class="loading-screen"><div class="loader loader-lg"></div><p>Loading listing...</p></div>
+</div>
+
+<div class="modal-overlay hidden" id="payment-modal">
+  <div class="modal payment-modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="payment-modal-title">Pay for listing</div>
+        <div class="payment-modal-sub" id="payment-modal-sub">Secure checkout flow for this listing.</div>
+      </div>
+      <button class="modal-close" onclick="closePaymentModal()">x</button>
+    </div>
+    <div class="payment-methods">
+      <label class="payment-method active" id="pm-stripe">
+        <input type="radio" name="payment-method" value="stripe" checked onchange="selectPaymentMethod('stripe')">
+        Stripe
+      </label>
+      <label class="payment-method" id="pm-mpesa">
+        <input type="radio" name="payment-method" value="mpesa" onchange="selectPaymentMethod('mpesa')">
+        M-Pesa
+      </label>
+    </div>
+    <div class="payment-summary">
+      <span id="payment-summary-label">Amount</span>
+      <strong id="payment-summary-amount">KES 0</strong>
+    </div>
+    <div class="payment-panel hidden" id="mpesa-panel">
+      <div class="form-group">
+        <label class="form-label">M-Pesa phone number</label>
+        <input class="form-input" id="mpesa-phone" placeholder="07XXXXXXXX">
+      </div>
+      <p class="form-hint mt-1">Enter the phone number that should receive the M-Pesa payment prompt.</p>
+    </div>
+    <div id="payment-status" class="text-sm text-muted" style="min-height:24px"></div>
+    <button class="btn btn-primary btn-full btn-lg" id="payment-submit-btn" onclick="submitPayment()">Pay via M-Pesa</button>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="report-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Report this listing</div>
+      <button class="modal-close" onclick="closeReportModal()">x</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Reason</label>
+      <select class="form-select" id="report-reason">
+        <option>Scam / Fake</option>
+        <option>Wrong price</option>
+        <option>Item not available</option>
+        <option>Inappropriate content</option>
+        <option>Other</option>
+      </select>
+      <!-- CODEX FIX: Uses the marketplace's standard report reasons. -->
+    </div>
+    <button class="btn btn-danger btn-full" onclick="submitReport()">Submit Report</button>
+  </div>
+</div>
+
+<footer class="footer" id="footer"></footer>
+<div id="toast-container"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="js/config.js?v=20260601-mvp"></script>
+<script src="js/app.js?v=20260601-mvp" defer></script>
+<script type="module">
+const sb = window._sb;
+const page = document.getElementById('listing-page');
+const params = new URLSearchParams(location.search);
+const id = params.get('id') || '';
+const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+let listing = null;
+let sellerProfile = null;
+let currentUser = null;
+let savedListingIds = new Set();
+let descriptionExpanded = false;
+
+const safe = (value = '') => (typeof escapeHTML === 'function' ? escapeHTML(value) : String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])));
+const cleanInput = (value = '', max = 2000) => typeof sanitizeInput === 'function' ? sanitizeInput(value, max) : String(value).replace(/<[^>]*>/g, '').trim().slice(0, max);
+const money = value => typeof formatKES === 'function' ? formatKES(value || 0) : `KES ${Number(value || 0).toLocaleString('en-KE')}`;
+const notify = (message, type = 'info') => typeof toast === 'function' ? toast(message, type) : console[type === 'error' ? 'error' : 'log'](message);
+const canAct = (key, ms) => typeof rateLimit === 'function' ? rateLimit(key, ms) : true;
+window.canAct = canAct;
+
+function toMillisLocal(value) {
+  if (!value) return 0;
+  if (typeof value === 'number') return value;
+  if (typeof value.toMillis === 'function') return value.toMillis();
+  if (typeof value.toDate === 'function') return value.toDate().getTime();
+  const parsed = Date.parse(value);
+  return Number.isFinite(parsed) ? parsed : 0;
+}
+
+function ago(value) {
+  const millis = toMillisLocal(value);
+  if (!millis) return 'Recently posted';
+  return typeof timeAgo === 'function' ? timeAgo(millis) : new Date(millis).toLocaleDateString('en-KE', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+function normalizeDbListing(row = {}) {
+  const normalized = typeof normalizeListingSellerFields === 'function' ? normalizeListingSellerFields(row) : row;
+  return {
+    ...normalized,
+    id: row.id || normalized.id,
+    sellerId: row.seller_id || row.sellerId || normalized.sellerId,
+    sellerName: row.seller_name || row.sellerName || normalized.sellerName || 'MNUC seller',
+    sellerPhone: row.seller_phone || row.sellerPhone || normalized.sellerPhone || '',
+    sellerContact: row.seller_phone || normalized.sellerContact || normalized.sellerPhone || '',
+    priceType: row.price_type || row.priceType || 'item',
+    createdAt: row.created_at || row.createdAt,
+    updatedAt: row.updated_at || row.updatedAt,
+    promoted: row.is_promoted || row.promoted || false,
+    promotedUntil: row.promoted_until || row.promotedUntil,
+    views: Number(row.views || 0),
+    images: Array.isArray(row.images) ? row.images.filter(Boolean).slice(0, 8) : []
+  };
+}
+
+function categoryInfo(category = '') {
+  if (typeof getCat === 'function') return getCat(category);
+  const labels = {
+    electronics: 'Electronics',
+    books: 'Books',
+    clothes: 'Clothes',
+    food: 'Food',
+    services: 'Services',
+    beddings: 'Beddings',
+    rentals: 'Rentals',
+    beauty: 'Beauty',
+    entertainment: 'Entertainment',
+    other: 'Other'
+  };
+  return { name: labels[category] || category || 'Listing', icon: 'Item' };
+}
+
+function imageUrl(url = '', width = 980) {
+  if (!url) return '';
+  return typeof cloudinaryFetchUrl === 'function' ? cloudinaryFetchUrl(url, width) : url;
+}
+
+function initialsLocal(name = '') {
+  if (typeof initials === 'function') return initials(name);
+  return String(name).split(' ').map(part => part[0]).join('').toUpperCase().slice(0, 2) || '?';
+}
+
+function memberSince(value) {
+  const millis = toMillisLocal(value);
+  return millis ? new Date(millis).toLocaleDateString('en-KE', { month: 'short', year: 'numeric' }) : 'Recently joined';
+}
+
+function countLabel(value = 0) {
+  const count = Number(value || 0);
+  if (count >= 1000) return `${(count / 1000).toFixed(count >= 10000 ? 0 : 1)}k`;
+  return count.toLocaleString('en-KE');
+}
+
+function renderSkeleton() {
+  page.innerHTML = `
+    <div class="listing-page-grid" aria-busy="true">
+      <div class="listing-gallery">
+        <div class="skeleton-card"><div class="skeleton-img" style="height:420px"></div></div>
+        <div class="card mt-2">
+          <div class="skeleton-line short"></div>
+          <div class="skeleton-line" style="margin-top:14px"></div>
+          <div class="skeleton-line" style="margin-top:10px;width:86%"></div>
+          <div class="skeleton-line" style="margin-top:10px;width:72%"></div>
+        </div>
+      </div>
+      <aside class="listing-info-card">
+        <div class="skeleton-line price"></div>
+        <div class="skeleton-line"></div>
+        <div class="skeleton-line short"></div>
+        <div class="seller-card">
+          <div class="seller-avatar"></div>
+          <div class="seller-info" style="width:100%">
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line short" style="margin-top:8px"></div>
+          </div>
+        </div>
+      </aside>
+    </div>`;
+}
+
+function renderState(title, message, action = '<a class="btn btn-primary" href="browse.html">Browse listings</a>') {
+  page.innerHTML = `
+    <div class="card text-center" style="max-width:680px;margin:34px auto">
+      <h1 class="section-title">${safe(title)}</h1>
+      <p class="text-muted mt-1">${safe(message)}</p>
+      <div class="mt-3">${action}</div>
+    </div>`;
+}
+
+async function initListingDetail() {
+  renderSkeleton();
+  try {
+    if (!sb) throw new Error('Supabase client is not available.');
+    const { data: { session } } = await sb.auth.getSession();
+    currentUser = session?.user || null;
+    const navUser = currentUser && typeof sbUserToNavUser === 'function' ? sbUserToNavUser(currentUser) : null;
+    if (typeof renderNavbar === 'function') renderNavbar(navUser);
+    if (typeof renderFooter === 'function') renderFooter();
+    if (!id || !uuidPattern.test(id)) {
+      renderState('Listing not found', 'This listing link is missing or no longer points to an active item.');
+      return;
+    }
+    await loadListing();
+  } catch (error) {
+    console.error(error);
+    renderState('Something went wrong', 'We could not load this listing right now. Please try again in a moment.');
+  }
+}
+
+async function loadListing() {
+  const { data, error } = await sb
+    .from('listings')
+    .select('*')
+    .eq('id', id)
+    .eq('status', 'active')
+    .maybeSingle();
+
+  if (error) throw error;
+  if (!data) {
+    renderState('Listing not found', 'It may have been sold, deleted, rejected, or removed by the seller.');
+    return;
+  }
+
+  listing = normalizeDbListing(data);
+  const [profileResult] = await Promise.all([
+    loadSellerProfile(listing.sellerId),
+    incrementViews()
+  ]);
+  sellerProfile = profileResult;
+  applyProfileToListing();
+  renderListing();
+  await Promise.all([loadSavedState([listing.id]), loadRelatedListings(), loadSellerListings()]);
+  if (typeof injectListingJsonLd === 'function') injectListingJsonLd(listing);
+}
+
+async function loadSellerProfile(sellerId) {
+  if (!sellerId) return null;
+  const { data, error } = await sb
+    .from('profiles')
+    .select('id,full_name,username,avatar_url,whatsapp_number,is_verified,created_at,role,bio')
+    .eq('id', sellerId)
+    .maybeSingle();
+  if (error) {
+    console.warn('Seller profile lookup failed:', error.message);
+    return null;
+  }
+  return data || null;
+}
+
+function applyProfileToListing() {
+  if (!sellerProfile || !listing) return;
+  listing.sellerName = sellerProfile.full_name || sellerProfile.username || listing.sellerName;
+  listing.sellerPhone = sellerProfile.whatsapp_number || listing.sellerPhone;
+  listing.sellerContact = listing.sellerPhone;
+  listing.sellerVerified = Boolean(sellerProfile.is_verified);
+  listing.sellerBio = sellerProfile.bio || listing.sellerBio;
+}
+
+async function incrementViews() {
+  try {
+    const { error } = await sb.rpc('increment_listing_views', { p_listing_id: id });
+    if (error) {
+      console.warn('increment_listing_views RPC unavailable:', error.message);
+      return;
+    }
+    if (listing) listing.views = Number(listing.views || 0) + 1;
+  } catch (error) {
+    console.warn('increment_listing_views RPC unavailable:', error?.message || error);
+  }
+}
+
+function whatsappChatUrl() {
+  const message = `Hi, I saw your listing on MNUC Market: *${listing?.title || 'this listing'}*. Is it still available?`;
+  const phone = listing?.sellerPhone || listing?.seller_phone || sellerProfile?.whatsapp_number || '';
+  if (phone && typeof waLink === 'function') return waLink(phone, listing.title);
+  const digits = phone.replace(/\D/g, '');
+  return digits ? `https://wa.me/${digits}?text=${encodeURIComponent(message)}` : `https://wa.me/?text=${encodeURIComponent(message)}`;
+}
+
+function whatsappShareUrl() {
+  const url = new URL(location.href);
+  url.searchParams.set('id', listing.id);
+  return `https://wa.me/?text=${encodeURIComponent(`Check this MNUC Market listing: ${listing.title} - ${url.toString()}`)}`;
+}
+
+function galleryHTML() {
+  const cat = categoryInfo(listing.category);
+  if (!listing.images.length) {
+    return `
+      <div class="main-img" id="listing-main-image" style="display:grid;place-items:center;text-align:center;padding:26px;background:linear-gradient(135deg,rgba(22,119,210,.18),rgba(212,150,10,.16));border:1px solid var(--border)">
+        <div>
+          <div class="badge badge-blue">${safe(cat.name)}</div>
+          <h2 class="listing-info-title mt-2">Photo pending</h2>
+          <p class="text-muted text-sm mt-1">The seller has not added images yet.</p>
+        </div>
+      </div>`;
+  }
+  const first = listing.images[0];
+  return `
+    <img class="main-img" id="listing-main-image" src="${safe(imageUrl(first, 1100))}" alt="${safe(listing.title)}" loading="eager" decoding="async">
+    ${listing.images.length > 1 ? `
+      <div class="thumb-row" aria-label="Listing image thumbnails">
+        ${listing.images.map((src, index) => `
+          <button type="button" class="thumb ${index === 0 ? 'active' : ''}" style="padding:0;background:transparent" onclick="selectListingImage(${index})" aria-label="Show image ${index + 1}">
+            <img src="${safe(imageUrl(src, 180))}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">
+          </button>`).join('')}
+      </div>` : ''}`;
+}
+
+function descriptionHTML() {
+  const text = listing.description || 'No description provided.';
+  const isLong = text.length > 420;
+  const visible = isLong && !descriptionExpanded ? `${text.slice(0, 420).trim()}...` : text;
+  return `
+    <p class="listing-desc" id="listing-description">${safe(visible)}</p>
+    ${isLong ? `<button class="btn btn-secondary btn-sm mt-2" type="button" onclick="toggleListingDescription()">${descriptionExpanded ? 'Show less' : 'Read more'}</button>` : ''}`;
+}
+
+function renderListing() {
+  const cat = categoryInfo(listing.category);
+  const condition = listing.condition || 'Condition not specified';
+  const sellerName = sellerProfile?.full_name || sellerProfile?.username || listing.sellerName || 'MNUC seller';
+  const reportButton = currentUser ? '<button class="btn btn-danger btn-full" type="button" onclick="openReportModal()">Report Listing</button>' : '';
+  const ownerActions = currentUser?.id === listing.sellerId
+    ? `<a class="btn btn-secondary btn-full" href="post.html?edit=${encodeURIComponent(listing.id)}">Edit Listing</a>
+       <button class="btn btn-danger btn-full" type="button" onclick="deleteListing()">Delete Listing</button>`
+    : '';
+
+  document.title = `${listing.title || 'Listing'} | MNUC Market`;
+  page.innerHTML = `
+    <div class="listing-page-grid">
+      <main class="listing-gallery">
+        ${galleryHTML()}
+        <section class="card mt-2">
+          <div class="flex items-center gap-1 mb-2" style="flex-wrap:wrap">
+            <span class="badge badge-blue">${safe(cat.name)}</span>
+            <span class="badge ${condition === 'Brand New' ? 'badge-green' : 'badge-navy'}">${safe(condition)}</span>
+            ${listing.sellerVerified ? '<span class="badge badge-green seller-verified-badge">Verified Seller</span>' : ''}
+          </div>
+          <h1 class="section-title" id="listing-title">${safe(listing.title)}</h1>
+          <div class="listing-meta" style="justify-content:flex-start;flex-wrap:wrap">
+            <span class="text-muted">Posted ${safe(ago(listing.createdAt))}</span>
+            <span class="text-muted">${safe(countLabel(listing.views))} view${Number(listing.views || 0) === 1 ? '' : 's'}</span>
+          </div>
+        </section>
+        <section class="card mt-2">
+          <h2 class="listing-info-title mb-1">Description</h2>
+          ${descriptionHTML()}
+        </section>
+        <section class="card mt-2">
+          <div class="flex items-center justify-between gap-2 mb-2" style="flex-wrap:wrap">
+            <h2 class="listing-info-title">Related listings</h2>
+            <a class="btn btn-secondary btn-sm" href="browse.html?category=${encodeURIComponent(listing.category || '')}">View category</a>
+          </div>
+          <div class="listings-grid" id="related-listings">${relatedSkeletonHTML()}</div>
+        </section>
+        <section class="card mt-2">
+          <h2 class="listing-info-title mb-2">More from this seller</h2>
+          <div class="listings-grid" id="seller-other-listings">${relatedSkeletonHTML()}</div>
+        </section>
+      </main>
+      <aside class="listing-info-card">
+        <div class="listing-info-price" id="listing-price">${money(listing.price)}</div>
+        <div class="listing-info-title">${safe(listing.title)}</div>
+        <div class="text-muted text-sm">${safe(cat.name)} / ${safe(condition)} / ${safe(listing.priceType || 'item')}</div>
+        <div class="seller-card">
+          <div class="seller-avatar">${safe(initialsLocal(sellerName))}</div>
+          <div class="seller-info">
+            <div class="seller-info-name" id="listing-seller-name">${safe(sellerName)}</div>
+            ${sellerProfile?.is_verified ? '<span class="badge badge-green seller-verified-badge mt-1">Verified</span>' : ''}
+            <div class="seller-info-sub">
+              ${sellerProfile?.is_verified ? 'Verified member' : 'Campus seller'} / Member since ${safe(memberSince(sellerProfile?.created_at))}
+            </div>
+          </div>
+        </div>
+    <div class="seller-details-card">
+  <div><strong>Seller</strong><span>${safe(sellerName)}</span></div>
+  <div><strong>Member since</strong><span>${safe(memberSince(sellerProfile?.created_at))}</span></div>
+  <div><strong>Posted</strong><span>${safe(ago(listing.createdAt))}</span></div>
+  <div><strong>Views</strong><span id="listing-view-count">${safe(countLabel(listing.views))}</span></div>
+  <div><strong>Active listings</strong><span id="seller-listing-count">—</span></div>
+</div>
+        <a class="btn btn-wa btn-full btn-lg" id="listing-wa-btn" href="${safe(whatsappChatUrl())}" target="_blank" rel="noreferrer" onclick="return canAct('whatsapp-chat', 2000)">WhatsApp Seller</a>
+        <button class="btn btn-secondary btn-full" type="button" data-save-listing="${safe(listing.id)}" onclick="toggleSaveListing('${safe(listing.id)}')"><span data-save-label>Save Listing</span></button>
+        <a class="btn btn-secondary btn-full" href="${safe(whatsappShareUrl())}" target="_blank" rel="noreferrer" onclick="return canAct('whatsapp-share', 2000)">Share on WhatsApp</a>
+        ${reportButton}
+        ${ownerActions}
+      </aside>
+    </div>`;
+}
+
+function relatedSkeletonHTML() {
+  return Array.from({ length: 4 }).map(() => `
+    <div class="skeleton-card">
+      <div class="skeleton-img"></div>
+      <div class="skeleton-body">
+        <div class="skeleton-line short"></div>
+        <div class="skeleton-line"></div>
+        <div class="skeleton-line price"></div>
+      </div>
+    </div>`).join('');
+}
+
+function cardListHTML(rows, emptyTitle) {
+  if (!rows?.length) {
+    return typeof emptyState === 'function' ? emptyState('', emptyTitle, 'Check back soon.') : `<p class="text-muted">${safe(emptyTitle)}</p>`;
+  }
+  return rows.map(row => {
+    const item = normalizeDbListing(row);
+    return typeof listingCardHTML === 'function'
+      ? listingCardHTML(item)
+      : `<a class="listing-card" href="listing.html?id=${encodeURIComponent(item.id)}"><div class="listing-body"><div class="listing-title">${safe(item.title)}</div><div class="listing-price">${money(item.price)}</div></div></a>`;
+  }).join('');
+}
+
+async function loadRelatedListings() {
+  const el = document.getElementById('related-listings');
+  if (!el || !listing?.category) return;
+  try {
+    const { data, error } = await sb
+      .from('listings')
+      .select('*')
+      .eq('status', 'active')
+      .eq('category', listing.category)
+      .neq('id', listing.id)
+      .order('created_at', { ascending: false })
+      .limit(4);
+    if (error) throw error;
+    el.innerHTML = cardListHTML(data, 'No related listings yet');
+    await loadSavedState((data || []).map(row => row.id));
+  } catch (error) {
+    el.innerHTML = '<p class="text-muted">Could not load related listings.</p>';
+  }
+}
+
+async function loadSellerListings() {
+  const el = document.getElementById('seller-other-listings');
+  if (!el || !listing?.sellerId) return;
+  try {
+    const { data, error } = await sb
+      .from('listings')
+      .select('*')
+      .eq('status', 'active')
+      .eq('seller_id', listing.sellerId)
+      .neq('id', listing.id)
+      .order('created_at', { ascending: false })
+      .limit(4);
+    if (error) throw error;
+    el.innerHTML = cardListHTML(data, 'No other active listings from this seller');
+    await loadSavedState((data || []).map(row => row.id));
+  } catch (error) {
+    el.innerHTML = '<p class="text-muted">Could not load seller listings.</p>';
+  }
+  // Count seller's active listings
+const { count } = await sb
+  .from('listings')
+  .select('id', { count: 'exact', head: true })
+  .eq('status', 'active')
+  .eq('seller_id', listing.sellerId);
+const countEl = document.getElementById('seller-listing-count');
+if (countEl) countEl.textContent = `${count || 0} listing${count === 1 ? '' : 's'}`;
+}
+
+async function loadSavedState(ids = []) {
+  if (!currentUser) {
+    refreshSavedButtonsFromTable();
+    return;
+  }
+  const lookup = [...new Set([listing?.id, ...ids].filter(Boolean))];
+  if (!lookup.length) return;
+  try {
+    const { data, error } = await sb
+      .from('saved_listings')
+      .select('listing_id')
+      .eq('user_id', currentUser.id)
+      .in('listing_id', lookup);
+    if (error) throw error;
+    data?.forEach(row => savedListingIds.add(row.listing_id));
+    if (typeof setSavedListingIdsLocal === 'function') setSavedListingIdsLocal([...savedListingIds]);
+    refreshSavedButtonsFromTable();
+  } catch (error) {
+    console.warn('Saved listing lookup failed:', error.message);
+  }
+}
+
+function refreshSavedButtonsFromTable() {
+  document.querySelectorAll('[data-save-listing]').forEach(button => {
+    const listingId = button.dataset.saveListing;
+    const active = currentUser && savedListingIds.has(listingId);
+    button.classList.toggle('saved', Boolean(active));
+    button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    const label = button.querySelector('[data-save-label]');
+    if (label) label.textContent = active ? 'Saved' : 'Save Listing';
+  });
+}
+
+window.selectListingImage = function(index) {
+  if (!listing?.images?.[index]) return;
+  const img = document.getElementById('listing-main-image');
+  if (img?.tagName === 'IMG') img.src = imageUrl(listing.images[index], 1100);
+  document.querySelectorAll('.thumb').forEach((button, buttonIndex) => button.classList.toggle('active', buttonIndex === index));
+};
+
+window.toggleListingDescription = function() {
+  descriptionExpanded = !descriptionExpanded;
+  renderListing();
+  refreshSavedButtonsFromTable();
+  Promise.all([loadRelatedListings(), loadSellerListings(), loadSavedState([listing?.id])]).catch(() => {});
+};
+
+window.toggleSaveListing = async function(targetId = listing?.id) {
+  if (!targetId) return;
+  if (!currentUser) {
+    notify('Login to save listings to your dashboard.', 'info');
+    setTimeout(() => { window.location.href = `login.html?next=${encodeURIComponent(location.pathname + location.search)}`; }, 700);
+    return;
+  }
+  if (!canAct('save-listing', 1200)) return;
+  try {
+    if (savedListingIds.has(targetId)) {
+      const { error } = await sb.from('saved_listings').delete().eq('user_id', currentUser.id).eq('listing_id', targetId);
+      if (error) throw error;
+      savedListingIds.delete(targetId);
+      notify('Listing removed from saved.', 'success');
+    } else {
+      const { error } = await sb.from('saved_listings').insert({ user_id: currentUser.id, listing_id: targetId });
+      if (error && error.code !== '23505') throw error;
+      savedListingIds.add(targetId);
+      notify('Listing saved.', 'success');
+    }
+    if (typeof setSavedListingIdsLocal === 'function') setSavedListingIdsLocal([...savedListingIds]);
+    refreshSavedButtonsFromTable();
+  } catch (error) {
+    notify(error.message || 'Could not update saved listing.', 'error');
+  }
+};
+
+window.openReportModal = function() {
+  if (!currentUser) return;
+  document.getElementById('report-modal')?.classList.remove('hidden');
+};
+
+window.closeReportModal = function() {
+  document.getElementById('report-modal')?.classList.add('hidden');
+};
+
+window.submitReport = async function() {
+  if (!currentUser || !listing) return;
+  if (!canAct('report-listing', 5000)) return;
+  const reason = cleanInput(document.getElementById('report-reason')?.value || 'Other', 120);
+  try {
+    const { error } = await sb.from('reports').insert({
+      listing_id: listing.id,
+      reported_by: currentUser.id,
+      reason
+    });
+    if (error) throw error;
+    closeReportModal();
+    notify('Report submitted. Thank you for helping keep MNUC Market safe.', 'success');
+  } catch (error) {
+    notify(error.message || 'Could not submit report.', 'error');
+  }
+};
+
+window.deleteListing = async function() {
+  if (!currentUser || !listing || currentUser.id !== listing.sellerId) return;
+  if (!confirm('Delete this listing? This cannot be undone.')) return;
+  try {
+    const { error } = await sb.from('listings').delete().eq('id', listing.id).eq('seller_id', currentUser.id);
+    if (error) throw error;
+    notify('Listing deleted.', 'success');
+    setTimeout(() => { window.location.href = 'dashboard.html'; }, 1000);
+  } catch (error) {
+    notify(error.message || 'Could not delete listing.', 'error');
+  }
+};
+
+window.closePaymentModal = function() {
+  document.getElementById('payment-modal')?.classList.add('hidden');
+};
+window.selectPaymentMethod = function() {};
+window.submitPayment = function() {
+  notify('Secure checkout is not available for this listing yet. Please confirm with the seller first.', 'info');
+};
+
+initListingDetail();
+</script>
+</body>
+</html>

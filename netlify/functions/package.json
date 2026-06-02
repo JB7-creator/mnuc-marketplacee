@@ -1,0 +1,10 @@
+{
+  "name": "mnuc-market-functions",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Netlify Functions for MNUC Market — M-Pesa Daraja + Stripe",
+  "dependencies": {
+    "node-fetch": "^2.7.0",
+    "stripe": "^17.7.0"
+  }
+}

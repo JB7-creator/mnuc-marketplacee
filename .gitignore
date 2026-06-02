@@ -1,0 +1,25 @@
+# Secrets — NEVER commit
+.env
+.env.local
+.env.production
+serviceAccountKey.json
+*firebase-adminsdk*.json
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Netlify local
+.netlify/
+
+# Generated reports (seed scripts output)
+populate-report.json
+image-enrichment-report.json
+campus-pulse-report.json
+marketplace-ecosystem-report.json
+
+# OS
+.DS_Store
+Thumbs.db
+*.log

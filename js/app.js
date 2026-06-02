@@ -1,0 +1,829 @@
+// ============================================================
+// MNUC MARKET — app.js  (Franchise Edition)
+// Built by JBEE Creations | bildadtechnologies.co.ke
+// NOTE: MNUC_LOGO, CATEGORIES, JBEE_WHATSAPP_PHONE, SAVED_LISTINGS_KEY
+//       are defined in config.js — do NOT redeclare them here.
+// ============================================================
+
+// ── Admin contact (app.js-only, not a duplicate of config.js) ─
+const ADMIN_CONTACT = {
+  name:    'JBEECREATIONS',
+  role:    'Campus Support',
+  phone:   '+254716356483',
+  email:   'info@jbeecreations.co.ke',
+  website: 'https://jbeecreations.co.ke'
+};
+
+const PRODUCT_CATEGORIES = [
+  'Beddings', 'Fashion', 'Jewellery', 'Beauty', 'Perfumes',
+  'Shoes', 'Bags', 'Electronics', 'Accessories', 'Other'
+];
+const PRODUCT_BADGES = ['', 'Fresher Pick', 'Hot', 'New', 'Limited'];
+const DEFAULT_PRODUCT_DELIVERY = 'Delivered to MNUC Gate · 1-3 days';
+
+const PRODUCT_IMAGE_PRESETS = {
+  Beddings: [
+    'https://images.pexels.com/photos/3847560/pexels-photo-3847560.jpeg?auto=compress&cs=tinysrgb&w=1400',
+    'https://images.pexels.com/photos/7031869/pexels-photo-7031869.jpeg?auto=compress&cs=tinysrgb&w=1400',
+    'https://images.pexels.com/photos/31373203/pexels-photo-31373203.jpeg?auto=compress&cs=tinysrgb&w=1400'
+  ],
+  Fashion: [
+    'https://images.pexels.com/photos/6045285/pexels-photo-6045285.jpeg?auto=compress&cs=tinysrgb&w=1400',
+    'https://images.pexels.com/photos/5531711/pexels-photo-5531711.jpeg?auto=compress&cs=tinysrgb&w=1400'
+  ],
+  Electronics: [
+    'https://images.pexels.com/photos/12436097/pexels-photo-12436097.jpeg?auto=compress&cs=tinysrgb&w=1400',
+    'https://images.pexels.com/photos/8004014/pexels-photo-8004014.jpeg?auto=compress&cs=tinysrgb&w=1400'
+  ],
+  Other: [
+    'https://images.pexels.com/photos/5896924/pexels-photo-5896924.jpeg?auto=compress&cs=tinysrgb&w=1400'
+  ]
+};
+
+if (typeof window !== 'undefined') {
+  window.PRODUCT_CATEGORIES      = PRODUCT_CATEGORIES;
+  window.PRODUCT_BADGES          = PRODUCT_BADGES;
+  window.DEFAULT_PRODUCT_DELIVERY = DEFAULT_PRODUCT_DELIVERY;
+  window.PRODUCT_IMAGE_PRESETS   = PRODUCT_IMAGE_PRESETS;
+}
+
+const CONDITION_OPTIONS = ['Brand New', 'Like New', 'Good', 'Fair', 'For Parts'];
+const YEAR_OPTIONS      = ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Postgraduate', 'Staff'];
+const COURSES = [
+  'Computer Science','Business Administration','Accounting','Economics',
+  'Nursing','Education','Law','Engineering','Journalism','Other'
+];
+
+const DEFAULT_LISTING_IMAGES = {
+  beddings:      ['https://images.pexels.com/photos/3847560/pexels-photo-3847560.jpeg?auto=compress&cs=tinysrgb&w=960'],
+  food:          ['https://images.pexels.com/photos/7219747/pexels-photo-7219747.jpeg?auto=compress&cs=tinysrgb&w=960'],
+  entertainment: ['https://images.pexels.com/photos/5896924/pexels-photo-5896924.jpeg?auto=compress&cs=tinysrgb&w=960'],
+  rentals:       ['https://images.unsplash.com/photo-1772451433083-8f4685bdb11b?auto=format&fit=crop&w=960&q=74'],
+  electronics:   ['https://images.pexels.com/photos/12436097/pexels-photo-12436097.jpeg?auto=compress&cs=tinysrgb&w=960'],
+  clothes:       ['https://images.pexels.com/photos/6045285/pexels-photo-6045285.jpeg?auto=compress&cs=tinysrgb&w=960'],
+  books:         ['https://images.pexels.com/photos/8296991/pexels-photo-8296991.jpeg?auto=compress&cs=tinysrgb&w=960'],
+  'study-notes': ['https://images.pexels.com/photos/4778621/pexels-photo-4778621.jpeg?auto=compress&cs=tinysrgb&w=960'],
+  delivery:      ['https://images.pexels.com/photos/6169659/pexels-photo-6169659.jpeg?auto=compress&cs=tinysrgb&w=960'],
+  services:      ['https://images.pexels.com/photos/5896924/pexels-photo-5896924.jpeg?auto=compress&cs=tinysrgb&w=960'],
+  beauty:        ['https://images.pexels.com/photos/6045285/pexels-photo-6045285.jpeg?auto=compress&cs=tinysrgb&w=960'],
+  other:         ['https://images.pexels.com/photos/5896924/pexels-photo-5896924.jpeg?auto=compress&cs=tinysrgb&w=960']
+};
+
+const DEFAULT_LISTING_DESCRIPTIONS = {
+  beddings:  'Clean, practical bedding for students at Mama Ngina University. Confirm size, color, and pickup with seller.',
+  food:      'Fresh student-friendly food near campus. Confirm availability and timing with the seller.',
+  rentals:   'Student accommodation near MNUC. Confirm rent, deposit, amenities, and viewing time with seller.',
+  electronics:'Useful gadget for campus life. Confirm condition, accessories, and testing before purchase.',
+  clothes:   'Fashion item for campus wear. Confirm size, color, and pickup with seller.',
+  books:     'Study material for coursework. Confirm edition and condition.',
+  services:  'Local service available to MNUC students. Confirm scope and price with provider.',
+  beauty:    'Beauty or personal care item. Confirm product details and appointment times.',
+  other:     'Campus marketplace item. Confirm details and pickup terms with seller.'
+};
+
+// ── SVG icon helper ───────────────────────────────────────────
+function iconHTML(name) {
+  const icons = {
+    bed:     '<svg viewBox="0 0 24 24"><path d="M3.8 19.5V8.2a2.7 2.7 0 0 1 2.7-2.7h2.1a2.2 2.2 0 0 1 2.2 2.2v3.6"/><path d="M10.8 11.3h6.8a2.8 2.8 0 0 1 2.8 2.8v5.4"/><path d="M3.8 14.8h16.6"/><path d="M6.2 8.6h3.2"/><path d="M5.5 19.5v-1.6M18.5 19.5v-1.6"/></svg>',
+    home:    '<svg viewBox="0 0 24 24"><path d="M3.4 11.6 12 4.2l8.6 7.4"/><path d="M5.6 10.4v9.1h12.8v-9.1"/><path d="M9.1 19.5v-5.7h5.8v5.7"/></svg>',
+    laptop:  '<svg viewBox="0 0 24 24"><rect x="5.2" y="5" width="13.6" height="9.4" rx="1.4"/><path d="M3.6 18.4h16.8l-1.6-4H5.2l-1.6 4Z"/></svg>',
+    shirt:   '<svg viewBox="0 0 24 24"><path d="M8.8 4.5h6.4l1.3 2.1 3.7 1.6-1.9 4.2-2.2-1v8.1H7.9v-8.1l-2.2 1-1.9-4.2 3.7-1.6 1.3-2.1Z"/></svg>',
+    book:    '<svg viewBox="0 0 24 24"><path d="M5.2 4.7h8.2a3.6 3.6 0 0 1 3.6 3.6v11.1H8.8a3.6 3.6 0 0 0-3.6-3.6V4.7Z"/><path d="M14 4.8v14.4"/></svg>',
+    bowl:    '<svg viewBox="0 0 24 24"><path d="M4.1 12.3h15.8a7.9 7.9 0 0 1-15.8 0Z"/><path d="M7.2 18.7h9.6"/></svg>',
+    tools:   '<svg viewBox="0 0 24 24"><path d="M14.7 5.7a4 4 0 0 0 4.8 4.8l-7.9 7.9a2.1 2.1 0 0 1-3-3l7.9-7.9Z"/></svg>',
+    gamepad: '<svg viewBox="0 0 24 24"><path d="M7.6 9h8.8a4.7 4.7 0 0 1 4.4 3.1l.8 2.3a3 3 0 0 1-5 3.1L14.8 16H9.2l-1.8 1.5a3 3 0 0 1-5-3.1l.8-2.3A4.7 4.7 0 0 1 7.6 9Z"/><path d="M8 12v3M6.5 13.5h3"/></svg>',
+    beauty:  '<svg viewBox="0 0 24 24"><path d="M8.1 20h7.8l.8-7.8H7.3L8.1 20Z"/><path d="M9.5 12.2V8.3a2.5 2.5 0 0 1 5 0v3.9"/></svg>',
+    compass: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><path d="m14.9 8.4-1.8 4.7-4 2.5 1.8-4.7 4-2.5Z"/></svg>',
+    package: '<svg viewBox="0 0 24 24"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5v-7Z"/><path d="m4.5 8.8 7.5 4.3 7.5-4.3M12 13v7"/></svg>',
+    search:  '<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg>',
+    plus:    '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+    heart:   '<svg viewBox="0 0 24 24"><path d="M12 20.3s-7.4-4.4-8.8-9.2C2.1 7.4 4.3 4.5 7.4 4.5c1.8 0 3.3.9 4.1 2.2.8-1.3 2.3-2.2 4.1-2.2 3.1 0 5.3 2.9 4.2 6.6-1.4 4.8-7.8 9.2-7.8 9.2Z"/></svg>',
+    user:    '<svg viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.5"/><path d="M5.4 20.2a6.6 6.6 0 0 1 13.2 0"/></svg>'
+  };
+  return `<span class="ui-icon" aria-hidden="true">${icons[name] || icons.package}</span>`;
+}
+
+function openAdminWA(listingTitle='') {
+  const msg = listingTitle
+    ? `Hi, I saw your listing on MNUC Market: *${listingTitle}*. Is it still available?`
+    : 'Hi, I need help with MNUC Market.';
+  window.open(`https://wa.me/${ADMIN_CONTACT.phone.replace(/\D/g,'')}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+function createAdminPanel() {
+  const waBtn = document.getElementById('admin-wa-btn');
+  if (waBtn) waBtn.addEventListener('click', () => openAdminWA());
+}
+
+// ── Toast ─────────────────────────────────────────────────────
+function toast(msg, type = 'info', duration = 3500) {
+  let container = document.getElementById('toast-container');
+  if (!container) {
+    container = document.createElement('div');
+    container.id = 'toast-container';
+    document.body.appendChild(container);
+  }
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  const icon = document.createElement('span');
+  icon.textContent = { success: '✓', error: '!', info: 'i' }[type] || 'i';
+  const text = document.createElement('span');
+  text.textContent = msg;
+  t.append(icon, text);
+  container.appendChild(t);
+  setTimeout(() => {
+    t.style.cssText = 'opacity:0;transform:translateX(40px);transition:.3s';
+    setTimeout(() => t.remove(), 300);
+  }, duration);
+}
+
+const _rateLimitTs = {};
+function rateLimit(action, limitMs = 3000) {
+  const now = Date.now();
+  if (_rateLimitTs[action] && now - _rateLimitTs[action] < limitMs) {
+    toast(`Please wait before ${action} again.`, 'warning');
+    return false;
+  }
+  _rateLimitTs[action] = now;
+  return true;
+}
+
+// ── Formatting helpers ────────────────────────────────────────
+function formatKES(amount) {
+  return 'KES ' + Number(amount).toLocaleString('en-KE');
+}
+
+function toMillis(value) {
+  if (!value) return 0;
+  if (typeof value === 'number') return value;
+  if (typeof value.toMillis === 'function') return value.toMillis();
+  if (typeof value.toDate   === 'function') return value.toDate().getTime();
+  return Number(value) || 0;
+}
+
+function timeAgo(ts) {
+  if (!ts) return '';
+  const sec = Math.floor((Date.now() - ts) / 1000);
+  if (sec < 60)     return 'just now';
+  if (sec < 3600)   return `${Math.floor(sec/60)}m ago`;
+  if (sec < 86400)  return `${Math.floor(sec/3600)}h ago`;
+  if (sec < 604800) return `${Math.floor(sec/86400)}d ago`;
+  return new Date(ts).toLocaleDateString('en-KE', { day:'numeric', month:'short' });
+}
+
+function getTimeAgo(value) {
+  const ts = toMillis(value);
+  if (!ts) return 'just now';
+  const sec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+  if (sec < 60) return 'just now';
+  const units = [
+    ['year',31536000],['month',2592000],['week',604800],
+    ['day',86400],['hour',3600],['minute',60]
+  ];
+  for (const [label, s] of units) {
+    const n = Math.floor(sec / s);
+    if (n >= 1) return `${n} ${label}${n===1?'':'s'} ago`;
+  }
+  return 'just now';
+}
+
+function initials(name='') {
+  return name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2) || '?';
+}
+
+function getCat(id) {
+  return CATEGORIES.find(c => c.id === id) || { name: id, icon: '📦' };
+}
+
+function navigate(page, params={}) {
+  const u = new URL(page, window.location.origin);
+  Object.entries(params).forEach(([k,v]) => u.searchParams.set(k,v));
+  window.location.href = u.toString();
+}
+
+function getParam(key) {
+  return new URLSearchParams(window.location.search).get(key);
+}
+
+function loaderHTML(size='') {
+  return `<div class="loading-screen"><div class="loader ${size}"></div><p>Loading...</p></div>`;
+}
+
+function emptyState(icon, title, sub, action='') {
+  return `<div class="empty-state"><div class="empty-icon">${icon}</div><h3>${title}</h3><p>${sub}</p>${action}</div>`;
+}
+
+// ── HTML sanitisation ─────────────────────────────────────────
+function sanitizeHTML(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+const escapeHTML = sanitizeHTML;
+
+function sanitizeInput(str='', maxLen=2000) {
+  return String(str).replace(/<[^>]*>/g,'').trim().slice(0, maxLen);
+}
+
+function validateListingInput(data) {
+  const errors = [];
+  if (!data.title || data.title.trim().length < 3)   errors.push('Title must be at least 3 characters');
+  if (data.title && data.title.trim().length > 100)   errors.push('Title must be under 100 characters');
+  if (data.description && data.description.trim().length > 2000) errors.push('Description must be under 2000 characters');
+  if (data.price < 0 || data.price > 500000)          errors.push('Price must be between KES 0 and KES 500,000');
+  if (data.phone && !/^(07|01|2547|2541)\d{8,9}$/.test(data.phone.replace(/\s/g,'')))
+    errors.push('Enter a valid Kenyan phone number');
+  return errors;
+}
+
+// ── Saved listings (local) ────────────────────────────────────
+function getSavedListingIdsLocal() {
+  try { return JSON.parse(localStorage.getItem(SAVED_LISTINGS_KEY) || '[]').filter(Boolean); }
+  catch(e) { return []; }
+}
+function setSavedListingIdsLocal(ids=[]) {
+  const unique = [...new Set(ids.filter(Boolean))];
+  try { localStorage.setItem(SAVED_LISTINGS_KEY, JSON.stringify(unique)); } catch(e) {}
+  return unique;
+}
+function isListingSaved(id='') { return getSavedListingIdsLocal().includes(String(id)); }
+function refreshSavedButtons() {
+  const saved = new Set(getSavedListingIdsLocal());
+  document.querySelectorAll('[data-save-listing]').forEach(btn => {
+    const active = saved.has(btn.dataset.saveListing);
+    btn.classList.toggle('saved', active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    const label = btn.querySelector('[data-save-label]');
+    if (label) label.textContent = active ? 'Saved' : 'Save';
+  });
+}
+function savedListingButtonHTML(listingId='') {
+  const id = escapeHTML(listingId);
+  const saved = isListingSaved(listingId);
+  return `<button class="save-listing-btn ${saved?'saved':''}" type="button" data-save-listing="${id}" aria-pressed="${saved}" onclick="event.stopPropagation();toggleSaveListing('${id}')"><span data-save-label>${saved?'Saved':'Save'}</span></button>`;
+}
+if (typeof window !== 'undefined' && !window.toggleSaveListing) {
+  window.toggleSaveListing = function() {
+    toast('Login to save listings to your dashboard.', 'info');
+    setTimeout(() => navigate('login.html'), 700);
+  };
+}
+
+// ── WhatsApp helpers ──────────────────────────────────────────
+function formatWhatsAppPhone(phone='') {
+  let d = String(phone).replace(/\D/g,'');
+  if (d.startsWith('0'))   d = `254${d.slice(1)}`;
+  if (d.length===9 && d.startsWith('7')) d = `254${d}`;
+  return d;
+}
+function waLink(phone, listing) {
+  const msg = encodeURIComponent(`Hi, I saw your listing on MNUC Market: *${sanitizeInput(listing,100)}*. Is it still available?`);
+  return `https://wa.me/${formatWhatsAppPhone(phone)}?text=${msg}`;
+}
+
+// ── Cloudinary helpers ────────────────────────────────────────
+function cloudinaryFetchUrl(url='', width=400) {
+  if (!url) return '';
+  if (url.includes('res.cloudinary.com')) return url;
+  return `https://res.cloudinary.com/${CLOUDINARY_CONFIG.cloudName}/image/fetch/f_auto,q_auto,w_${width}/${encodeURIComponent(url)}`;
+}
+function buildCloudinaryUrl(publicId, cloudName, w=800, h=600) {
+  return `https://res.cloudinary.com/${cloudName}/image/upload/c_fill,g_auto,w_${w},h_${h},q_auto,f_auto/${publicId}`;
+}
+function responsiveImageSrcset(url='') {
+  if (!url) return '';
+  if (url.includes('res.cloudinary.com') && url.includes('/upload/')) {
+    return [360,720,1080].map(w => {
+      const r = url.replace('/upload/',`/upload/c_fill,g_auto,w_${w},q_auto,f_auto/`);
+      return `${r} ${w}w`;
+    }).join(', ');
+  }
+  return '';
+}
+function responsiveImageAttrs(url='', sizes='(max-width:680px) 100vw, 420px') {
+  const srcset = responsiveImageSrcset(url);
+  return srcset ? `srcset="${escapeHTML(srcset)}" sizes="${escapeHTML(sizes)}"` : '';
+}
+
+// ── Listing normalisation ─────────────────────────────────────
+function normalizeListingSellerFields(listing={}) {
+  const contact = listing.sellerContact || listing.sellerPhone || listing.contact || '';
+  const location = listing.location || {};
+  const address  = location.address || listing.address || 'Mama Ngina University area';
+  const singleImg = [listing.image_url,listing.imageUrl,listing.cover_image,listing.image].filter(Boolean);
+  const rawImages = Array.isArray(listing.images) ? listing.images.filter(Boolean) : singleImg;
+  const images    = rawImages.slice(0,6);
+  const description = listing.description || DEFAULT_LISTING_DESCRIPTIONS[listing.category] || DEFAULT_LISTING_DESCRIPTIONS.other;
+  return {
+    ...listing, sellerContact:contact, sellerPhone:listing.sellerPhone||contact,
+    sellerType:listing.sellerType||'Campus seller',
+    sellerBio:listing.sellerBio||'Verified MNUC Market community seller.',
+    location:{lat:location.lat??null,lng:location.lng??null,address},
+    images, description,
+    isPremiumSeller:Boolean(listing.isPremiumSeller),
+    sellerVerified:Boolean(listing.sellerVerified||listing.verified),
+  };
+}
+
+function isFutureTimestamp(value) { return toMillis(value) > Date.now(); }
+function isPromotionActive(listing={}) {
+  return Boolean(listing.promoted && (!listing.promotedUntil || isFutureTimestamp(listing.promotedUntil)));
+}
+function isTodayTimestamp(value) {
+  const ms = toMillis(value); if (!ms) return false;
+  const d = new Date(ms), n = new Date();
+  return d.getFullYear()===n.getFullYear() && d.getMonth()===n.getMonth() && d.getDate()===n.getDate();
+}
+function sellerTrustBadges(listing={}) {
+  const b = [];
+  if (listing.isPremiumSeller) b.push('<span class="badge badge-purple">Premium Seller</span>');
+  if (listing.sellerVerified)  b.push('<span class="badge badge-green seller-verified-badge">Verified</span>');
+  if (isTodayTimestamp(listing.createdAt)) b.push('<span class="badge badge-blue">New Today</span>');
+  return b.join(' ');
+}
+
+// ── Listing card HTML ─────────────────────────────────────────
+function listingCardHTML(listing) {
+  listing = normalizeListingSellerFields(listing);
+  const cat = getCat(listing.category);
+  const sellerContact = listing.sellerContact || listing.sellerPhone || '';
+  const listingId = escapeHTML(listing.id || '');
+  const img = listing.images?.[0]
+    ? `<img class="listing-img" src="${escapeHTML(cloudinaryFetchUrl(listing.images[0],400))}" ${responsiveImageAttrs(listing.images[0])} alt="${escapeHTML(listing.title)}" loading="lazy" decoding="async">`
+    : `<div class="listing-img-placeholder"><img src="${MNUC_LOGO}" alt="" class="listing-placeholder-logo" loading="lazy"><span>Photo pending</span></div>`;
+  const promo     = isPromotionActive(listing) ? `<div class="promoted-ribbon">PROMOTED</div>` : '';
+  const condBadge = listing.condition ? `<span class="badge ${listing.condition==='Brand New'?'badge-green':'badge-navy'}">${escapeHTML(listing.condition)}</span>` : '';
+  const whatsappAction = sellerContact
+    ? `<a class="btn btn-wa btn-sm listing-wa-btn" href="${waLink(sellerContact,listing.title)}" target="_blank" rel="noreferrer" onclick="event.stopPropagation();return rateLimit('wa-order',2000)">WhatsApp Seller</a>`
+    : '';
+  return `
+  <div class="listing-card" role="link" tabindex="0" onclick="navigate('listing.html',{id:'${listingId}'})" onkeydown="if(event.key==='Enter'){navigate('listing.html',{id:'${listingId}'})}">
+    <div style="position:relative">${img}${promo}${savedListingButtonHTML(listing.id)}</div>
+    <div class="listing-body">
+      <div class="listing-cat">${cat.icon} ${cat.name}</div>
+      <div class="listing-title">${escapeHTML(listing.title)}</div>
+      <div class="listing-price">${formatKES(listing.price)}<small> / ${escapeHTML(listing.priceType||'item')}</small></div>
+      <div class="listing-meta">
+        <div class="listing-seller">
+          <div class="seller-avatar-sm">${escapeHTML(initials(listing.sellerName||'?'))}</div>
+          <span>${escapeHTML(listing.sellerName?.split(' ')[0]||'Seller')}</span>
+        </div>
+        <div class="listing-badges">${sellerTrustBadges(listing)}${condBadge}</div>
+      </div>
+      <div class="listing-trust-line">${listing.sellerVerified?'Verified seller':'Meet at MNUC gate'} · ${timeAgo(toMillis(listing.createdAt))||'Recently posted'}</div>
+      ${whatsappAction}
+    </div>
+  </div>`;
+}
+
+// ── Navbar ────────────────────────────────────────────────────
+function listingActionHTML(listing={}, user=null) {
+  const listingId = escapeHTML(listing.id || '');
+  const isOwner = Boolean(user?.uid && listing.sellerId && user.uid === listing.sellerId);
+  if (isOwner) {
+    return `
+      <div class="listing-actions owner-actions">
+        <a class="btn btn-secondary btn-sm" href="post.html?edit=${listingId}">Edit Listing</a>
+        <a class="btn btn-primary btn-sm" href="post.html#pricing">Promote</a>
+      </div>`;
+  }
+  return `
+    <div class="listing-actions buyer-actions">
+      <a class="btn btn-primary btn-sm" href="listing.html?id=${listingId}">Buy</a>
+    </div>`;
+}
+
+function renderNavbar(user) {
+  const nav = document.getElementById('navbar');
+  if (!nav) return;
+  const dashHref  = user ? 'dashboard.html' : 'login.html';
+  const dashLabel = user ? 'Dashboard' : 'Login';
+  const profileInitials = user ? escapeHTML(initials(user.displayName||user.email||'U')) : '';
+  const profileLabel    = user ? escapeHTML(user.displayName||user.email||'Profile') : '';
+
+  const authArea = user
+    ? `<a href="dashboard.html?tab=saved" class="nav-icon-link" title="Wishlist" aria-label="Wishlist">${iconHTML('heart')}</a>
+       <div class="nav-avatar" id="nav-avatar-btn" title="${profileLabel}" aria-label="Profile">${profileInitials}</div>`
+    : `<a href="login.html" class="btn btn-secondary btn-sm">Login</a>
+       <a href="signup.html" class="btn btn-primary btn-sm">Join Free</a>`;
+
+  nav.innerHTML = `
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-brand">
+      <img src="${MNUC_LOGO}" alt="MNUC" class="navbar-brand-logo" onerror="this.style.display='none'">
+      <div class="navbar-brand-sep"></div>
+      <div class="navbar-logo">MNUC<span>Market</span></div>
+    </a>
+    <nav class="nav-center-links" aria-label="Primary navigation">
+      <a href="index.html"  class="nav-link">Home</a>
+      <a href="browse.html" class="nav-link">Browse</a>
+      <a href="shop.html"   class="nav-link">Shop 🛍️</a>
+      <a href="events.html" class="nav-link">Events</a>
+      <a href="deals.html"  class="nav-link">Deals</a>
+    </nav>
+    <div class="navbar-actions">
+      ${!user ? `<a href="dashboard.html?tab=saved" class="nav-icon-link" title="Wishlist" aria-label="Wishlist">${iconHTML('heart')}</a>` : ''}
+      <a href="post.html" class="btn btn-primary btn-sm nav-post-btn">${iconHTML('plus')} Post Listing</a>
+      <div style="position:relative">
+        ${authArea}
+        ${user ? `
+        <div class="nav-dropdown hidden" id="nav-dropdown">
+          <a onclick="navigate('dashboard.html')">My Dashboard</a>
+          <a onclick="navigate('dashboard.html',{tab:'listings'})">My Listings</a>
+          <a onclick="navigate('dashboard.html',{tab:'saved'})">Saved Items</a>
+          <span id="admin-nav-slot"></span>
+          <hr>
+          <a onclick="doLogout()" style="color:var(--red)">Logout</a>
+        </div>` : ''}
+      </div>
+    </div>
+    <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+  </div>`;
+
+  // Mobile drawer
+  if (!document.getElementById('mobile-nav-overlay')) {
+    const overlay = document.createElement('div');
+    overlay.id = 'mobile-nav-overlay';
+    overlay.className = 'mobile-nav-overlay';
+    overlay.innerHTML = `
+      <aside class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
+        <button class="mobile-nav-close" id="mobile-nav-close" type="button" aria-label="Close menu">×</button>
+        <nav class="mobile-nav-links" aria-label="Mobile navigation">
+          <a href="index.html">Home</a>
+          <a href="browse.html">Browse</a>
+          <a href="shop.html">Shop 🛍️</a>
+          <a href="events.html">Events</a>
+          <a href="deals.html">Deals</a>
+          <a href="post.html">Post Listing</a>
+          <a href="${dashHref}" id="mobile-auth-link">${dashLabel}</a>
+        </nav>
+      </aside>`;
+    document.body.appendChild(overlay);
+  } else {
+    const a = document.getElementById('mobile-auth-link');
+    if (a) { a.href = dashHref; a.textContent = dashLabel; }
+  }
+
+  setupMobileNavDrawer();
+  if (user) {
+    addAdminNavLinkIfNeeded(user);
+    document.getElementById('nav-avatar-btn')?.addEventListener('click', () => {
+      document.getElementById('nav-dropdown')?.classList.toggle('hidden');
+    });
+    document.addEventListener('click', e => {
+      if (!e.target.closest('#nav-avatar-btn') && !e.target.closest('#nav-dropdown'))
+        document.getElementById('nav-dropdown')?.classList.add('hidden');
+    });
+  }
+}
+
+function setupMobileNavDrawer() {
+  const toggle  = document.getElementById('mobile-menu-toggle');
+  const overlay = document.getElementById('mobile-nav-overlay');
+  const drawer  = document.getElementById('mobile-nav-drawer');
+  const close   = document.getElementById('mobile-nav-close');
+  if (!toggle || !overlay || !drawer || toggle.dataset.bound==='1') return;
+  const closeDrawer = () => {
+    overlay.classList.remove('open');
+    drawer.setAttribute('aria-hidden','true');
+    toggle.setAttribute('aria-expanded','false');
+    document.body.classList.remove('mobile-nav-open');
+  };
+  const openDrawer = () => {
+    overlay.classList.add('open');
+    drawer.setAttribute('aria-hidden','false');
+    toggle.setAttribute('aria-expanded','true');
+    document.body.classList.add('mobile-nav-open');
+    close?.focus();
+  };
+  toggle.addEventListener('click', openDrawer);
+  close?.addEventListener('click', closeDrawer);
+  overlay.addEventListener('click', e => { if(e.target===overlay) closeDrawer(); });
+  overlay.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
+  document.addEventListener('keydown', e => { if(e.key==='Escape') closeDrawer(); });
+  toggle.dataset.bound = '1';
+}
+
+async function addAdminNavLinkIfNeeded(user) {
+  const slot = document.getElementById('admin-nav-slot');
+  if (!slot || !user?.uid) return;
+  try {
+    const { data: profile } = await window._sb.from('profiles').select('is_admin').eq('id',user.uid).single();
+    if (profile?.is_admin) slot.outerHTML = `<a onclick="navigate('admin.html')">Admin Panel</a>`;
+  } catch(e) { console.warn('Admin role lookup failed', e); }
+}
+
+// ── Footer ────────────────────────────────────────────────────
+function renderFooter() {
+  const footer = document.getElementById('footer');
+  if (!footer) return;
+  footer.innerHTML = `
+  <div class="footer-inner">
+    <div>
+      <img src="${MNUC_LOGO}" alt="MNUC" class="footer-brand-logo" onerror="this.style.display='none'">
+      <div class="footer-brand-name">MNUC Market</div>
+      <div class="footer-brand-desc">The #1 Student Marketplace at MNUC, Juja. Buy, sell, and thrive.</div>
+    </div>
+    <div class="footer-col">
+      <h4>Marketplace</h4>
+      <a href="browse.html">Browse Listings</a>
+      <a href="post.html">Sell Something</a>
+      <a href="browse.html?cat=rentals">Find Accommodation</a>
+      <a href="browse.html?cat=services">Find Services</a>
+    </div>
+    <div class="footer-col">
+      <h4>Students</h4>
+      <a href="signup.html">Create Account</a>
+      <a href="dashboard.html">My Dashboard</a>
+      <a href="browse.html?fresher=1">Fresher Essentials</a>
+      <a href="browse.html?cat=books">Study Resources</a>
+    </div>
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <a href="support.html">Support Centre</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="mailto:${ADMIN_CONTACT.email}">Contact</a>
+    </div>
+    <div class="footer-col footer-channel-cta">
+      <h4>WhatsApp Channel</h4>
+      <p>Daily campus deals and updates.</p>
+      <a class="btn btn-wa btn-sm" href="https://whatsapp.com/channel/0029VbCZJsl3AzNNgRpd7u31" target="_blank" rel="noreferrer">Join Now</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p><strong style="color:#dcecff;font-family:var(--ff-head)">MNUC Market</strong> — Mama Ngina University College, Juja · © ${new Date().getFullYear()}</p>
+  </div>
+  <div class="footer-credit">
+    Developed by <a href="${ADMIN_CONTACT.website}" target="_blank" rel="noreferrer">JBEECREATIONS</a>
+    · <a href="mailto:${ADMIN_CONTACT.email}">${ADMIN_CONTACT.email}</a>
+  </div>`;
+}
+
+// ── Mobile bottom nav ─────────────────────────────────────────
+function createMobileBottomNav() {
+  if (typeof document==='undefined' || document.getElementById('mobile-bottom-nav')) return;
+  const path   = window.location.pathname.split('/').pop() || 'index.html';
+  const params = new URLSearchParams(window.location.search);
+  const active =
+    path==='index.html'     ? 'home'    :
+    path==='browse.html'    ? 'browse'  :
+    path==='post.html'      ? 'sell'    :
+    path==='dashboard.html' && (params.get('tab')==='saved'||params.get('t')==='saved') ? 'saved' :
+    path==='dashboard.html' ? 'profile' : '';
+  const nav = document.createElement('nav');
+  nav.id = 'mobile-bottom-nav';
+  nav.className = 'mobile-bottom-nav';
+  nav.setAttribute('aria-label','Main navigation');
+  nav.innerHTML = `
+    <a href="index.html"
+       class="mobile-nav-item ${active==='home'?'active':''}"
+       data-page="home">
+      ${iconHTML('home')}
+      <span>Home</span>
+    </a>
+    <a href="browse.html"
+       class="mobile-nav-item ${active==='browse'?'active':''}"
+       data-page="browse">
+      ${iconHTML('search')}
+      <span>Browse</span>
+    </a>
+    <a href="post.html"
+       class="mobile-nav-item mobile-nav-sell ${active==='sell'?'active':''}"
+       data-page="sell">
+      ${iconHTML('plus')}
+      <span>Sell</span>
+    </a>
+    <a href="dashboard.html?t=saved"
+       class="mobile-nav-item ${active==='saved'?'active':''}"
+       data-page="saved">
+      ${iconHTML('heart')}
+      <span>Saved</span>
+    </a>
+    <a href="dashboard.html"
+       class="mobile-nav-item ${active==='profile'?'active':''}"
+       data-page="profile"
+       id="mobile-nav-profile">
+      ${iconHTML('user')}
+      <span>Profile</span>
+    </a>`;
+  document.body.appendChild(nav);
+}
+
+// ── Floating WhatsApp button ──────────────────────────────────
+function createWhatsAppFloat() {
+  if (document.getElementById('wa-float')) return;
+  const a = document.createElement('a');
+  a.id = 'wa-float'; a.className = 'wa-float';
+  a.href = `https://wa.me/254716356483?text=${encodeURIComponent('Hello MNUC Market Support')}`;
+  a.target = '_blank'; a.rel = 'noreferrer';
+  a.innerHTML = `<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.02 3.2A12.65 12.65 0 0 0 5.3 22.6L3.8 28.3l5.84-1.53A12.64 12.64 0 1 0 16.02 3.2Z"/></svg><span>Chat Support</span>`;
+  document.body.appendChild(a);
+}
+
+// ── Back to top ───────────────────────────────────────────────
+function createBackToTopButton() {
+  if (document.getElementById('back-to-top')) return;
+  const btn = document.createElement('button');
+  btn.id = 'back-to-top'; btn.className = 'back-to-top'; btn.type = 'button';
+  btn.textContent = '↑'; btn.setAttribute('aria-label','Back to top');
+  btn.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+  document.body.appendChild(btn);
+  const toggle = () => btn.classList.toggle('show', window.scrollY > 400);
+  window.addEventListener('scroll', toggle, {passive:true});
+  toggle();
+}
+
+// ── Cookie consent ────────────────────────────────────────────
+function createCookieConsentBar() {
+  if (localStorage.getItem('cookie_consent')==='accepted' || document.getElementById('cookie-consent-bar')) return;
+  const bar = document.createElement('div');
+  bar.id = 'cookie-consent-bar'; bar.className = 'cookie-consent-bar';
+  bar.innerHTML = `<span>We use cookies for login and essential features.</span>
+    <div class="cookie-actions">
+      <button class="btn btn-primary btn-sm" type="button">Accept</button>
+      <a class="btn btn-ghost btn-sm" href="privacy.html">Privacy Policy</a>
+    </div>`;
+  bar.querySelector('button').addEventListener('click', () => {
+    localStorage.setItem('cookie_consent','accepted');
+    bar.classList.add('is-hiding');
+    setTimeout(()=>bar.remove(),240);
+  });
+  document.body.prepend(bar);
+}
+
+// ── WhatsApp channel banner ───────────────────────────────────
+function createWhatsAppChannelBanner() {
+  if (sessionStorage.getItem('wa_banner_dismissed')==='1' || document.getElementById('channel-session-banner')) return;
+  const banner = document.createElement('div');
+  banner.id = 'channel-session-banner'; banner.className = 'channel-session-banner wa-channel-banner';
+  banner.innerHTML = `<span>📲 Join the MNUC Market WhatsApp Channel — daily deals & campus updates</span>
+    <a class="btn btn-wa btn-sm" href="https://whatsapp.com/channel/0029VbCZJsl3AzNNgRpd7u31" target="_blank" rel="noreferrer">Join →</a>
+    <button class="btn btn-ghost btn-sm" type="button" aria-label="Dismiss">×</button>`;
+  banner.querySelector('button').addEventListener('click', () => {
+    sessionStorage.setItem('wa_banner_dismissed','1');
+    banner.classList.add('is-hiding');
+    setTimeout(()=>banner.remove(),220);
+  });
+  const nav = document.getElementById('navbar');
+  if (nav?.nextSibling) nav.parentNode.insertBefore(banner, nav.nextSibling);
+  else document.body.appendChild(banner);
+}
+
+// ── Service worker ────────────────────────────────────────────
+function registerServiceWorker() {
+  if (!('serviceWorker' in navigator)) return;
+  navigator.serviceWorker.register('/sw.js').catch(()=>{});
+}
+
+// ── Cloudinary upload ─────────────────────────────────────────
+async function uploadToCloudinary(file) {
+  if (file.size > CLOUDINARY_CONFIG.maxFileSize) { toast('Image must be under 5MB','error'); return null; }
+  if (!['image/jpeg','image/png','image/webp'].includes(file.type)) { toast('Only JPG, PNG, WebP allowed','error'); return null; }
+  const compressed = await compressImage(file, 1600, 0.82);
+  if (!CLOUDINARY_CONFIG.uploadPreset) { toast('Image upload not configured','error'); return null; }
+  const fd = new FormData();
+  fd.append('file', compressed);
+  fd.append('upload_preset', CLOUDINARY_CONFIG.uploadPreset);
+  fd.append('folder', 'mnuc-market/listings');
+  const res  = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CONFIG.cloudName}/image/upload`, {method:'POST',body:fd});
+  const data = await res.json();
+  if (!data.secure_url) throw new Error(data.error?.message || 'Upload failed');
+  return buildCloudinaryUrl(data.public_id, data.cloud_name || CLOUDINARY_CONFIG.cloudName);
+}
+
+function compressImage(file, maxWidth=1600, quality=0.82) {
+  return new Promise(resolve => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxWidth/img.width);
+        const w = Math.round(img.width*scale), h = Math.round(img.height*scale);
+        const canvas = document.createElement('canvas');
+        canvas.width=w; canvas.height=h;
+        canvas.getContext('2d').drawImage(img,0,0,w,h);
+        canvas.toBlob(blob => resolve(blob||file), 'image/jpeg', quality);
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+// ── M-Pesa STK push ───────────────────────────────────────────
+async function triggerSTKPush(phone, amount, ref, description) {
+  const token = await currentAuthToken();
+  const res = await fetch(MPESA_CONFIG.stkEndpoint, {
+    method:'POST',
+    headers:{'Content-Type':'application/json', Authorization:`Bearer ${token}`},
+    body: JSON.stringify({phone,amount,listingId:ref,paymentType:description||'listing_fee'})
+  });
+  return res.json();
+}
+
+// ── Support / ticket helpers ──────────────────────────────────
+const TICKET_CATEGORIES = ['Account Issue','Listing Problem','Payment Issue','Scam Report','Verification Request','Technical Bug','Feature Request','Other'];
+const TICKET_STATUSES   = ['open','in_progress','resolved','closed'];
+const TICKET_PRIORITIES = ['low','medium','high'];
+
+function generateTicketId() {
+  const d = new Date();
+  const dp = `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+  return `TKT-${dp}-${Math.random().toString(36).substring(2,6).toUpperCase()}`;
+}
+function autoTicketPriority(cat='') {
+  if (cat==='Scam Report'||cat==='Payment Issue') return 'high';
+  if (cat==='Account Issue') return 'medium';
+  return 'low';
+}
+function supportStatusBadgeHTML(status='open') {
+  const map = {open:['badge-amber','🟡 Open'],in_progress:['badge-blue','🔵 In Progress'],resolved:['badge-green','✅ Resolved'],closed:['badge-purple','⚫ Closed']};
+  const [cls,label] = map[TICKET_STATUSES.includes(status)?status:'open'];
+  return `<span class="badge ticket-status-badge ${cls}">${label}</span>`;
+}
+function ticketPriorityBadgeHTML(priority='low') {
+  const map = {high:['badge-red','🔴 High'],medium:['badge-amber','🟡 Medium'],low:['badge-green','🟢 Low']};
+  const [cls,label] = map[TICKET_PRIORITIES.includes(priority)?priority:'low'];
+  return `<span class="badge ticket-priority-badge ${cls}">${label}</span>`;
+}
+
+// ── Boot sequence ─────────────────────────────────────────────
+if (typeof document !== 'undefined') {
+  document.addEventListener('DOMContentLoaded', async () => {
+    // Paint unauthenticated shell immediately — no blank flash
+    renderNavbar(null);
+    renderFooter();
+    createAdminPanel();
+    createBackToTopButton();
+    createWhatsAppFloat();
+    createMobileBottomNav();
+    createCookieConsentBar();
+    createWhatsAppChannelBanner();
+    registerServiceWorker();
+
+    // Update navbar once Supabase auth resolves
+    if (window._sb) {
+      window._sb.auth.onAuthStateChange((_event, session) => {
+        const navUser = session?.user ? sbUserToNavUser(session.user) : null;
+        renderNavbar(navUser);
+      });
+    }
+  });
+}
+
+// ── Global exports ────────────────────────────────────────────
+if (typeof window !== 'undefined') {
+  window.toast                  = toast;
+  window.rateLimit              = rateLimit;
+  window.formatKES              = formatKES;
+  window.timeAgo                = timeAgo;
+  window.getTimeAgo             = getTimeAgo;
+  window.toMillis               = toMillis;
+  window.initials               = initials;
+  window.getCat                 = getCat;
+  window.navigate               = navigate;
+  window.getParam               = getParam;
+  window.loaderHTML             = loaderHTML;
+  window.emptyState             = emptyState;
+  window.sanitizeHTML           = sanitizeHTML;
+  window.escapeHTML             = escapeHTML;
+  window.sanitizeInput          = sanitizeInput;
+  window.validateListingInput   = validateListingInput;
+  window.waLink                 = waLink;
+  window.formatWhatsAppPhone    = formatWhatsAppPhone;
+  window.cloudinaryFetchUrl     = cloudinaryFetchUrl;
+  window.buildCloudinaryUrl     = buildCloudinaryUrl;
+  window.responsiveImageAttrs   = responsiveImageAttrs;
+  window.normalizeListingSellerFields = normalizeListingSellerFields;
+  window.listingCardHTML        = listingCardHTML;
+  window.renderNavbar           = renderNavbar;
+  window.renderFooter           = renderFooter;
+  window.isPromotionActive      = isPromotionActive;
+  window.sellerTrustBadges      = sellerTrustBadges;
+  window.savedListingButtonHTML = savedListingButtonHTML;
+  window.getSavedListingIdsLocal= getSavedListingIdsLocal;
+  window.setSavedListingIdsLocal= setSavedListingIdsLocal;
+  window.isListingSaved         = isListingSaved;
+  window.refreshSavedButtons    = refreshSavedButtons;
+  window.uploadToCloudinary     = uploadToCloudinary;
+  window.triggerSTKPush         = triggerSTKPush;
+  window.generateTicketId       = generateTicketId;
+  window.autoTicketPriority     = autoTicketPriority;
+  window.supportStatusBadgeHTML = supportStatusBadgeHTML;
+  window.ticketPriorityBadgeHTML= ticketPriorityBadgeHTML;
+  window.TICKET_CATEGORIES      = TICKET_CATEGORIES;
+  window.TICKET_STATUSES        = TICKET_STATUSES;
+  window.TICKET_PRIORITIES      = TICKET_PRIORITIES;
+  window.DEFAULT_LISTING_IMAGES = DEFAULT_LISTING_IMAGES;
+  window.DEFAULT_LISTING_DESCRIPTIONS = DEFAULT_LISTING_DESCRIPTIONS;
+  window.iconHTML               = iconHTML;
+  window.openAdminWA            = openAdminWA;
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    listingActionHTML
+  };
+}

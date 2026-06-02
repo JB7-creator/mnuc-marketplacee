@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Browse Listings - Beddings, Electronics, Accommodation & More | MNUC Market</title>
+<meta name="description" content="Browse student listings near Mama Ngina University College Juja, including beddings, accommodation, electronics, fashion, food, books and local campus services.">
+<meta name="keywords" content="MNUC Market, Mama Ngina University College marketplace, campus buy sell Juja, student marketplace Kenya, MNUC Juja, fresher essentials Juja, student accommodation Juja">
+<meta name="robots" content="index, follow">
+<meta name="author" content="JBEE Creations">
+<link rel="canonical" href="https://mnuc-marketplacee.netlify.app/browse.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MNUC Market">
+<meta property="og:title" content="Browse Listings - Beddings, Electronics, Accommodation & More | MNUC Market">
+<meta property="og:description" content="Browse student listings near Mama Ngina University College Juja, including beddings, accommodation, electronics, fashion, food, books and local campus services.">
+<meta property="og:url" content="https://mnuc-marketplacee.netlify.app/browse.html">
+<meta property="og:image" content="https://mnu.ac.ke/wp-content/uploads/2022/02/cropped-mamangina_1.png">
+<meta property="og:locale" content="en_KE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Browse Listings - Beddings, Electronics, Accommodation & More | MNUC Market">
+<meta name="twitter:description" content="Browse student listings near Mama Ngina University College Juja, including beddings, accommodation, electronics, fashion, food, books and local campus services.">
+<meta name="twitter:image" content="https://mnu.ac.ke/wp-content/uploads/2022/02/cropped-mamangina_1.png">
+<meta name="geo.region" content="KE-110">
+<meta name="geo.placename" content="Juja, Kiambu County, Kenya">
+<meta name="geo.position" content="-1.0982;37.0146">
+<meta name="ICBM" content="-1.0982, 37.0146">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://res.cloudinary.com">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230E1B3D'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-size='46' font-family='Arial' font-weight='700' fill='%23D4AF37'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="https://mnu.ac.ke/wp-content/uploads/2022/02/cropped-mamangina_1.png">
+<meta name="theme-color" content="#1a1a2e">
+<!-- Tailwind (from Stitch) -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "mnuc-navy": "#0E1B3D",
+        "electric-blue": "#0052FF",
+        "campus-gold": "#D4AF37",
+        "whatsapp-green": "#25D366",
+        "status-success": "#10B981",
+        "status-warning": "#F59E0B",
+        "surface": "#f8f9fa",
+        "on-surface": "#191c1d",
+        "surface-container": "#edeeef",
+        "outline": "#76767f",
+        "primary": "#00020e",
+        "secondary": "#003ec6",
+        "secondary-container": "#0052fe",
+      },
+      fontFamily: {
+        sans: ["Plus Jakarta Sans", "sans-serif"],
+      },
+      borderRadius: {
+        lg: "1rem",
+        xl: "1.5rem",
+        full: "9999px",
+      }
+    }
+  }
+}
+</script>
+<!-- Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/style.css?v=20260601-mvp">
+<style>
+.browse-search-form { display: flex; gap: 8px; align-items: center; min-width: min(100%, 360px); }
+.browse-search-form .form-input { min-width: 180px; }
+.browse-filter-backdrop { display: none; }
+@media (max-width: 767px) {
+  .browse-page .filter-sidebar {
+    position: fixed !important;
+    inset: auto 0 0 0;
+    z-index: 1001;
+    max-height: 84vh;
+    overflow: auto;
+    border-radius: 22px 22px 0 0;
+    transform: translateY(105%);
+    transition: transform 0.24s ease;
+  }
+  .browse-page.filter-sheet-open .filter-sidebar { transform: translateY(0); }
+  .browse-filter-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(7, 26, 53, 0.48);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+  .browse-page.filter-sheet-open .browse-filter-backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+</style>
+<!-- CODEX FIX: HTML metadata uses working favicon/OG assets and deferred shared scripts. -->
+<!-- CODEX FIX: Bumped asset query string so localhost pulls updated JS/CSS. -->
+<!-- CODEX FIX: Repaired mojibake in rendered text. -->
+<!-- CODEX FIX: Bumped asset version after rendered mojibake cleanup. -->
+<!-- CODEX FIX: Bumped browse assets after professional visual polish. -->
+<!-- CODEX FIX: Moves Browse-only inline styling into scoped stylesheet rules. -->
+</head>
+<body class="browse-page">
+<nav class="navbar" id="navbar"></nav>
+
+<div class="browse-page-shell">
+  <!-- CODEX FIX: Upgrades Browse hero composition without changing listing data logic. -->
+  <section class="browse-hero" aria-labelledby="browse-page-title">
+    <div class="browse-hero-copy">
+      <span class="browse-kicker">MNUC Market</span>
+      <h1 id="browse-page-title">Browse campus listings</h1>
+      <p>Find student essentials, rooms, services, notes and trusted local offers around Juja.</p>
+      <div class="browse-hero-actions">
+        <a href="post.html" class="btn btn-primary">Post a Listing</a>
+        <a href="#listings-grid" class="btn btn-ghost">View Listings</a>
+      </div>
+    </div>
+    <div class="browse-hero-panel" aria-hidden="true">
+      <div class="browse-hero-panel-top">
+        <span>Popular searches</span>
+        <strong>Live campus market</strong>
+      </div>
+      <div class="browse-hero-chips">
+        <span>Rooms</span>
+        <span>Beddings</span>
+        <span>Electronics</span>
+        <span>Study notes</span>
+      </div>
+      <div class="browse-hero-mini">
+        <div><strong>Quick filters</strong><span>Category, condition, price</span></div>
+        <div><strong>Seller cards</strong><span>Photos, badges, stock</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="browse-layout" id="browse-layout">
+    <aside class="filter-sidebar" id="filter-sidebar">
+      <!-- CODEX FIX: Adds premium Browse filter header and scoped class hooks. -->
+      <div class="browse-filter-head">
+        <div class="filter-title">Refine listings</div>
+        <p>Shape the campus marketplace around what you need today.</p>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Category</span>
+        <div id="cat-filters"></div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Condition</span>
+        <div id="cond-filters"></div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Price Range (KES)</span>
+        <div class="browse-price-row">
+          <input type="number" class="form-input browse-price-input" id="min-price" placeholder="Min">
+          <input type="number" class="form-input browse-price-input" id="max-price" placeholder="Max">
+        </div>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="applyFilters()">Apply Filters</button>
+      <button class="btn btn-ghost btn-full mt-1" onclick="clearFilters()">Clear All</button>
+    </aside>
+
+    <main class="browse-results" aria-label="Browse listings">
+      <div class="browse-top">
+        <div>
+          <h2 id="browse-heading">All Listings</h2>
+          <div class="results-count" id="results-count"></div>
+        </div>
+        <div class="browse-toolbar">
+          <form class="browse-search-form" id="browse-search-form" role="search">
+            <input class="form-input" id="browse-search-input" type="search" placeholder="Search listings" aria-label="Search listings">
+            <button class="btn btn-primary btn-sm" type="submit">Search</button>
+          </form>
+          <button class="btn btn-ghost btn-sm mobile-filter-btn" type="button" aria-controls="filter-sidebar" aria-expanded="false" onclick="toggleMobileFilter()">Filter</button>
+          <select class="form-select browse-sort-select" id="sort-select" aria-label="Sort listings">
+            <option value="newest">Newest First</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+            <option value="views_desc">Most Viewed</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="active-filters" id="active-filters"></div>
+      <div class="quick-filter-row" id="quick-filter-row">
+        <button class="quick-filter-chip active" type="button" data-quick-filter="all" onclick="setQuickFilter('all')">All</button>
+        <button class="quick-filter-chip" type="button" data-quick-filter="today" onclick="setQuickFilter('today')">New Today</button>
+        <button class="quick-filter-chip" type="button" data-quick-filter="budget" onclick="setQuickFilter('budget')">Under KES 500</button>
+      </div>
+
+      <div class="listings-grid" id="listings-grid"></div>
+      <div class="browse-load-more">
+        <button class="btn btn-secondary" id="load-more-btn" style="display:none" onclick="loadMore()">Load More</button>
+      </div>
+    </main>
+  </div>
+</div>
+
+<footer class="footer" id="footer"></footer>
+<div class="browse-filter-backdrop" id="browse-filter-backdrop" onclick="closeMobileFilter()" aria-hidden="true"></div>
+<div id="toast-container"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="js/config.js?v=20260601-mvp"></script>
+<script src="js/app.js?v=20260601-mvp" defer></script>
+<script type="module">
+const sb = window._sb;
+const PAGE_SIZE = 12;
+const FALLBACK_CATEGORIES = [
+  { id: 'beddings', name: 'Beddings & Household', icon: '' },
+  { id: 'rentals', name: 'Rentals & Accommodation', icon: '' },
+  { id: 'electronics', name: 'Electronics & Gadgets', icon: '' },
+  { id: 'clothes', name: 'Clothes & Fashion', icon: '' },
+  { id: 'books', name: 'Books & Stationery', icon: '' },
+  { id: 'food', name: 'Food & Snacks', icon: '' },
+  { id: 'services', name: 'Services', icon: '' },
+  { id: 'entertainment', name: 'Entertainment', icon: '' },
+  { id: 'beauty', name: 'Beauty & Personal Care', icon: '' },
+  { id: 'other', name: 'Other / Misc', icon: '' }
+];
+const FALLBACK_CONDITIONS = ['Brand New', 'Like New', 'Good', 'Fair', 'For Parts'];
+
+let currentUser = null;
+let loadedListings = [];
+let totalResults = 0;
+let promoCount = 0;
+let regularCount = 0;
+let quickFilter = '';
+let isLoadingListings = false;
+let pendingReload = false;
+let searchDebounceTimer = null;
+
+const safeHTML = value => {
+  if (typeof escapeHTML === 'function') return escapeHTML(value || '');
+  return String(value || '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+};
+const categoryOptions = (() => {
+  try { return Array.isArray(CATEGORIES) && CATEGORIES.length ? CATEGORIES : FALLBACK_CATEGORIES; }
+  catch (e) { return FALLBACK_CATEGORIES; }
+})();
+const conditionOptions = (() => {
+  try { return Array.isArray(CONDITION_OPTIONS) && CONDITION_OPTIONS.length ? CONDITION_OPTIONS : FALLBACK_CONDITIONS; }
+  catch (e) { return FALLBACK_CONDITIONS; }
+})();
+
+function categoryName(id) {
+  return categoryOptions.find(c => c.id === id)?.name || id;
+}
+
+function showBrowseToast(message, type = 'info') {
+  if (typeof toast === 'function') toast(message, type);
+}
+
+function renderFilterOptions() {
+  const catWrap = document.getElementById('cat-filters');
+  const condWrap = document.getElementById('cond-filters');
+  if (catWrap) {
+    catWrap.innerHTML = categoryOptions.map(c => `
+      <label class="filter-check">
+        <input type="checkbox" name="cat" value="${safeHTML(c.id)}">
+        <span>${safeHTML(c.icon || '')} ${safeHTML(c.name)}</span>
+      </label>`).join('');
+  }
+  if (condWrap) {
+    condWrap.innerHTML = conditionOptions.map(condition => `
+      <label class="filter-check">
+        <input type="checkbox" name="cond" value="${safeHTML(condition)}">
+        <span>${safeHTML(condition)}</span>
+      </label>`).join('');
+  }
+}
+
+function readFiltersFromControls() {
+  const q = document.getElementById('browse-search-input')?.value.trim() || '';
+  const cats = [...document.querySelectorAll('input[name=cat]:checked')].map(input => input.value);
+  const conds = [...document.querySelectorAll('input[name=cond]:checked')].map(input => input.value);
+  const minP = Number(document.getElementById('min-price')?.value || 0);
+  const maxP = Number(document.getElementById('max-price')?.value || 0);
+  const sortValue = document.getElementById('sort-select')?.value || 'newest';
+  return { q, cats, conds, minP, maxP, sortValue, quickFilter };
+}
+
+function setControlsFromURL() {
+  const params = new URLSearchParams(location.search);
+  const q = params.get('q') || '';
+  const cats = (params.get('cat') || '').split(',').filter(Boolean);
+  const conds = (params.get('cond') || '').split(',').filter(Boolean);
+  const sort = params.get('sort') || 'newest';
+  const min = params.get('min') || '';
+  const max = params.get('max') || '';
+  const quick = params.get('quick') || '';
+  quickFilter = ['today', 'budget'].includes(quick) ? quick : '';
+
+  const search = document.getElementById('browse-search-input');
+  const sortSelect = document.getElementById('sort-select');
+  if (search) search.value = q;
+  if (sortSelect) sortSelect.value = ['newest', 'price_asc', 'price_desc', 'views_desc'].includes(sort) ? sort : 'newest';
+  if (document.getElementById('min-price')) document.getElementById('min-price').value = min;
+  if (document.getElementById('max-price')) document.getElementById('max-price').value = max;
+
+  document.querySelectorAll('input[name=cat]').forEach(input => { input.checked = cats.includes(input.value); });
+  document.querySelectorAll('input[name=cond]').forEach(input => { input.checked = conds.includes(input.value); });
+  updateQuickFilterUI();
+}
+
+function updateURLFromFilters() {
+  const { q, cats, conds, minP, maxP, sortValue, quickFilter: activeQuick } = readFiltersFromControls();
+  const url = new URL(location.href);
+  q ? url.searchParams.set('q', q) : url.searchParams.delete('q');
+  cats.length ? url.searchParams.set('cat', cats.join(',')) : url.searchParams.delete('cat');
+  conds.length ? url.searchParams.set('cond', conds.join(',')) : url.searchParams.delete('cond');
+  minP > 0 ? url.searchParams.set('min', String(minP)) : url.searchParams.delete('min');
+  maxP > 0 ? url.searchParams.set('max', String(maxP)) : url.searchParams.delete('max');
+  sortValue !== 'newest' ? url.searchParams.set('sort', sortValue) : url.searchParams.delete('sort');
+  activeQuick ? url.searchParams.set('quick', activeQuick) : url.searchParams.delete('quick');
+  history.replaceState({}, '', url);
+}
+
+function applyBaseFilters(query, mode) {
+  const { q, cats, conds, minP, maxP, quickFilter: activeQuick } = readFiltersFromControls();
+  const nowIso = new Date().toISOString();
+  query = query.eq('status', 'active');
+  if (mode === 'promoted') {
+    query = query.eq('is_promoted', true).or(`promoted_until.is.null,promoted_until.gt.${nowIso}`);
+  } else if (mode === 'regular') {
+    query = query.or(`is_promoted.is.null,is_promoted.eq.false,promoted_until.lte.${nowIso}`);
+  }
+  if (cats.length) query = query.in('category', cats);
+  if (conds.length) query = query.in('condition', conds);
+  if (minP > 0) query = query.gte('price', minP);
+  if (maxP > 0) query = query.lte('price', maxP);
+  if (q) {
+    const safeQuery = q.replace(/[,%()]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (safeQuery) query = query.or(`title.ilike.%${safeQuery}%,description.ilike.%${safeQuery}%,seller_name.ilike.%${safeQuery}%`);
+  }
+  if (activeQuick === 'today') {
+    const start = new Date();
+    start.setHours(0, 0, 0, 0);
+    query = query.gte('created_at', start.toISOString());
+  }
+  if (activeQuick === 'budget') query = query.gt('price', 0).lte('price', 500);
+  return query;
+}
+
+function applySort(query) {
+  const { sortValue } = readFiltersFromControls();
+  if (sortValue === 'price_asc') return query.order('price', { ascending: true }).order('created_at', { ascending: false });
+  if (sortValue === 'price_desc') return query.order('price', { ascending: false }).order('created_at', { ascending: false });
+  if (sortValue === 'views_desc') return query.order('views', { ascending: false }).order('created_at', { ascending: false });
+  return query.order('created_at', { ascending: false });
+}
+
+function countQuery(mode) {
+  return applyBaseFilters(sb.from('listings').select('id', { count: 'exact', head: true }), mode);
+}
+
+function rowsQuery(mode, start, end) {
+  return applySort(applyBaseFilters(sb.from('listings').select('*'), mode)).range(start, end);
+}
+
+async function fetchListingsPage(start, size) {
+  const [promotedCountResult, regularCountResult] = await Promise.all([
+    countQuery('promoted'),
+    countQuery('regular')
+  ]);
+  if (promotedCountResult.error) throw promotedCountResult.error;
+  if (regularCountResult.error) throw regularCountResult.error;
+
+  promoCount = promotedCountResult.count || 0;
+  regularCount = regularCountResult.count || 0;
+  totalResults = promoCount + regularCount;
+
+  const end = start + size - 1;
+  const fetches = [];
+  const promotedTaken = Math.max(0, Math.min(end, promoCount - 1) - start + 1);
+  if (start < promoCount) {
+    fetches.push(rowsQuery('promoted', start, Math.min(end, promoCount - 1)));
+  }
+  const regularStart = Math.max(0, start - promoCount);
+  const regularSlots = size - promotedTaken;
+  if (regularSlots > 0 && regularStart < regularCount) {
+    fetches.push(rowsQuery('regular', regularStart, regularStart + regularSlots - 1));
+  }
+
+  const results = await Promise.all(fetches);
+  const rows = [];
+  for (const result of results) {
+    if (result.error) throw result.error;
+    rows.push(...(result.data || []));
+  }
+  return rows;
+}
+
+function normalizeBrowseListing(row) {
+  const promoted = Boolean(row.is_promoted && (!row.promoted_until || new Date(row.promoted_until).getTime() > Date.now()));
+  return normalizeListingSellerFields({
+    ...row,
+    sellerName: row.seller_name || row.sellerName,
+    sellerPhone: row.seller_phone || row.sellerPhone,
+    sellerContact: row.seller_phone || row.sellerContact,
+    priceType: row.price_type || row.priceType,
+    createdAt: row.created_at || row.createdAt,
+    promoted,
+    promotedUntil: row.promoted_until || row.promotedUntil,
+    views: row.views || 0
+  });
+}
+
+function skeletonHTML(count = 6) {
+  return Array.from({ length: count }).map(() =>
+    `<div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body">
+      <div class="skeleton-line short"></div><div class="skeleton-line"></div>
+      <div class="skeleton-line price"></div></div></div>`).join('');
+}
+
+function renderActiveFilters() {
+  const wrap = document.getElementById('active-filters');
+  if (!wrap) return;
+  const { q, cats, conds, minP, maxP, sortValue, quickFilter: activeQuick } = readFiltersFromControls();
+  const tags = [];
+  if (q) tags.push({ type: 'q', label: `Search: ${q}` });
+  cats.forEach(cat => tags.push({ type: 'cat', value: cat, label: categoryName(cat) }));
+  conds.forEach(cond => tags.push({ type: 'cond', value: cond, label: cond }));
+  if (minP > 0) tags.push({ type: 'min', label: `Min KES ${minP}` });
+  if (maxP > 0) tags.push({ type: 'max', label: `Max KES ${maxP}` });
+  if (sortValue !== 'newest') {
+    const label = { price_asc: 'Price low to high', price_desc: 'Price high to low', views_desc: 'Most viewed' }[sortValue] || sortValue;
+    tags.push({ type: 'sort', label });
+  }
+  if (activeQuick) {
+    const label = { today: 'New today', budget: 'Under KES 500' }[activeQuick] || activeQuick;
+    tags.push({ type: 'quick', label });
+  }
+  wrap.innerHTML = tags.map(tag =>
+    `<button class="filter-tag" type="button" onclick="removeFilter('${safeHTML(tag.type)}','${safeHTML(tag.value || '')}')" title="Remove ${safeHTML(tag.label)}">
+      ${safeHTML(tag.label)} <span aria-hidden="true">&times;</span>
+    </button>`).join('');
+}
+
+function renderListings() {
+  const grid = document.getElementById('listings-grid');
+  const count = document.getElementById('results-count');
+  const loadMoreBtn = document.getElementById('load-more-btn');
+  if (!grid) return;
+
+  renderActiveFilters();
+  const shown = loadedListings.length;
+  if (count) {
+    count.textContent = totalResults
+      ? `Showing ${shown} of ${totalResults} listing${totalResults === 1 ? '' : 's'}`
+      : '0 listings';
+  }
+  if (!shown) {
+    grid.innerHTML = emptyState('', 'No listings found', 'Try another search, filter, or price range.',
+      '<a href="post.html" class="btn btn-primary mt-2">Post a Listing</a>');
+  } else {
+    grid.innerHTML = loadedListings.map(row => listingCardHTML(normalizeBrowseListing(row))).join('');
+    refreshSavedButtons();
+  }
+  if (loadMoreBtn) {
+    const hasMore = shown < totalResults;
+    loadMoreBtn.style.display = hasMore ? 'inline-flex' : 'none';
+    loadMoreBtn.textContent = isLoadingListings ? 'Loading...' : 'Load More';
+    loadMoreBtn.disabled = isLoadingListings;
+  }
+}
+
+async function loadListings(append = false) {
+  if (isLoadingListings) {
+    if (!append) pendingReload = true;
+    return;
+  }
+  if (!sb) return;
+  const grid = document.getElementById('listings-grid');
+  const count = document.getElementById('results-count');
+  const loadMoreBtn = document.getElementById('load-more-btn');
+  isLoadingListings = true;
+  if (!append) {
+    loadedListings = [];
+    totalResults = 0;
+    if (grid) grid.innerHTML = skeletonHTML(6);
+    if (count) count.textContent = 'Loading listings...';
+  } else if (loadMoreBtn) {
+    loadMoreBtn.textContent = 'Loading...';
+    loadMoreBtn.disabled = true;
+  }
+
+  try {
+    const nextRows = await fetchListingsPage(append ? loadedListings.length : 0, PAGE_SIZE);
+    loadedListings = append ? [...loadedListings, ...nextRows] : nextRows;
+    renderListings();
+  } catch (e) {
+    const message = e?.message || 'Unknown Supabase error';
+    showBrowseToast(`Could not load listings: ${message}`, 'error');
+    if (grid) {
+      grid.innerHTML = `<div class="browse-error-card"><strong>Listings could not load</strong>
+        <span>${safeHTML(message)}</span>
+        <button class="btn btn-secondary btn-sm" type="button" onclick="loadListings(false)">Try Again</button></div>`;
+    }
+    if (count) count.textContent = 'Could not load listings';
+  } finally {
+    isLoadingListings = false;
+    if (pendingReload) {
+      pendingReload = false;
+      loadListings(false);
+      return;
+    }
+    renderActiveFilters();
+    if (loadMoreBtn) {
+      loadMoreBtn.disabled = false;
+      loadMoreBtn.textContent = 'Load More';
+    }
+  }
+}
+
+window.applyFilters = function() {
+  updateURLFromFilters();
+  closeMobileFilter();
+  loadListings(false);
+};
+
+window.clearFilters = function() {
+  const search = document.getElementById('browse-search-input');
+  if (search) search.value = '';
+  document.querySelectorAll('input[name=cat], input[name=cond]').forEach(input => { input.checked = false; });
+  if (document.getElementById('min-price')) document.getElementById('min-price').value = '';
+  if (document.getElementById('max-price')) document.getElementById('max-price').value = '';
+  if (document.getElementById('sort-select')) document.getElementById('sort-select').value = 'newest';
+  quickFilter = '';
+  updateQuickFilterUI();
+  applyFilters();
+};
+
+window.removeFilter = function(type, value) {
+  if (type === 'q') document.getElementById('browse-search-input').value = '';
+  if (type === 'cat') {
+    const input = document.querySelector(`input[name=cat][value="${CSS.escape(value)}"]`);
+    if (input) input.checked = false;
+  }
+  if (type === 'cond') {
+    const input = document.querySelector(`input[name=cond][value="${CSS.escape(value)}"]`);
+    if (input) input.checked = false;
+  }
+  if (type === 'min') document.getElementById('min-price').value = '';
+  if (type === 'max') document.getElementById('max-price').value = '';
+  if (type === 'sort') document.getElementById('sort-select').value = 'newest';
+  if (type === 'quick') {
+    quickFilter = '';
+    updateQuickFilterUI();
+  }
+  applyFilters();
+};
+
+function updateQuickFilterUI() {
+  document.querySelectorAll('.quick-filter-chip').forEach(btn => {
+    const value = btn.dataset.quickFilter || '';
+    btn.classList.toggle('active', (!quickFilter && value === 'all') || quickFilter === value);
+  });
+}
+
+window.setQuickFilter = function(type) {
+  if (!['all', 'today', 'budget'].includes(type)) return;
+  quickFilter = type === 'all' || quickFilter === type ? '' : type;
+  updateQuickFilterUI();
+  applyFilters();
+};
+
+window.loadMore = function() {
+  loadListings(true);
+};
+
+window.toggleMobileFilter = function() {
+  const open = !document.body.classList.contains('filter-sheet-open');
+  document.body.classList.toggle('filter-sheet-open', open);
+  document.querySelector('.mobile-filter-btn')?.setAttribute('aria-expanded', open ? 'true' : 'false');
+};
+
+window.closeMobileFilter = function() {
+  document.body.classList.remove('filter-sheet-open');
+  document.querySelector('.mobile-filter-btn')?.setAttribute('aria-expanded', 'false');
+};
+
+window.loadListings = loadListings;
+
+renderFilterOptions();
+setControlsFromURL();
+renderActiveFilters();
+
+if (sb?.auth) {
+  sb.auth.getSession().then(({ data: { session } }) => {
+    currentUser = session?.user || null;
+    const navUser = currentUser ? sbUserToNavUser(currentUser) : null;
+    renderNavbar(navUser);
+    renderFooter();
+    refreshSavedButtons();
+  }).catch(() => {
+    renderNavbar(null);
+    renderFooter();
+  });
+} else {
+  showBrowseToast('Supabase is not available. Listings cannot load right now.', 'error');
+  renderNavbar(null);
+  renderFooter();
+}
+
+document.getElementById('browse-search-form')?.addEventListener('submit', event => {
+  event.preventDefault();
+  if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+  applyFilters();
+});
+document.getElementById('browse-search-input')?.addEventListener('input', () => {
+  if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+  searchDebounceTimer = setTimeout(() => applyFilters(), 400);
+});
+document.querySelectorAll('input[name=cat], input[name=cond]').forEach(input => input.addEventListener('change', applyFilters));
+document.getElementById('sort-select')?.addEventListener('change', applyFilters);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeMobileFilter();
+});
+window.addEventListener('popstate', () => {
+  setControlsFromURL();
+  loadListings(false);
+});
+
+loadListings(false);
+</script>
+</body>
+</html>

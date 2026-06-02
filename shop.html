@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JBEE Store - MNUC Market</title>
+<meta name="description" content="Shop affordable JBEE products delivered to MNUC Gate. Products are sourced from Nairobi CBD and ordered via WhatsApp.">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://res.cloudinary.com">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230E1B3D'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-size='46' font-family='Arial' font-weight='700' fill='%23D4AF37'%3EM%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#1a1a2e">
+<!-- Tailwind (from Stitch) -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "mnuc-navy": "#0E1B3D",
+        "electric-blue": "#0052FF",
+        "campus-gold": "#D4AF37",
+        "whatsapp-green": "#25D366",
+        "status-success": "#10B981",
+        "status-warning": "#F59E0B",
+        "surface": "#f8f9fa",
+        "on-surface": "#191c1d",
+        "surface-container": "#edeeef",
+        "outline": "#76767f",
+        "primary": "#00020e",
+        "secondary": "#003ec6",
+        "secondary-container": "#0052fe",
+      },
+      fontFamily: {
+        sans: ["Plus Jakarta Sans", "sans-serif"],
+      },
+      borderRadius: {
+        lg: "1rem",
+        xl: "1.5rem",
+        full: "9999px",
+      }
+    }
+  }
+}
+</script>
+<!-- Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/style.css?v=20260601-mvp">
+</head>
+<body class="shop-page">
+<nav class="navbar" id="navbar"></nav>
+
+<main class="shop-page-shell">
+  <section class="shop-hero">
+    <span class="delivery-badge">🚚 Delivered to MNUC Gate in 1–3 days</span>
+    <h1>JBEE Store 🛍️</h1>
+    <p class="shop-subtitle">Affordable products delivered to MNUC gate · Sourced from Nairobi CBD · Order via WhatsApp</p>
+    <div class="shop-trust-line">
+      <span>✓ Pay on delivery available</span>
+      <span>✓ Real photos</span>
+      <span>✓ Student prices</span>
+    </div>
+  </section>
+
+  <section class="shop-controls" aria-label="Shop filters">
+    <div class="shop-tabs" id="shop-tabs"></div>
+    <select class="form-select" id="shop-sort" aria-label="Sort products">
+      <option value="newest">Newest First</option>
+      <option value="price_asc">Price: Low to High</option>
+      <option value="price_desc">Price: High to Low</option>
+      <option value="popular">Most Popular</option>
+    </select>
+  </section>
+
+  <section class="shop-category-showcase" id="shop-category-showcase" aria-label="JBEE Store category photos"></section>
+
+  <section>
+    <div class="products-grid" id="shop-products"></div>
+  </section>
+</main>
+
+<div class="modal-overlay hidden" id="product-modal">
+  <div class="modal product-modal" role="dialog" aria-modal="true" aria-labelledby="product-modal-name">
+    <div class="modal-header">
+      <div class="modal-title">Product Details</div>
+      <button class="modal-close" type="button" id="product-modal-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="product-modal-grid">
+      <div>
+        <img class="product-main-image" id="product-main-image" alt="">
+        <div class="product-thumbs" id="product-thumbs"></div>
+      </div>
+      <div class="product-modal-copy">
+        <div id="product-modal-badge"></div>
+        <h2 id="product-modal-name"></h2>
+        <div class="product-price" id="product-modal-price"></div>
+        <p class="product-modal-desc" id="product-modal-desc"></p>
+        <p class="product-modal-delivery" id="product-modal-delivery"></p>
+        <div id="product-modal-stock"></div>
+        <div class="product-modal-actions">
+          <button class="btn btn-wa btn-lg btn-full" type="button" id="product-modal-order">Order on WhatsApp</button>
+          <button class="btn btn-secondary btn-full" type="button" id="product-share-btn">Share this product</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer" id="footer"></footer>
+<div id="toast-container"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="js/config.js?v=20260601-mvp"></script>
+<script src="js/app.js?v=20260601-mvp" defer></script>
+<script type="module">
+const sb = window._sb;
+sb.auth.onAuthStateChange((_event, session) => {
+  const navUser = session?.user ? sbUserToNavUser(session.user) : null;
+  if (typeof renderNavbar === "function") renderNavbar(navUser);
+  if (typeof renderFooter === "function") renderFooter();
+});
+window.doLogout = async function() {
+  await sb.auth.signOut();
+  window.location.href = "login.html";
+};
+</script>
+</body>
+</html>
