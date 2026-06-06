@@ -415,10 +415,11 @@ function renderNavbar(user) {
       <div class="navbar-brand-sep"></div>
       <div class="navbar-logo">MNUC<span>Market</span></div>
     </a>
-    <nav class="nav-center-links" aria-label="Primary navigation">
+<nav class="nav-center-links" aria-label="Primary navigation">
       <a href="index.html"  class="nav-link">Home</a>
       <a href="browse.html" class="nav-link">Browse</a>
       <a href="shop.html"   class="nav-link">Shop 🛍️</a>
+      <a href="vault.html"  class="nav-link">📚 Vault</a>
       <a href="events.html" class="nav-link">Events</a>
       <a href="deals.html"  class="nav-link">Deals</a>
     </nav>
@@ -452,7 +453,8 @@ function renderNavbar(user) {
         <nav class="mobile-nav-links" aria-label="Mobile navigation">
           <a href="index.html">Home</a>
           <a href="browse.html">Browse</a>
-          <a href="shop.html">Shop 🛍️</a>
+       <a href="shop.html">Shop 🛍️</a>
+          <a href="vault.html">📚 Vault</a>
           <a href="events.html">Events</a>
           <a href="deals.html">Deals</a>
           <a href="post.html">Post Listing</a>

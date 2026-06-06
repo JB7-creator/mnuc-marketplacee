@@ -5561,3 +5561,98 @@ body {
     min-height: 100vh;
   }
 }
+/* ============================================================
+   JBEE STORE — CSS WAR FIX
+   Paste this block at the very bottom of style.css
+   (after all existing rules). It wins by cascade order.
+   ============================================================ */
+
+/* 1. HARD BACKGROUND RESET — kills the 6-way conflict */
+body.shop-page,
+body.shop-page::before,
+body.shop-page::after {
+  background: #F5F5F7 !important;
+  background-image: none !important;
+  animation: none !important;
+}
+body.shop-page::before,
+body.shop-page::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* 2. FONT — one declaration wins */
+body.shop-page {
+  font-family: 'Bricolage Grotesque', 'Inter', 'Plus Jakarta Sans', sans-serif !important;
+  color: #1D1D1F !important;
+}
+
+/* 3. HERO CONFLICT — kill both old .shop-hero backgrounds */
+body.shop-page .shop-hero {
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+/* 4. NAVBAR — force light navbar on dark hero */
+body.shop-page .navbar {
+  background: rgba(14,32,64,0.97) !important;
+  border-bottom: 1px solid rgba(201,162,39,0.15) !important;
+  box-shadow: none !important;
+}
+
+/* 5. CARD backgrounds — keep white on light page */
+body.shop-page .card,
+body.shop-page .stat-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(0,0,0,0.07) !important;
+  color: #1D1D1F !important;
+}
+
+/* 6. FORM ELEMENTS — readable on light bg */
+body.shop-page .form-input,
+body.shop-page .form-select,
+body.shop-page .form-textarea {
+  background: #ffffff !important;
+  color: #1D1D1F !important;
+  border-color: rgba(0,0,0,0.14) !important;
+}
+body.shop-page .form-select option {
+  background: #ffffff !important;
+  color: #1D1D1F !important;
+}
+
+/* 7. ADMIN PANEL SIDEBAR — keep dark */
+body.shop-page .admin-shop-shell .sidebar,
+body.shop-page .admin-shop-shell {
+  background: var(--bg) !important;
+}
+
+/* 8. MOBILE BOTTOM NAV — keep dark on shop page */
+body.shop-page .mobile-bottom-nav {
+  background: rgba(14,32,64,0.97) !important;
+  border-top-color: rgba(201,162,39,0.15) !important;
+}
+body.shop-page .mobile-nav-item {
+  color: rgba(255,255,255,0.55) !important;
+}
+body.shop-page .mobile-nav-item.active {
+  color: #C9A227 !important;
+}
+
+/* 9. PRODUCT GRID override — ensure white cards */
+body.shop-page .products-grid,
+body.shop-page .jbee-grid {
+  /* Let jbee-grid rules handle this — just ensure no dark override */
+  background: transparent !important;
+}
+
+/* 10. FOOTER — keep dark */
+body.shop-page .footer {
+  background: linear-gradient(90deg, rgba(7,26,53,0.96), rgba(11,79,156,0.86)) !important;
+}
+
+/* ============================================================
+   END JBEE STORE PATCH
+   ============================================================ */
