@@ -1,74 +1,1364 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Today's Campus Deals Near MNUC Juja | MNUC Market</title>
-<meta name="description" content="Affordable food, drinks, printing, laundry, barber and student service deals near Mama Ngina University College Juja.">
+<meta name="description" content="Daily deals on food, printing, laundry, barber and salon services near Mama Ngina University College Juja. Updated every day.">
 <link rel="canonical" href="https://mnuc-marketplacee.netlify.app/deals.html">
+<meta property="og:title" content="Today's Campus Deals — MNUC Market">
+<meta property="og:description" content="Food, printing, laundry, barber & salon deals near MNUC gate. Updated daily.">
 <meta property="og:image" content="https://mnu.ac.ke/wp-content/uploads/2022/02/cropped-mamangina_1.png">
-<meta name="twitter:image" content="https://mnu.ac.ke/wp-content/uploads/2022/02/cropped-mamangina_1.png">
-<!-- CODEX FIX: Adds canonical and share image metadata for deals. -->
+<meta name="theme-color" content="#0E2040">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230E2040'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-size='46' font-family='Arial' font-weight='700' fill='%23C9A227'%3ED%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://res.cloudinary.com">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%92%3C/text%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="https://mnu.ac.ke/wp-content/uploads/2022/02/cropped-mamangina_1.png">
-<meta name="theme-color" content="#1a1a2e">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css?v=20260601-mvp">
-<!-- CODEX FIX: HTML metadata uses working favicon/OG assets and deferred shared scripts. -->
-<!-- CODEX FIX: Bumped asset query string so localhost pulls updated JS/CSS. -->
-<!-- CODEX FIX: Repaired mojibake in rendered text. -->
-<!-- CODEX FIX: Replaced remaining double-encoded icon fragments. -->
-<!-- CODEX FIX: Bumped asset version after rendered mojibake cleanup. -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20260601-mvp">
+
+<style>
+/* ============================================================
+   MNUC DEALS PAGE — All styles scoped to .dl-* prefix
+   No conflicts with style.css
+   ============================================================ */
+body.deals-page {
+  background: #F5F5F7 !important;
+  background-image: none !important;
+  color: #1D1D1F;
+  font-family: 'Inter', sans-serif;
+}
+body.deals-page::before,
+body.deals-page::after { display: none !important; }
+
+/* ── DEAL OF THE DAY HERO ── */
+.dl-hero {
+  background: #0E2040;
+  position: relative;
+  overflow: hidden;
+  min-height: 340px;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  align-items: center;
+}
+.dl-hero-glow {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 8% 40%, rgba(201,162,39,0.22), transparent 52%),
+    radial-gradient(ellipse 50% 60% at 90% 15%, rgba(0,82,255,0.14), transparent 50%);
+  pointer-events: none;
+}
+.dl-hero-left {
+  position: relative; z-index: 2;
+  padding: clamp(36px,5vw,60px) clamp(24px,4vw,56px);
+}
+.dl-dotd-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 14px;
+  border: 1px solid rgba(201,162,39,0.4);
+  border-radius: 99px;
+  background: rgba(201,162,39,0.1);
+  color: #C9A227;
+  font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.05em; text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.dl-dotd-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #C9A227;
+  box-shadow: 0 0 0 3px rgba(201,162,39,0.25);
+  animation: dlPulse 2.5s ease-in-out infinite;
+}
+@keyframes dlPulse {
+  0%,100% { box-shadow: 0 0 0 3px rgba(201,162,39,0.25); }
+  50% { box-shadow: 0 0 0 7px rgba(201,162,39,0.08); }
+}
+.dl-hero-tag {
+  font-size: 0.7rem; font-weight: 800; text-transform: uppercase;
+  letter-spacing: 0.08em; color: rgba(255,255,255,0.5);
+  margin-bottom: 8px;
+}
+.dl-hero-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(1.8rem,4vw,3rem);
+  font-weight: 800; color: #fff;
+  line-height: 1.05; letter-spacing: -0.01em;
+  margin-bottom: 10px;
+}
+.dl-hero-title em { font-style: normal; color: #C9A227; }
+.dl-hero-business {
+  color: rgba(255,255,255,0.6);
+  font-size: 0.84rem; font-weight: 600;
+  margin-bottom: 20px;
+}
+.dl-hero-price-row {
+  display: flex; align-items: baseline; gap: 12px;
+  margin-bottom: 18px;
+}
+.dl-hero-price {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 2.4rem; font-weight: 800;
+  color: #C9A227; letter-spacing: -0.01em;
+}
+.dl-hero-price-old {
+  font-size: 1rem; color: rgba(255,255,255,0.35);
+  text-decoration: line-through; font-weight: 500;
+}
+.dl-hero-savings {
+  display: inline-flex; align-items: center;
+  padding: 4px 10px; border-radius: 8px;
+  background: rgba(16,185,129,0.15);
+  border: 1px solid rgba(16,185,129,0.3);
+  color: #34d399; font-size: 0.74rem; font-weight: 800;
+}
+.dl-hero-meta {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin-bottom: 22px;
+}
+.dl-meta-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px; border-radius: 99px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.75);
+  font-size: 0.75rem; font-weight: 600;
+}
+.dl-hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.dl-btn-claim {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 13px 22px; border: none; border-radius: 12px;
+  background: #25D366; color: #031b0c;
+  font-family: 'Inter', sans-serif; font-size: 0.9rem; font-weight: 800;
+  cursor: pointer; text-decoration: none;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+  box-shadow: 0 8px 24px rgba(37,211,102,0.3);
+}
+.dl-btn-claim:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(37,211,102,0.4); }
+.dl-btn-share {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 13px 20px; border: 1.5px solid rgba(255,255,255,0.22);
+  border-radius: 12px; background: rgba(255,255,255,0.07);
+  color: #fff; font-family: 'Inter', sans-serif;
+  font-size: 0.88rem; font-weight: 700; cursor: pointer;
+  transition: background 180ms ease;
+  backdrop-filter: blur(8px);
+}
+.dl-btn-share:hover { background: rgba(255,255,255,0.14); }
+
+/* Countdown */
+.dl-countdown-wrap {
+  display: flex; align-items: center; gap: 8px;
+  margin-top: 16px;
+}
+.dl-countdown-label { font-size: 0.72rem; color: rgba(255,255,255,0.45); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+.dl-countdown {
+  display: flex; gap: 6px; align-items: center;
+}
+.dl-countdown-unit {
+  display: flex; flex-direction: column; align-items: center;
+  min-width: 40px; padding: 6px 8px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+}
+.dl-countdown-num {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 1.1rem; font-weight: 800; color: #C9A227; line-height: 1;
+}
+.dl-countdown-lbl { font-size: 0.58rem; color: rgba(255,255,255,0.4); font-weight: 600; text-transform: uppercase; margin-top: 2px; }
+.dl-countdown-sep { color: rgba(255,255,255,0.3); font-weight: 800; font-size: 1rem; }
+
+/* Hero right — image */
+.dl-hero-right {
+  position: relative; z-index: 2;
+  height: 100%; min-height: 340px;
+  overflow: hidden;
+}
+.dl-hero-img {
+  width: 100%; height: 100%;
+  object-fit: cover; opacity: 0.75;
+  transition: opacity 300ms ease;
+}
+.dl-hero-img-placeholder {
+  width: 100%; height: 100%; min-height: 340px;
+  background: linear-gradient(135deg, #132840, #1a3a60);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 5rem;
+}
+.dl-grab-strip {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 12px 18px;
+  background: linear-gradient(0deg, rgba(14,32,64,0.92), transparent);
+  display: flex; align-items: center; gap: 10px;
+}
+.dl-grab-count {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 0.9rem; font-weight: 800; color: #C9A227;
+}
+.dl-grab-sub { font-size: 0.75rem; color: rgba(255,255,255,0.65); font-weight: 600; }
+
+/* ── FILTER BAR ── */
+.dl-filter-bar {
+  background: #fff;
+  border-bottom: 1px solid rgba(0,0,0,0.07);
+  position: sticky; top: 64px; z-index: 80;
+  box-shadow: 0 2px 12px rgba(14,32,64,0.05);
+}
+.dl-filter-inner {
+  width: min(calc(100% - 40px), 1220px);
+  margin: 0 auto;
+  display: flex; align-items: center;
+  gap: 6px; padding: 12px 0;
+  overflow-x: auto; scrollbar-width: none;
+}
+.dl-filter-inner::-webkit-scrollbar { display: none; }
+.dl-filter-tab {
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 14px;
+  border: 1.5px solid rgba(0,0,0,0.1);
+  border-radius: 99px; background: #fff;
+  color: #6E6E73; font-family: 'Inter', sans-serif;
+  font-size: 0.8rem; font-weight: 700;
+  cursor: pointer; white-space: nowrap;
+  transition: all 180ms ease;
+}
+.dl-filter-tab.active { background: #0E2040; border-color: #0E2040; color: #fff; }
+.dl-filter-tab:not(.active):hover { border-color: #0E2040; color: #0E2040; }
+.dl-near-gate-chip {
+  margin-left: auto; flex: 0 0 auto;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 14px;
+  border: 1.5px solid rgba(201,162,39,0.3);
+  border-radius: 99px; background: rgba(201,162,39,0.07);
+  color: #92730e; font-family: 'Inter', sans-serif;
+  font-size: 0.8rem; font-weight: 700; cursor: pointer;
+  transition: all 180ms ease;
+}
+.dl-near-gate-chip.active { background: #C9A227; border-color: #C9A227; color: #0E2040; }
+
+/* ── MAIN SHELL ── */
+.dl-shell {
+  width: min(calc(100% - 40px), 1220px);
+  margin: 0 auto;
+  padding: 36px 0 80px;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 280px;
+  gap: 28px;
+  align-items: start;
+}
+
+/* ── SECTION HEADER ── */
+.dl-section-head {
+  display: flex; align-items: flex-end;
+  justify-content: space-between; gap: 14px;
+  margin-bottom: 18px; flex-wrap: wrap;
+}
+.dl-kicker {
+  font-size: 0.7rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  color: #C9A227; margin-bottom: 3px;
+}
+.dl-section-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(1.2rem,2.5vw,1.55rem);
+  font-weight: 800; color: #0E2040; letter-spacing: -0.01em;
+}
+.dl-results-count {
+  font-size: 0.8rem; color: #6E6E73;
+  font-weight: 600; flex-shrink: 0;
+}
+
+/* ── DEAL CARDS GRID ── */
+.dl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+  gap: 18px;
+}
+
+/* ── DEAL CARD ── */
+.dl-card {
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.07);
+  border-radius: 18px; overflow: hidden;
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+  box-shadow: 0 4px 20px rgba(14,32,64,0.07);
+  display: flex; flex-direction: column;
+  position: relative;
+}
+.dl-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 48px rgba(14,32,64,0.13);
+  border-color: rgba(14,32,64,0.13);
+}
+
+/* Badges */
+.dl-card-badges {
+  position: absolute; top: 10px; left: 10px;
+  display: flex; flex-direction: column; gap: 5px; z-index: 2;
+}
+.dl-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 9px; border-radius: 99px;
+  font-size: 0.64rem; font-weight: 900;
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+.dl-badge-featured  { background: #C9A227; color: #0E2040; }
+.dl-badge-flash     { background: #FF3B30; color: #fff; animation: dlFlash 1.2s ease-in-out infinite; }
+.dl-badge-day       { background: #0052FF; color: #fff; }
+.dl-badge-free      { background: #25D366; color: #031b0c; }
+@keyframes dlFlash {
+  0%,100% { opacity: 1; } 50% { opacity: 0.7; }
+}
+
+/* Flash timer on card */
+.dl-flash-timer {
+  position: absolute; top: 10px; right: 10px; z-index: 2;
+  padding: 4px 9px; border-radius: 8px;
+  background: rgba(255,59,48,0.9); color: #fff;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 0.72rem; font-weight: 800;
+  backdrop-filter: blur(6px);
+}
+
+.dl-card-img {
+  width: 100%; aspect-ratio: 16/9;
+  object-fit: cover; background: #edf2fb;
+  transition: transform 400ms ease;
+}
+.dl-card:hover .dl-card-img { transform: scale(1.04); }
+.dl-card-img-placeholder {
+  width: 100%; aspect-ratio: 16/9;
+  background: linear-gradient(135deg, #edf2fb, #f5f8ff);
+  display: flex; align-items: center;
+  justify-content: center; font-size: 2.5rem;
+}
+
+.dl-card-body {
+  padding: 14px; display: flex;
+  flex-direction: column; flex: 1; gap: 0;
+}
+.dl-card-biz {
+  font-size: 0.68rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  color: #A1A1A6; margin-bottom: 4px;
+}
+.dl-card-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 0.95rem; font-weight: 800; color: #0E2040;
+  line-height: 1.28; margin-bottom: 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.dl-card-desc {
+  font-size: 0.78rem; color: #6E6E73;
+  line-height: 1.5; margin-bottom: 10px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.dl-card-price-row {
+  display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px;
+}
+.dl-card-price {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 1.2rem; font-weight: 800; color: #0E2040;
+}
+.dl-card-price-old {
+  font-size: 0.82rem; color: #A1A1A6;
+  text-decoration: line-through; font-weight: 500;
+}
+.dl-card-savings {
+  padding: 2px 8px; border-radius: 6px;
+  background: rgba(16,185,129,0.1); color: #059669;
+  font-size: 0.66rem; font-weight: 800;
+}
+
+/* Distance chip */
+.dl-distance-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 9px; border-radius: 99px;
+  background: rgba(14,32,64,0.06); color: #0E2040;
+  font-size: 0.7rem; font-weight: 700;
+  margin-bottom: 10px; width: max-content;
+}
+
+/* Social proof row */
+.dl-social-row {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 10px;
+}
+.dl-grab-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 0.72rem; font-weight: 700; color: #6E6E73;
+}
+.dl-grab-badge span { color: #0E2040; font-weight: 800; }
+.dl-stars {
+  display: flex; align-items: center; gap: 3px;
+  font-size: 0.72rem; font-weight: 700; color: #6E6E73;
+}
+.dl-star { color: #C9A227; font-size: 0.78rem; }
+.dl-star.empty { color: #D1D5DB; }
+
+/* Card footer */
+.dl-card-footer {
+  margin-top: auto; display: flex;
+  gap: 8px; align-items: center;
+}
+.dl-claim-btn {
+  flex: 1; padding: 9px 12px; border: none; border-radius: 10px;
+  background: #25D366; color: #031b0c;
+  font-family: 'Inter', sans-serif; font-size: 0.8rem; font-weight: 800;
+  cursor: pointer; text-decoration: none;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  transition: background 180ms ease, transform 180ms ease;
+}
+.dl-claim-btn:hover { background: #1da851; transform: translateY(-1px); }
+.dl-share-btn {
+  padding: 9px 11px; border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 10px; background: #fff;
+  color: #6E6E73; font-size: 0.82rem; cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease;
+}
+.dl-share-btn:hover { border-color: #25D366; color: #25D366; }
+.dl-rate-btn {
+  padding: 9px 11px; border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 10px; background: #fff;
+  color: #C9A227; font-size: 0.82rem; cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease;
+}
+.dl-rate-btn:hover { border-color: #C9A227; background: rgba(201,162,39,0.07); }
+
+/* ── SKELETON ── */
+.dl-skeleton {
+  background: #fff; border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 18px; overflow: hidden;
+  box-shadow: 0 4px 20px rgba(14,32,64,0.04);
+}
+.dl-skel-img {
+  width: 100%; aspect-ratio: 16/9;
+  background: linear-gradient(90deg, #edf2fb 25%, #e2eaf5 50%, #edf2fb 75%);
+  background-size: 400% 100%; animation: dlSkel 1.3s infinite;
+}
+.dl-skel-body { padding: 14px; display: grid; gap: 9px; }
+.dl-skel-line {
+  height: 11px; border-radius: 6px;
+  background: linear-gradient(90deg, #edf2fb 25%, #e2eaf5 50%, #edf2fb 75%);
+  background-size: 400% 100%; animation: dlSkel 1.3s infinite;
+}
+.dl-skel-line.w40 { width: 40%; }
+.dl-skel-line.w65 { width: 65%; }
+.dl-skel-line.w50 { width: 50%; }
+.dl-skel-line.h16 { height: 16px; }
+@keyframes dlSkel { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+
+/* ── EMPTY STATE ── */
+.dl-empty {
+  grid-column: 1/-1; padding: 56px 20px;
+  text-align: center; background: #fff;
+  border: 1px solid rgba(0,0,0,0.07); border-radius: 18px;
+}
+.dl-empty h3 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.1rem; color: #0E2040; margin: 12px 0 6px; }
+.dl-empty p { font-size: 0.88rem; color: #6E6E73; }
+
+/* ── WEEKLY SPECIALS STRIP ── */
+.dl-weekly-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0,1fr));
+  gap: 10px; margin-bottom: 32px;
+}
+.dl-day-card {
+  padding: 14px 12px; border-radius: 14px;
+  border: 1.5px solid rgba(0,0,0,0.07);
+  background: #fff; text-align: center; cursor: pointer;
+  transition: all 180ms ease;
+  box-shadow: 0 4px 16px rgba(14,32,64,0.05);
+}
+.dl-day-card.today {
+  border-color: #C9A227;
+  background: rgba(201,162,39,0.06);
+  box-shadow: 0 4px 20px rgba(201,162,39,0.15);
+}
+.dl-day-card:hover:not(.today) { border-color: #0E2040; transform: translateY(-2px); }
+.dl-day-name { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: #A1A1A6; margin-bottom: 4px; }
+.dl-day-card.today .dl-day-name { color: #C9A227; }
+.dl-day-deal { font-family: 'Bricolage Grotesque', sans-serif; font-size: 0.82rem; font-weight: 800; color: #0E2040; line-height: 1.25; }
+.dl-day-card.today .dl-day-dot { width: 6px; height: 6px; border-radius: 50%; background: #C9A227; margin: 6px auto 0; }
+
+/* ── GLAMEXPRESS BANNER ── */
+.dl-glamexpress-banner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center; gap: 18px;
+  padding: 20px 24px; border-radius: 18px;
+  background: linear-gradient(135deg, #1a0a2e, #2d1254);
+  border: 1px solid rgba(168,85,247,0.3);
+  margin-bottom: 32px;
+  position: relative; overflow: hidden;
+}
+.dl-glamexpress-banner::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 85% 50%, rgba(168,85,247,0.2), transparent 60%);
+  pointer-events: none;
+}
+.dl-glam-icon {
+  width: 48px; height: 48px; border-radius: 14px;
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  display: grid; place-items: center; font-size: 1.5rem;
+  flex-shrink: 0; position: relative; z-index: 1;
+}
+.dl-glam-copy { position: relative; z-index: 1; }
+.dl-glam-eyebrow { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #c084fc; margin-bottom: 4px; }
+.dl-glam-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1rem; font-weight: 800; color: #fff; margin-bottom: 3px; }
+.dl-glam-sub { font-size: 0.78rem; color: rgba(255,255,255,0.6); }
+.dl-glam-btn {
+  position: relative; z-index: 1; flex-shrink: 0;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 11px 20px; border: none; border-radius: 10px;
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  color: #fff; font-family: 'Inter', sans-serif;
+  font-size: 0.82rem; font-weight: 800; cursor: pointer;
+  text-decoration: none; white-space: nowrap;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+  box-shadow: 0 8px 20px rgba(124,58,237,0.35);
+}
+.dl-glam-btn:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(124,58,237,0.45); }
+
+/* ── RATE MODAL ── */
+.dl-modal-overlay {
+  position: fixed; inset: 0; z-index: 9000;
+  background: rgba(14,32,64,0.7); backdrop-filter: blur(6px);
+  display: grid; place-items: center; padding: 20px;
+  opacity: 0; pointer-events: none;
+  transition: opacity 220ms ease;
+}
+.dl-modal-overlay.open { opacity: 1; pointer-events: auto; }
+.dl-modal {
+  width: min(100%, 440px); background: #fff;
+  border-radius: 20px; padding: 28px 26px;
+  box-shadow: 0 32px 80px rgba(14,32,64,0.22);
+  transform: translateY(20px); transition: transform 220ms ease;
+}
+.dl-modal-overlay.open .dl-modal { transform: translateY(0); }
+.dl-modal-header {
+  display: flex; align-items: center;
+  justify-content: space-between; margin-bottom: 18px;
+}
+.dl-modal-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 1.05rem; font-weight: 800; color: #0E2040;
+}
+.dl-modal-close {
+  width: 30px; height: 30px; border: 1px solid rgba(0,0,0,0.12);
+  border-radius: 50%; background: #f5f5f7;
+  color: #6E6E73; font-size: 1rem;
+  display: grid; place-items: center; cursor: pointer;
+}
+.dl-star-row {
+  display: flex; justify-content: center; gap: 10px;
+  margin-bottom: 18px;
+}
+.dl-star-btn {
+  font-size: 2rem; background: none; border: none;
+  cursor: pointer; transition: transform 200ms ease;
+  opacity: 0.35;
+}
+.dl-star-btn.active { opacity: 1; transform: scale(1.15); }
+.dl-review-input {
+  width: 100%; padding: 10px 14px;
+  border: 1.5px solid rgba(0,0,0,0.1); border-radius: 10px;
+  font-family: 'Inter', sans-serif; font-size: 0.88rem;
+  resize: none; min-height: 80px; margin-bottom: 14px;
+  transition: border-color 180ms ease;
+}
+.dl-review-input:focus { outline: none; border-color: #0E2040; }
+.dl-modal-submit {
+  width: 100%; padding: 13px; border: none; border-radius: 12px;
+  background: #0E2040; color: #fff;
+  font-family: 'Inter', sans-serif; font-size: 0.9rem; font-weight: 800;
+  cursor: pointer; transition: background 180ms ease;
+}
+.dl-modal-submit:hover { background: #0052FF; }
+
+/* ── SIDEBAR ── */
+.dl-sidebar { display: flex; flex-direction: column; gap: 18px; }
+.dl-sidebar-card {
+  background: #fff; border: 1px solid rgba(0,0,0,0.07);
+  border-radius: 16px; padding: 18px;
+  box-shadow: 0 4px 16px rgba(14,32,64,0.05);
+}
+.dl-sidebar-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 0.9rem; font-weight: 800; color: #0E2040;
+  margin-bottom: 14px;
+}
+
+/* Business reg card */
+.dl-biz-card {
+  background: linear-gradient(135deg, #0E2040, #0a3060);
+  border: 1px solid rgba(201,162,39,0.2);
+  border-radius: 16px; padding: 20px;
+}
+.dl-biz-card .dl-sidebar-title { color: #fff; }
+.dl-biz-card p { font-size: 0.82rem; color: rgba(255,255,255,0.62); margin-bottom: 8px; line-height: 1.5; }
+.dl-biz-card .dl-price-row {
+  display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px;
+}
+.dl-biz-tier {
+  padding: 4px 10px; border-radius: 8px;
+  font-size: 0.72rem; font-weight: 800;
+}
+.dl-biz-tier.free  { background: rgba(16,185,129,0.15); color: #34d399; }
+.dl-biz-tier.paid  { background: rgba(201,162,39,0.15); color: #C9A227; }
+.dl-biz-wa {
+  width: 100%; display: flex; align-items: center;
+  justify-content: center; gap: 8px;
+  padding: 11px 16px; border: none; border-radius: 10px;
+  background: #25D366; color: #031b0c;
+  font-family: 'Inter', sans-serif; font-size: 0.84rem;
+  font-weight: 800; cursor: pointer; text-decoration: none;
+  transition: transform 180ms ease;
+}
+.dl-biz-wa:hover { transform: translateY(-1px); }
+
+/* Hot right now list */
+.dl-hot-list { display: flex; flex-direction: column; gap: 8px; }
+.dl-hot-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 10px; border-radius: 10px;
+  background: #fafbff; border: 1px solid rgba(0,0,0,0.05);
+  cursor: pointer; transition: background 140ms ease;
+}
+.dl-hot-item:hover { background: #f0f5ff; }
+.dl-hot-rank {
+  width: 22px; height: 22px; border-radius: 7px;
+  background: #0E2040; color: #C9A227;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 0.7rem; font-weight: 800;
+  display: grid; place-items: center; flex-shrink: 0;
+}
+.dl-hot-name { font-size: 0.82rem; font-weight: 700; color: #0E2040; flex: 1; line-height: 1.25; }
+.dl-hot-grabs { font-size: 0.72rem; color: #6E6E73; font-weight: 600; white-space: nowrap; }
+
+/* ── BUSINESS REG STRIP ── */
+.dl-biz-strip {
+  display: grid; grid-template-columns: 1fr auto;
+  align-items: center; gap: 20px;
+  padding: 28px 32px; border-radius: 18px; margin-top: 44px;
+  background: linear-gradient(135deg, #0E2040, #0a3060);
+  border: 1px solid rgba(201,162,39,0.18); flex-wrap: wrap;
+}
+.dl-biz-strip h2 {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(1rem,2vw,1.35rem); font-weight: 800;
+  color: #fff; margin-bottom: 5px;
+}
+.dl-biz-strip p { color: rgba(255,255,255,0.6); font-size: 0.84rem; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1060px) {
+  .dl-shell { grid-template-columns: 1fr; }
+  .dl-sidebar { display: none; }
+}
+@media (max-width: 767px) {
+  .dl-hero { grid-template-columns: 1fr; }
+  .dl-hero-right { display: none; }
+  .dl-hero-title { font-size: 1.8rem; }
+  .dl-weekly-strip { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+  .dl-glamexpress-banner { grid-template-columns: auto 1fr; }
+  .dl-glam-btn { grid-column: 1/-1; width: 100%; justify-content: center; }
+  .dl-biz-strip { grid-template-columns: 1fr; }
+  .dl-biz-strip .dl-btn-claim { width: 100%; justify-content: center; }
+}
+@media (max-width: 480px) {
+  .dl-grid { grid-template-columns: 1fr; }
+  .dl-weekly-strip { grid-template-columns: repeat(2,1fr); }
+}
+</style>
 </head>
-<body>
+
+<body class="deals-page">
 <nav class="navbar" id="navbar"></nav>
 
-<main class="container campus-board-page">
-  <section class="section-sm">
-    <div class="admin-header">
-      <div>
-        <h1 class="admin-title">Today's Campus Deals</h1>
-        <p style="color:var(--text2);margin-top:6px">Affordable food, services and offers near MNUC - updated daily</p>
-        <p style="color:var(--text3);font-size:.84rem;margin-top:4px" id="today-date"></p>
+<!-- ═══════════════════════════════════════════
+     DEAL OF THE DAY HERO
+     ═══════════════════════════════════════════ -->
+<div class="dl-hero" id="dl-hero">
+  <div class="dl-hero-glow"></div>
+
+  <div class="dl-hero-left">
+    <div class="dl-dotd-pill">
+      <span class="dl-dotd-dot"></span>
+      Deal of the Day
+    </div>
+    <div class="dl-hero-tag" id="dl-hero-date">Today · MNUC Campus Area</div>
+    <h1 class="dl-hero-title" id="dl-dotd-title">
+      Loading today's<br><em>best deal…</em>
+    </h1>
+    <div class="dl-hero-business" id="dl-dotd-business">—</div>
+    <div class="dl-hero-price-row">
+      <div class="dl-hero-price" id="dl-dotd-price">—</div>
+      <div class="dl-hero-price-old hidden" id="dl-dotd-original">—</div>
+      <div class="dl-hero-savings hidden" id="dl-dotd-savings">—</div>
+    </div>
+    <div class="dl-hero-meta" id="dl-dotd-meta"></div>
+    <div class="dl-hero-actions">
+      <a class="dl-btn-claim" id="dl-dotd-claim" href="#" target="_blank" rel="noopener">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.557 4.122 1.533 5.856L.057 24l6.304-1.653A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894a9.877 9.877 0 0 1-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374A9.861 9.861 0 0 1 2.106 12C2.106 6.53 6.53 2.106 12 2.106c5.471 0 9.894 4.424 9.894 9.894 0 5.471-4.423 9.894-9.894 9.894z"/></svg>
+        Claim via WhatsApp
+      </a>
+      <button class="dl-btn-share" id="dl-dotd-share" onclick="shareDeal(null, 'dotd')">
+        📲 Share Deal
+      </button>
+    </div>
+
+    <!-- Midnight countdown -->
+    <div class="dl-countdown-wrap">
+      <span class="dl-countdown-label">Expires in</span>
+      <div class="dl-countdown" id="dl-countdown">
+        <div class="dl-countdown-unit"><span class="dl-countdown-num" id="cd-h">00</span><span class="dl-countdown-lbl">hrs</span></div>
+        <span class="dl-countdown-sep">:</span>
+        <div class="dl-countdown-unit"><span class="dl-countdown-num" id="cd-m">00</span><span class="dl-countdown-lbl">min</span></div>
+        <span class="dl-countdown-sep">:</span>
+        <div class="dl-countdown-unit"><span class="dl-countdown-num" id="cd-s">00</span><span class="dl-countdown-lbl">sec</span></div>
       </div>
-      <a href="https://wa.me/254716356483" class="btn btn-wa" target="_blank">Register your business</a>
     </div>
-    <div class="board-tabs" id="deal-tabs">
-      <button class="board-tab active" data-filter="all">All</button>
-      <button class="board-tab" data-filter="Food">Food</button>
-      <button class="board-tab" data-filter="Drinks">Drinks</button>
-      <button class="board-tab" data-filter="Printing">Printing</button>
-      <button class="board-tab" data-filter="services">Services</button>
+  </div>
+
+  <!-- Deal image -->
+  <div class="dl-hero-right">
+    <div id="dl-dotd-img-wrap" style="height:100%">
+      <div class="dl-hero-img-placeholder">🍽️</div>
     </div>
-    <div class="deals-grid" id="deals-grid">
-      <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line"></div><div class="skeleton-line short"></div></div></div>
-      <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line"></div><div class="skeleton-line short"></div></div></div>
-      <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line"></div><div class="skeleton-line short"></div></div></div>
+    <div class="dl-grab-strip">
+      <div>
+        <div class="dl-grab-count" id="dl-dotd-grab-count">—</div>
+        <div class="dl-grab-sub">students grabbed this today</div>
+      </div>
     </div>
-  </section>
-  <section class="channel-join-strip">
-    <div><strong>Want your business featured here?</strong><p style="color:var(--text2);font-size:.9rem;margin-top:4px">WhatsApp us: 0716356483</p></div>
-    <a href="https://wa.me/254716356483" target="_blank" class="btn btn-wa">WhatsApp JBEE</a>
-  </section>
-</main>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     FILTER BAR
+     ═══════════════════════════════════════════ -->
+<div class="dl-filter-bar">
+  <div class="dl-filter-inner">
+    <button class="dl-filter-tab active" data-filter="all"      onclick="setFilter('all',this)">🌟 All Deals</button>
+    <button class="dl-filter-tab" data-filter="Food"      onclick="setFilter('Food',this)">🍔 Food</button>
+    <button class="dl-filter-tab" data-filter="Drinks"    onclick="setFilter('Drinks',this)">🥤 Drinks</button>
+    <button class="dl-filter-tab" data-filter="Printing"  onclick="setFilter('Printing',this)">🖨️ Printing</button>
+    <button class="dl-filter-tab" data-filter="Laundry"   onclick="setFilter('Laundry',this)">👕 Laundry</button>
+    <button class="dl-filter-tab" data-filter="Barber"    onclick="setFilter('Barber',this)">✂️ Barber</button>
+    <button class="dl-filter-tab" data-filter="Salon"     onclick="setFilter('Salon',this)">💅 Salon</button>
+    <button class="dl-filter-tab" data-filter="flash"     onclick="setFilter('flash',this)">⚡ Flash Only</button>
+    <button class="dl-near-gate-chip" id="dl-near-gate-chip" onclick="toggleNearGate(this)">
+      📍 Near Gate Only
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MAIN SHELL
+     ═══════════════════════════════════════════ -->
+<div class="dl-shell">
+  <div>
+
+    <!-- Weekly specials -->
+    <div class="dl-weekly-strip" id="dl-weekly-strip">
+      <!-- filled by JS -->
+    </div>
+
+    <!-- GlamExpress Banner -->
+    <div class="dl-glamexpress-banner">
+      <div class="dl-glam-icon">💇</div>
+      <div class="dl-glam-copy">
+        <div class="dl-glam-eyebrow">Partner · Barber & Salon Booking</div>
+        <div class="dl-glam-title">Book your barber or salon via GlamExpress</div>
+        <div class="dl-glam-sub">Find barbershops and salons near MNUC — student prices, instant booking. Built by JKUAT students.</div>
+      </div>
+      <a class="dl-glam-btn" href="https://glamexpress.co.ke" target="_blank" rel="noopener">
+        Book Now →
+      </a>
+    </div>
+
+    <!-- Deals section header -->
+    <div class="dl-section-head">
+      <div>
+        <div class="dl-kicker">Around MNUC & Juja</div>
+        <div class="dl-section-title" id="dl-section-title">All Deals Today</div>
+      </div>
+      <div class="dl-results-count" id="dl-results-count"></div>
+    </div>
+
+    <!-- Deals grid -->
+    <div class="dl-grid" id="dl-grid">
+      <!-- Skeletons -->
+      <div class="dl-skeleton"><div class="dl-skel-img"></div><div class="dl-skel-body"><div class="dl-skel-line w40"></div><div class="dl-skel-line h16 w65"></div><div class="dl-skel-line w50"></div></div></div>
+      <div class="dl-skeleton"><div class="dl-skel-img"></div><div class="dl-skel-body"><div class="dl-skel-line w40"></div><div class="dl-skel-line h16 w65"></div><div class="dl-skel-line w50"></div></div></div>
+      <div class="dl-skeleton"><div class="dl-skel-img"></div><div class="dl-skel-body"><div class="dl-skel-line w40"></div><div class="dl-skel-line h16 w65"></div><div class="dl-skel-line w50"></div></div></div>
+      <div class="dl-skeleton"><div class="dl-skel-img"></div><div class="dl-skel-body"><div class="dl-skel-line w40"></div><div class="dl-skel-line h16 w65"></div><div class="dl-skel-line w50"></div></div></div>
+    </div>
+
+    <!-- Business registration strip -->
+    <div class="dl-biz-strip">
+      <div>
+        <h2>Own a business near MNUC?</h2>
+        <p>List your deal — first month free. Featured slots from KES 300/month. Deal of the Day from KES 150/day.</p>
+      </div>
+      <a href="https://wa.me/254716356483?text=Hi%20JBEE!%20I%20want%20to%20list%20my%20business%20on%20MNUC%20Market%20Deals%20page."
+         class="dl-btn-claim" target="_blank" rel="noopener">
+        Register Business →
+      </a>
+    </div>
+
+  </div>
+
+  <!-- SIDEBAR -->
+  <aside class="dl-sidebar">
+
+    <!-- Hot right now -->
+    <div class="dl-sidebar-card">
+      <div class="dl-sidebar-title">🔥 Most Grabbed Today</div>
+      <div class="dl-hot-list" id="dl-hot-list">
+        <div class="dl-skeleton" style="height:44px;border-radius:10px"></div>
+        <div class="dl-skeleton" style="height:44px;border-radius:10px;margin-top:6px"></div>
+        <div class="dl-skeleton" style="height:44px;border-radius:10px;margin-top:6px"></div>
+      </div>
+    </div>
+
+    <!-- Business reg card -->
+    <div class="dl-biz-card">
+      <div class="dl-sidebar-title">🏪 List Your Business</div>
+      <p>Food stall, printing, laundry, barber — any business near MNUC can list here.</p>
+      <div class="dl-price-row">
+        <span class="dl-biz-tier free">Free — 1st month</span>
+        <span class="dl-biz-tier paid">KES 300/mo featured</span>
+      </div>
+      <a href="https://wa.me/254716356483?text=Hi%20JBEE!%20I%20want%20to%20list%20my%20business%20on%20MNUC%20Market."
+         class="dl-biz-wa" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.557 4.122 1.533 5.856L.057 24l6.304-1.653A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894a9.877 9.877 0 0 1-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374A9.861 9.861 0 0 1 2.106 12C2.106 6.53 6.53 2.106 12 2.106c5.471 0 9.894 4.424 9.894 9.894 0 5.471-4.423 9.894-9.894 9.894z"/></svg>
+        WhatsApp JBEE
+      </a>
+    </div>
+
+    <!-- GlamExpress sidebar card -->
+    <div class="dl-sidebar-card" style="background:linear-gradient(135deg,#1a0a2e,#2d1254);border-color:rgba(168,85,247,0.25)">
+      <div class="dl-sidebar-title" style="color:#c084fc">💇 GlamExpress Partner</div>
+      <p style="font-size:0.82rem;color:rgba(255,255,255,0.6);margin-bottom:14px;line-height:1.5">Book your barber or salon near MNUC instantly. Built by JKUAT students for students.</p>
+      <a class="dl-glam-btn" style="width:100%;justify-content:center"
+         href="https://glamexpress.co.ke" target="_blank" rel="noopener">
+        Open GlamExpress →
+      </a>
+    </div>
+
+  </aside>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     RATING MODAL
+     ═══════════════════════════════════════════ -->
+<div class="dl-modal-overlay" id="dl-rate-modal" onclick="closeRateModalIfOutside(event)">
+  <div class="dl-modal">
+    <div class="dl-modal-header">
+      <div class="dl-modal-title" id="dl-rate-modal-title">Rate this deal</div>
+      <button class="dl-modal-close" onclick="closeRateModal()">×</button>
+    </div>
+    <div class="dl-star-row" id="dl-star-row">
+      <button class="dl-star-btn" data-val="1" onclick="selectStar(1)">⭐</button>
+      <button class="dl-star-btn" data-val="2" onclick="selectStar(2)">⭐</button>
+      <button class="dl-star-btn" data-val="3" onclick="selectStar(3)">⭐</button>
+      <button class="dl-star-btn" data-val="4" onclick="selectStar(4)">⭐</button>
+      <button class="dl-star-btn" data-val="5" onclick="selectStar(5)">⭐</button>
+    </div>
+    <textarea class="dl-review-input" id="dl-review-input" placeholder="Optional: Was the deal legit? Any tips? (helps other students)" maxlength="200"></textarea>
+    <button class="dl-modal-submit" onclick="submitRating()">Submit Rating</button>
+  </div>
+</div>
 
 <footer class="footer" id="footer"></footer>
 <div id="toast-container"></div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="js/config.js?v=20260601-mvp"></script>
 <script src="js/app.js?v=20260601-mvp" defer></script>
-<script type="module">
-const sb = window._sb;
-sb.auth.onAuthStateChange((_event, session) => {
-  const navUser = session?.user ? sbUserToNavUser(session.user) : null;
-  if (typeof renderNavbar === "function") renderNavbar(navUser);
-  if (typeof renderFooter === "function") renderFooter();
-});
-window.doLogout = async function() {
-  await sb.auth.signOut();
-  window.location.href = "login.html";
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// MNUC DEALS PAGE — Full JS
+// ═══════════════════════════════════════════════════════════════
+
+const DL = {
+  user:        null,
+  filter:      'all',
+  nearGate:    false,
+  deals:       [],
+  dotd:        null,
+  ratingDealId: null,
+  selectedStar: 0,
+  userGrabs:   new Set(),
+  userRatings: new Map(),
+  flashTimers: [],
 };
+
+const JBEE_WA = '254716356483';
+
+const WEEKLY = [
+  { day: 'Mon', deal: 'Laundry Specials' },
+  { day: 'Tue', deal: 'Food Under KES 60' },
+  { day: 'Wed', deal: 'Printing & Binding' },
+  { day: 'Thu', deal: 'Drinks Deals' },
+  { day: 'Fri', deal: 'Barber & Salon' },
+];
+
+// ── INIT ─────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', async () => {
+  setHeroDate();
+  startMidnightCountdown();
+  renderWeeklyStrip();
+
+  const sb = window._sb;
+  const { data: { session } } = await sb.auth.getSession();
+  DL.user = session?.user || null;
+
+  sb.auth.onAuthStateChange((_e, sess) => {
+    DL.user = sess?.user || null;
+    const navUser = DL.user ? sbUserToNavUser(DL.user) : null;
+    if (typeof renderNavbar === 'function') renderNavbar(navUser);
+  });
+
+  if (DL.user) {
+    loadUserGrabs();
+    loadUserRatings();
+  }
+
+  await loadDeals();
+});
+
+window.doLogout = async () => {
+  await window._sb.auth.signOut();
+  window.location.href = 'login.html';
+};
+
+// ── DATE + COUNTDOWN ─────────────────────────────────────────
+function setHeroDate() {
+  const now = new Date();
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  document.getElementById('dl-hero-date').textContent =
+    `${days[now.getDay()]} ${now.getDate()} ${months[now.getMonth()]} · MNUC Campus Area`;
+}
+
+function startMidnightCountdown() {
+  const tick = () => {
+    const now = new Date();
+    const midnight = new Date();
+    midnight.setHours(24, 0, 0, 0);
+    const diff = midnight - now;
+    const h = Math.floor(diff / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+    document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+  };
+  tick();
+  setInterval(tick, 1000);
+}
+
+// ── WEEKLY STRIP ─────────────────────────────────────────────
+function renderWeeklyStrip() {
+  const todayIdx = new Date().getDay(); // 0=Sun
+  const strip = document.getElementById('dl-weekly-strip');
+  // Map Mon–Fri (idx 1–5) to our WEEKLY array
+  strip.innerHTML = WEEKLY.map((w, i) => {
+    const isToday = (i + 1) === todayIdx;
+    return `
+    <div class="dl-day-card ${isToday ? 'today' : ''}" onclick="setFilter('${getCatForDay(i)}', null)">
+      <div class="dl-day-name">${w.day}${isToday ? ' · Today' : ''}</div>
+      <div class="dl-day-deal">${w.deal}</div>
+      ${isToday ? '<div class="dl-day-dot"></div>' : ''}
+    </div>`;
+  }).join('');
+}
+
+function getCatForDay(i) {
+  const map = ['Laundry','Food','Printing','Drinks','Salon'];
+  return map[i] || 'all';
+}
+
+// ── LOAD DEALS ────────────────────────────────────────────────
+async function loadDeals() {
+  const grid = document.getElementById('dl-grid');
+  grid.innerHTML = skels(4);
+
+  try {
+    const { data, error } = await window._sb
+      .from('deals')
+      .select('*')
+      .eq('is_active', true)
+      .order('is_deal_of_day', { ascending: false })
+      .order('is_featured', { ascending: false })
+      .order('grab_count', { ascending: false });
+
+    if (error) throw error;
+    DL.deals = data || [];
+
+    // Set Deal of the Day
+    DL.dotd = DL.deals.find(d => d.is_deal_of_day) || DL.deals[0];
+    if (DL.dotd) renderDotD(DL.dotd);
+
+    renderDeals(DL.deals);
+    renderHotList(DL.deals);
+
+  } catch (err) {
+    grid.innerHTML = `<div class="dl-empty">
+      <div style="font-size:2.5rem">😕</div>
+      <h3>Could not load deals</h3>
+      <p>${esc(err.message)}</p>
+      <button onclick="loadDeals()" style="margin-top:14px;padding:10px 20px;border:none;border-radius:10px;background:#0E2040;color:#fff;font-weight:800;cursor:pointer">Retry</button>
+    </div>`;
+  }
+}
+
+// ── DOTD HERO RENDER ─────────────────────────────────────────
+function renderDotD(d) {
+  document.getElementById('dl-dotd-title').innerHTML =
+    `${esc(d.deal_title.split(' ').slice(0,3).join(' '))}<br><em>${esc(d.deal_title.split(' ').slice(3).join(' ') || d.business_name)}</em>`;
+  document.getElementById('dl-dotd-business').textContent =
+    `📍 ${d.business_name}${d.distance_from_gate ? ' · ' + d.distance_from_gate : ''}`;
+  document.getElementById('dl-dotd-price').textContent = `KES ${(d.deal_price||0).toLocaleString()}`;
+
+  if (d.original_price && d.original_price > d.deal_price) {
+    const save = Math.round(((d.original_price - d.deal_price) / d.original_price) * 100);
+    const origEl = document.getElementById('dl-dotd-original');
+    const saveEl = document.getElementById('dl-dotd-savings');
+    origEl.textContent = `KES ${d.original_price.toLocaleString()}`;
+    origEl.classList.remove('hidden');
+    saveEl.textContent = `Save ${save}%`;
+    saveEl.classList.remove('hidden');
+  }
+
+  // Meta chips
+  const meta = document.getElementById('dl-dotd-meta');
+  meta.innerHTML = `
+    <span class="dl-meta-chip">${catEmoji(d.category)} ${d.category}</span>
+    ${d.distance_from_gate ? `<span class="dl-meta-chip">📍 ${esc(d.distance_from_gate)}</span>` : ''}
+    ${d.is_free ? `<span class="dl-meta-chip">🆓 Free</span>` : ''}
+    <span class="dl-meta-chip">👥 ${d.grab_count} grabbed today</span>
+    ${d.avg_rating > 0 ? `<span class="dl-meta-chip">⭐ ${d.avg_rating}/5</span>` : ''}`;
+
+  // Grab count
+  document.getElementById('dl-dotd-grab-count').textContent = d.grab_count;
+
+  // Image
+  const imgWrap = document.getElementById('dl-dotd-img-wrap');
+  imgWrap.innerHTML = d.cover_image
+    ? `<img class="dl-hero-img" src="${esc(d.cover_image)}" alt="${esc(d.deal_title)}" loading="lazy">`
+    : `<div class="dl-hero-img-placeholder">${catEmoji(d.category)}</div>`;
+
+  // WhatsApp claim
+  const msg = encodeURIComponent(
+    `Hi! I saw your deal on MNUC Market: *${d.deal_title}* at KES ${d.deal_price}. Is it still available?`
+  );
+  const wa = d.whatsapp || JBEE_WA;
+  document.getElementById('dl-dotd-claim').href = `https://wa.me/${wa.replace(/\D/g,'')}?text=${msg}`;
+  document.getElementById('dl-dotd-share').onclick = () => shareDeal(d.id, 'dotd');
+}
+
+// ── RENDER DEALS ──────────────────────────────────────────────
+function renderDeals(deals) {
+  const grid = document.getElementById('dl-grid');
+  const countEl = document.getElementById('dl-results-count');
+
+  let filtered = deals;
+
+  if (DL.filter === 'flash') {
+    filtered = deals.filter(d => d.is_flash && (!d.flash_expires_at || new Date(d.flash_expires_at) > new Date()));
+  } else if (DL.filter !== 'all') {
+    filtered = deals.filter(d => d.category === DL.filter);
+  }
+
+  if (DL.nearGate) {
+    filtered = filtered.filter(d => d.distance_from_gate);
+  }
+
+  countEl.textContent = `${filtered.length} deal${filtered.length !== 1 ? 's' : ''}`;
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="dl-empty">
+      <div style="font-size:2.5rem">🔍</div>
+      <h3>No deals in this category</h3>
+      <p>Check back later — deals are updated daily.</p>
+    </div>`;
+    return;
+  }
+
+  // Clear flash timers
+  DL.flashTimers.forEach(t => clearInterval(t));
+  DL.flashTimers = [];
+
+  grid.innerHTML = filtered.map(d => dealCardHTML(d)).join('');
+
+  // Start flash timers
+  filtered.filter(d => d.is_flash && d.flash_expires_at).forEach(d => {
+    startFlashTimer(`fl-${d.id}`, d.flash_expires_at);
+  });
+}
+
+function dealCardHTML(d) {
+  const isFlashLive = d.is_flash && d.flash_expires_at && new Date(d.flash_expires_at) > new Date();
+  const savesPct = d.original_price && d.original_price > d.deal_price
+    ? Math.round(((d.original_price - d.deal_price) / d.original_price) * 100) : 0;
+
+  const starsHTML = renderStars(d.avg_rating);
+  const grabbed = DL.userGrabs.has(d.id);
+
+  const msg = encodeURIComponent(
+    `Hi! I saw your deal on MNUC Market: *${d.deal_title}* at KES ${d.deal_price}. Is it still available?`
+  );
+  const wa = d.whatsapp || JBEE_WA;
+  const claimHref = `https://wa.me/${wa.replace(/\D/g,'')}?text=${msg}`;
+
+  return `
+  <div class="dl-card">
+    <!-- Badges -->
+    <div class="dl-card-badges">
+      ${d.is_deal_of_day ? `<span class="dl-badge dl-badge-featured">⭐ Deal of Day</span>` : ''}
+      ${isFlashLive ? `<span class="dl-badge dl-badge-flash">⚡ Flash</span>` : ''}
+      ${d.is_featured && !d.is_deal_of_day ? `<span class="dl-badge dl-badge-featured">Featured</span>` : ''}
+      ${d.day_special ? `<span class="dl-badge dl-badge-day">${d.day_special}</span>` : ''}
+      ${d.deal_price === 0 ? `<span class="dl-badge dl-badge-free">FREE</span>` : ''}
+    </div>
+    <!-- Flash countdown -->
+    ${isFlashLive ? `<div class="dl-flash-timer" id="fl-${d.id}">⚡ …</div>` : ''}
+    <!-- Image -->
+    <div style="overflow:hidden">
+      ${d.cover_image
+        ? `<img class="dl-card-img" src="${esc(d.cover_image)}" alt="${esc(d.deal_title)}" loading="lazy">`
+        : `<div class="dl-card-img-placeholder">${catEmoji(d.category)}</div>`}
+    </div>
+    <!-- Body -->
+    <div class="dl-card-body">
+      <div class="dl-card-biz">${esc(d.business_name)} · ${d.category}</div>
+      <div class="dl-card-title">${esc(d.deal_title)}</div>
+      <div class="dl-card-desc">${esc(d.description || '')}</div>
+      <!-- Price -->
+      <div class="dl-card-price-row">
+        <div class="dl-card-price">${d.deal_price === 0 ? 'FREE' : 'KES ' + d.deal_price.toLocaleString()}</div>
+        ${d.original_price ? `<div class="dl-card-price-old">KES ${d.original_price.toLocaleString()}</div>` : ''}
+        ${savesPct > 0 ? `<div class="dl-card-savings">-${savesPct}%</div>` : ''}
+      </div>
+      <!-- Distance -->
+      ${d.distance_from_gate ? `<div class="dl-distance-chip">📍 ${esc(d.distance_from_gate)}</div>` : ''}
+      <!-- Social proof -->
+      <div class="dl-social-row">
+        <div class="dl-grab-badge">👥 <span>${d.grab_count}</span> grabbed</div>
+        <div class="dl-stars">
+          ${starsHTML}
+          ${d.rating_count > 0 ? `<span style="margin-left:4px">${d.avg_rating} (${d.rating_count})</span>` : '<span style="margin-left:4px">No ratings yet</span>'}
+        </div>
+      </div>
+      <!-- Actions -->
+      <div class="dl-card-footer">
+        <a class="dl-claim-btn" href="${claimHref}" target="_blank" rel="noopener"
+           onclick="grabDeal('${d.id}')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.557 4.122 1.533 5.856L.057 24l6.304-1.653A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894a9.877 9.877 0 0 1-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374A9.861 9.861 0 0 1 2.106 12C2.106 6.53 6.53 2.106 12 2.106c5.471 0 9.894 4.424 9.894 9.894 0 5.471-4.423 9.894-9.894 9.894z"/></svg>
+          Claim
+        </a>
+        <button class="dl-share-btn" onclick="shareDeal('${d.id}')">📲</button>
+        <button class="dl-rate-btn" onclick="openRateModal('${d.id}','${esc(d.deal_title)}')">⭐</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ── HOT LIST SIDEBAR ─────────────────────────────────────────
+function renderHotList(deals) {
+  const list = document.getElementById('dl-hot-list');
+  const sorted = [...deals].sort((a,b) => b.grab_count - a.grab_count).slice(0, 5);
+
+  if (!sorted.length) {
+    list.innerHTML = '<p style="font-size:0.82rem;color:#6E6E73">No data yet.</p>';
+    return;
+  }
+
+  list.innerHTML = sorted.map((d, i) => `
+    <div class="dl-hot-item">
+      <div class="dl-hot-rank">${i+1}</div>
+      <div class="dl-hot-name">${esc(d.deal_title)}</div>
+      <div class="dl-hot-grabs">👥 ${d.grab_count}</div>
+    </div>`).join('');
+}
+
+// ── FILTER ───────────────────────────────────────────────────
+function setFilter(filter, btn) {
+  DL.filter = filter;
+  document.querySelectorAll('.dl-filter-tab').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  else {
+    document.querySelectorAll('.dl-filter-tab').forEach(b => {
+      if (b.dataset.filter === filter) b.classList.add('active');
+    });
+  }
+  const titles = { all:'All Deals Today', Food:'Food Deals', Drinks:'Drinks Deals', Printing:'Printing Deals', Laundry:'Laundry Deals', Barber:'Barber Deals', Salon:'Salon Deals', flash:'⚡ Flash Deals Only' };
+  document.getElementById('dl-section-title').textContent = titles[filter] || 'Deals';
+  renderDeals(DL.deals);
+}
+
+function toggleNearGate(btn) {
+  DL.nearGate = !DL.nearGate;
+  btn.classList.toggle('active', DL.nearGate);
+  renderDeals(DL.deals);
+}
+
+// ── GRAB DEAL ─────────────────────────────────────────────────
+async function grabDeal(dealId) {
+  if (!DL.user) return; // still opens WA; just don't track
+  if (DL.userGrabs.has(dealId)) return;
+
+  try {
+    await window._sb.from('deal_grabs').insert({ deal_id: dealId, user_id: DL.user.id });
+    DL.userGrabs.add(dealId);
+    const deal = DL.deals.find(d => d.id === dealId);
+    if (deal) deal.grab_count++;
+  } catch(e) { /* non-critical */ }
+}
+
+async function loadUserGrabs() {
+  if (!DL.user) return;
+  const { data } = await window._sb.from('deal_grabs').select('deal_id').eq('user_id', DL.user.id);
+  (data||[]).forEach(g => DL.userGrabs.add(g.deal_id));
+}
+
+// ── SHARE ─────────────────────────────────────────────────────
+function shareDeal(dealId, context) {
+  const d = dealId ? DL.deals.find(x => x.id === dealId) : DL.dotd;
+  if (!d) return;
+  const msg = encodeURIComponent(
+    `🔥 Deal Alert from MNUC Market!\n\n*${d.deal_title}*\n📍 ${d.business_name}${d.distance_from_gate ? ' · ' + d.distance_from_gate : ''}\n💰 KES ${d.deal_price}${d.original_price ? ' (was KES ' + d.original_price + ')' : ''}\n👥 ${d.grab_count} students grabbed this today\n\nGet it 👉 https://mnuc-marketplacee.netlify.app/deals.html`
+  );
+  window.open(`https://wa.me/?text=${msg}`, '_blank', 'noopener');
+}
+
+// ── RATINGS ──────────────────────────────────────────────────
+function openRateModal(dealId, dealTitle) {
+  if (!DL.user) {
+    if (typeof toast === 'function') toast('Login to rate deals.','info');
+    setTimeout(() => window.location.href = 'login.html?next=deals.html', 900);
+    return;
+  }
+  DL.ratingDealId = dealId;
+  DL.selectedStar = DL.userRatings.get(dealId) || 0;
+  document.getElementById('dl-rate-modal-title').textContent = `Rate: ${dealTitle}`;
+  document.getElementById('dl-review-input').value = '';
+  updateStarUI(DL.selectedStar);
+  document.getElementById('dl-rate-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeRateModal() {
+  document.getElementById('dl-rate-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeRateModalIfOutside(e) {
+  if (e.target === document.getElementById('dl-rate-modal')) closeRateModal();
+}
+
+function selectStar(val) {
+  DL.selectedStar = val;
+  updateStarUI(val);
+}
+
+function updateStarUI(val) {
+  document.querySelectorAll('.dl-star-btn').forEach((btn, i) => {
+    btn.classList.toggle('active', i < val);
+  });
+}
+
+async function submitRating() {
+  if (!DL.selectedStar) {
+    if (typeof toast === 'function') toast('Pick a star rating first.','info');
+    return;
+  }
+  const review = document.getElementById('dl-review-input').value.trim();
+
+  try {
+    await window._sb.from('deal_ratings').upsert({
+      deal_id: DL.ratingDealId,
+      user_id: DL.user.id,
+      rating:  DL.selectedStar,
+      review:  review || null,
+    }, { onConflict: 'deal_id,user_id' });
+
+    DL.userRatings.set(DL.ratingDealId, DL.selectedStar);
+    if (typeof toast === 'function') toast('Rating saved! Thanks 🙏','success');
+    closeRateModal();
+
+    // Refresh deals to show updated rating
+    await loadDeals();
+
+  } catch(err) {
+    if (typeof toast === 'function') toast('Could not save rating: ' + err.message,'error');
+  }
+}
+
+async function loadUserRatings() {
+  if (!DL.user) return;
+  const { data } = await window._sb.from('deal_ratings').select('deal_id, rating').eq('user_id', DL.user.id);
+  (data||[]).forEach(r => DL.userRatings.set(r.deal_id, r.rating));
+}
+
+// ── FLASH TIMER ──────────────────────────────────────────────
+function startFlashTimer(elId, expiresAt) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+
+  const tick = () => {
+    const diff = new Date(expiresAt) - Date.now();
+    if (diff <= 0) { el.textContent = '⚡ Expired'; return; }
+    const h = Math.floor(diff/3600000);
+    const m = Math.floor((diff%3600000)/60000);
+    const s = Math.floor((diff%60000)/1000);
+    el.textContent = h > 0 ? `⚡ ${h}h ${m}m` : `⚡ ${m}m ${s}s`;
+  };
+
+  tick();
+  const t = setInterval(tick, 1000);
+  DL.flashTimers.push(t);
+}
+
+// ── HELPERS ──────────────────────────────────────────────────
+function catEmoji(cat) {
+  const map = { Food:'🍔', Drinks:'🥤', Printing:'🖨️', Laundry:'👕', Barber:'✂️', Salon:'💅', default:'🏷️' };
+  return map[cat] || map.default;
+}
+
+function renderStars(avg) {
+  const full  = Math.floor(avg);
+  const half  = avg - full >= 0.5;
+  const empty = 5 - full - (half ? 1 : 0);
+  return '⭐'.repeat(full) + (half ? '✨' : '') + '<span class="dl-star empty">' + '☆'.repeat(empty) + '</span>';
+}
+
+function esc(str) {
+  if (!str) return '';
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+function skels(n) {
+  return Array(n).fill(`
+    <div class="dl-skeleton">
+      <div class="dl-skel-img"></div>
+      <div class="dl-skel-body">
+        <div class="dl-skel-line w40"></div>
+        <div class="dl-skel-line h16 w65"></div>
+        <div class="dl-skel-line w50"></div>
+      </div>
+    </div>`).join('');
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeRateModal(); });
 </script>
 </body>
 </html>
