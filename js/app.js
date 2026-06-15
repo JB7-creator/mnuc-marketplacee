@@ -421,6 +421,7 @@ function renderNavbar(user) {
       <a href="shop.html"   class="nav-link">Shop 🛍️</a>
       <a href="vault.html"  class="nav-link">📚 Vault</a>
       <a href="events.html" class="nav-link">Events</a>
+      <a href="requests.html" class="nav-link">📋 Requests</a>
       <a href="deals.html"  class="nav-link">Deals</a>
     </nav>
     <div class="navbar-actions">
@@ -457,6 +458,7 @@ function renderNavbar(user) {
           <a href="vault.html">📚 Vault</a>
           <a href="events.html">Events</a>
           <a href="deals.html">Deals</a>
+          <a href="requests.html">📋 Requests</a>
           <a href="post.html">Post Listing</a>
           <a href="${dashHref}" id="mobile-auth-link">${dashLabel}</a>
         </nav>

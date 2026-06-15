@@ -480,13 +480,23 @@ function isToday(d) {
 }
 
 /* ── Auth ── */
-if (sb?.auth) {
-  sb.auth.onAuthStateChange((_e, session) => {
-    const navUser = session?.user ? sbUserToNavUser(session.user) : null;
-    renderNavbar(navUser);
+function initNav() {
+  if (typeof renderNavbar !== 'function') {
+    setTimeout(initNav, 50);
+    return;
+  }
+  if (sb?.auth) {
+    sb.auth.onAuthStateChange((_e, session) => {
+      const navUser = session?.user ? sbUserToNavUser(session.user) : null;
+      renderNavbar(navUser);
+      renderFooter();
+    });
+    // Render unauthenticated nav immediately
+    renderNavbar(null);
     renderFooter();
-  });
+  }
 }
+initNav();
 
 /* ── Category config ── */
 const CAT_CONFIG = {
