@@ -3,637 +3,435 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JBEE Store — Campus Fashion, Beauty & Home | MNUC Market</title>
-<meta name="description" content="Shop clothes, jewellery, beauty products, perfumes, household items and belts. Sourced from Nairobi CBD. Delivered to MNUC Gate in 1–3 days.">
+<meta name="description" content="Shop clothes, jewellery, beauty products, perfumes, household items. Sourced from Nairobi CBD. Delivered to MNUC Gate in 1–3 days.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0E2040">
 <meta property="og:title" content="JBEE Store — MNUC Market">
 <meta property="og:description" content="Affordable campus fashion & home essentials. Delivered to MNUC Gate.">
 <meta property="og:url" content="https://mnuc-marketplacee.netlify.app/shop.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="MNUC Market">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230E2040'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-size='46' font-family='Arial' font-weight='700' fill='%23C9A227'%3EJ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230E2040'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-size='46' font-family='Arial' font-weight='700' fill='%23C9A227'%3EJ%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20260601-mvp">
 <style>
-/* ══════════════════════════════════════════════
-   JBEE STORE — Complete style system
-   ══════════════════════════════════════════════ */
+body.shop-page{background:#F5F5F7!important;color:#1D1D1F;font-family:'Plus Jakarta Sans',sans-serif}
+body.shop-page::before,body.shop-page::after{display:none!important}
 
-body.shop-page {
-  background: #F5F5F7 !important;
-  background-image: none !important;
-  color: #1D1D1F;
-  font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
-}
-body.shop-page::before,
-body.shop-page::after { display: none !important; content: none !important; }
+/* Hero */
+.jbee-hero{position:relative;background:#0E2040;overflow:hidden;min-height:440px;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.jbee-hero-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 80% at 10% 50%,rgba(201,162,39,.18),transparent 55%),radial-gradient(ellipse 60% 60% at 90% 20%,rgba(0,82,255,.14),transparent 50%)}
+.jbee-hero-left{position:relative;z-index:2;padding:clamp(40px,6vw,72px) clamp(24px,5vw,64px);display:flex;flex-direction:column;gap:0}
+.jbee-pill{display:inline-flex;align-items:center;gap:8px;width:max-content;margin-bottom:18px;padding:6px 14px;border-radius:99px;border:1px solid rgba(201,162,39,.35);background:rgba(201,162,39,.1);color:#C9A227;font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.jbee-pill-dot{width:7px;height:7px;border-radius:50%;background:#C9A227;box-shadow:0 0 0 3px rgba(201,162,39,.25);animation:dotPulse 2.5s ease-in-out infinite}
+@keyframes dotPulse{0%,100%{box-shadow:0 0 0 3px rgba(201,162,39,.25)}50%{box-shadow:0 0 0 7px rgba(201,162,39,.08)}}
+.jbee-h1{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;line-height:1.05;color:#fff;margin-bottom:14px}
+.jbee-h1 em{font-style:normal;color:#C9A227;display:block}
+.jbee-sub{color:rgba(255,255,255,.68);font-size:.98rem;line-height:1.7;max-width:380px;margin-bottom:24px}
+.jbee-trust-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.jbee-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:rgba(255,255,255,.82);font-size:.76rem;font-weight:600}
+.jbee-hero-btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn-wa-hero{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border:none;border-radius:12px;background:#25D366;color:#052016;font-size:.9rem;font-weight:800;cursor:pointer;text-decoration:none;transition:transform 200ms,box-shadow 200ms;box-shadow:0 8px 28px rgba(37,211,102,.32)}
+.btn-wa-hero:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(37,211,102,.42)}
+.btn-ghost-hero{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:12px;border:1.5px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font-size:.9rem;font-weight:700;cursor:pointer;text-decoration:none;transition:background 200ms}
+.btn-ghost-hero:hover{background:rgba(255,255,255,.14)}
+.jbee-hero-right{position:relative;z-index:2;height:100%;min-height:440px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;overflow:hidden}
+.jbee-mosaic-cell{position:relative;background:#132840;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.jbee-mosaic-cell:first-child{grid-row:1/3}
+.jbee-mosaic-cell img{width:100%;height:100%;object-fit:cover;opacity:.9;transition:transform 400ms,opacity 400ms}
+.jbee-mosaic-cell:hover img{transform:scale(1.04);opacity:1}
+.jbee-mosaic-ph{width:100%;height:100%;min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;background:linear-gradient(135deg,#132840,#1a3a60);color:rgba(255,255,255,.3);text-align:center;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.jbee-mosaic-label{position:absolute;bottom:10px;left:10px;padding:3px 9px;border-radius:99px;background:rgba(201,162,39,.9);color:#0E2040;font-size:.65rem;font-weight:900;text-transform:uppercase;letter-spacing:.04em}
 
-/* ── Hero ─────────────────────────────────────── */
-.jbee-hero {
-  position: relative;
-  background: #0E2040;
-  overflow: hidden;
-  min-height: 480px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-}
-.jbee-hero-glow {
-  position: absolute; inset: 0; pointer-events: none;
-  background:
-    radial-gradient(ellipse 70% 80% at 10% 50%, rgba(201,162,39,0.18), transparent 55%),
-    radial-gradient(ellipse 60% 60% at 90% 20%, rgba(0,82,255,0.14), transparent 50%);
-}
-.jbee-hero-left {
-  position: relative; z-index: 2;
-  padding: clamp(40px,6vw,80px) clamp(24px,5vw,72px);
-  display: flex; flex-direction: column; gap: 0;
-}
-.jbee-store-pill {
-  display: inline-flex; align-items: center; gap: 8px;
-  width: max-content; margin-bottom: 20px;
-  padding: 6px 14px; border-radius: 99px;
-  border: 1px solid rgba(201,162,39,0.35);
-  background: rgba(201,162,39,0.1); color: #C9A227;
-  font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
-}
-.jbee-store-pill-dot {
-  width: 7px; height: 7px; border-radius: 50%; background: #C9A227;
-  box-shadow: 0 0 0 3px rgba(201,162,39,0.25);
-  animation: dotPulse 2.5s ease-in-out infinite;
-}
-@keyframes dotPulse {
-  0%,100% { box-shadow: 0 0 0 3px rgba(201,162,39,0.25); }
-  50% { box-shadow: 0 0 0 7px rgba(201,162,39,0.08); }
-}
-.jbee-hero-headline {
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: clamp(2.4rem,5vw,4.2rem); font-weight: 800;
-  line-height: 1; color: #fff; margin-bottom: 16px;
-}
-.jbee-hero-headline em { font-style: normal; color: #C9A227; display: block; }
-.jbee-hero-sub { color: rgba(255,255,255,.68); font-size: 1rem; line-height: 1.7; max-width: 400px; margin-bottom: 28px; }
-.jbee-hero-trust { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
-.jbee-trust-chip {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 6px 12px; border-radius: 99px;
-  border: 1px solid rgba(255,255,255,.15);
-  background: rgba(255,255,255,.06); color: rgba(255,255,255,.82);
-  font-size: .78rem; font-weight: 600; backdrop-filter: blur(8px);
-}
-.jbee-trust-chip svg { width: 14px; height: 14px; flex-shrink: 0; }
-.jbee-hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-.jbee-btn-wa {
-  display: inline-flex; align-items: center; gap: 10px;
-  padding: 14px 24px; border: none; border-radius: 12px;
-  background: #25D366; color: #052016;
-  font-size: .92rem; font-weight: 800; cursor: pointer; text-decoration: none;
-  transition: transform 200ms ease, box-shadow 200ms ease;
-  box-shadow: 0 8px 28px rgba(37,211,102,.32);
-}
-.jbee-btn-wa:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(37,211,102,.42); }
-.jbee-btn-browse {
-  display: inline-flex; align-items: center; gap: 10px;
-  padding: 14px 24px; border-radius: 12px;
-  border: 1.5px solid rgba(255,255,255,.28);
-  background: rgba(255,255,255,.08); color: #fff;
-  font-size: .92rem; font-weight: 700; cursor: pointer; text-decoration: none;
-  transition: background 200ms ease, border-color 200ms ease; backdrop-filter: blur(8px);
-}
-.jbee-btn-browse:hover { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.42); }
+/* Seller bar */
+.seller-bar{background:#fff;border-bottom:1px solid rgba(0,0,0,.07)}
+.seller-inner{width:min(calc(100% - 40px),1220px);margin:0 auto;padding:18px 0;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.seller-avatar{width:50px;height:50px;border-radius:14px;flex-shrink:0;background:linear-gradient(135deg,#0E2040,#0052FF);display:grid;place-items:center;font-size:1.3rem;font-weight:800;color:#C9A227;font-family:'Plus Jakarta Sans',sans-serif}
+.seller-name{font-size:.98rem;font-weight:800;color:#0E2040}
+.seller-meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+.seller-stat{display:flex;align-items:center;gap:5px;color:#6E6E73;font-size:.76rem;font-weight:600}
+.seller-acts{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
+.btn-seller-wa{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:none;border-radius:10px;background:#25D366;color:#052016;font-size:.82rem;font-weight:800;cursor:pointer;text-decoration:none;transition:transform 180ms}
+.btn-seller-wa:hover{transform:translateY(-1px)}
+.delivery-chip{display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border-radius:10px;border:1.5px solid rgba(25,165,111,.28);background:rgba(25,165,111,.06);color:#0b7f68;font-size:.82rem;font-weight:700}
 
-/* ── Hero mosaic ─────────────────────────────── */
-.jbee-hero-right {
-  position: relative; z-index: 2; height: 100%; min-height: 480px;
-  display: grid; grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1fr; gap: 3px; overflow: hidden;
-}
-.jbee-mosaic-cell {
-  position: relative; background: #132840; overflow: hidden;
-  display: flex; align-items: center; justify-content: center;
-}
-.jbee-mosaic-cell:first-child { grid-row: 1 / 3; }
-.jbee-mosaic-cell img { width: 100%; height: 100%; object-fit: cover; opacity: .9; transition: transform 400ms ease, opacity 400ms ease; }
-.jbee-mosaic-cell:hover img { transform: scale(1.04); opacity: 1; }
-.jbee-mosaic-placeholder {
-  width: 100%; height: 100%; min-height: 160px;
-  display: flex; flex-direction: column; align-items: center;
-  justify-content: center; gap: 10px; padding: 20px;
-  background: linear-gradient(135deg, #132840, #1a3a60);
-  color: rgba(255,255,255,.35); text-align: center;
-}
-.jbee-mosaic-placeholder svg { width: 36px; height: 36px; opacity: .4; }
-.jbee-mosaic-placeholder span { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; opacity: .6; }
-.jbee-mosaic-label {
-  position: absolute; bottom: 12px; left: 12px;
-  padding: 4px 10px; border-radius: 99px;
-  background: rgba(201,162,39,.9); color: #0E2040;
-  font-size: .68rem; font-weight: 900; letter-spacing: .04em; text-transform: uppercase;
-}
+/* Shell */
+.jbee-shell{width:min(calc(100% - 40px),1220px);margin:0 auto;padding:36px 0 80px}
 
-/* ── Seller bar ──────────────────────────────── */
-.jbee-seller-bar { background: #fff; border-bottom: 1px solid rgba(0,0,0,.07); }
-.jbee-seller-inner {
-  width: min(calc(100% - 40px), 1220px); margin: 0 auto;
-  padding: 20px 0; display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
-}
-.jbee-seller-avatar {
-  width: 56px; height: 56px; border-radius: 16px; flex-shrink: 0;
-  background: linear-gradient(135deg, #0E2040, #0052FF);
-  display: grid; place-items: center;
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 1.4rem; font-weight: 800; color: #C9A227;
-}
-.jbee-seller-info { flex: 1; min-width: 200px; }
-.jbee-seller-name { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1rem; font-weight: 800; color: #0E2040; }
-.jbee-seller-meta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
-.jbee-seller-stat { display: flex; align-items: center; gap: 5px; color: #6E6E73; font-size: .78rem; font-weight: 600; }
-.jbee-seller-stat svg { width: 14px; height: 14px; color: #C9A227; }
-.jbee-seller-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-.jbee-seller-wa-btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 10px 18px; border: none; border-radius: 10px;
-  background: #25D366; color: #052016;
-  font-size: .84rem; font-weight: 800; cursor: pointer; text-decoration: none;
-  transition: transform 180ms ease;
-}
-.jbee-seller-wa-btn:hover { transform: translateY(-1px); }
-.jbee-delivery-badge {
-  display: inline-flex; align-items: center; gap: 7px;
-  padding: 10px 16px; border-radius: 10px;
-  border: 1.5px solid rgba(25,165,111,.28);
-  background: rgba(25,165,111,.06); color: #0b7f68;
-  font-size: .84rem; font-weight: 700;
-}
+/* Featured */
+.feat-banner{display:grid;grid-template-columns:1fr 1fr;border-radius:20px;overflow:hidden;background:#0E2040;margin-bottom:28px;min-height:260px;box-shadow:0 20px 60px rgba(14,32,64,.18)}
+.feat-img{position:relative;background:linear-gradient(135deg,#132840,#1e4080);display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:260px}
+.feat-img img{width:100%;height:100%;object-fit:cover;opacity:.85}
+.feat-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;min-height:260px;color:rgba(255,255,255,.35);text-align:center;padding:40px;font-size:.8rem}
+.feat-copy{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;justify-content:center;gap:10px}
+.feat-badge{display:inline-flex;align-items:center;gap:6px;width:max-content;padding:5px 12px;border-radius:99px;background:rgba(201,162,39,.18);border:1px solid rgba(201,162,39,.32);color:#C9A227;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.feat-name{font-size:clamp(1.4rem,3vw,2rem);font-weight:800;color:#fff;line-height:1.1}
+.feat-desc{color:rgba(255,255,255,.58);font-size:.88rem;line-height:1.65;max-width:320px}
+.feat-price{font-size:1.9rem;font-weight:800;color:#C9A227}
+.feat-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.btn-feat-wa{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border:none;border-radius:10px;background:#25D366;color:#031b0c;font-size:.86rem;font-weight:800;cursor:pointer;text-decoration:none;transition:transform 180ms,box-shadow 180ms;box-shadow:0 6px 20px rgba(37,211,102,.28)}
+.btn-feat-wa:hover{transform:translateY(-2px)}
+.btn-feat-order{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;border:1.5px solid rgba(201,162,39,.38);background:rgba(201,162,39,.1);color:#C9A227;font-size:.86rem;font-weight:800;cursor:pointer;transition:background 180ms}
+.btn-feat-order:hover{background:rgba(201,162,39,.18)}
 
-/* ── Shell ───────────────────────────────────── */
-.jbee-shell { width: min(calc(100% - 40px), 1220px); margin: 0 auto; padding: 40px 0 80px; }
+/* Section head */
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}
+.sec-kicker{display:block;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#C9A227;margin-bottom:4px}
+.sec-title{font-size:clamp(1.2rem,2.5vw,1.6rem);font-weight:800;color:#0E2040;line-height:1.1}
+.sec-link{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:99px;text-decoration:none;border:1.5px solid #0E2040;color:#0E2040;font-size:.78rem;font-weight:800;white-space:nowrap;transition:background 180ms,color 180ms;flex-shrink:0}
+.sec-link:hover{background:#0E2040;color:#fff}
+hr.jdiv{border:0;border-top:1px solid rgba(0,0,0,.08);margin:40px 0}
 
-/* ── Fresher banner ──────────────────────────── */
-.jbee-fresher-banner {
-  display: grid; grid-template-columns: 1fr auto;
-  align-items: center; gap: 24px;
-  padding: 28px 32px; border-radius: 16px; margin-bottom: 32px;
-  background: linear-gradient(135deg, #0E2040, #0a3060 60%, rgba(201,162,39,.15));
-  border: 1px solid rgba(201,162,39,.25); overflow: hidden; position: relative;
-}
-.jbee-fresher-glow {
-  position: absolute; right: -60px; top: -60px;
-  width: 200px; height: 200px; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(circle, rgba(201,162,39,.2), transparent 70%);
-}
-.jbee-fresher-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(1.1rem,2vw,1.4rem); font-weight: 800; color: #fff; margin-bottom: 6px; }
-.jbee-fresher-sub { color: rgba(255,255,255,.65); font-size: .88rem; }
-.jbee-fresher-btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 12px 22px; border-radius: 10px; flex-shrink: 0;
-  border: 1.5px solid #C9A227; background: transparent; color: #C9A227;
-  font-size: .86rem; font-weight: 800; cursor: pointer; white-space: nowrap; text-decoration: none;
-  transition: background 180ms ease, color 180ms ease;
-}
-.jbee-fresher-btn:hover { background: #C9A227; color: #0E2040; }
+/* Tabs */
+.tabs-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.jbee-tabs{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.jbee-tabs::-webkit-scrollbar{display:none}
+.jbee-tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:99px;white-space:nowrap;border:1.5px solid rgba(0,0,0,.1);background:#fff;color:#6E6E73;font-size:.81rem;font-weight:700;cursor:pointer;transition:all 180ms}
+.jbee-tab:hover{border-color:#0E2040;color:#0E2040}
+.jbee-tab.active{background:#0E2040;border-color:#0E2040;color:#fff}
+.jbee-sort{padding:8px 14px;border-radius:10px;appearance:none;border:1.5px solid rgba(0,0,0,.1);background:#fff;color:#1D1D1F;font-size:.81rem;font-weight:700;cursor:pointer;flex-shrink:0}
 
-/* ── Featured banner ─────────────────────────── */
-.jbee-featured-banner {
-  display: grid; grid-template-columns: 1fr 1fr;
-  border-radius: 20px; overflow: hidden;
-  background: #0E2040; margin-bottom: 28px;
-  min-height: 280px; box-shadow: 0 20px 60px rgba(14,32,64,.18);
-}
-.jbee-featured-img {
-  position: relative; background: linear-gradient(135deg, #132840, #1e4080);
-  display: flex; align-items: center; justify-content: center;
-  overflow: hidden; min-height: 280px;
-}
-.jbee-featured-img img { width: 100%; height: 100%; object-fit: cover; opacity: .85; }
-.jbee-featured-placeholder {
-  display: flex; flex-direction: column; align-items: center;
-  justify-content: center; gap: 12px; width: 100%; min-height: 280px;
-  color: rgba(255,255,255,.4); text-align: center; padding: 40px;
-}
-.jbee-featured-placeholder svg { width: 48px; height: 48px; opacity: .35; }
-.jbee-featured-placeholder p { font-size: .8rem; font-weight: 600; opacity: .5; }
-.jbee-featured-copy {
-  padding: clamp(28px,4vw,52px);
-  display: flex; flex-direction: column; justify-content: center; gap: 12px;
-}
-.jbee-featured-badge {
-  display: inline-flex; align-items: center; gap: 6px;
-  width: max-content; padding: 5px 12px; border-radius: 99px;
-  background: rgba(201,162,39,.18); border: 1px solid rgba(201,162,39,.32);
-  color: #C9A227; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em;
-}
-.jbee-featured-name { font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(1.5rem,3vw,2.2rem); font-weight: 800; color: #fff; line-height: 1.1; }
-.jbee-featured-desc { color: rgba(255,255,255,.62); font-size: .9rem; line-height: 1.65; max-width: 340px; }
-.jbee-featured-price { font-family: 'Bricolage Grotesque', sans-serif; font-size: 2rem; font-weight: 800; color: #C9A227; }
-.jbee-featured-price small { color: rgba(255,255,255,.45); font-family: 'Inter', sans-serif; font-size: .8rem; font-weight: 500; margin-left: 4px; }
-.jbee-featured-scarcity { display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,.55); font-size: .8rem; font-weight: 600; }
-.jbee-scarcity-dot { width: 8px; height: 8px; border-radius: 50%; background: #25D366; box-shadow: 0 0 0 3px rgba(37,211,102,.2); flex-shrink: 0; }
-.jbee-featured-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
-.jbee-btn-order {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 13px 22px; border: none; border-radius: 10px;
-  background: #25D366; color: #031b0c;
-  font-size: .88rem; font-weight: 800; cursor: pointer; text-decoration: none;
-  transition: transform 180ms ease, box-shadow 180ms ease;
-  box-shadow: 0 6px 20px rgba(37,211,102,.28);
-}
-.jbee-btn-order:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(37,211,102,.38); }
-.jbee-btn-mpesa {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 13px 22px; border-radius: 10px; cursor: pointer;
-  border: 1.5px solid rgba(201,162,39,.38);
-  background: rgba(201,162,39,.1); color: #C9A227;
-  font-size: .88rem; font-weight: 800;
-  transition: background 180ms ease, border-color 180ms ease;
-}
-.jbee-btn-mpesa:hover { background: rgba(201,162,39,.18); border-color: rgba(201,162,39,.6); }
+/* Grid */
+.jbee-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 
-/* ── Section head ────────────────────────────── */
-.jbee-section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
-.jbee-section-kicker { display: block; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: #C9A227; margin-bottom: 4px; }
-.jbee-section-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(1.3rem,2.5vw,1.7rem); font-weight: 800; color: #0E2040; line-height: 1.1; }
-.jbee-section-link {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 8px 16px; border-radius: 99px; text-decoration: none;
-  border: 1.5px solid #0E2040; color: #0E2040;
-  font-size: .8rem; font-weight: 800; white-space: nowrap;
-  transition: background 180ms ease, color 180ms ease; flex-shrink: 0;
-}
-.jbee-section-link:hover { background: #0E2040; color: #fff; }
-.jbee-divider { border: 0; border-top: 1px solid rgba(0,0,0,.08); margin: 44px 0; }
+/* Card */
+.jbee-card{background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:16px;overflow:hidden;cursor:pointer;transition:transform 220ms,box-shadow 220ms,border-color 220ms;box-shadow:0 4px 20px rgba(14,32,64,.07);position:relative;display:flex;flex-direction:column}
+.jbee-card:hover{transform:translateY(-5px);box-shadow:0 16px 48px rgba(14,32,64,.14);border-color:rgba(14,32,64,.14)}
+.jbee-card-img{position:relative;aspect-ratio:1/1;overflow:hidden;background:#F0F4FF}
+.jbee-card-img img{width:100%;height:100%;object-fit:cover;transition:transform 400ms}
+.jbee-card:hover .jbee-card-img img{transform:scale(1.05)}
+.card-img-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(145deg,#edf2fb,#f8faff);color:rgba(14,32,64,.3);font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.card-img-ph-icon{font-size:2rem}
+.card-badge{position:absolute;top:10px;left:10px;padding:4px 10px;border-radius:99px;font-size:.63rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase;z-index:2}
+.badge-hot{background:#FF3B30;color:#fff}.badge-new{background:#0052FF;color:#fff}.badge-pick{background:#C9A227;color:#0E2040}.badge-limited{background:#FF9500;color:#fff}
+.sold-overlay{position:absolute;inset:0;background:rgba(14,32,64,.55);backdrop-filter:blur(3px);display:grid;place-items:center;z-index:3}
+.sold-overlay span{padding:8px 18px;border:2px solid rgba(255,255,255,.7);border-radius:99px;color:#fff;font-size:.73rem;font-weight:900;text-transform:uppercase;letter-spacing:.08em}
+.jbee-card-body{padding:13px;display:flex;flex-direction:column;flex:1}
+.card-cat{font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#A1A1A6;margin-bottom:5px}
+.card-name{font-size:.93rem;font-weight:700;color:#1D1D1F;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:1;margin-bottom:7px}
+.card-price{font-size:1.08rem;font-weight:800;color:#0E2040;margin-bottom:4px}
+.card-stock{font-size:.72rem;font-weight:700;margin-bottom:8px}
+.stock-low{color:#FF9500}.stock-out{color:#A1A1A6}.stock-ok{color:#25D366}
+.card-btn{width:100%;min-height:38px;display:flex;align-items:center;justify-content:center;gap:7px;border:none;border-radius:10px;background:#0E2040;color:#fff;font-size:.8rem;font-weight:800;cursor:pointer;text-decoration:none;margin-top:auto;transition:background 180ms,transform 180ms}
+.card-btn:hover{background:#0052FF;transform:translateY(-1px)}
+.card-btn.wa{background:#25D366;color:#031b0c}
+.card-btn.wa:hover{background:#1da851}
+.card-btn:disabled{opacity:.45;cursor:not-allowed;transform:none;background:#ccc;color:#666}
 
-/* ── SKU badge strip ─────────────────────────── */
-.jbee-sku-strip {
-  display: flex; gap: 8px; overflow-x: auto; padding: 0 0 8px;
-  scrollbar-width: none; margin-bottom: 10px;
-}
-.jbee-sku-strip::-webkit-scrollbar { display: none; }
-.jbee-sku-tag {
-  flex: 0 0 auto; padding: 4px 10px; border-radius: 99px;
-  background: rgba(14,32,64,.06); border: 1px solid rgba(14,32,64,.12);
-  color: #0E2040; font-size: .7rem; font-weight: 800;
-  letter-spacing: .04em; font-family: monospace;
-}
+/* Trust strip */
+.trust-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:40px 0}
+.trust-item{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 14px;border-radius:14px;background:#fff;border:1px solid rgba(0,0,0,.07);text-align:center;box-shadow:0 4px 20px rgba(14,32,64,.06)}
+.trust-icon{font-size:1.6rem}
+.trust-label{font-size:.88rem;font-weight:800;color:#0E2040}
+.trust-sub{font-size:.74rem;color:#6E6E73;line-height:1.4}
 
-/* ── Tabs + sort ─────────────────────────────── */
-.jbee-tabs-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
-.jbee-tabs { display: flex; gap: 6px; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
-.jbee-tabs::-webkit-scrollbar { display: none; }
-.jbee-tab {
-  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px;
-  padding: 9px 16px; border-radius: 99px; white-space: nowrap;
-  border: 1.5px solid rgba(0,0,0,.1); background: #fff; color: #6E6E73;
-  font-size: .83rem; font-weight: 700; cursor: pointer; transition: all 180ms ease;
-}
-.jbee-tab:hover { border-color: #0E2040; color: #0E2040; }
-.jbee-tab.active { background: #0E2040; border-color: #0E2040; color: #fff; }
-.jbee-sort {
-  padding: 9px 14px; border-radius: 10px; appearance: none; flex-shrink: 0;
-  border: 1.5px solid rgba(0,0,0,.1); background: #fff; color: #1D1D1F;
-  font-size: .83rem; font-weight: 700; cursor: pointer;
-}
+/* Reviews */
+.reviews-section{margin-top:20px}
+.reviews-list{display:grid;gap:12px;margin-bottom:16px}
+.review-item{padding:14px 16px;border:1px solid rgba(0,0,0,.07);border-radius:12px;background:#fff}
+.review-top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.review-avatar{width:34px;height:34px;border-radius:99px;background:#0E2040;color:#C9A227;display:grid;place-items:center;font-size:.78rem;font-weight:800;flex-shrink:0}
+.review-name{font-size:.86rem;font-weight:800;color:#0E2040}
+.review-date{font-size:.72rem;color:#A1A1A6;margin-left:auto}
+.review-stars{color:#C9A227;font-size:.88rem;letter-spacing:1px}
+.review-text{font-size:.84rem;color:#475569;line-height:1.6}
+.review-form{padding:18px;border:1.5px solid rgba(14,32,64,.12);border-radius:14px;background:#f8faff}
+.review-form h4{font-size:.92rem;font-weight:800;color:#0E2040;margin-bottom:14px}
+.star-row{display:flex;gap:6px;margin-bottom:12px}
+.star-btn{background:none;border:none;font-size:1.5rem;cursor:pointer;color:#D1D5DB;transition:color 180ms;padding:0}
+.star-btn.on{color:#C9A227}
 
-/* ── Grid ────────────────────────────────────── */
-.jbee-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 18px; }
+/* Empty + skeleton */
+.jbee-empty{grid-column:1/-1;padding:56px 24px;text-align:center;background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:16px;color:#6E6E73}
+.jbee-empty a{color:#0E2040;font-weight:800}
+.jbee-skel{border-radius:16px;background:linear-gradient(90deg,#f0f0f0 25%,#e8e8e8 50%,#f0f0f0 75%);background-size:200% 100%;animation:shimmer 1.4s infinite;min-height:300px}
+@keyframes shimmer{to{background-position:-200% 0}}
 
-/* ── Card ────────────────────────────────────── */
-.jbee-card {
-  background: #fff; border: 1px solid rgba(0,0,0,.07);
-  border-radius: 16px; overflow: hidden; cursor: pointer;
-  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
-  box-shadow: 0 4px 20px rgba(14,32,64,.07);
-  position: relative; display: flex; flex-direction: column;
-}
-.jbee-card:hover { transform: translateY(-5px); box-shadow: 0 16px 48px rgba(14,32,64,.14); border-color: rgba(14,32,64,.14); }
-.jbee-card-img { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: #F0F4FF; }
-.jbee-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 400ms ease; }
-.jbee-card:hover .jbee-card-img img { transform: scale(1.05); }
-.jbee-img-placeholder {
-  position: absolute; inset: 0;
-  display: flex; flex-direction: column; align-items: center;
-  justify-content: center; gap: 10px;
-  background: linear-gradient(145deg, #edf2fb, #f8faff 60%, #e8effa);
-}
-.jbee-img-placeholder-icon { width: 52px; height: 52px; border-radius: 14px; background: rgba(14,32,64,.08); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
-.jbee-img-placeholder-label { font-size: .68rem; font-weight: 700; color: rgba(14,32,64,.35); text-transform: uppercase; letter-spacing: .08em; }
+/* ── ORDER MODAL ── */
+.order-overlay{position:fixed;inset:0;z-index:9000;background:rgba(14,32,64,.72);backdrop-filter:blur(6px);display:none;place-items:center;padding:16px}
+.order-overlay.open{display:grid}
+.order-modal{width:min(100%,480px);background:#fff;border-radius:20px;padding:28px;box-shadow:0 32px 80px rgba(14,32,64,.24);max-height:92vh;overflow-y:auto}
+.order-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
+.order-modal-title{font-size:1.05rem;font-weight:800;color:#0E2040}
+.order-modal-sub{font-size:.8rem;color:#6E6E73;margin-top:3px}
+.modal-close{width:32px;height:32px;flex-shrink:0;border:1px solid rgba(0,0,0,.12);border-radius:50%;background:#f5f5f7;color:#6E6E73;display:grid;place-items:center;cursor:pointer;font-size:1.1rem;font-weight:700;padding:0}
+.order-product-row{display:flex;gap:12px;padding:12px;border-radius:12px;background:#f8faff;border:1px solid rgba(14,32,64,.08);margin-bottom:18px}
+.order-product-img{width:56px;height:56px;border-radius:10px;object-fit:cover;background:#e0e8f5;flex-shrink:0}
+.order-product-name{font-size:.9rem;font-weight:800;color:#0E2040}
+.order-product-price{font-size:1rem;font-weight:800;color:#0052FF;margin-top:4px}
 
-/* Card SKU label */
-.jbee-card-sku {
-  position: absolute; top: 10px; right: 10px;
-  padding: 3px 8px; border-radius: 6px;
-  background: rgba(14,32,64,.75); color: #C9A227;
-  font-size: .62rem; font-weight: 900; letter-spacing: .04em;
-  font-family: monospace; backdrop-filter: blur(8px); z-index: 2;
-}
+/* Payment method picker */
+.pay-methods{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.pay-method{padding:14px;border-radius:12px;border:2px solid rgba(0,0,0,.1);background:#fff;cursor:pointer;text-align:center;transition:border-color 180ms,background 180ms}
+.pay-method:hover{border-color:#0E2040}
+.pay-method.active{border-color:#0E2040;background:rgba(14,32,64,.05)}
+.pay-method-icon{font-size:1.6rem;margin-bottom:6px}
+.pay-method-label{font-size:.82rem;font-weight:800;color:#0E2040}
+.pay-method-sub{font-size:.72rem;color:#6E6E73;margin-top:2px}
+.pay-wa-method{padding:12px;border-radius:12px;border:2px solid rgba(37,211,102,.3);background:rgba(37,211,102,.05);cursor:pointer;text-align:center;transition:border-color 180ms,background 180ms;grid-column:1/-1}
+.pay-wa-method:hover,.pay-wa-method.active{border-color:#25D366;background:rgba(37,211,102,.1)}
 
-.jbee-card-badge { position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: 99px; font-size: .65rem; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; z-index: 2; }
-.badge-hot { background: #FF3B30; color: #fff; }
-.badge-new { background: #0052FF; color: #fff; }
-.badge-pick { background: #C9A227; color: #0E2040; }
-.badge-limited { background: #FF9500; color: #fff; }
-.badge-sale { background: #25D366; color: #031b0c; }
+.qty-row{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.qty-label{font-size:.82rem;font-weight:700;color:#0E2040;flex:1}
+.qty-btns{display:flex;align-items:center;gap:8px}
+.qty-btn{width:32px;height:32px;border:1.5px solid rgba(0,0,0,.12);border-radius:8px;background:#fff;color:#0E2040;font-size:1rem;font-weight:700;cursor:pointer;display:grid;place-items:center;transition:background 180ms}
+.qty-btn:hover{background:#f0f4ff}
+.qty-val{font-size:1rem;font-weight:800;color:#0E2040;min-width:24px;text-align:center}
+.order-total-row{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:10px;background:#f8faff;border:1px solid rgba(14,32,64,.08);margin-bottom:16px}
+.order-total-label{font-size:.84rem;font-weight:700;color:#6E6E73}
+.order-total-val{font-size:1.2rem;font-weight:800;color:#0E2040}
 
-.jbee-sold-overlay { position: absolute; inset: 0; background: rgba(14,32,64,.55); backdrop-filter: blur(3px); display: grid; place-items: center; z-index: 3; }
-.jbee-sold-overlay span { padding: 8px 18px; border: 2px solid rgba(255,255,255,.7); border-radius: 99px; color: #fff; font-size: .75rem; font-weight: 900; text-transform: uppercase; letter-spacing: .08em; }
+/* mpesa steps shown when mpesa selected */
+.mpesa-steps-box{padding:14px;border-radius:12px;background:#f0fdf4;border:1px solid rgba(25,165,111,.2);margin-bottom:14px;display:none}
+.mpesa-steps-box.show{display:block}
+.mpesa-step-row{display:flex;gap:10px;margin-bottom:8px;align-items:flex-start}
+.mpesa-step-num{width:22px;height:22px;flex-shrink:0;border-radius:50%;background:#0E2040;color:#C9A227;font-size:.72rem;font-weight:900;display:grid;place-items:center}
+.mpesa-step-text{font-size:.82rem;color:#1D1D1F;line-height:1.5;padding-top:2px}
+.mpesa-number{font-weight:800;color:#25D366;letter-spacing:.04em}
 
-.jbee-card-body { padding: 14px; display: flex; flex-direction: column; flex: 1; gap: 0; }
-.jbee-card-cat { font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: #A1A1A6; margin-bottom: 5px; }
-.jbee-card-name { font-family: 'Bricolage Grotesque', sans-serif; font-size: .95rem; font-weight: 700; color: #1D1D1F; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; flex: 1; margin-bottom: 8px; }
-.jbee-card-price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
-.jbee-card-price { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.12rem; font-weight: 800; color: #0E2040; }
-.jbee-card-price-old { font-size: .8rem; color: #A1A1A6; text-decoration: line-through; font-weight: 500; }
-.jbee-card-scarcity { display: flex; align-items: center; gap: 6px; font-size: .74rem; font-weight: 700; color: #FF3B30; margin-bottom: 10px; }
-.jbee-card-scarcity.ok { color: #25D366; }
-.jbee-card-scarcity svg { width: 13px; height: 13px; }
-.jbee-card-btn {
-  width: 100%; min-height: 40px; display: flex; align-items: center;
-  justify-content: center; gap: 7px; border: none; border-radius: 10px;
-  background: #0E2040; color: #fff; font-size: .82rem; font-weight: 800;
-  cursor: pointer; text-decoration: none; margin-top: auto;
-  transition: background 180ms ease, transform 180ms ease;
-}
-.jbee-card-btn:hover { background: #0052FF; transform: translateY(-1px); }
-.jbee-card-btn.wa-btn { background: #25D366; color: #031b0c; }
-.jbee-card-btn.wa-btn:hover { background: #1da851; }
-.jbee-card-btn svg { width: 16px; height: 16px; }
-.jbee-card-btn:disabled { opacity: .5; cursor: not-allowed; transform: none; background: #ccc; color: #666; }
+.order-submit-btn{width:100%;min-height:48px;display:flex;align-items:center;justify-content:center;gap:10px;border:none;border-radius:12px;background:#0E2040;color:#fff;font-size:.92rem;font-weight:800;cursor:pointer;transition:background 180ms,transform 180ms}
+.order-submit-btn:hover{background:#0052FF;transform:translateY(-1px)}
+.order-submit-btn.wa-mode{background:#25D366;color:#031b0c}
+.order-submit-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
 
-/* ── Trust strip ─────────────────────────────── */
-.jbee-trust-strip { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; margin: 44px 0; }
-.jbee-trust-item { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 22px 16px; border-radius: 14px; background: #fff; border: 1px solid rgba(0,0,0,.07); text-align: center; box-shadow: 0 4px 20px rgba(14,32,64,.06); }
-.jbee-trust-icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(14,32,64,.07); display: grid; place-items: center; font-size: 1.3rem; }
-.jbee-trust-label { font-family: 'Bricolage Grotesque', sans-serif; font-size: .9rem; font-weight: 700; color: #0E2040; }
-.jbee-trust-sub { font-size: .76rem; color: #6E6E73; line-height: 1.4; }
+/* product detail panel (side drawer on desktop) */
+.prod-overlay{position:fixed;inset:0;z-index:8000;background:rgba(14,32,64,.72);backdrop-filter:blur(6px);display:none;place-items:center;padding:16px}
+.prod-overlay.open{display:grid}
+.prod-modal{width:min(100%,820px);max-height:90vh;overflow-y:auto;background:#fff;border-radius:20px;padding:24px;box-shadow:0 32px 80px rgba(14,32,64,.24);position:relative}
+.prod-modal-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px}
+.prod-main-img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;background:#f1f5f9}
+.prod-thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.prod-thumb{width:54px;height:54px;border-radius:8px;object-fit:cover;cursor:pointer;border:2px solid transparent;transition:border-color 180ms}
+.prod-thumb.active,.prod-thumb:hover{border-color:#0E2040}
+.prod-copy{display:flex;flex-direction:column;gap:10px}
+.prod-cat-label{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#A1A1A6}
+.prod-name{font-size:1.4rem;font-weight:800;color:#0E2040;line-height:1.15}
+.prod-price{font-size:1.7rem;font-weight:800;color:#0E2040}
+.prod-desc{color:#475569;font-size:.88rem;line-height:1.7}
+.prod-delivery{color:#0b7f68;font-size:.82rem;font-weight:700}
+.prod-stock-label{font-size:.82rem;font-weight:700}
+.prod-actions{display:grid;gap:10px;margin-top:auto}
+.prod-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(0,0,0,.12);background:#f5f5f7;color:#6E6E73;display:grid;place-items:center;cursor:pointer;font-size:1.1rem;font-weight:700;padding:0}
 
-/* ── Empty + loading ─────────────────────────── */
-.jbee-empty { grid-column: 1/-1; padding: 64px 24px; text-align: center; background: #fff; border: 1px solid rgba(0,0,0,.07); border-radius: 16px; }
-.jbee-empty p { color: #6E6E73; font-size: .9rem; margin-top: 8px; }
-.jbee-skeleton { border-radius: 16px; background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; min-height: 320px; }
-@keyframes shimmer { to { background-position: -200% 0; } }
-
-/* ── M-Pesa modal ────────────────────────────── */
-.jbee-mpesa-modal-overlay { position: fixed; inset: 0; z-index: 9000; background: rgba(14,32,64,.72); backdrop-filter: blur(6px); display: grid; place-items: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity 220ms ease; }
-.jbee-mpesa-modal-overlay.open { opacity: 1; pointer-events: auto; }
-.jbee-mpesa-modal { width: min(100%, 440px); background: #fff; border-radius: 20px; padding: 32px 28px; box-shadow: 0 32px 80px rgba(14,32,64,.24); transform: translateY(20px); transition: transform 220ms ease; }
-.jbee-mpesa-modal-overlay.open .jbee-mpesa-modal { transform: translateY(0); }
-.jbee-mpesa-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
-.jbee-mpesa-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.1rem; font-weight: 800; color: #0E2040; }
-.jbee-mpesa-close { width: 32px; height: 32px; border: 1px solid rgba(0,0,0,.12); border-radius: 50%; background: #f5f5f7; color: #6E6E73; display: grid; place-items: center; cursor: pointer; font-size: 1.1rem; font-weight: 700; }
-.jbee-mpesa-steps { display: grid; gap: 14px; margin-bottom: 20px; }
-.jbee-mpesa-step { display: flex; gap: 12px; align-items: flex-start; }
-.jbee-step-num { width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%; background: #0E2040; color: #C9A227; font-size: .8rem; font-weight: 800; display: grid; place-items: center; }
-.jbee-step-text { font-size: .88rem; color: #1D1D1F; line-height: 1.5; padding-top: 4px; }
-.jbee-step-text strong { color: #0E2040; font-weight: 700; }
-.jbee-mpesa-amount-box { padding: 16px; border-radius: 12px; background: linear-gradient(135deg, rgba(14,32,64,.06), rgba(0,82,255,.04)); border: 1px solid rgba(14,32,64,.1); text-align: center; margin-bottom: 16px; }
-.jbee-mpesa-amount-label { font-size: .78rem; color: #6E6E73; font-weight: 600; margin-bottom: 4px; }
-.jbee-mpesa-amount-val { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.8rem; font-weight: 800; color: #0E2040; }
-.jbee-mpesa-number { font-size: 1.1rem; font-weight: 800; color: #25D366; letter-spacing: .04em; }
-.jbee-mpesa-confirm-btn { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 10px; border: none; border-radius: 12px; background: #25D366; color: #031b0c; font-size: .92rem; font-weight: 800; cursor: pointer; text-decoration: none; transition: transform 180ms ease; }
-.jbee-mpesa-confirm-btn:hover { transform: translateY(-1px); }
-
-/* ── Product detail modal ────────────────────── */
-.jbee-prod-modal-overlay { position: fixed; inset: 0; z-index: 9000; background: rgba(14,32,64,.72); backdrop-filter: blur(6px); display: none; place-items: center; padding: 20px; }
-.jbee-prod-modal-overlay.open { display: grid; }
-.jbee-prod-modal { width: min(100%, 860px); max-height: 90vh; overflow-y: auto; background: #fff; border-radius: 20px; padding: 28px; box-shadow: 0 32px 80px rgba(14,32,64,.24); }
-.jbee-prod-modal-grid { display: grid; grid-template-columns: minmax(0,1fr) 320px; gap: 28px; }
-.jbee-prod-modal-img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 14px; background: #f1f5f9; }
-.jbee-prod-thumbs { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-.jbee-prod-thumb { width: 58px; height: 58px; border-radius: 8px; object-fit: cover; cursor: pointer; border: 2px solid transparent; transition: border-color 180ms ease; }
-.jbee-prod-thumb.active, .jbee-prod-thumb:hover { border-color: #0E2040; }
-.jbee-prod-modal-copy { display: flex; flex-direction: column; gap: 12px; }
-.jbee-prod-modal-sku { font-size: .72rem; font-weight: 900; color: #A1A1A6; letter-spacing: .06em; font-family: monospace; }
-.jbee-prod-modal-name { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.5rem; font-weight: 800; color: #0E2040; line-height: 1.15; }
-.jbee-prod-modal-price { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.8rem; font-weight: 800; color: #0E2040; }
-.jbee-prod-modal-price s { font-size: 1rem; color: #A1A1A6; font-weight: 500; margin-left: 8px; }
-.jbee-prod-modal-desc { color: #475569; font-size: .9rem; line-height: 1.7; }
-.jbee-prod-modal-delivery { color: #0b7f68; font-size: .84rem; font-weight: 700; }
-.jbee-prod-modal-actions { display: grid; gap: 10px; margin-top: auto; }
-.jbee-modal-close-btn { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(0,0,0,.12); background: #f5f5f7; color: #6E6E73; display: grid; place-items: center; cursor: pointer; font-size: 1.2rem; font-weight: 700; }
-
-/* ── Fade in ─────────────────────────────────── */
-.jbee-fadein { opacity: 0; transform: translateY(16px); animation: jbeeFade .6s ease forwards; }
-@keyframes jbeeFade { to { opacity: 1; transform: translateY(0); } }
-.jbee-fadein:nth-child(1){animation-delay:.05s}.jbee-fadein:nth-child(2){animation-delay:.1s}
-.jbee-fadein:nth-child(3){animation-delay:.15s}.jbee-fadein:nth-child(4){animation-delay:.2s}
-.jbee-fadein:nth-child(5){animation-delay:.25s}.jbee-fadein:nth-child(6){animation-delay:.3s}
-.jbee-fadein:nth-child(7){animation-delay:.35s}.jbee-fadein:nth-child(8){animation-delay:.4s}
-
-/* ── Responsive ──────────────────────────────── */
-@media(max-width:1060px){
-  .jbee-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .jbee-trust-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:767px){
-  .jbee-hero{grid-template-columns:1fr;min-height:auto}
-  .jbee-hero-right{display:none}
-  .jbee-hero-left{padding:44px 20px 40px}
-  .jbee-hero-headline{font-size:2.4rem}
-  .jbee-featured-banner{grid-template-columns:1fr}
-  .jbee-featured-img{min-height:200px}
-  .jbee-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .jbee-seller-inner{flex-wrap:wrap}
-  .jbee-seller-actions{width:100%}
-  .jbee-seller-wa-btn,.jbee-delivery-badge{width:100%;justify-content:center}
-  .jbee-fresher-banner{grid-template-columns:1fr}
-  .jbee-trust-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .jbee-tabs-row{flex-direction:column;align-items:stretch}
-  .jbee-sort{width:100%}
-  .jbee-prod-modal-grid{grid-template-columns:1fr}
-  .jbee-prod-modal{padding:20px;border-radius:14px 14px 0 0}
-  .jbee-prod-modal-overlay{align-items:flex-end;padding:0}
-}
-@media(max-width:480px){
-  .jbee-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .jbee-card-body{padding:10px}
-}
+/* Responsive */
+@media(max-width:1060px){.jbee-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.trust-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:767px){.jbee-hero{grid-template-columns:1fr;min-height:auto}.jbee-hero-right{display:none}.jbee-hero-left{padding:40px 18px 36px}.jbee-h1{font-size:2.2rem}.feat-banner{grid-template-columns:1fr}.feat-img{min-height:180px}.jbee-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tabs-row{flex-direction:column;align-items:stretch}.jbee-sort{width:100%}.trust-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.prod-modal-grid{grid-template-columns:1fr}.pay-methods{grid-template-columns:1fr}}
+@media(max-width:480px){.jbee-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.jbee-card-body{padding:10px}}
 </style>
 </head>
 <body class="shop-page">
 <nav class="navbar" id="navbar"></nav>
 
-<!-- ══ HERO ══════════════════════════════════════ -->
+<!-- HERO -->
 <div class="jbee-hero">
   <div class="jbee-hero-glow"></div>
   <div class="jbee-hero-left">
-    <div class="jbee-store-pill">
-      <span class="jbee-store-pill-dot"></span>
-      JBEE Store · MNUC Campus
+    <div class="jbee-pill"><span class="jbee-pill-dot"></span>JBEE Store · MNUC Campus</div>
+    <h1 class="jbee-h1">Campus style,<em>real prices.</em></h1>
+    <p class="jbee-sub">Clothes, jewellery, beauty, perfumes, household essentials — sourced fresh from Nairobi CBD. Delivered to MNUC Gate in 1–3 days.</p>
+    <div class="jbee-trust-row">
+      <span class="jbee-chip">🛡️ Pay on delivery</span>
+      <span class="jbee-chip">⚡ Replies in &lt;1hr</span>
+      <span class="jbee-chip">❤️ Student prices</span>
+      <span class="jbee-chip">🚚 MNUC Gate delivery</span>
     </div>
-    <h1 class="jbee-hero-headline">Campus style,<em>real prices.</em></h1>
-    <p class="jbee-hero-sub">Clothes, jewellery, beauty, perfumes, household essentials — sourced fresh from Nairobi CBD. Delivered to MNUC Gate in 1–3 days.</p>
-    <div class="jbee-hero-trust">
-      <span class="jbee-trust-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Pay on delivery</span>
-      <span class="jbee-trust-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>Replies in &lt;1 hr</span>
-      <span class="jbee-trust-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>Student prices</span>
-      <span class="jbee-trust-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>MNUC Gate delivery</span>
-    </div>
-    <div class="jbee-hero-actions">
-      <a href="https://wa.me/254716356483?text=Hi%20JBEE!%20I'd%20like%20to%20browse%20your%20products." class="jbee-btn-wa" target="_blank" rel="noopener">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.557 4.122 1.533 5.856L.057 24l6.304-1.653A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894a9.877 9.877 0 0 1-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374A9.861 9.861 0 0 1 2.106 12C2.106 6.53 6.53 2.106 12 2.106c5.471 0 9.894 4.424 9.894 9.894 0 5.471-4.423 9.894-9.894 9.894z"/></svg>
-        Order on WhatsApp
-      </a>
-      <a href="#jbee-products" class="jbee-btn-browse">Browse Products ↓</a>
+    <div class="jbee-hero-btns">
+      <a href="https://wa.me/254716356483?text=Hi%20JBEE!%20I'd%20like%20to%20browse%20your%20products." class="btn-wa-hero" target="_blank" rel="noopener">📱 Order on WhatsApp</a>
+      <a href="#jbee-products" class="btn-ghost-hero">Browse Products ↓</a>
     </div>
   </div>
   <div class="jbee-hero-right" id="hero-mosaic">
-    <div class="jbee-mosaic-cell"><div class="jbee-mosaic-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.57a1 1 0 00.99.84H5v10a2 2 0 002 2h10a2 2 0 002-2V10h1.15a1 1 0 00.99-.84l.58-3.57a2 2 0 00-1.34-2.23z"/></svg><span>Clothes & Belts</span></div><span class="jbee-mosaic-label">Trending</span></div>
-    <div class="jbee-mosaic-cell"><div class="jbee-mosaic-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="6"/><path d="M12 14v8m-4-4h8"/></svg><span>Jewellery</span></div><span class="jbee-mosaic-label">New in</span></div>
-    <div class="jbee-mosaic-cell"><div class="jbee-mosaic-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96-.46 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-1.14z"/></svg><span>Beauty</span></div><span class="jbee-mosaic-label">Bestseller</span></div>
+    <div class="jbee-mosaic-cell"><div class="jbee-mosaic-ph">👗<span>Clothes & Belts</span></div><span class="jbee-mosaic-label">Trending</span></div>
+    <div class="jbee-mosaic-cell"><div class="jbee-mosaic-ph">💍<span>Jewellery</span></div><span class="jbee-mosaic-label">New in</span></div>
+    <div class="jbee-mosaic-cell"><div class="jbee-mosaic-ph">💄<span>Beauty</span></div><span class="jbee-mosaic-label">Bestseller</span></div>
   </div>
 </div>
 
-<!-- ══ SELLER BAR ════════════════════════════════ -->
-<div class="jbee-seller-bar">
-  <div class="jbee-seller-inner">
-    <div class="jbee-seller-avatar">J</div>
-    <div class="jbee-seller-info">
-      <div class="jbee-seller-name">JBEE Store · Verified Campus Seller</div>
-      <div class="jbee-seller-meta">
-        <span class="jbee-seller-stat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>Sourced from Nairobi CBD weekly</span>
-        <span class="jbee-seller-stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>Replies within 1 hour</span>
-        <span class="jbee-seller-stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Delivered to MNUC Gate</span>
-        <span class="jbee-seller-stat" id="seller-stat-count"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>Loading products…</span>
+<!-- SELLER BAR -->
+<div class="seller-bar">
+  <div class="seller-inner">
+    <div class="seller-avatar">J</div>
+    <div style="flex:1;min-width:0">
+      <div class="seller-name">JBEE Store · Verified Campus Seller</div>
+      <div class="seller-meta">
+        <span class="seller-stat">⭐ Sourced from Nairobi CBD weekly</span>
+        <span class="seller-stat">🕐 Replies within 1 hour</span>
+        <span class="seller-stat">📍 Delivered to MNUC Gate</span>
+        <span class="seller-stat" id="seller-count">Loading…</span>
       </div>
     </div>
-    <div class="jbee-seller-actions">
-      <a href="https://wa.me/254716356483?text=Hi%20JBEE!%20I'd%20like%20to%20place%20an%20order." class="jbee-seller-wa-btn" target="_blank" rel="noopener">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.557 4.122 1.533 5.856L.057 24l6.304-1.653A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894a9.877 9.877 0 0 1-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374A9.861 9.861 0 0 1 2.106 12C2.106 6.53 6.53 2.106 12 2.106c5.471 0 9.894 4.424 9.894 9.894 0 5.471-4.423 9.894-9.894 9.894z"/></svg>
-        Chat with JBEE
-      </a>
-      <span class="jbee-delivery-badge">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-        Delivered in 1–3 days
-      </span>
+    <div class="seller-acts">
+      <a href="https://wa.me/254716356483?text=Hi%20JBEE!%20I'd%20like%20to%20place%20an%20order." class="btn-seller-wa" target="_blank" rel="noopener">💬 Chat with JBEE</a>
+      <span class="delivery-chip">🚚 1–3 day delivery</span>
     </div>
   </div>
 </div>
 
-<!-- ══ MAIN SHELL ════════════════════════════════ -->
+<!-- MAIN -->
 <main class="jbee-shell" id="jbee-products">
 
-  <!-- Fresher banner — shown Aug–Oct only via JS -->
-  <div class="jbee-fresher-banner" id="jbee-fresher-banner" style="display:none">
-    <div class="jbee-fresher-glow"></div>
-    <div>
-      <div class="jbee-fresher-title">🎓 Fresher Season is here — stock up now</div>
-      <div class="jbee-fresher-sub">Everything for your first semester. Beddings, clothes, beauty essentials. Limited stock — order early.</div>
-    </div>
-    <a href="https://wa.me/254716356483?text=Hi%20JBEE!%20I'm%20a%20new%20student%20and%20I'd%20like%20to%20see%20the%20fresher%20essentials%20bundle." class="jbee-fresher-btn" target="_blank" rel="noopener">Order Bundle →</a>
+  <!-- Featured -->
+  <div class="sec-head" style="margin-top:0">
+    <div><span class="sec-kicker">Editor's pick</span><div class="sec-title">Featured this week</div></div>
+  </div>
+  <div class="feat-banner" id="jbee-featured">
+    <div class="feat-img"><div class="feat-ph">🛍️<p style="margin-top:8px;font-size:.8rem;color:rgba(255,255,255,.35)">Loading featured…</p></div></div>
+    <div class="feat-copy"><div class="feat-badge">⭐ Featured</div><div class="feat-name" id="feat-name">Loading…</div><div class="feat-price" id="feat-price">—</div><div class="feat-btns" id="feat-btns"></div></div>
   </div>
 
-  <!-- SKU quick scroll -->
-  <div class="jbee-sku-strip" id="sku-strip"></div>
-
-  <!-- Featured product -->
-  <div class="jbee-section-head">
-    <div><span class="jbee-section-kicker">Editor's pick</span><div class="jbee-section-title">This week's featured product</div></div>
-  </div>
-  <div class="jbee-featured-banner" id="jbee-featured">
-    <div class="jbee-featured-img"><div class="jbee-featured-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" width="56" height="56"><path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.57a1 1 0 00.99.84H5v10a2 2 0 002 2h10a2 2 0 002-2V10h1.15a1 1 0 00.99-.84l.58-3.57a2 2 0 00-1.34-2.23z"/></svg><p>Loading featured product…</p></div></div>
-    <div class="jbee-featured-copy"><div class="jbee-featured-badge">⭐ Featured this week</div><div class="jbee-featured-name">Loading…</div><div class="jbee-featured-price">—</div><div class="jbee-featured-btns"></div></div>
-  </div>
-
-  <hr class="jbee-divider">
+  <hr class="jdiv">
 
   <!-- Tabs + sort -->
-  <div class="jbee-tabs-row">
+  <div class="tabs-row">
     <div class="jbee-tabs" id="jbee-tabs">
-      <button class="jbee-tab active" data-cat="all"><span>🛍️</span> All Products</button>
-      <button class="jbee-tab" data-cat="Clothes"><span>👗</span> Clothes</button>
-      <button class="jbee-tab" data-cat="Jewellery"><span>💍</span> Jewellery</button>
-      <button class="jbee-tab" data-cat="Beauty &amp; Perfumes"><span>💄</span> Beauty & Perfumes</button>
-      <button class="jbee-tab" data-cat="Household"><span>🏠</span> Household</button>
-      <button class="jbee-tab" data-cat="Belts &amp; Accessories"><span>👔</span> Belts & Accessories</button>
+      <button class="jbee-tab active" data-cat="all">🛍️ All</button>
+      <button class="jbee-tab" data-cat="Clothes">👗 Clothes</button>
+      <button class="jbee-tab" data-cat="Jewellery">💍 Jewellery</button>
+      <button class="jbee-tab" data-cat="Beauty & Perfumes">💄 Beauty</button>
+      <button class="jbee-tab" data-cat="Household">🏠 Household</button>
+      <button class="jbee-tab" data-cat="Belts & Accessories">👔 Belts</button>
     </div>
-    <select class="jbee-sort" id="jbee-sort" onchange="sortProducts()">
+    <select class="jbee-sort" id="jbee-sort" onchange="filterAndRender()">
       <option value="default">Default</option>
-      <option value="price_asc">Price: Low → High</option>
-      <option value="price_desc">Price: High → Low</option>
-      <option value="newest">Newest First</option>
+      <option value="price_asc">Price ↑</option>
+      <option value="price_desc">Price ↓</option>
+      <option value="newest">Newest</option>
       <option value="name">A → Z</option>
     </select>
   </div>
 
-  <div class="jbee-section-head">
-    <div><span class="jbee-section-kicker">JBEE Collection</span><div class="jbee-section-title" id="jbee-grid-title">All Products</div></div>
-    <a href="https://wa.me/254716356483?text=Hi%20JBEE!%20I'd%20like%20to%20see%20your%20full%20catalogue." class="jbee-section-link" target="_blank" rel="noopener">Full Catalogue →</a>
+  <div class="sec-head">
+    <div><span class="sec-kicker">JBEE Collection</span><div class="sec-title" id="grid-title">All Products</div></div>
+    <a href="https://wa.me/254716356483?text=Hi%20JBEE!%20Full%20catalogue%20please." class="sec-link" target="_blank" rel="noopener">Full catalogue →</a>
   </div>
 
-  <!-- Product grid -->
-  <div class="jbee-grid" id="jbee-product-grid">
-    <div class="jbee-skeleton jbee-fadein"></div>
-    <div class="jbee-skeleton jbee-fadein"></div>
-    <div class="jbee-skeleton jbee-fadein"></div>
-    <div class="jbee-skeleton jbee-fadein"></div>
-    <div class="jbee-skeleton jbee-fadein"></div>
-    <div class="jbee-skeleton jbee-fadein"></div>
-    <div class="jbee-skeleton jbee-fadein"></div>
-    <div class="jbee-skeleton jbee-fadein"></div>
+  <div class="jbee-grid" id="jbee-grid">
+    <div class="jbee-skel"></div><div class="jbee-skel"></div>
+    <div class="jbee-skel"></div><div class="jbee-skel"></div>
+    <div class="jbee-skel"></div><div class="jbee-skel"></div>
+    <div class="jbee-skel"></div><div class="jbee-skel"></div>
   </div>
 
-  <hr class="jbee-divider">
+  <hr class="jdiv">
 
   <!-- Trust strip -->
-  <div class="jbee-trust-strip">
-    <div class="jbee-trust-item"><div class="jbee-trust-icon">🚚</div><div class="jbee-trust-label">Gate Delivery</div><div class="jbee-trust-sub">Delivered to MNUC Gate. 1–3 days from order.</div></div>
-    <div class="jbee-trust-item"><div class="jbee-trust-icon">💳</div><div class="jbee-trust-label">Pay on Delivery</div><div class="jbee-trust-sub">M-Pesa or cash when your order arrives. No upfront risk.</div></div>
-    <div class="jbee-trust-item"><div class="jbee-trust-icon">✅</div><div class="jbee-trust-label">Real Photos</div><div class="jbee-trust-sub">Every product photo is the actual item you receive.</div></div>
-    <div class="jbee-trust-item"><div class="jbee-trust-icon">💬</div><div class="jbee-trust-label">Fast Support</div><div class="jbee-trust-sub">WhatsApp JBEE directly. Reply in under 1 hour.</div></div>
+  <div class="trust-strip">
+    <div class="trust-item"><div class="trust-icon">🚚</div><div class="trust-label">Gate Delivery</div><div class="trust-sub">Delivered to MNUC Gate. 1–3 days from order.</div></div>
+    <div class="trust-item"><div class="trust-icon">💳</div><div class="trust-label">Pay on Delivery</div><div class="trust-sub">M-Pesa or cash when your order arrives.</div></div>
+    <div class="trust-item"><div class="trust-icon">📸</div><div class="trust-label">Real Photos</div><div class="trust-sub">Every photo is the actual item you receive.</div></div>
+    <div class="trust-item"><div class="trust-icon">💬</div><div class="trust-label">Fast Support</div><div class="trust-sub">WhatsApp JBEE directly. Reply under 1 hour.</div></div>
   </div>
 </main>
 
-<!-- ══ M-PESA MODAL ══════════════════════════════ -->
-<div class="jbee-mpesa-modal-overlay" id="jbee-mpesa-overlay" onclick="closeMpesaIfOutside(event)">
-  <div class="jbee-mpesa-modal">
-    <div class="jbee-mpesa-header">
-      <div class="jbee-mpesa-title">Pay via M-Pesa</div>
-      <button class="jbee-mpesa-close" onclick="closeMpesa()">×</button>
+<!-- ══ ORDER MODAL ══ -->
+<div class="order-overlay" id="order-overlay" onclick="closeOrderIfOutside(event)">
+  <div class="order-modal">
+    <div class="order-modal-head">
+      <div>
+        <div class="order-modal-title">Place Your Order</div>
+        <div class="order-modal-sub">Fill in your details and choose how to pay</div>
+      </div>
+      <button class="modal-close" onclick="closeOrder()">×</button>
     </div>
-    <div class="jbee-mpesa-steps">
-      <div class="jbee-mpesa-step"><div class="jbee-step-num">1</div><div class="jbee-step-text">Open <strong>M-Pesa</strong> → <strong>Send Money</strong></div></div>
-      <div class="jbee-mpesa-step"><div class="jbee-step-num">2</div><div class="jbee-step-text">Enter number: <strong class="jbee-mpesa-number">0716 356 483</strong></div></div>
-      <div class="jbee-mpesa-step"><div class="jbee-step-num">3</div><div class="jbee-step-text">Enter the amount below. Use your name + product as reference.</div></div>
-      <div class="jbee-mpesa-step"><div class="jbee-step-num">4</div><div class="jbee-step-text">Screenshot the confirmation and send to JBEE on WhatsApp.</div></div>
+
+    <!-- Product summary -->
+    <div class="order-product-row">
+      <img class="order-product-img" id="order-img" src="" alt="">
+      <div>
+        <div class="order-product-name" id="order-pname">—</div>
+        <div class="order-product-price" id="order-pprice">—</div>
+      </div>
     </div>
-    <div class="jbee-mpesa-amount-box">
-      <div class="jbee-mpesa-amount-label">Amount to send</div>
-      <div class="jbee-mpesa-amount-val" id="mpesa-amount">KES 0</div>
-      <div style="margin-top:4px;font-size:.78rem;color:#6E6E73" id="mpesa-product-name">—</div>
+
+    <!-- Quantity -->
+    <div class="qty-row">
+      <div class="qty-label">Quantity</div>
+      <div class="qty-btns">
+        <button class="qty-btn" onclick="changeQty(-1)">−</button>
+        <span class="qty-val" id="qty-val">1</span>
+        <button class="qty-btn" onclick="changeQty(1)">+</button>
+      </div>
     </div>
-    <a id="mpesa-wa-confirm" href="https://wa.me/254716356483" class="jbee-mpesa-confirm-btn" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.557 4.122 1.533 5.856L.057 24l6.304-1.653A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894a9.877 9.877 0 0 1-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374A9.861 9.861 0 0 1 2.106 12C2.106 6.53 6.53 2.106 12 2.106c5.471 0 9.894 4.424 9.894 9.894 0 5.471-4.423 9.894-9.894 9.894z"/></svg>
-      Confirm Order on WhatsApp
-    </a>
+
+    <!-- Buyer details -->
+    <div style="display:grid;gap:10px;margin-bottom:16px">
+      <div class="form-group">
+        <label class="form-label">Your Name *</label>
+        <input class="form-input" id="order-name" placeholder="e.g. Jane Kamau" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone Number (M-Pesa / WhatsApp) *</label>
+        <input class="form-input" id="order-phone" placeholder="07XX XXX XXX" type="tel" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Delivery Note</label>
+        <textarea class="form-textarea" id="order-note" rows="2" placeholder="e.g. Deliver to Main Gate Thursday afternoon, call when you arrive"></textarea>
+      </div>
+    </div>
+
+    <!-- Payment method -->
+    <div style="font-size:.82rem;font-weight:800;color:#0E2040;margin-bottom:10px">Choose payment method</div>
+    <div class="pay-methods">
+      <div class="pay-method" id="pm-delivery" onclick="selectPay('on_delivery')">
+        <div class="pay-method-icon">🤝</div>
+        <div class="pay-method-label">Pay on Delivery</div>
+        <div class="pay-method-sub">Cash or M-Pesa when it arrives</div>
+      </div>
+      <div class="pay-method" id="pm-mpesa" onclick="selectPay('mpesa')">
+        <div class="pay-method-icon">📱</div>
+        <div class="pay-method-label">Pay via M-Pesa Now</div>
+        <div class="pay-method-sub">Send money then confirm</div>
+      </div>
+      <div class="pay-wa-method" id="pm-wa" onclick="selectPay('whatsapp')">
+        <div class="pay-method-icon">💬</div>
+        <div class="pay-method-label">Order via WhatsApp</div>
+        <div class="pay-method-sub">Chat with JBEE directly to arrange everything</div>
+      </div>
+    </div>
+
+    <!-- M-Pesa steps (shown when mpesa selected) -->
+    <div class="mpesa-steps-box" id="mpesa-steps-box">
+      <div style="font-size:.82rem;font-weight:800;color:#065f46;margin-bottom:10px">M-Pesa Instructions</div>
+      <div class="mpesa-step-row"><div class="mpesa-step-num">1</div><div class="mpesa-step-text">Open M-Pesa → Send Money</div></div>
+      <div class="mpesa-step-row"><div class="mpesa-step-num">2</div><div class="mpesa-step-text">Number: <span class="mpesa-number">0716 356 483</span></div></div>
+      <div class="mpesa-step-row"><div class="mpesa-step-num">3</div><div class="mpesa-step-text">Amount: <strong id="mpesa-amount-inline">KES 0</strong></div></div>
+      <div class="mpesa-step-row"><div class="mpesa-step-num">4</div><div class="mpesa-step-text">Type your name + product as reference. Screenshot the confirmation.</div></div>
+    </div>
+
+    <!-- Total -->
+    <div class="order-total-row">
+      <span class="order-total-label">Total</span>
+      <span class="order-total-val" id="order-total">KES 0</span>
+    </div>
+
+    <button class="order-submit-btn" id="order-submit-btn" onclick="submitOrder()">Place Order</button>
   </div>
 </div>
 
-<!-- ══ PRODUCT DETAIL MODAL ══════════════════════ -->
-<div class="jbee-prod-modal-overlay" id="prod-modal-overlay" onclick="closeProdModalIfOutside(event)">
-  <div class="jbee-prod-modal" style="position:relative">
-    <button class="jbee-modal-close-btn" onclick="closeProdModal()">×</button>
-    <div class="jbee-prod-modal-grid">
+<!-- ══ PRODUCT DETAIL MODAL ══ -->
+<div class="prod-overlay" id="prod-overlay" onclick="closeProdIfOutside(event)">
+  <div class="prod-modal">
+    <button class="prod-close" onclick="closeProd()">×</button>
+    <div class="prod-modal-grid">
       <div>
-        <img class="jbee-prod-modal-img" id="pm-img" src="" alt="">
-        <div class="jbee-prod-thumbs" id="pm-thumbs"></div>
+        <img class="prod-main-img" id="pm-img" src="" alt="">
+        <div class="prod-thumbs" id="pm-thumbs"></div>
+        <!-- Reviews -->
+        <div class="reviews-section" id="reviews-section"></div>
       </div>
-      <div class="jbee-prod-modal-copy">
-        <div class="jbee-prod-modal-sku" id="pm-sku"></div>
-        <div id="pm-badge"></div>
-        <div class="jbee-prod-modal-name" id="pm-name"></div>
-        <div class="jbee-prod-modal-price" id="pm-price"></div>
-        <p class="jbee-prod-modal-desc" id="pm-desc"></p>
-        <div class="jbee-prod-modal-delivery" id="pm-delivery">🚚 Delivered to MNUC Gate · 1-3 days</div>
-        <div id="pm-stock" style="font-size:.84rem;font-weight:700;margin-top:4px"></div>
-        <div class="jbee-prod-modal-actions">
-          <a id="pm-wa-btn" href="#" class="jbee-btn-order" target="_blank" rel="noopener" style="justify-content:center">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.557 4.122 1.533 5.856L.057 24l6.304-1.653A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894a9.877 9.877 0 0 1-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374A9.861 9.861 0 0 1 2.106 12C2.106 6.53 6.53 2.106 12 2.106c5.471 0 9.894 4.424 9.894 9.894 0 5.471-4.423 9.894-9.894 9.894z"/></svg>
-            Order on WhatsApp
-          </a>
-          <button class="jbee-btn-mpesa" id="pm-mpesa-btn" style="justify-content:center">💳 Pay via M-Pesa</button>
-          <button onclick="shareProduct()" style="padding:10px;border:1.5px solid rgba(0,0,0,.1);border-radius:10px;background:#fff;cursor:pointer;font-size:.84rem;font-weight:700;color:#475569">Share Product 🔗</button>
+      <div class="prod-copy">
+        <div class="prod-cat-label" id="pm-cat"></div>
+        <div id="pm-badge-slot"></div>
+        <div class="prod-name" id="pm-name"></div>
+        <div class="prod-price" id="pm-price"></div>
+        <p class="prod-desc" id="pm-desc"></p>
+        <div class="prod-delivery" id="pm-delivery">🚚 Delivered to MNUC Gate · 1-3 days</div>
+        <div class="prod-stock-label" id="pm-stock"></div>
+        <div class="prod-actions">
+          <button class="order-submit-btn" id="pm-order-btn" onclick="openOrderFromModal()">🛒 Place Order</button>
+          <a id="pm-wa-btn" href="#" class="card-btn wa" target="_blank" rel="noopener" style="min-height:40px;border-radius:10px;text-decoration:none">💬 Order on WhatsApp</a>
+          <button onclick="shareProduct()" style="padding:10px;border:1.5px solid rgba(0,0,0,.1);border-radius:10px;background:#fff;cursor:pointer;font-size:.82rem;font-weight:700;color:#475569">🔗 Share Product</button>
         </div>
       </div>
     </div>
@@ -642,282 +440,339 @@ body.shop-page::after { display: none !important; content: none !important; }
 
 <footer class="footer" id="footer"></footer>
 <div id="toast-container"></div>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="js/config.js?v=20260601-mvp"></script>
 <script src="js/app.js?v=20260601-mvp" defer></script>
-
 <script>
-/* ════════════════════════════════════════════════
-   JBEE STORE — Complete Supabase engine
-   ════════════════════════════════════════════════ */
 const JBEE_WA = '254716356483';
-let allProducts = [];
-let filteredProducts = [];
-let activeCategory = 'all';
-let currentModalProduct = null;
+let allProducts = [], filteredProducts = [], activeCategory = 'all';
+let currentProduct = null, orderQty = 1, selectedPayMethod = 'on_delivery';
 
-/* ── Helpers ──────────────────────────────────── */
+/* ── utils ── */
 function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-function toast(msg, type='info'){
+function showToast(msg, type='info'){
   const c = document.getElementById('toast-container');
   const d = document.createElement('div');
-  d.style.cssText = 'padding:12px 18px;border-radius:10px;font-size:.84rem;font-weight:600;color:#fff;box-shadow:0 4px 16px rgba(0,0,0,.15);max-width:320px;' + (type==='error'?'background:#ef4444':type==='success'?'background:#10B981':'background:#0E2040');
-  d.textContent = msg; c.appendChild(d);
+  d.className = `toast ${type}`; d.textContent = msg; c.appendChild(d);
   setTimeout(()=>d.remove(), 3500);
 }
-function waMsg(product){ return encodeURIComponent(`Hi JBEE! I want to order ${product.title} (SKU: ${product.sku}) at KES ${Number(product.price).toLocaleString()}. Please deliver to MNUC Gate.`); }
-function badgeClass(b){ return {Hot:'hot',New:'new','Fresher Pick':'pick',Limited:'limited'}[b]||'new'; }
+function waMsg(p, qty=1){ return encodeURIComponent(`Hi JBEE! I want to order ${qty}x ${p.title} at KES ${Number(p.price).toLocaleString()} each. Please deliver to MNUC Gate.`); }
+function badgeClass(b){ return {'Hot':'hot','New':'new','Fresher Pick':'pick','Limited':'limited'}[b]||'new'; }
 function catEmoji(c){ return {'Clothes':'👗','Jewellery':'💍','Beauty & Perfumes':'💄','Household':'🏠','Belts & Accessories':'👔'}[c]||'📦'; }
+function initials(n){ return (n||'?').split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2); }
 
-/* ── Boot ─────────────────────────────────────── */
-document.addEventListener('DOMContentLoaded', async () => {
-  // Fresher banner Aug–Oct
-  if(new Date().getMonth()>=7 && new Date().getMonth()<=9){
-    document.getElementById('jbee-fresher-banner').style.display='grid';
-  }
-  // Auth
+/* ── Boot ── */
+document.addEventListener('DOMContentLoaded', async()=>{
   if(window._sb){
-    window._sb.auth.onAuthStateChange((_e,session)=>{
-      const u = session?.user ? (typeof sbUserToNavUser==='function'?sbUserToNavUser(session.user):null) : null;
-      if(typeof renderNavbar==='function') renderNavbar(u);
-      if(typeof renderFooter==='function') renderFooter();
-    });
     const {data:{session}} = await window._sb.auth.getSession();
-    const u = session?.user ? (typeof sbUserToNavUser==='function'?sbUserToNavUser(session.user):null) : null;
+    const u = session?.user && typeof sbUserToNavUser==='function' ? sbUserToNavUser(session.user) : null;
     if(typeof renderNavbar==='function') renderNavbar(u);
     if(typeof renderFooter==='function') renderFooter();
+    window._sb.auth.onAuthStateChange((_e,sess)=>{
+      const nu = sess?.user && typeof sbUserToNavUser==='function' ? sbUserToNavUser(sess.user) : null;
+      if(typeof renderNavbar==='function') renderNavbar(nu);
+    });
   }
   await loadProducts();
-  setupTabs();
-  setupSort();
-  document.addEventListener('keydown', e=>{ if(e.key==='Escape'){closeMpesa();closeProdModal();}});
+  document.querySelectorAll('.jbee-tab').forEach(t=>t.addEventListener('click',()=>{
+    document.querySelectorAll('.jbee-tab').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active'); activeCategory=t.dataset.cat; filterAndRender();
+  }));
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape'){closeProd();closeOrder();} });
 });
 
-/* ── Load products from Supabase ──────────────── */
+/* ── Load products (only real columns) ── */
 async function loadProducts(){
   const {data, error} = await window._sb.from('products')
-    .select('*').eq('is_published', true)
-    .order('sort_order').order('created_at',{ascending:false});
+    .select('id,title,description,price,category,badge,images,stock,active')
+    .eq('active', true)
+    .order('created_at', {ascending:false});
 
   if(error || !data?.length){
-    document.getElementById('jbee-product-grid').innerHTML =
-      '<div class="jbee-empty"><div style="font-size:2.5rem">🛍️</div><p>Products loading… check back in a moment or <a href="https://wa.me/'+JBEE_WA+'" target="_blank" style="color:#0E2040;font-weight:800">chat with JBEE</a> directly.</p></div>';
+    document.getElementById('jbee-grid').innerHTML =
+      `<div class="jbee-empty"><div style="font-size:2.5rem">🛍️</div><p>No products yet — <a href="https://wa.me/${JBEE_WA}" target="_blank">chat with JBEE</a> to see what's available.</p></div>`;
+    document.getElementById('feat-name').textContent = 'Coming soon';
+    document.getElementById('feat-price').textContent = '—';
+    document.getElementById('seller-count').textContent = 'Products loading…';
     return;
   }
+
   allProducts = data;
   filteredProducts = [...allProducts];
-
-  // Update seller stat count
-  const statEl = document.getElementById('seller-stat-count');
-  if(statEl) statEl.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>${allProducts.length} products available`;
-
-  // SKU strip
-  renderSkuStrip();
-  // Featured banner
-  renderFeatured(allProducts.find(p=>p.is_featured) || allProducts[0]);
-  // Grid
-  renderGrid(filteredProducts);
-  // Mosaic — fill with first 3 product images
+  document.getElementById('seller-count').textContent = `${allProducts.length} products available`;
   fillMosaic();
+  renderFeatured(allProducts[0]);
+  renderGrid(filteredProducts);
 }
 
-/* ── SKU strip ────────────────────────────────── */
-function renderSkuStrip(){
-  const strip = document.getElementById('sku-strip');
-  if(!strip) return;
-  strip.innerHTML = allProducts.slice(0,12).map(p=>
-    `<span class="jbee-sku-tag" onclick="openProdModal('${p.id}')" title="${esc(p.title)}">${esc(p.sku)}</span>`
-  ).join('');
-}
-
-/* ── Fill mosaic with real product photos ─────── */
+/* ── Fill hero mosaic with real images ── */
 function fillMosaic(){
   const cells = document.querySelectorAll('.jbee-mosaic-cell');
-  const withImgs = allProducts.filter(p=>p.images?.length>0);
+  const withImg = allProducts.filter(p=>p.images?.length>0);
   cells.forEach((cell,i)=>{
-    if(withImgs[i]){
-      cell.innerHTML = `<img src="${esc(withImgs[i].images[0])}" alt="${esc(withImgs[i].title)}" loading="lazy"><span class="jbee-mosaic-label">${esc(withImgs[i].category)}</span>`;
+    if(withImg[i]){
+      cell.innerHTML = `<img src="${esc(withImg[i].images[0])}" alt="${esc(withImg[i].title)}" loading="lazy"><span class="jbee-mosaic-label">${esc(withImg[i].category)}</span>`;
     }
   });
 }
 
-/* ── Featured banner ──────────────────────────── */
+/* ── Featured banner ── */
 function renderFeatured(p){
   if(!p) return;
-  const f = document.getElementById('jbee-featured');
-  if(!f) return;
   const img = p.images?.[0];
-  f.innerHTML = `
-    <div class="jbee-featured-img">
-      ${img ? `<img src="${esc(img)}" alt="${esc(p.title)}" loading="lazy">` : `<div class="jbee-featured-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" width="56" height="56"><path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.57a1 1 0 00.99.84H5v10a2 2 0 002 2h10a2 2 0 002-2V10h1.15a1 1 0 00.99-.84l.58-3.57a2 2 0 00-1.34-2.23z"/></svg><p>No photo yet</p></div>`}
-    </div>
-    <div class="jbee-featured-copy">
-      <div class="jbee-featured-badge">⭐ Featured this week</div>
-      <div style="font-family:monospace;font-size:.72rem;color:rgba(255,255,255,.4);margin-bottom:4px">${esc(p.sku)}</div>
-      <div class="jbee-featured-name">${esc(p.title)}</div>
-      <div class="jbee-featured-desc">${esc(p.description||'Sourced from Nairobi CBD. Campus delivery in 1–3 days.')}</div>
-      <div class="jbee-featured-price">KES ${Number(p.price).toLocaleString()} ${p.original_price?`<small><s>KES ${Number(p.original_price).toLocaleString()}</s></small>`:''} <small>· Pay on delivery</small></div>
-      ${p.stock>0&&p.stock<=5?`<div class="jbee-featured-scarcity"><span class="jbee-scarcity-dot"></span><span>Only ${p.stock} left in stock</span></div>`:''}
-      <div class="jbee-featured-btns">
-        <a href="https://wa.me/${JBEE_WA}?text=${waMsg(p)}" class="jbee-btn-order" target="_blank" rel="noopener">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.557 4.122 1.533 5.856L.057 24l6.304-1.653A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894a9.877 9.877 0 0 1-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374A9.861 9.861 0 0 1 2.106 12C2.106 6.53 6.53 2.106 12 2.106c5.471 0 9.894 4.424 9.894 9.894 0 5.471-4.423 9.894-9.894 9.894z"/></svg>
-          Order via WhatsApp
-        </a>
-        <button class="jbee-btn-mpesa" onclick="openMpesa('${esc(p.title)}',${p.price})">💳 Pay via M-Pesa</button>
-      </div>
-    </div>`;
+  const fi = document.getElementById('jbee-featured');
+  fi.querySelector('.feat-img').innerHTML = img
+    ? `<img src="${esc(img)}" alt="${esc(p.title)}" loading="lazy">`
+    : `<div class="feat-ph">🛍️<p style="margin-top:8px;font-size:.8rem;opacity:.4">No photo yet</p></div>`;
+  document.getElementById('feat-name').textContent = p.title;
+  document.getElementById('feat-price').textContent = `KES ${Number(p.price).toLocaleString()}`;
+  document.getElementById('feat-btns').innerHTML = `
+    <button class="btn-feat-order" onclick="openOrder('${p.id}')">🛒 Order Now</button>
+    <a href="https://wa.me/${JBEE_WA}?text=${waMsg(p)}" class="btn-feat-wa" target="_blank" rel="noopener">💬 WhatsApp</a>`;
 }
 
-/* ── Render grid ──────────────────────────────── */
+/* ── Render grid ── */
+function filterAndRender(){
+  let res = activeCategory==='all' ? [...allProducts] : allProducts.filter(p=>p.category===activeCategory);
+  const sort = document.getElementById('jbee-sort').value;
+  if(sort==='price_asc') res.sort((a,b)=>a.price-b.price);
+  else if(sort==='price_desc') res.sort((a,b)=>b.price-a.price);
+  else if(sort==='newest') res.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+  else if(sort==='name') res.sort((a,b)=>a.title.localeCompare(b.title));
+  filteredProducts = res;
+  document.getElementById('grid-title').textContent =
+    (activeCategory==='all'?'All Products':activeCategory) + ` (${res.length})`;
+  renderGrid(res);
+}
+
 function renderGrid(products){
-  const grid = document.getElementById('jbee-product-grid');
-  const title = document.getElementById('jbee-grid-title');
-  if(!grid) return;
-  if(title) title.textContent = (activeCategory==='all'?'All Products':activeCategory) + ` (${products.length})`;
+  const grid = document.getElementById('jbee-grid');
   if(!products.length){
-    grid.innerHTML = '<div class="jbee-empty"><div style="font-size:2.5rem">🔍</div><p>No products in this category yet.</p></div>';
+    grid.innerHTML = '<div class="jbee-empty"><div style="font-size:2rem">🔍</div><p>No products in this category yet.</p></div>';
     return;
   }
-  grid.innerHTML = products.map((p,i)=>{
+  grid.innerHTML = products.map(p=>{
     const img = p.images?.[0];
-    const outOfStock = p.stock===0;
-    const waUrl = `https://wa.me/${JBEE_WA}?text=${waMsg(p)}`;
-    const scarcity = p.stock>0&&p.stock<=5
-      ? `<div class="jbee-card-scarcity"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l2 2"/></svg>Only ${p.stock} left</div>` : '';
-    const savingPct = p.original_price ? Math.round((1-p.price/p.original_price)*100) : 0;
-
+    const out = p.stock===0;
+    const low = p.stock>0 && p.stock<=5;
     return `
-      <div class="jbee-card jbee-fadein" onclick="openProdModal('${p.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openProdModal('${p.id}')">
-        <div class="jbee-card-img">
-          ${img ? `<img src="${esc(img)}" alt="${esc(p.title)}" loading="lazy">` : `<div class="jbee-img-placeholder"><div class="jbee-img-placeholder-icon">${catEmoji(p.category)}</div><div class="jbee-img-placeholder-label">${esc(p.category)}</div></div>`}
-          ${p.badge ? `<span class="jbee-card-badge badge-${badgeClass(p.badge)}">${esc(p.badge)}</span>` : ''}
-          ${savingPct>=10 ? `<span class="jbee-card-badge badge-sale" style="top:auto;bottom:10px;left:10px">-${savingPct}%</span>` : ''}
-          <span class="jbee-card-sku">${esc(p.sku)}</span>
-          ${outOfStock ? '<div class="jbee-sold-overlay"><span>Sold Out</span></div>' : ''}
-        </div>
-        <div class="jbee-card-body">
-          <div class="jbee-card-cat">${esc(p.category)}</div>
-          <div class="jbee-card-name">${esc(p.title)}</div>
-          <div class="jbee-card-price-row">
-            <span class="jbee-card-price">KES ${Number(p.price).toLocaleString()}</span>
-            ${p.original_price ? `<span class="jbee-card-price-old">KES ${Number(p.original_price).toLocaleString()}</span>` : ''}
-          </div>
-          ${scarcity}
-          ${outOfStock
-            ? `<button class="jbee-card-btn" disabled onclick="event.stopPropagation()">Out of Stock</button>`
-            : `<a class="jbee-card-btn wa-btn" href="${waUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.557 4.122 1.533 5.856L.057 24l6.304-1.653A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894a9.877 9.877 0 0 1-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374A9.861 9.861 0 0 1 2.106 12C2.106 6.53 6.53 2.106 12 2.106c5.471 0 9.894 4.424 9.894 9.894 0 5.471-4.423 9.894-9.894 9.894z"/></svg>
-                Order on WhatsApp
-              </a>`
-          }
-        </div>
-      </div>`;
+    <div class="jbee-card" onclick="openProd('${p.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openProd('${p.id}')">
+      <div class="jbee-card-img">
+        ${img ? `<img src="${esc(img)}" alt="${esc(p.title)}" loading="lazy">` : `<div class="card-img-ph"><div class="card-img-ph-icon">${catEmoji(p.category)}</div>${esc(p.category)}</div>`}
+        ${p.badge ? `<span class="card-badge badge-${badgeClass(p.badge)}">${esc(p.badge)}</span>` : ''}
+        ${out ? '<div class="sold-overlay"><span>Sold Out</span></div>' : ''}
+      </div>
+      <div class="jbee-card-body">
+        <div class="card-cat">${esc(p.category)}</div>
+        <div class="card-name">${esc(p.title)}</div>
+        <div class="card-price">KES ${Number(p.price).toLocaleString()}</div>
+        <div class="card-stock ${out?'stock-out':low?'stock-low':'stock-ok'}">${out?'Out of stock':low?`⚡ Only ${p.stock} left`:`✓ In stock`}</div>
+        ${out
+          ? `<button class="card-btn" disabled onclick="event.stopPropagation()">Out of Stock</button>`
+          : `<button class="card-btn" onclick="event.stopPropagation();openOrder('${p.id}')">🛒 Order Now</button>`}
+      </div>
+    </div>`;
   }).join('');
 }
 
-/* ── Tabs ─────────────────────────────────────── */
-function setupTabs(){
-  document.querySelectorAll('.jbee-tab').forEach(tab=>{
-    tab.addEventListener('click',()=>{
-      document.querySelectorAll('.jbee-tab').forEach(t=>t.classList.remove('active'));
-      tab.classList.add('active');
-      activeCategory = tab.dataset.cat;
-      filterAndRender();
-    });
-  });
-}
-
-/* ── Sort ─────────────────────────────────────── */
-function setupSort(){ /* handled inline */ }
-function sortProducts(){
-  filterAndRender();
-}
-
-function filterAndRender(){
-  let result = activeCategory==='all' ? [...allProducts] : allProducts.filter(p=>p.category===activeCategory);
-  const sort = document.getElementById('jbee-sort').value;
-  if(sort==='price_asc') result.sort((a,b)=>a.price-b.price);
-  else if(sort==='price_desc') result.sort((a,b)=>b.price-a.price);
-  else if(sort==='newest') result.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
-  else if(sort==='name') result.sort((a,b)=>a.title.localeCompare(b.title));
-  filteredProducts = result;
-  renderGrid(filteredProducts);
-}
-
-/* ── Product detail modal ─────────────────────── */
-function openProdModal(id){
+/* ── Product detail modal ── */
+function openProd(id){
   const p = allProducts.find(x=>x.id===id);
   if(!p) return;
-  currentModalProduct = p;
+  currentProduct = p;
   const img = p.images?.[0]||'';
   document.getElementById('pm-img').src = img;
   document.getElementById('pm-img').alt = p.title;
-  document.getElementById('pm-sku').textContent = 'SKU: ' + p.sku;
-  document.getElementById('pm-badge').innerHTML = p.badge ? `<span class="jbee-card-badge badge-${badgeClass(p.badge)}" style="position:static;margin-bottom:8px;display:inline-flex">${esc(p.badge)}</span>` : '';
+  document.getElementById('pm-cat').textContent = p.category;
+  document.getElementById('pm-badge-slot').innerHTML = p.badge ? `<span class="card-badge badge-${badgeClass(p.badge)}" style="position:static;display:inline-flex;margin-bottom:4px">${esc(p.badge)}</span>` : '';
   document.getElementById('pm-name').textContent = p.title;
-  document.getElementById('pm-price').innerHTML = `KES ${Number(p.price).toLocaleString()}${p.original_price?` <s style="font-size:1rem;color:#A1A1A6;font-weight:500">KES ${Number(p.original_price).toLocaleString()}</s>`:''}`;
+  document.getElementById('pm-price').textContent = `KES ${Number(p.price).toLocaleString()}`;
   document.getElementById('pm-desc').textContent = p.description || 'Quality campus product. Contact JBEE for more details.';
-  document.getElementById('pm-delivery').textContent = '🚚 ' + (p.delivery_info||'Delivered to MNUC Gate · 1-3 days');
-  const stockEl = document.getElementById('pm-stock');
-  stockEl.style.color = p.stock===0?'#ef4444':p.stock<=5?'#F59E0B':'#10B981';
-  stockEl.textContent = p.stock===0 ? 'Out of stock' : p.stock<=5 ? `⚡ Only ${p.stock} left` : `✓ ${p.stock} in stock`;
-
+  document.getElementById('pm-delivery').textContent = '🚚 Delivered to MNUC Gate · 1-3 days';
+  const se = document.getElementById('pm-stock');
+  se.className = 'prod-stock-label ' + (p.stock===0?'stock-out':p.stock<=5?'stock-low':'stock-ok');
+  se.textContent = p.stock===0 ? 'Out of stock' : p.stock<=5 ? `⚡ Only ${p.stock} left` : `✓ ${p.stock} in stock`;
   // Thumbs
-  const thumbsEl = document.getElementById('pm-thumbs');
-  if(p.images?.length>1){
-    thumbsEl.innerHTML = p.images.map((url,i)=>
-      `<img class="jbee-prod-thumb ${i===0?'active':''}" src="${esc(url)}" alt="" onclick="switchThumb(this,'${esc(url)}')" loading="lazy">`
-    ).join('');
-  } else { thumbsEl.innerHTML=''; }
-
+  const th = document.getElementById('pm-thumbs');
+  th.innerHTML = p.images?.length>1 ? p.images.map((u,i)=>
+    `<img class="prod-thumb ${i===0?'active':''}" src="${esc(u)}" alt="" onclick="switchThumb(this,'${esc(u)}')" loading="lazy">`
+  ).join('') : '';
   // Buttons
-  document.getElementById('pm-wa-btn').href = p.stock===0 ? '#' : `https://wa.me/${JBEE_WA}?text=${waMsg(p)}`;
-  if(p.stock===0) document.getElementById('pm-wa-btn').style.opacity='.5';
-  else document.getElementById('pm-wa-btn').style.opacity='1';
-  document.getElementById('pm-mpesa-btn').onclick = ()=>openMpesa(p.title, p.price);
-
-  document.getElementById('prod-modal-overlay').classList.add('open');
+  const ob = document.getElementById('pm-order-btn');
+  if(p.stock===0){ ob.disabled=true; ob.textContent='Out of stock'; }
+  else { ob.disabled=false; ob.textContent='🛒 Place Order'; }
+  document.getElementById('pm-wa-btn').href = `https://wa.me/${JBEE_WA}?text=${waMsg(p)}`;
+  // Reviews
+  loadReviews(p.id);
+  document.getElementById('prod-overlay').classList.add('open');
   document.body.style.overflow='hidden';
 }
-
-function closeProdModal(){
-  document.getElementById('prod-modal-overlay').classList.remove('open');
-  document.body.style.overflow='';
-}
-function closeProdModalIfOutside(e){
-  if(e.target===document.getElementById('prod-modal-overlay')) closeProdModal();
-}
-function switchThumb(el, url){
-  document.querySelectorAll('.jbee-prod-thumb').forEach(t=>t.classList.remove('active'));
-  el.classList.add('active');
-  document.getElementById('pm-img').src = url;
-}
+function closeProd(){ document.getElementById('prod-overlay').classList.remove('open'); document.body.style.overflow=''; }
+function closeProdIfOutside(e){ if(e.target===document.getElementById('prod-overlay')) closeProd(); }
+function switchThumb(el,url){ document.querySelectorAll('.prod-thumb').forEach(t=>t.classList.remove('active')); el.classList.add('active'); document.getElementById('pm-img').src=url; }
+function openOrderFromModal(){ closeProd(); if(currentProduct) openOrder(currentProduct.id); }
 function shareProduct(){
-  const p = currentModalProduct;
-  if(!p) return;
-  const url = `${location.origin}/shop.html`;
-  const text = `Check out ${p.title} on MNUC Market — KES ${Number(p.price).toLocaleString()}. Order on WhatsApp: https://wa.me/${JBEE_WA}?text=${waMsg(p)}`;
-  if(navigator.share){ navigator.share({title:p.title, text, url}); }
-  else { navigator.clipboard?.writeText(url+'\n'+text).then(()=>toast('Link copied!','success')); }
+  const p = currentProduct; if(!p) return;
+  const text = `Check out ${p.title} on MNUC Market — KES ${Number(p.price).toLocaleString()}. Order: https://wa.me/${JBEE_WA}?text=${waMsg(p)}`;
+  if(navigator.share) navigator.share({title:p.title, text, url:location.href});
+  else navigator.clipboard?.writeText(text).then(()=>showToast('Link copied!','success'));
 }
 
-/* ── M-Pesa modal ─────────────────────────────── */
-function openMpesa(productName, price){
-  document.getElementById('mpesa-product-name').textContent = productName;
-  document.getElementById('mpesa-amount').textContent = 'KES ' + Number(price).toLocaleString();
-  const msg = encodeURIComponent(`Hi JBEE! I just sent KES ${price} via M-Pesa for ${productName}. Please confirm my order and deliver to MNUC Gate.`);
-  document.getElementById('mpesa-wa-confirm').href = `https://wa.me/${JBEE_WA}?text=${msg}`;
-  closeProdModal();
-  document.getElementById('jbee-mpesa-overlay').classList.add('open');
+/* ── Reviews ── */
+async function loadReviews(productId){
+  const sec = document.getElementById('reviews-section');
+  if(!sec) return;
+  sec.innerHTML = '<div style="font-size:.82rem;color:#6E6E73;padding:12px 0">Loading reviews…</div>';
+  const {data} = await window._sb.from('product_reviews')
+    .select('*').eq('product_id', productId)
+    .order('created_at',{ascending:false});
+  const reviews = data||[];
+  const avg = reviews.length ? (reviews.reduce((s,r)=>s+r.rating,0)/reviews.length).toFixed(1) : null;
+  sec.innerHTML = `
+    <div style="margin-top:24px">
+      <div style="font-size:.92rem;font-weight:800;color:#0E2040;margin-bottom:${reviews.length?'14px':'8px'}">
+        Reviews ${avg ? `· ⭐ ${avg} (${reviews.length})` : '· Be the first to review'}
+      </div>
+      ${reviews.length ? `<div class="reviews-list">${reviews.map(r=>`
+        <div class="review-item">
+          <div class="review-top">
+            <div class="review-avatar">${initials(r.reviewer_name)}</div>
+            <div><div class="review-name">${esc(r.reviewer_name)}</div><div class="review-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div></div>
+            <div class="review-date">${new Date(r.created_at).toLocaleDateString('en-KE',{day:'numeric',month:'short'})}</div>
+          </div>
+          ${r.comment ? `<div class="review-text">${esc(r.comment)}</div>` : ''}
+        </div>`).join('')}</div>` : ''}
+      <div class="review-form" id="review-form-${productId}">
+        <h4>Leave a Review</h4>
+        <div class="star-row" id="star-row-${productId}">
+          ${[1,2,3,4,5].map(n=>`<button class="star-btn" data-val="${n}" onclick="setStars(${n},'${productId}')">☆</button>`).join('')}
+        </div>
+        <div style="display:grid;gap:10px">
+          <input class="form-input" id="rv-name-${productId}" placeholder="Your name" style="font-size:14px">
+          <textarea class="form-textarea" id="rv-comment-${productId}" rows="2" placeholder="Share your thoughts…" style="font-size:14px;min-height:70px"></textarea>
+          <button class="order-submit-btn" style="min-height:40px;font-size:.84rem" onclick="submitReview('${productId}')">Submit Review</button>
+        </div>
+      </div>
+    </div>`;
+}
+let selectedStars = {};
+function setStars(val, productId){
+  selectedStars[productId] = val;
+  document.querySelectorAll(`#star-row-${productId} .star-btn`).forEach(btn=>{
+    btn.textContent = Number(btn.dataset.val) <= val ? '★' : '☆';
+    btn.classList.toggle('on', Number(btn.dataset.val) <= val);
+  });
+}
+async function submitReview(productId){
+  const name = document.getElementById(`rv-name-${productId}`)?.value.trim();
+  const comment = document.getElementById(`rv-comment-${productId}`)?.value.trim();
+  const rating = selectedStars[productId];
+  if(!name) return showToast('Please enter your name','error');
+  if(!rating) return showToast('Please select a star rating','error');
+  const {data:{session}} = await window._sb.auth.getSession();
+  const {error} = await window._sb.from('product_reviews').insert({
+    product_id: productId,
+    reviewer_id: session?.user?.id || null,
+    reviewer_name: name,
+    rating,
+    comment: comment || null
+  });
+  if(error){ showToast('Could not submit review. Try again.','error'); return; }
+  showToast('Review submitted! Thank you.','success');
+  loadReviews(productId);
+}
+
+/* ── Order modal ── */
+function openOrder(id){
+  const p = allProducts.find(x=>x.id===id);
+  if(!p || p.stock===0) return;
+  currentProduct = p; orderQty = 1;
+  const img = p.images?.[0]||'';
+  document.getElementById('order-img').src = img;
+  document.getElementById('order-pname').textContent = p.title;
+  document.getElementById('order-pprice').textContent = `KES ${Number(p.price).toLocaleString()}`;
+  document.getElementById('qty-val').textContent = 1;
+  updateOrderTotal();
+  selectPay('on_delivery');
+  document.getElementById('order-overlay').classList.add('open');
   document.body.style.overflow='hidden';
 }
-function closeMpesa(){
-  document.getElementById('jbee-mpesa-overlay').classList.remove('open');
-  document.body.style.overflow='';
+function closeOrder(){ document.getElementById('order-overlay').classList.remove('open'); document.body.style.overflow=''; }
+function closeOrderIfOutside(e){ if(e.target===document.getElementById('order-overlay')) closeOrder(); }
+
+function changeQty(delta){
+  const max = currentProduct?.stock||99;
+  orderQty = Math.max(1, Math.min(max, orderQty+delta));
+  document.getElementById('qty-val').textContent = orderQty;
+  updateOrderTotal();
 }
-function closeMpesaIfOutside(e){
-  if(e.target===document.getElementById('jbee-mpesa-overlay')) closeMpesa();
+function updateOrderTotal(){
+  if(!currentProduct) return;
+  const total = Number(currentProduct.price) * orderQty;
+  document.getElementById('order-total').textContent = `KES ${total.toLocaleString()}`;
+  document.getElementById('mpesa-amount-inline').textContent = `KES ${total.toLocaleString()}`;
+}
+function selectPay(method){
+  selectedPayMethod = method;
+  document.querySelectorAll('.pay-method,.pay-wa-method').forEach(el=>el.classList.remove('active'));
+  const idMap = {on_delivery:'pm-delivery',mpesa:'pm-mpesa',whatsapp:'pm-wa'};
+  document.getElementById(idMap[method])?.classList.add('active');
+  document.getElementById('mpesa-steps-box').classList.toggle('show', method==='mpesa');
+  const btn = document.getElementById('order-submit-btn');
+  if(method==='whatsapp'){ btn.textContent='Open WhatsApp →'; btn.className='order-submit-btn wa-mode'; }
+  else if(method==='mpesa'){ btn.textContent='I have sent the M-Pesa →'; btn.className='order-submit-btn'; }
+  else { btn.textContent='Place Order'; btn.className='order-submit-btn'; }
+}
+
+async function submitOrder(){
+  const p = currentProduct;
+  if(!p) return;
+  const name = document.getElementById('order-name').value.trim();
+  const phone = document.getElementById('order-phone').value.trim();
+  const note = document.getElementById('order-note').value.trim();
+  const total = Number(p.price) * orderQty;
+
+  if(!name) return showToast('Please enter your name','error');
+  if(!phone) return showToast('Please enter your phone number','error');
+
+  if(selectedPayMethod==='whatsapp'){
+    const msg = encodeURIComponent(`Hi JBEE! I want to order:\n\nProduct: ${p.title}\nQuantity: ${orderQty}\nTotal: KES ${total.toLocaleString()}\nName: ${name}\nPhone: ${phone}\nNote: ${note||'None'}\n\nPlease confirm my order.`);
+    window.open(`https://wa.me/${JBEE_WA}?text=${msg}`, '_blank');
+    closeOrder();
+    return;
+  }
+
+  // Save order to Supabase
+  const btn = document.getElementById('order-submit-btn');
+  btn.disabled = true; btn.textContent = 'Saving…';
+
+  const {data:{session}} = await window._sb.auth.getSession();
+  const {error} = await window._sb.from('orders').insert({
+    product_id: p.id,
+    buyer_id: session?.user?.id || null,
+    buyer_name: name,
+    buyer_phone: phone,
+    quantity: orderQty,
+    total_kes: total,
+    status: 'pending',
+    payment_method: selectedPayMethod,
+    delivery_note: note || null,
+    notes: note || null
+  });
+
+  if(error){
+    showToast('Could not save order. Please try WhatsApp instead.','error');
+    btn.disabled=false; btn.textContent=selectedPayMethod==='mpesa'?'I have sent the M-Pesa →':'Place Order';
+    return;
+  }
+
+  // Also open WhatsApp to notify JBEE
+  const method_label = selectedPayMethod==='mpesa'?'M-Pesa (payment sent)':'Pay on delivery';
+  const msg = encodeURIComponent(`🛒 NEW ORDER!\n\nProduct: ${p.title}\nQty: ${orderQty}\nTotal: KES ${total.toLocaleString()}\nPayment: ${method_label}\n\nCustomer: ${name}\nPhone: ${phone}\nNote: ${note||'None'}`);
+  window.open(`https://wa.me/${JBEE_WA}?text=${msg}`, '_blank');
+
+  closeOrder();
+  showToast('Order placed! JBEE has been notified on WhatsApp.','success');
 }
 </script>
 </body>

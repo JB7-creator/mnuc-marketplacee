@@ -3,169 +3,325 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-site-verification" content="wsdWlwbMN8Gb-X8sCDrpSI055_3InMafVgk8piQqkrs" />
-<title>MNUC Market - Buy, Sell & Book Near Campus | Mama Ngina University College Juja</title>
-<meta name="description" content="Buy, sell and book student essentials near Mama Ngina University College in Juja. Find accommodation, beddings, electronics, food, services and fresher supplies on MNUC Market.">
-<meta name="keywords" content="MNUC Market, Mama Ngina University College marketplace, campus buy sell Juja, student marketplace Kenya, MNUC Juja, fresher essentials Juja, student accommodation Juja">
+<title>MNUC Market — Campus Life, Buy, Sell & More | Mama Ngina University Juja</title>
+<meta name="description" content="Everything happening at MNUC — buy, sell, find rooms, notes, deals and campus conversations. The digital home of Mama Ngina University College students, Juja.">
+<meta name="keywords" content="MNUC Market, Mama Ngina University College, campus marketplace Juja, student marketplace Kenya, MNUC Juja">
 <meta name="robots" content="index, follow">
 <meta name="author" content="JBEE Creations">
 <link rel="canonical" href="https://mnuc-marketplacee.netlify.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MNUC Market">
-<meta property="og:title" content="MNUC Market - Buy, Sell & Book Near Campus | Mama Ngina University College Juja">
-<meta property="og:description" content="Buy, sell and book student essentials near Mama Ngina University College in Juja. Find accommodation, beddings, electronics, food, services and fresher supplies on MNUC Market.">
+<meta property="og:title" content="MNUC Market — The Digital Home of MNUC Students">
+<meta property="og:description" content="Everything happening at MNUC. Buy, sell, find rooms, notes, deals, sports and campus conversations.">
 <meta property="og:url" content="https://mnuc-marketplacee.netlify.app/">
 <meta property="og:image" content="https://mnu.ac.ke/wp-content/uploads/2022/02/cropped-mamangina_1.png">
-<meta property="og:locale" content="en_KE">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MNUC Market - Buy, Sell & Book Near Campus | Mama Ngina University College Juja">
-<meta name="twitter:description" content="Buy, sell and book student essentials near Mama Ngina University College in Juja. Find accommodation, beddings, electronics, food, services and fresher supplies on MNUC Market.">
-<meta name="twitter:image" content="https://mnu.ac.ke/wp-content/uploads/2022/02/cropped-mamangina_1.png">
 <meta name="geo.region" content="KE-110">
 <meta name="geo.placename" content="Juja, Kiambu County, Kenya">
-<meta name="geo.position" content="-1.0982;37.0146">
-<meta name="ICBM" content="-1.0982, 37.0146">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://res.cloudinary.com">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230E1B3D'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-size='46' font-family='Arial' font-weight='700' fill='%23D4AF37'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="https://mnu.ac.ke/wp-content/uploads/2022/02/cropped-mamangina_1.png">
 <meta name="theme-color" content="#0E1B3D">
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script>
-tailwind.config = {
-  darkMode: "class",
-  theme: {
-    extend: {
-      colors: {
-        "mnuc-navy": "#0E1B3D",
-        "electric-blue": "#0052FF",
-        "campus-gold": "#D4AF37",
-        "whatsapp-green": "#25D366",
-        "status-success": "#10B981",
-        "status-warning": "#F59E0B",
-        "surface": "#f8f9fa",
-        "on-surface": "#191c1d",
-        "surface-container": "#edeeef",
-        "outline": "#76767f",
-        "primary": "#00020e",
-        "secondary": "#003ec6",
-        "secondary-container": "#0052fe"
-      },
-      fontFamily: {
-        sans: ["Plus Jakarta Sans", "sans-serif"]
-      },
-      borderRadius: {
-        lg: "1rem",
-        xl: "1.5rem",
-        full: "9999px"
-      }
-    }
-  }
-}
-</script>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20260601-mvp">
+
+<style>
+/* ═══════════════════════════════════════════
+   HOMEPAGE STYLES — scoped to .home-page
+═══════════════════════════════════════════ */
+
+/* ── Greeting ── */
+.hero-greeting { display:none;font-size:15px;font-weight:500;color:rgba(255,255,255,.72);margin-bottom:6px;letter-spacing:.01em }
+.hero-greeting.visible { display:block }
+.hero-greeting strong { color:#D4AF37;font-weight:700 }
+.hero-greeting-sub { display:none;font-size:24px;font-weight:800;color:#fff;margin-bottom:16px;line-height:1.2 }
+.hero-greeting-sub.visible { display:block }
+
+/* ── Quick Actions ── */
+.quick-actions-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  margin-top:-40px;
+  position:relative;
+  z-index:20;
+}
+@media(max-width:680px){ .quick-actions-grid{gap:8px;margin-top:-32px} }
+@media(max-width:380px){ .quick-actions-grid{gap:6px} }
+.qa-item {
+  display:flex;flex-direction:column;align-items:center;gap:7px;
+  padding:16px 8px;
+  background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:16px;
+  text-decoration:none;color:#0E1B3D;
+  box-shadow:0 4px 20px rgba(14,32,64,.1);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+  cursor:pointer;
+}
+.qa-item:hover { transform:translateY(-3px);box-shadow:0 10px 32px rgba(14,32,64,.14);border-color:rgba(0,82,255,.18) }
+.qa-icon { width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:1.3rem;flex-shrink:0 }
+.qa-label { font-size:.68rem;font-weight:800;color:#0E1B3D;text-align:center;line-height:1.25;letter-spacing:.01em }
+@media(max-width:680px){ .qa-item{padding:12px 6px} .qa-icon{width:38px;height:38px;font-size:1.1rem;border-radius:12px} .qa-label{font-size:.62rem} }
+
+/* ── Section header ── */
+.hp-section-head { display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:18px }
+.hp-section-head h2 { font-size:clamp(1.25rem,3vw,1.6rem);font-weight:800;color:#0E1B3D;letter-spacing:0;line-height:1.15;margin-top:4px }
+.hp-kicker { display:block;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:#D4AF37;margin-bottom:3px }
+.hp-see-all { font-size:.8rem;font-weight:700;color:#0052FF;white-space:nowrap;padding:7px 14px;border:1.5px solid rgba(0,82,255,.2);border-radius:99px;transition:all .18s;flex-shrink:0;text-decoration:none }
+.hp-see-all:hover { background:#0052FF;color:#fff;border-color:#0052FF }
+
+/* ── Student Requests ── */
+.requests-list { border:1px solid #E5E7EB;border-radius:16px;overflow:hidden;background:#fff }
+.request-item { display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid #F3F4F6;cursor:pointer;text-decoration:none;color:inherit;transition:background .15s }
+.request-item:last-child { border-bottom:none }
+.request-item:hover { background:#fafafa }
+.req-icon { width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;flex-shrink:0 }
+.req-icon-rental { background:#EDE9FE } .req-icon-books { background:#D1FAE5 } .req-icon-electronics { background:#FEF3C7 } .req-icon-beddings { background:#FCE7F3 } .req-icon-services { background:#DBEAFE } .req-icon-other { background:#F3F4F6 }
+.req-body { flex:1;min-width:0 }
+.req-title { font-size:13.5px;font-weight:600;color:#111827;line-height:1.4;margin-bottom:2px }
+.req-meta { font-size:11.5px;color:#9CA3AF }
+.req-status { font-size:10.5px;font-weight:700;padding:4px 10px;border-radius:100px;flex-shrink:0;letter-spacing:.02em }
+.req-urgent { background:#FEE2E2;color:#DC2626 } .req-open { background:#D1FAE5;color:#059669 } .req-fulfilled { background:#F3F4F6;color:#6B7280 }
+.requests-footer { text-align:center;padding:13px;background:#fafafa;border-top:1px solid #F3F4F6 }
+.requests-footer a { font-size:13px;font-weight:700;color:#0052FF;text-decoration:none }
+.requests-footer a:hover { text-decoration:underline }
+
+/* ── Opportunities ── */
+.opp-list { display:grid;gap:10px }
+.opp-card { display:flex;align-items:center;gap:14px;padding:14px 18px;background:#fff;border:1px solid #E5E7EB;border-radius:14px;text-decoration:none;color:inherit;transition:all .18s;cursor:pointer }
+.opp-card:hover { border-color:rgba(0,82,255,.2);box-shadow:0 4px 20px rgba(14,32,64,.08);transform:translateX(3px) }
+.opp-ico { width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.2rem;flex-shrink:0 }
+.opp-body { flex:1;min-width:0 }
+.opp-title { font-size:13.5px;font-weight:700;color:#111827;margin-bottom:2px }
+.opp-meta { font-size:11.5px;color:#9CA3AF }
+.opp-type { font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:99px;flex-shrink:0 }
+.opp-internship { background:#DBEAFE;color:#1D4ED8 }
+.opp-parttime { background:#D1FAE5;color:#065F46 }
+.opp-gig { background:#FEF3C7;color:#92400E }
+/* Post opportunity CTA */
+.opp-post-cta { display:flex;align-items:center;gap:14px;padding:12px 18px;border:1.5px dashed rgba(0,82,255,.25);border-radius:14px;background:rgba(0,82,255,.02);cursor:pointer;transition:all .18s }
+.opp-post-cta:hover { background:rgba(0,82,255,.05);border-color:#0052FF }
+.opp-post-cta span { font-size:13px;font-weight:700;color:#0052FF }
+.opp-post-cta small { font-size:11.5px;color:#9CA3AF;display:block }
+
+/* ── Lost & Found ── */
+.lf-scroll { display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none }
+.lf-scroll::-webkit-scrollbar { display:none }
+.lf-card { flex-shrink:0;width:160px;border:1px solid #E5E7EB;border-radius:14px;overflow:hidden;background:#fff;text-decoration:none;color:inherit;transition:transform .18s,box-shadow .18s }
+.lf-card:hover { transform:translateY(-2px);box-shadow:0 6px 20px rgba(14,32,64,.1) }
+.lf-img { width:100%;height:100px;object-fit:cover;background:linear-gradient(135deg,#F0F4FF,#E8EFFF);display:flex;align-items:center;justify-content:center;font-size:2rem }
+.lf-body { padding:10px 12px }
+.lf-status { font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px }
+.lf-status-lost { color:#DC2626 } .lf-status-found { color:#059669 }
+.lf-title { font-size:12.5px;font-weight:700;color:#111827;line-height:1.3;margin-bottom:3px }
+.lf-location { font-size:11px;color:#9CA3AF }
+
+/* ── Poll ── */
+.poll-card { background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:24px;overflow:hidden;position:relative }
+.poll-card::before { content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#D4AF37,#0052FF) }
+.poll-question { font-size:1.05rem;font-weight:800;color:#0E1B3D;margin-bottom:18px;line-height:1.35 }
+.poll-options { display:grid;gap:10px }
+.poll-option {
+  position:relative;border:1.5px solid #E5E7EB;border-radius:12px;overflow:hidden;
+  cursor:pointer;transition:border-color .18s;
+  display:flex;align-items:center;
+}
+.poll-option:hover { border-color:#0052FF }
+.poll-option.voted { border-color:#0052FF;background:#F0F7FF }
+.poll-option.disabled { cursor:default }
+.poll-option-fill { position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(0,82,255,.1),rgba(0,82,255,.06));border-radius:10px;transition:width .6s cubic-bezier(.16,1,.3,1) }
+.poll-option-text { position:relative;z-index:1;padding:12px 14px;font-size:14px;font-weight:600;color:#111827;flex:1 }
+.poll-option-pct { position:relative;z-index:1;padding:12px 14px;font-size:12px;font-weight:800;color:#0052FF;flex-shrink:0 }
+.poll-meta { margin-top:14px;font-size:11.5px;color:#9CA3AF;display:flex;align-items:center;gap:6px }
+
+/* ── Live activity ── */
+.live-feed { display:flex;flex-direction:column;gap:0 }
+.live-item { display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #F3F4F6 }
+.live-item:last-child { border-bottom:none }
+.live-avatar { width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:800;color:#fff;flex-shrink:0;background:linear-gradient(135deg,#0E1B3D,#0052FF) }
+.live-text { font-size:13px;color:#374151;line-height:1.4;flex:1;min-width:0 }
+.live-text strong { color:#0E1B3D;font-weight:700 }
+.live-time { font-size:11px;color:#9CA3AF;flex-shrink:0 }
+.live-dot { width:8px;height:8px;border-radius:50%;background:#10B981;box-shadow:0 0 0 3px rgba(16,185,129,.2);flex-shrink:0;animation:livePulse 2.5s ease-in-out infinite }
+@keyframes livePulse { 0%,100%{box-shadow:0 0 0 3px rgba(16,185,129,.2)} 50%{box-shadow:0 0 0 7px rgba(16,185,129,.06)} }
+
+/* ── Section divider ── */
+.hp-divider { border:none;border-top:1px solid rgba(14,32,64,.07);margin:0 }
+
+/* ── WhatsApp CTA ── */
+.wa-cta-strip { background:#0E1B3D;border-radius:20px;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap }
+.wa-cta-strip h2 { font-size:1.15rem;font-weight:800;color:#fff;margin-bottom:4px }
+.wa-cta-strip p { font-size:.84rem;color:rgba(255,255,255,.65) }
+@media(max-width:600px){ .wa-cta-strip{ flex-direction:column;align-items:flex-start } }
+
+/* ── JBEE Store strip ── */
+.store-strip { background:linear-gradient(135deg,#0E1B3D 0%,#0a2a5e 50%,rgba(201,162,39,.15) 100%);border-radius:20px;padding:22px 24px;display:flex;align-items:center;gap:18px;border:1px solid rgba(201,162,39,.2) }
+.store-strip-icon { font-size:2.5rem;flex-shrink:0 }
+.store-strip-text { flex:1;min-width:0 }
+.store-strip-text h3 { font-size:1rem;font-weight:800;color:#fff;margin-bottom:4px }
+.store-strip-text p { font-size:.82rem;color:rgba(255,255,255,.65) }
+
+/* ── Poll/Activity responsive grid ── */
+.poll-activity-grid { display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start }
+@media(max-width:767px){ .poll-activity-grid{grid-template-columns:1fr} }
+
+/* ── Skeleton ── */
+.skeleton-line { height:13px;border-radius:6px;background:#F3F4F6;margin-bottom:8px }
+.skeleton-line.short { width:55% }
+.skeleton-line.price { width:35%;background:#E9EAEC }
+</style>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="js/config.js?v=20260601-mvp"></script>
 <script src="js/app.js?v=20260601-mvp" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"MNUC Market","url":"https://mnuc-marketplacee.netlify.app/","potentialAction":{"@type":"SearchAction","target":"https://mnuc-marketplacee.netlify.app/browse.html?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"OnlineBusiness","name":"MNUC Market","url":"https://mnuc-marketplacee.netlify.app/","telephone":"+254716356483","email":"info@jbeecreations.co.ke","priceRange":"KES 0 - KES 50000","currenciesAccepted":"KES","address":{"@type":"PostalAddress","addressLocality":"Juja","addressRegion":"Kiambu County","addressCountry":"KE"}}</script>
 </head>
 <body class="home-page">
+
+<!-- WhatsApp Channel Banner -->
 <div id="channel-session-banner" class="channel-session-banner wa-channel-banner" style="display:none">
   <span>Join the MNUC Market WhatsApp Channel for daily deals, events and campus updates</span>
-  <a class="btn btn-wa btn-sm" href="https://whatsapp.com/channel/0029VbCZJsl3AzNNgRpd7u31" target="_blank" rel="noreferrer">Join Channel</a>
-  <button class="btn btn-ghost btn-sm" type="button" id="channel-banner-dismiss" aria-label="Dismiss WhatsApp channel banner">x</button>
+  <a class="btn btn-wa btn-sm" href="https://whatsapp.com/channel/0029VbCZJsl3AzNNgRpd7u31" target="_blank" rel="noreferrer">Join</a>
+  <button class="btn btn-ghost btn-sm" type="button" id="channel-banner-dismiss" aria-label="Dismiss">×</button>
 </div>
 <div id="fresher-countdown-banner" class="fresher-countdown-banner" style="display:none"></div>
 <nav class="navbar" id="navbar"></nav>
 
 <main>
+
+  <!-- ════════════════ HERO ════════════════ -->
   <section class="hero">
     <div class="hero-mesh"></div>
     <div class="hero-campus-photo"></div>
     <div class="hero-overlay"></div>
-
     <div class="hero-inner home-hero-inner">
       <div class="hero-content">
+
+        <p class="hero-greeting" id="hero-greeting"></p>
+        <p class="hero-greeting-sub" id="hero-greeting-sub">What do you need today?</p>
+
         <div class="hero-pill">
           <span class="hero-pill-dot"></span>
-          Built exclusively for MNUC Students &middot; Juja Campus
+          Built exclusively for MNUC Students · Juja Campus
         </div>
 
-        <h1 class="hero-headline">
-          Buy. Sell.<br>
-          <em>Thrive on Campus.</em>
+        <h1 class="hero-headline" id="hero-headline">
+          Everything happening<br><em>around MNUC.</em>
         </h1>
 
-        <p class="hero-sub">Everything a MNUC student needs &mdash; beddings, electronics, accommodation, services and books. One trusted place.</p>
+        <p class="hero-sub">Find rooms, notes, deals, opportunities and campus conversations — one trusted place for every MNUC student.</p>
 
         <div class="hero-search-bar" role="search">
           <select class="hero-search-cat" id="hero-cat-select" aria-label="Category">
-            <option value="">All Categories</option>
-            <option value="electronics">&#128241; Electronics</option>
-            <option value="clothes">&#128087; Clothes</option>
-            <option value="books">&#128218; Books</option>
-            <option value="food">&#127857; Food</option>
-            <option value="beddings">&#128719;&#65039; Beddings</option>
-            <option value="rentals">&#127968; Rentals</option>
-            <option value="services">&#128161; Services</option>
+            <option value="">All</option>
+            <option value="electronics">📱 Electronics</option>
+            <option value="clothes">👗 Clothes</option>
+            <option value="books">📚 Books</option>
+            <option value="food">🍱 Food</option>
+            <option value="beddings">🛏️ Beddings</option>
+            <option value="rentals">🏠 Rentals</option>
+            <option value="services">💡 Services</option>
           </select>
           <div class="hero-search-divider" aria-hidden="true"></div>
-          <input type="text" id="hero-search-input" class="hero-search-input" placeholder="What are you looking for?" autocomplete="off" aria-label="Search listings">
+          <input type="text" id="hero-search-input" class="hero-search-input" placeholder="Search listings, notes, rooms..." autocomplete="off" aria-label="Search">
           <button class="hero-search-btn" onclick="heroSearch()" aria-label="Search">
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="11" cy="11" r="8"/>
-              <path d="m21 21-4.35-4.35"/>
-            </svg>
+            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
             Search
           </button>
         </div>
 
         <div class="hero-cta-row">
           <a href="post.html" class="hero-sell-link">+ List something free</a>
-          <span class="hero-cta-sep" aria-hidden="true">&middot;</span>
+          <span class="hero-cta-sep">·</span>
           <a href="browse.html" class="hero-sell-link">Browse all listings</a>
         </div>
 
         <div class="hero-stats">
-          <div class="hero-stat"><strong id="stat-listings">&mdash;</strong><span>Active Listings</span></div>
-          <div class="hero-stat"><strong id="stat-students">&mdash;</strong><span>Students</span></div>
+          <div class="hero-stat"><strong id="stat-listings">—</strong><span>Active Listings</span></div>
+          <div class="hero-stat"><strong id="stat-students">—</strong><span>Students</span></div>
           <div class="hero-stat"><strong>12</strong><span>Categories</span></div>
         </div>
+
       </div>
     </div>
   </section>
 
-  <section class="section-sm">
+  <!-- ════════════════ QUICK ACTIONS ════════════════ -->
+  <div class="container">
+    <div class="quick-actions-grid">
+      <a class="qa-item" href="browse.html?cat=rentals">
+        <div class="qa-icon" style="background:#EDE9FE">🏠</div>
+        <span class="qa-label">Find a Room</span>
+      </a>
+      <a class="qa-item" href="browse.html?cat=books">
+        <div class="qa-icon" style="background:#D1FAE5">📚</div>
+        <span class="qa-label">Find Notes</span>
+      </a>
+      <a class="qa-item" href="browse.html?cat=electronics">
+        <div class="qa-icon" style="background:#FEF3C7">💻</div>
+        <span class="qa-label">Electronics</span>
+      </a>
+      <a class="qa-item" href="post.html">
+        <div class="qa-icon" style="background:#D1FAE5">💰</div>
+        <span class="qa-label">Sell Something</span>
+      </a>
+      <a class="qa-item" href="vault.html">
+        <div class="qa-icon" style="background:#DBEAFE">🎓</div>
+        <span class="qa-label">Academic Vault</span>
+      </a>
+      <a class="qa-item" href="opportunities.html">
+        <div class="qa-icon" style="background:#FEF3C7">💼</div>
+        <span class="qa-label">Opportunities</span>
+      </a>
+      <a class="qa-item" href="browse.html?cat=lost-found">
+        <div class="qa-icon" style="background:#FCE7F3">🔍</div>
+        <span class="qa-label">Lost & Found</span>
+      </a>
+      <a class="qa-item" href="browse.html?cat=beddings">
+        <div class="qa-icon" style="background:#FEE2E2">🛏️</div>
+        <span class="qa-label">Beddings</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ════════════════ CATEGORY PILLS ════════════════ -->
+  <section class="section-sm" style="padding-top:24px;padding-bottom:24px">
     <div class="container">
       <div class="category-pills-carousel" id="category-pills"></div>
     </div>
   </section>
 
+  <hr class="hp-divider">
+
+  <!-- ════════════════ RECENT LISTINGS ════════════════ -->
   <section class="section-sm" id="recent-section">
     <div class="container">
-      <div class="home-section-header">
+      <div class="hp-section-head">
         <div>
-          <span class="section-kicker">Latest on campus</span>
+          <span class="hp-kicker">Latest on campus</span>
           <h2>Recent Listings</h2>
         </div>
-        <a href="browse.html">View all</a>
+        <a class="hp-see-all" href="browse.html">View all</a>
       </div>
       <div class="listings-grid" id="recent-listings">
-        <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+        <div class="skeleton-card"></div><div class="skeleton-card"></div>
+        <div class="skeleton-card"></div><div class="skeleton-card"></div>
       </div>
     </div>
   </section>
 
+  <hr class="hp-divider">
+
+  <!-- ════════════════ PROMOTED LISTINGS ════════════════ -->
   <section class="section-sm" id="promoted-section" style="display:none">
     <div class="container">
-      <div class="home-section-header">
+      <div class="hp-section-head">
         <div>
-          <span class="section-kicker">Featured</span>
+          <span class="hp-kicker">⭐ Featured</span>
           <h2>Promoted Listings</h2>
         </div>
-        <a href="browse.html?sort=promoted">View all</a>
+        <a class="hp-see-all" href="browse.html?sort=promoted">View all</a>
       </div>
       <div class="listings-grid" id="promoted-listings">
         <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
@@ -173,14 +329,158 @@ tailwind.config = {
     </div>
   </section>
 
+  <!-- ════════════════ POLL + LIVE ACTIVITY ════════════════ -->
+  <section class="section-sm" id="poll-section">
+    <div class="container">
+      <div class="poll-activity-grid">
+
+        <!-- Poll of the Day -->
+        <div>
+          <div class="hp-section-head">
+            <div>
+              <span class="hp-kicker">📊 Daily Poll</span>
+              <h2>Today's Question</h2>
+            </div>
+          </div>
+          <div class="poll-card" id="poll-card">
+            <div class="poll-question" id="poll-question">Loading poll…</div>
+            <div class="poll-options" id="poll-options">
+              <!-- dynamically rendered by JS -->
+              <div style="text-align:center;padding:20px;color:#9CA3AF;font-size:.84rem">Loading options…</div>
+            </div>
+            <div class="poll-meta">
+              <div class="live-dot"></div>
+              <span id="poll-votes">—</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Activity Feed -->
+        <div>
+          <div class="hp-section-head">
+            <div>
+              <span class="hp-kicker">⚡ Live</span>
+              <h2>Campus Activity</h2>
+            </div>
+          </div>
+          <div class="card" style="padding:16px 18px">
+            <div class="live-feed" id="live-feed">
+              <div style="text-align:center;padding:20px;color:#9CA3AF;font-size:.84rem">Loading activity…</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="hp-divider">
+
+  <!-- ════════════════ STUDENT REQUESTS ════════════════ -->
+  <section class="section-sm" id="requests-section">
+    <div class="container">
+      <div class="hp-section-head">
+        <div>
+          <span class="hp-kicker">Demand board</span>
+          <h2>What Students Need</h2>
+        </div>
+        <a class="hp-see-all" href="requests.html">Post a request</a>
+      </div>
+      <div id="student-requests-list">
+        <div class="requests-list">
+          <div class="request-item">
+            <div class="req-icon req-icon-rental">🛏️</div>
+            <div class="req-body"><div class="req-title">Loading requests…</div><div class="req-meta"></div></div>
+            <span class="req-status req-open">Open</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="hp-divider">
+
+  <!-- ════════════════ OPPORTUNITIES ════════════════ -->
+  <section class="section-sm" id="opportunities-section">
+    <div class="container">
+      <div class="hp-section-head">
+        <div>
+          <span class="hp-kicker">💼 Career</span>
+          <h2>Opportunities</h2>
+        </div>
+        <a class="hp-see-all" href="opportunities.html">View all</a>
+      </div>
+      <div class="opp-list" id="opp-list-container">
+        <div class="skeleton-card" style="height:64px;border-radius:14px"></div>
+        <div class="skeleton-card" style="height:64px;border-radius:14px"></div>
+        <div class="skeleton-card" style="height:64px;border-radius:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="hp-divider">
+
+  <!-- ════════════════ LOST & FOUND ════════════════ -->
+  <section class="section-sm" id="lostfound-section">
+    <div class="container">
+      <div class="hp-section-head">
+        <div>
+          <span class="hp-kicker">🔍 Lost & Found</span>
+          <h2>Recently Reported</h2>
+        </div>
+        <a class="hp-see-all" href="browse.html?cat=lost-found">See all</a>
+      </div>
+      <div class="lf-scroll" id="lf-cards">
+        <!-- Static placeholders — replaced by JS if listings table has lost-found items -->
+        <a class="lf-card" href="browse.html?cat=lost-found">
+          <div class="lf-img">🎒</div>
+          <div class="lf-body"><div class="lf-status lf-status-lost">Lost</div><div class="lf-title">Blue backpack — library</div><div class="lf-location">📍 Main library</div></div>
+        </a>
+        <a class="lf-card" href="browse.html?cat=lost-found">
+          <div class="lf-img">💳</div>
+          <div class="lf-body"><div class="lf-status lf-status-found">Found</div><div class="lf-title">Student ID card</div><div class="lf-location">📍 Canteen</div></div>
+        </a>
+        <a class="lf-card" href="browse.html?cat=lost-found">
+          <div class="lf-img">🔑</div>
+          <div class="lf-body"><div class="lf-status lf-status-lost">Lost</div><div class="lf-title">Room keys — hostel A</div><div class="lf-location">📍 Hostel A block</div></div>
+        </a>
+        <a class="lf-card" href="browse.html?cat=lost-found">
+          <div class="lf-img">📱</div>
+          <div class="lf-body"><div class="lf-status lf-status-found">Found</div><div class="lf-title">Tecno phone — gate</div><div class="lf-location">📍 Main gate</div></div>
+        </a>
+        <a class="lf-card" href="post.html?cat=lost-found" style="border-style:dashed;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center">
+          <div style="font-size:1.4rem">➕</div>
+          <div style="font-size:.75rem;font-weight:700;color:#6B7280;line-height:1.35">Post a lost or found item</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <hr class="hp-divider">
+
+  <!-- ════════════════ JBEE STORE STRIP ════════════════ -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="store-strip">
+        <div class="store-strip-icon">🛍️</div>
+        <div class="store-strip-text">
+          <h3>Shop JBEE Store — Campus Fashion & Home</h3>
+          <p>Clothes, jewellery, beauty, perfumes and household essentials. Sourced from Nairobi CBD. Delivered to MNUC Gate in 1–3 days.</p>
+        </div>
+        <a href="shop.html" class="btn btn-gold btn-sm" style="background:#C9A227;color:#0E2040;border:none;font-weight:800;flex-shrink:0;white-space:nowrap">Shop Now →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ FRESHER ESSENTIALS ════════════════ -->
   <section class="section-sm" id="fresher-section" style="display:none">
     <div class="container">
-      <div class="home-section-header">
+      <div class="hp-section-head">
         <div>
-          <span class="section-kicker">First year picks</span>
+          <span class="hp-kicker">🎓 First year picks</span>
           <h2>Fresher Essentials</h2>
         </div>
-        <a href="browse.html?fresher=1">View all</a>
+        <a class="hp-see-all" href="browse.html?fresher=1">View all</a>
       </div>
       <div class="listings-grid" id="fresher-listings">
         <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
@@ -188,114 +488,37 @@ tailwind.config = {
     </div>
   </section>
 
-  
+  <hr class="hp-divider">
 
- 
-
+  <!-- ════════════════ WHATSAPP CTA ════════════════ -->
   <section class="section-sm">
     <div class="container">
-      <div class="home-section-header">
+      <div class="wa-cta-strip">
         <div>
-          <span class="section-kicker">Simple flow</span>
-  
-          <h2>How It Works</h2>
-        </div>
-      </div>
-      <div class="how-steps-grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))">
-        <article class="card how-step"><strong>1</strong><h3>Create an account</h3><p>Sign up with your student details and keep your campus profile ready.</p></article>
-        <article class="card how-step"><strong>2</strong><h3>Post or browse</h3><p>List an item for review or search active listings from other students.</p></article>
-        <article class="card how-step"><strong>3</strong><h3>Chat safely</h3><p>Use WhatsApp, confirm details, and meet around trusted campus spots.</p></article>
-        <article class="card how-step"><strong>4</strong><h3>Complete the deal</h3><p>Inspect before paying, then mark items sold from your dashboard.</p></article>
-        <article class="card how-step"><strong>5</strong><h3>Get Support &#127915;</h3><p>Issues? Our support team responds within 2-4 hours via email or WhatsApp.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section-sm" id="pricing">
-    <div class="container">
-      <div class="home-section-header">
-        <div>
-          <span class="section-kicker">Visibility</span>
-          <h2>Pricing Packages</h2>
-        </div>
-      </div>
-      <div class="visibility-grid">
-        <article class="pricing-card">
-          <div class="pricing-badge">Starter</div>
-          <h3>Free Listing</h3>
-          <div class="pricing-price">KES 0</div>
-          <p>Post your first listing and reach campus buyers after admin review.</p>
-          <a class="btn btn-primary btn-full" href="post.html">Post Free</a>
-        </article>
-        <article class="pricing-card featured">
-          <div class="pricing-badge">Most visible</div>
-          <h3>Promoted Listing</h3>
-          <div class="pricing-price">KES 200</div>
-          <p>Boost one listing for 7 days in promoted spaces across the marketplace.</p>
-          <a class="btn btn-primary btn-full" href="post.html#pricing">Promote</a>
-        </article>
-        <article class="pricing-card">
-          <div class="pricing-badge">Seasonal</div>
-          <h3>Fresher Banner</h3>
-          <div class="pricing-price">KES 500</div>
-          <p>Advertise fresher-season essentials for two weeks during peak demand.</p>
-          <a class="btn btn-secondary btn-full" href="mailto:info@jbeecreations.co.ke?subject=Fresher%20Banner%20Booking">Book Banner</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section-sm">
-    <div class="container">
-      <div class="channel-cta">
-        <div>
-          <span class="section-kicker">WhatsApp Channel</span>
+          <span style="color:#D4AF37;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.09em;display:block;margin-bottom:4px">WhatsApp Channel</span>
           <h2>Get campus deals as they drop</h2>
-          <p>Follow the MNUC Market channel for new listings, campus updates, and student offers.</p>
+          <p>Follow MNUC Market for new listings, campus updates, and student offers.</p>
         </div>
-        <a class="btn btn-wa btn-lg" href="https://whatsapp.com/channel/0029VbCZJsl3AzNNgRpd7u31" target="_blank" rel="noreferrer">Join Channel</a>
+        <a class="btn btn-wa btn-lg" href="https://whatsapp.com/channel/0029VbCZJsl3AzNNgRpd7u31" target="_blank" rel="noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.557 4.122 1.533 5.856L.057 24l6.304-1.653A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894a9.877 9.877 0 0 1-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374A9.861 9.861 0 0 1 2.106 12C2.106 6.53 6.53 2.106 12 2.106c5.471 0 9.894 4.424 9.894 9.894 0 5.471-4.423 9.894-9.894 9.894z"/></svg>
+          Join Channel
+        </a>
       </div>
     </div>
   </section>
 
-  <section class="section-sm">
-    <div class="container">
-      <div class="home-section-header">
-        <div>
-          <span class="section-kicker">Affiliate picks</span>
-          <h2>Student Deals Beyond Campus</h2>
-        </div>
-      </div>
-      <div class="affiliate-grid">
-        <article class="affiliate-card">
-          <h3>Jumia Student Finds</h3>
-          <p>Compare gadgets, home items, and study accessories from trusted online sellers.</p>
-          <a class="btn btn-primary btn-full" href="https://www.jumia.co.ke/" target="_blank" rel="nofollow noreferrer">Shop Jumia</a>
-        </article>
-        <article class="affiliate-card">
-          <h3>Kilimall Deals</h3>
-          <p>Check budget-friendly supplies and electronics with delivery options around Kenya.</p>
-          <a class="btn btn-primary btn-full" href="https://www.kilimall.co.ke/" target="_blank" rel="nofollow noreferrer">Shop Kilimall</a>
-        </article>
-        <article class="affiliate-card">
-          <h3>Textbook Partners</h3>
-          <p>Find course books, revision guides, and study materials through local partners.</p>
-          <a class="btn btn-secondary btn-full" href="mailto:info@jbeecreations.co.ke?subject=Textbook%20Partner%20Request">Ask for Books</a>
-        </article>
-      </div>
-    </div>
-  </section>
 </main>
 
+<!-- Support CTA -->
 <section class="section-sm">
   <div class="container">
-    <div class="channel-cta">
+    <div class="wa-cta-strip">
       <div>
-        <span class="section-kicker">Support Centre</span>
+        <span style="color:#D4AF37;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.09em;display:block;margin-bottom:4px">Support Centre</span>
         <h2>Need help?</h2>
-        <p>Need help? &rarr; Visit our Support Centre for account, listing, payment and verification support.</p>
+        <p>Account, listing, payment and verification support — we reply within 2–4 hours.</p>
       </div>
-      <a class="btn btn-wa btn-lg" href="support.html">Visit our Support Centre</a>
+      <a class="btn btn-secondary btn-lg" href="support.html" style="background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.2);white-space:nowrap">Visit Support Centre</a>
     </div>
   </div>
 </section>
@@ -303,240 +526,466 @@ tailwind.config = {
 <footer class="footer" id="footer"></footer>
 <div id="toast-container"></div>
 
+<!-- ════════════════ PAGE SCRIPTS ════════════════ -->
 <script type="module">
 const sb = window._sb;
 
+/* ── Helpers ── */
 function sanitize(str) {
   if (!str) return '';
   return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
+function notify(msg, type='error') { if (typeof toast === 'function') toast(msg, type); }
+function isFresherSeasonActive() { return typeof isFresherSeason === 'function' && isFresherSeason(); }
+function timeAgo(d) {
+  if (!d) return 'recently';
+  const diff = Date.now() - new Date(d).getTime();
+  const m = Math.floor(diff / 60000);
+  if (m < 1) return 'just now';
+  if (m < 60) return `${m}m ago`;
+  const h = Math.floor(m / 60);
+  if (h < 24) return `${h}h ago`;
+  return `${Math.floor(h / 24)}d ago`;
+}
 
-// Auth
+/* ── Auth / Greeting ── */
 if (sb?.auth) {
   sb.auth.onAuthStateChange((_event, session) => {
     const navUser = session?.user ? sbUserToNavUser(session.user) : null;
     renderNavbar(navUser);
     renderFooter();
+    if (session?.user) updateHeroGreeting(session.user);
   });
 }
-
-function notify(msg, type='error') {
-  if (typeof toast === 'function') toast(msg, type);
-  else console.warn(msg);
+function getTimeGreeting() {
+  const h = new Date().getHours();
+  if (h >= 5 && h < 12) return 'Good morning';
+  if (h >= 12 && h < 17) return 'Good afternoon';
+  if (h >= 17 && h < 21) return 'Good evening';
+  return 'Hey';
+}
+function updateHeroGreeting(user) {
+  const greetEl = document.getElementById('hero-greeting');
+  const subEl   = document.getElementById('hero-greeting-sub');
+  const headEl  = document.getElementById('hero-headline');
+  if (!greetEl || !user) return;
+  const firstName = user.user_metadata?.full_name?.split(' ')[0] || user.user_metadata?.name?.split(' ')[0] || user.email?.split('@')[0] || 'Student';
+  greetEl.innerHTML = `${getTimeGreeting()}, <strong>${sanitize(firstName)}</strong> 👋`;
+  greetEl.classList.add('visible');
+  if (subEl) subEl.classList.add('visible');
+  if (headEl) headEl.style.fontSize = 'clamp(26px,4vw,42px)';
 }
 
+/* ── Banners ── */
 function setupWhatsAppBanner() {
   const banner = document.getElementById('channel-session-banner');
   if (!banner) return;
   if (sessionStorage.getItem('wa_banner_dismissed') === '1') { banner.remove(); return; }
   banner.style.display = 'flex';
   document.getElementById('channel-banner-dismiss')?.addEventListener('click', () => {
-    sessionStorage.setItem('wa_banner_dismissed', '1');
-    banner.remove();
+    sessionStorage.setItem('wa_banner_dismissed', '1'); banner.remove();
   });
 }
-
-function animateCounter(el, target, duration=1500) {
-  if (!el || !target) { if (el) el.textContent = '0'; return; }
-  const start = performance.now();
-  const update = (time) => {
-    const progress = Math.min((time - start) / duration, 1);
-    const eased = 1 - Math.pow(1 - progress, 3);
-    el.textContent = Math.round(eased * target).toLocaleString('en-KE');
-    if (progress < 1) requestAnimationFrame(update);
-  };
-  requestAnimationFrame(update);
-}
-
-function isFresherSeasonActive() {
-  return typeof isFresherSeason === 'function' && isFresherSeason();
-}
-
 function setupFresherBanner() {
   const banner = document.getElementById('fresher-countdown-banner');
   if (!banner) return;
-  if (!isFresherSeasonActive()) {
-    banner.remove();
-    return;
-  }
+  if (!isFresherSeasonActive()) { banner.remove(); return; }
   banner.innerHTML = `Fresher season is live: find essentials, rooms, notes and services near MNUC. <a href="browse.html?fresher=1">Browse fresher picks</a>`;
   banner.style.display = 'flex';
 }
 
-function renderSkeletons(el, count=4) {
+/* ── Stats ── */
+function animateCounter(el, target, duration=1400) {
   if (!el) return;
-  el.innerHTML = Array.from({ length: count }).map(() =>
-    `<div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body">
-      <div class="skeleton-line short"></div><div class="skeleton-line"></div>
-      <div class="skeleton-line price"></div></div></div>`).join('');
-}
-
-function renderHomepageEmptyState(icon, title, sub, action='') {
-  if (typeof emptyState === 'function') return emptyState(icon, title, sub, action);
-  return `<div class="empty-state"><div class="empty-icon">${sanitize(icon)}</div><h3>${sanitize(title)}</h3><p>${sanitize(sub)}</p>${action}</div>`;
-}
-
-function adaptListingForCard(row={}) {
-  const createdAt = row.createdAt || (row.created_at ? new Date(row.created_at) : undefined);
-  const promotedUntil = row.promotedUntil || (row.promoted_until ? new Date(row.promoted_until) : undefined);
-  const listing = {
-    ...row,
-    createdAt,
-    promotedUntil,
-    promoted: Boolean(row.promoted || row.is_promoted),
-    sellerName: row.sellerName || row.seller_name || row.seller?.name || 'MNUC Seller',
-    sellerContact: row.sellerContact || row.sellerPhone || row.seller_phone || row.phone || row.contact || '',
-    sellerPhone: row.sellerPhone || row.seller_phone || row.phone || row.contact || '',
-    sellerType: row.sellerType || row.seller_type || 'Campus seller',
-    locationAddress: row.locationAddress || row.location_address || row.address || 'Mama Ngina University area',
-    priceType: row.priceType || row.price_type || 'item',
-    isPremiumSeller: Boolean(row.isPremiumSeller || row.is_premium_seller),
-    sellerVerified: Boolean(row.sellerVerified || row.seller_verified || row.verified)
+  if (!target) { el.textContent = '0'; return; }
+  const start = performance.now();
+  const update = (t) => {
+    const p = Math.min((t - start) / duration, 1);
+    el.textContent = Math.round((1 - Math.pow(1 - p, 3)) * target).toLocaleString('en-KE');
+    if (p < 1) requestAnimationFrame(update);
   };
-  return typeof normalizeListingSellerFields === 'function' ? normalizeListingSellerFields(listing) : listing;
+  requestAnimationFrame(update);
+}
+async function loadHomepageStats() {
+  const sl = document.getElementById('stat-listings');
+  const ss = document.getElementById('stat-students');
+  if (!sb) return;
+  try {
+    const [lr, ur] = await Promise.allSettled([
+      sb.from('listings').select('*', { count: 'exact', head: true }).eq('status', 'active'),
+      sb.from('profiles').select('*', { count: 'exact', head: true })
+    ]);
+    animateCounter(sl, lr.status === 'fulfilled' && !lr.value.error ? lr.value.count : 0);
+    animateCounter(ss, ur.status === 'fulfilled' && !ur.value.error ? ur.value.count : 0);
+  } catch(e) { if (sl) sl.textContent = '0'; if (ss) ss.textContent = '0'; }
 }
 
-function fallbackListingCardHTML(listing={}) {
-  const href = `listing.html?id=${encodeURIComponent(listing.id || '')}`;
-  const image = Array.isArray(listing.images) && listing.images[0]
-    ? `<img class="listing-img" src="${sanitize(listing.images[0])}" alt="${sanitize(listing.title || 'Listing')}" loading="lazy" decoding="async">`
-    : `<div class="listing-img-placeholder"><span>Photo pending</span></div>`;
-  return `<a class="listing-card" href="${href}">
-    <div style="position:relative">${image}</div>
-    <div class="listing-body">
-      <div class="listing-cat">${sanitize(listing.category || 'Listing')}</div>
-      <div class="listing-title">${sanitize(listing.title || 'Campus listing')}</div>
-      <div class="listing-price">KES ${Number(listing.price || 0).toLocaleString('en-KE')}<small> / ${sanitize(listing.priceType || 'item')}</small></div>
-      <div class="listing-trust-line">${sanitize(listing.locationAddress || 'Mama Ngina University area')}</div>
-    </div>
-  </a>`;
-}
-
-function renderListingCards(rows=[]) {
-  const html = rows.map(row => {
-    const listing = adaptListingForCard(row);
-    return typeof listingCardHTML === 'function' ? listingCardHTML(listing) : fallbackListingCardHTML(listing);
-  }).join('');
-  if (typeof refreshSavedButtons === 'function') requestAnimationFrame(refreshSavedButtons);
-  return html;
-}
-
+/* ── Category Pills ── */
 function renderHomepageCategoryPills() {
   const el = document.getElementById('category-pills');
   if (!el) return;
-  const categories = typeof CATEGORIES !== 'undefined' ? CATEGORIES : [];
-  if (!categories.length) {
-    el.innerHTML = renderHomepageEmptyState('Categories', 'Categories are loading', 'Open browse to explore marketplace listings.',
-      '<a href="browse.html" class="btn btn-primary mt-2">Browse Listings</a>');
-    return;
-  }
-  el.innerHTML = categories.map(c =>
+  const cats = typeof CATEGORIES !== 'undefined' ? CATEGORIES : [];
+  if (!cats.length) return;
+  el.innerHTML = cats.map(c =>
     `<a class="category-pill" href="browse.html?cat=${encodeURIComponent(c.id)}">
       <span>${c.icon}</span><strong>${sanitize(c.name)}</strong>
     </a>`).join('');
 }
 
-async function loadHomepageStats() {
-  const sl = document.getElementById('stat-listings');
-  const ss = document.getElementById('stat-students');
-  if (!sb) {
-    if (sl) sl.textContent = '0';
-    if (ss) ss.textContent = '0';
-    return;
-  }
+/* ── Listing helpers ── */
+function renderSkeletons(el, n=4) {
+  if (!el) return;
+  el.innerHTML = Array.from({length:n}).map(() =>
+    `<div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line short"></div><div class="skeleton-line"></div><div class="skeleton-line price"></div></div></div>`).join('');
+}
+function adaptListingForCard(row={}) {
+  const listing = {
+    ...row,
+    createdAt: row.created_at ? new Date(row.created_at) : undefined,
+    promotedUntil: row.promoted_until ? new Date(row.promoted_until) : undefined,
+    promoted: Boolean(row.promoted || row.is_promoted),
+    sellerName: row.seller_name || 'MNUC Seller',
+    sellerContact: row.seller_phone || row.phone || row.contact || '',
+    sellerPhone: row.seller_phone || row.phone || '',
+    sellerType: row.seller_type || 'Campus seller',
+    locationAddress: row.location_address || row.address || 'Mama Ngina University area',
+    priceType: row.price_type || 'item',
+    isPremiumSeller: Boolean(row.is_premium_seller),
+    sellerVerified: Boolean(row.seller_verified || row.verified)
+  };
+  return typeof normalizeListingSellerFields === 'function' ? normalizeListingSellerFields(listing) : listing;
+}
+function renderListingCards(rows=[]) {
+  const html = rows.map(row => {
+    const l = adaptListingForCard(row);
+    return typeof listingCardHTML === 'function' ? listingCardHTML(l) :
+      `<a class="listing-card" href="listing.html?id=${encodeURIComponent(l.id||'')}"><div class="listing-body"><div class="listing-cat">${sanitize(l.category||'')}</div><div class="listing-title">${sanitize(l.title||'')}</div><div class="listing-price">KES ${Number(l.price||0).toLocaleString()}</div></div></a>`;
+  }).join('');
+  if (typeof refreshSavedButtons === 'function') requestAnimationFrame(refreshSavedButtons);
+  return html;
+}
+
+/* ── Recent Listings ── */
+async function loadHomepageRecentListings() {
+  const el = document.getElementById('recent-listings');
+  if (!el || !sb) return;
+  renderSkeletons(el, 8);
   try {
-    const [listingResult, userResult] = await Promise.allSettled([
-      sb.from('listings').select('*', { count: 'exact', head: true }).eq('status', 'active'),
-      sb.from('profiles').select('*', { count: 'exact', head: true })
-    ]);
-    const listingCount = listingResult.status === 'fulfilled' && !listingResult.value.error ? listingResult.value.count : 0;
-    const userCount = userResult.status === 'fulfilled' && !userResult.value.error ? userResult.value.count : 0;
-    animateCounter(sl, listingCount || 0);
-    animateCounter(ss, userCount || 0);
-  } catch (e) {
-    if (sl) sl.textContent = '0';
-    if (ss) ss.textContent = '0';
+    const { data: rows, error } = await sb.from('listings').select('*').eq('status','active').order('created_at',{ascending:false}).limit(8);
+    if (error) throw error;
+    if (!rows?.length) {
+      el.innerHTML = `<div class="empty-state"><div class="empty-icon">📦</div><h3>No listings yet</h3><p>Be the first MNUC student to post something.</p><a href="post.html" class="btn btn-primary mt-2">Sell Something</a></div>`;
+      return;
+    }
+    el.innerHTML = renderListingCards(rows);
+  } catch(e) {
+    el.innerHTML = `<div class="empty-state"><div class="empty-icon">⚠️</div><h3>Could not load listings</h3><p>Try browsing all listings instead.</p><a href="browse.html" class="btn btn-primary mt-2">Browse</a></div>`;
   }
 }
 
+/* ── Promoted Listings ── */
 async function loadHomepagePromotedListings() {
   const section = document.getElementById('promoted-section');
   const el = document.getElementById('promoted-listings');
   if (!el || !sb) return;
   renderSkeletons(el, 3);
   try {
-    const { data: rows, error } = await sb
-      .from('listings')
-      .select('*')
-      .eq('status', 'active')
-      .eq('is_promoted', true)
-      .order('created_at', { ascending: false })
-      .limit(6);
+    const { data: rows, error } = await sb.from('listings').select('*').eq('status','active').eq('is_promoted',true).order('created_at',{ascending:false}).limit(6);
     if (error) throw error;
-    if (!rows?.length) {
-      if (section) section.style.display = 'none';
-      return;
-    }
+    if (!rows?.length) { if (section) section.style.display = 'none'; return; }
     el.innerHTML = renderListingCards(rows);
     if (section) section.style.display = 'block';
-  } catch (e) {
-    if (section) section.style.display = 'none';
-    notify('Could not load promoted listings.', 'error');
-  }
+  } catch(e) { if (section) section.style.display = 'none'; }
 }
 
+/* ── Fresher Essentials ── */
 async function loadHomepageFresherEssentials() {
   const section = document.getElementById('fresher-section');
   const el = document.getElementById('fresher-listings');
   if (!el || !sb || !isFresherSeasonActive()) { if (section) section.style.display = 'none'; return; }
   renderSkeletons(el, 3);
   try {
-    const { data: rows, error } = await sb
-      .from('listings')
-      .select('*')
-      .eq('status', 'active')
-      .in('category', ['beddings', 'rentals', 'books'])
-      .order('created_at', { ascending: false })
-      .limit(6);
+    const { data: rows, error } = await sb.from('listings').select('*').eq('status','active').in('category',['beddings','rentals','books']).order('created_at',{ascending:false}).limit(6);
     if (error) throw error;
     if (!rows?.length) { if (section) section.style.display = 'none'; return; }
     el.innerHTML = renderListingCards(rows);
     if (section) section.style.display = 'block';
-  } catch (e) {
-    if (section) section.style.display = 'none';
-    notify('Could not load fresher essentials.', 'error');
+  } catch(e) { if (section) section.style.display = 'none'; }
+}
+
+/* ══════════════════════════════════════════
+   SUPABASE POLL
+   Tables: polls, poll_options, poll_votes
+══════════════════════════════════════════ */
+let _activePoll = null; // { id, options: [{option_key, option_label}] }
+
+function getVoterFingerprint() {
+  let fp = localStorage.getItem('mnuc_voter_fp');
+  if (!fp) {
+    fp = Math.random().toString(36).slice(2) + Date.now().toString(36);
+    localStorage.setItem('mnuc_voter_fp', fp);
+  }
+  return fp;
+}
+
+async function loadPoll() {
+  const qEl    = document.getElementById('poll-question');
+  const optsEl = document.getElementById('poll-options');
+  const metaEl = document.getElementById('poll-votes');
+  if (!sb || !optsEl) return;
+
+  try {
+    // 1. Active poll
+    const { data: poll, error: pe } = await sb
+      .from('polls')
+      .select('id, question')
+      .eq('is_active', true)
+      .limit(1)
+      .maybeSingle();
+
+    if (pe || !poll) {
+      if (qEl) qEl.textContent = 'No poll running right now. Check back soon!';
+      if (optsEl) optsEl.innerHTML = '';
+      return;
+    }
+    _activePoll = poll;
+    if (qEl) qEl.textContent = poll.question;
+
+    // 2. Options
+    const { data: options } = await sb
+      .from('poll_options')
+      .select('option_key, option_label')
+      .eq('poll_id', poll.id)
+      .order('sort_order', { ascending: true });
+
+    if (!options?.length) return;
+    _activePoll.options = options;
+
+    // 3. Vote counts
+    const { data: votes } = await sb
+      .from('poll_votes')
+      .select('option_key')
+      .eq('poll_id', poll.id);
+
+    const counts = {};
+    options.forEach(o => { counts[o.option_key] = 0; });
+    votes?.forEach(v => { if (counts[v.option_key] !== undefined) counts[v.option_key]++; });
+    const total = Object.values(counts).reduce((a,b) => a+b, 0);
+    if (metaEl) metaEl.textContent = `${total} student${total !== 1 ? 's' : ''} voted`;
+
+    // 4. Check if this device already voted
+    const fp = getVoterFingerprint();
+    const { data: myVote } = await sb
+      .from('poll_votes')
+      .select('option_key')
+      .eq('poll_id', poll.id)
+      .eq('voter_fingerprint', fp)
+      .maybeSingle();
+    const alreadyVoted = !!myVote;
+    const myKey = myVote?.option_key;
+
+    // 5. Render options
+    optsEl.innerHTML = options.map(opt => {
+      const pct = total > 0 ? Math.round((counts[opt.option_key] / total) * 100) : 0;
+      const isVoted = alreadyVoted && myKey === opt.option_key;
+      const disabledClass = alreadyVoted ? 'disabled' : '';
+      const votedClass = isVoted ? 'voted' : '';
+      const clickHandler = alreadyVoted ? '' : `onclick="votePoll('${opt.option_key}')"`;
+      return `
+        <div class="poll-option ${disabledClass} ${votedClass}" data-key="${opt.option_key}" ${clickHandler}>
+          <div class="poll-option-fill" id="fill-${opt.option_key}" style="width:0%"></div>
+          <span class="poll-option-text">${sanitize(opt.option_label)}</span>
+          <span class="poll-option-pct" id="pct-${opt.option_key}">${alreadyVoted ? pct + '%' : '—'}</span>
+        </div>`;
+    }).join('');
+
+    // 6. Animate fills after render
+    setTimeout(() => {
+      options.forEach(opt => {
+        const pct = total > 0 ? Math.round((counts[opt.option_key] / total) * 100) : 0;
+        const fillEl = document.getElementById(`fill-${opt.option_key}`);
+        if (fillEl && (alreadyVoted || myKey)) fillEl.style.width = pct + '%';
+      });
+    }, 300);
+
+  } catch(e) {
+    console.error('Poll load error:', e);
   }
 }
 
-async function loadHomepageRecentListings() {
-  const el = document.getElementById('recent-listings');
-  if (!el) return;
-  if (!window._sb) {
-    el.innerHTML = renderHomepageEmptyState('Listings', 'Listings could not load', 'Supabase is not available on this page.',
-      '<a href="browse.html" class="btn btn-primary mt-2">Browse Listings</a>');
+window.votePoll = async function(key) {
+  if (!sb || !_activePoll) return;
+  const fp = getVoterFingerprint();
+
+  const { error } = await sb.from('poll_votes').insert({
+    poll_id: _activePoll.id,
+    option_key: key,
+    voter_fingerprint: fp
+  });
+
+  if (error) {
+    if (error.code === '23505') {
+      notify('You already voted on this poll!', 'info');
+    } else {
+      notify('Could not record your vote. Try again.', 'error');
+      console.error(error);
+    }
     return;
   }
-  renderSkeletons(el, 8);
+
+  notify('Vote recorded! 🗳️', 'success');
+  await loadPoll(); // Reload to show real numbers
+};
+
+/* ══════════════════════════════════════════
+   STUDENT REQUESTS — Supabase
+══════════════════════════════════════════ */
+const REQ_ICONS = {
+  rentals:     { emoji:'🛏️', cls:'req-icon-rental' },
+  books:       { emoji:'📚', cls:'req-icon-books' },
+  electronics: { emoji:'💻', cls:'req-icon-electronics' },
+  beddings:    { emoji:'🛏️', cls:'req-icon-beddings' },
+  food:        { emoji:'🍱', cls:'req-icon-services' },
+  services:    { emoji:'💡', cls:'req-icon-services' },
+  clothes:     { emoji:'👗', cls:'req-icon-beddings' }
+};
+
+async function loadStudentRequests() {
+  const el      = document.getElementById('student-requests-list');
+  const section = document.getElementById('requests-section');
+  if (!el || !sb) return;
   try {
-    const { data: rows, error } = await window._sb
-      .from('listings')
+    const { data: rows, error } = await sb
+      .from('student_requests')
       .select('*')
-      .eq('status', 'active')
+      .neq('status','fulfilled')
       .order('created_at', { ascending: false })
-      .limit(8);
-    if (error) throw error;
-    if (!rows?.length) {
-      el.innerHTML = renderHomepageEmptyState('Listings', 'No active listings yet', 'Be the first MNUC student to post something.',
-        '<a href="post.html" class="btn btn-primary mt-2">Sell Something</a>');
+      .limit(5);
+
+    if (error || !rows?.length) {
+      el.innerHTML = `<div class="requests-list"><div class="request-item"><div class="req-icon req-icon-other">📌</div><div class="req-body"><div class="req-title">No open requests right now</div><div class="req-meta">Be the first to post a request</div></div></div><div class="requests-footer"><a href="requests.html">+ Post a request →</a></div></div>`;
       return;
     }
-    el.innerHTML = renderListingCards(rows);
-  } catch (e) {
-    el.innerHTML = renderHomepageEmptyState('Listings', 'Listings could not load', 'Please try browsing all listings instead.',
-      '<a href="browse.html" class="btn btn-primary mt-2">Browse Listings</a>');
-    notify('Could not load recent listings.', 'error');
+
+    const items = rows.map(r => {
+      const ico    = REQ_ICONS[r.category] || { emoji:'📌', cls:'req-icon-other' };
+      const stCls  = r.status === 'urgent' ? 'req-urgent' : r.status === 'fulfilled' ? 'req-fulfilled' : 'req-open';
+      const stLbl  = r.status === 'urgent' ? '🔴 Urgent' : r.status === 'fulfilled' ? 'Fulfilled' : 'Open';
+      return `
+        <div class="request-item">
+          <div class="req-icon ${ico.cls}">${ico.emoji}</div>
+          <div class="req-body">
+            <div class="req-title">${sanitize(r.title)}</div>
+            <div class="req-meta">By ${sanitize(r.posted_by || 'Student')} · ${timeAgo(r.created_at)}</div>
+          </div>
+          <span class="req-status ${stCls}">${stLbl}</span>
+        </div>`;
+    }).join('');
+
+    el.innerHTML = `
+      <div class="requests-list">
+        ${items}
+        <div class="requests-footer"><a href="requests.html">+ Post a request or view all →</a></div>
+      </div>`;
+  } catch(e) {
+    if (section) section.style.display = 'none';
   }
 }
+
+/* ══════════════════════════════════════════
+   OPPORTUNITIES — Supabase
+══════════════════════════════════════════ */
+const OPP_TYPE = {
+  internship: { cls:'opp-internship', label:'Internship', ico:'💼', bg:'#DBEAFE' },
+  parttime:   { cls:'opp-parttime',   label:'Part-time',  ico:'⏰', bg:'#D1FAE5' },
+  gig:        { cls:'opp-gig',        label:'Gig',        ico:'⚡', bg:'#FEF3C7' }
+};
+
+async function loadOpportunities() {
+  const el = document.getElementById('opp-list-container');
+  if (!el || !sb) return;
+  try {
+    const { data: rows, error } = await sb
+      .from('opportunities')
+      .select('*')
+      .eq('is_active', true)
+      .order('created_at', { ascending: false })
+      .limit(4);
+
+    if (error || !rows?.length) {
+      // Show just the post CTA
+      el.innerHTML = `
+        <div class="opp-post-cta" onclick="location.href='opportunities.html'">
+          <div class="opp-ico" style="background:#F0F4FF">➕</div>
+          <div class="opp-body">
+            <span class="opp-post-cta"><span>Post an Opportunity</span><small>Internships, gigs and part-time roles — first 3 posts free</small></span>
+          </div>
+        </div>`;
+      return;
+    }
+
+    const cards = rows.map(r => {
+      const t = OPP_TYPE[r.type] || OPP_TYPE.gig;
+      return `
+        <div class="opp-card" onclick="location.href='opportunities.html?id=${encodeURIComponent(r.id)}'">
+          <div class="opp-ico" style="background:${t.bg}">${t.ico}</div>
+          <div class="opp-body">
+            <div class="opp-title">${sanitize(r.title)}</div>
+            <div class="opp-meta">${sanitize(r.company || 'Campus Opportunity')} · ${sanitize(r.compensation || 'Flexible')}</div>
+          </div>
+          <span class="opp-type ${t.cls}">${t.label}</span>
+        </div>`;
+    }).join('');
+
+    // Append post CTA at the bottom
+    el.innerHTML = cards + `
+      <div class="opp-post-cta" onclick="location.href='opportunities.html'">
+        <div class="opp-ico" style="background:#F0F4FF">➕</div>
+        <div class="opp-body">
+          <span>Post an Opportunity</span>
+          <small>First 3 posts free · Internships, gigs, part-time</small>
+        </div>
+      </div>`;
+  } catch(e) { console.error('Opportunities load error:', e); }
+}
+
+/* ══════════════════════════════════════════
+   LIVE ACTIVITY FEED — from listings table
+══════════════════════════════════════════ */
+async function loadLiveFeed() {
+  const el = document.getElementById('live-feed');
+  if (!el || !sb) return;
+  try {
+    const { data: listings } = await sb
+      .from('listings')
+      .select('id, title, seller_name, created_at, category')
+      .eq('status','active')
+      .order('created_at', { ascending: false })
+      .limit(6);
+
+    if (!listings?.length) {
+      el.innerHTML = '<div style="text-align:center;padding:20px;color:#9CA3AF;font-size:.84rem">No recent activity yet.</div>';
+      return;
+    }
+
+    const ACTIONS = ['listed', 'posted', 'added'];
+    el.innerHTML = listings.map(l => {
+      const name     = l.seller_name || 'A student';
+      const initials = name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+      const action   = ACTIONS[Math.floor(Math.random()*ACTIONS.length)];
+      return `
+        <div class="live-item">
+          <div class="live-avatar">${sanitize(initials)}</div>
+          <div class="live-text"><strong>${sanitize(name.split(' ')[0])}</strong> ${action} <em>${sanitize(l.title || 'an item')}</em></div>
+          <div class="live-time">${timeAgo(l.created_at)}</div>
+        </div>`;
+    }).join('');
+  } catch(e) {
+    el.innerHTML = '<div style="text-align:center;padding:20px;color:#9CA3AF;font-size:.84rem">Could not load activity.</div>';
+  }
+}
+
+/* ── Search ── */
 window.heroSearch = function() {
   const q   = document.getElementById('hero-search-input')?.value.trim() || '';
   const cat = document.getElementById('hero-cat-select')?.value || '';
@@ -549,13 +998,21 @@ document.getElementById('hero-search-input')?.addEventListener('keydown', e => {
   if (e.key === 'Enter') heroSearch();
 });
 
+/* ══════════════════════════════════════════
+   BOOT — run everything
+══════════════════════════════════════════ */
 setupWhatsAppBanner();
 setupFresherBanner();
 renderHomepageCategoryPills();
 loadHomepageStats();
+loadHomepageRecentListings();
 loadHomepagePromotedListings();
 loadHomepageFresherEssentials();
-loadHomepageRecentListings();
+loadPoll();
+loadLiveFeed();
+loadStudentRequests();
+loadOpportunities();
 </script>
+
 </body>
 </html>

@@ -34,7 +34,7 @@ const PLATFORM = {
 };
 
 // ── Admin ─────────────────────────────────────────────────────
-const ADMIN_EMAIL = 'billyelcie7@gmail.com';
+const ADMIN_EMAIL = '-------';
 
 // ── Shared constants — defined ONCE here, NOT in app.js ───────
 const MNUC_LOGO           = 'https://mnu.ac.ke/wp-content/uploads/2022/02/cropped-mamangina_1.png';
@@ -90,6 +90,140 @@ window.doLogout = async function() {
   window.location.href = 'login.html';
 };
 
+
+// ============================================================
+// MNUC MARKET — WhatsApp Admin Alerts
+// Paste this block at the BOTTOM of your js/config.js
+// Replace YOUR_CALLMEBOT_KEY with your actual key from Step 1
+// ============================================================
+
+// ── Your alert config ────────────────────────────────────────
+const ADMIN_ALERT_PHONE  = '254716356483';   // your WA number, no +
+const CALLMEBOT_API_KEY  = '4435320';  // from CallMeBot setup
+
+// ── Core alert function ──────────────────────────────────────
+// Sends a WhatsApp message to your phone silently.
+// Fails gracefully — never breaks the user experience.
+async function notifyAdminWA(message) {
+  if (!CALLMEBOT_API_KEY || CALLMEBOT_API_KEY === 'YOUR_CALLMEBOT_KEY') return;
+  try {
+    const encoded = encodeURIComponent(message);
+    await fetch(
+      `https://api.callmebot.com/whatsapp.php?phone=${ADMIN_ALERT_PHONE}&text=${encoded}&apikey=${CALLMEBOT_API_KEY}`,
+      { method: 'GET', mode: 'no-cors' }
+    );
+  } catch (e) {
+    // Silent fail — never show error to user
+    console.warn('[MNUC] WA alert failed (non-critical):', e.message);
+  }
+}
+
+// ── Keep Supabase alive (prevents free tier 7-day pause) ─────
+// Runs on every page load — one lightweight query, no cost
+async function keepSupabaseAlive() {
+  try {
+    if (window._sb) {
+      await window._sb.from('profiles').select('id').limit(1);
+    }
+  } catch (e) { /* silent */ }
+}
+
+// ── Daily usage tracker in localStorage ──────────────────────
+// Shows you how active the site is without checking Supabase
+function trackDailyVisit() {
+  try {
+    const today = new Date().toISOString().split('T')[0];
+    const visits = JSON.parse(localStorage.getItem('mnuc_daily_visits') || '{}');
+    visits[today] = (visits[today] || 0) + 1;
+    // Keep only last 14 days
+    const keys = Object.keys(visits).sort();
+    if (keys.length > 14) delete visits[keys[0]];
+    localStorage.setItem('mnuc_daily_visits', JSON.stringify(visits));
+  } catch (e) { /* silent */ }
+}
+
+// ── Run on every page load ───────────────────────────────────
+if (typeof window !== 'undefined') {
+  window.notifyAdminWA     = notifyAdminWA;
+  window.keepSupabaseAlive = keepSupabaseAlive;
+
+  // Boot on every page
+  document.addEventListener('DOMContentLoaded', () => {
+    keepSupabaseAlive();
+    trackDailyVisit();
+  });
+}
+
+// ============================================================
+// HOW TO USE notifyAdminWA() IN EACH PAGE
+// Copy the relevant snippet into the right place in each file:
+// ============================================================
+
+// ── events.html — in submitPulsePost(), after successful insert:
+/*
+await notifyAdminWA(
+  `🔔 *MNUC Market Alert*\n\n` +
+  `New Pulse Post needs approval!\n` +
+  `👤 From: ${name}\n` +
+  `📂 Category: ${EP.pulseCategory}\n` +
+  `💬 "${content.slice(0,100)}${content.length>100?'…':''}"\n\n` +
+  `👉 Open admin.html to approve or reject.`
+);
+*/
+
+// ── vault.html — in submitPaperUpload(), after successful insert:
+/*
+await notifyAdminWA(
+  `📚 *MNUC Market Alert*\n\n` +
+  `New Vault paper needs review!\n` +
+  `📖 Course: ${courseCode} – ${courseName}\n` +
+  `🏫 Institution: ${institution}\n` +
+  `📅 Year: ${year} | ${semesterLabel(semester)}\n` +
+  `👤 Uploaded by: ${uploaderName}\n\n` +
+  `👉 Open admin.html to approve or reject.`
+);
+*/
+
+// ── events.html — in rsvpEvent(), after successful RSVP:
+/*
+const eventTitle = EP.events.find(e => e.id === id)?.title || 'an event';
+await notifyAdminWA(
+  `🎉 *MNUC Market Alert*\n\n` +
+  `New RSVP!\n` +
+  `👤 Student: ${EP.profile?.full_name || EP.user.email}\n` +
+  `🎯 Event: ${eventTitle}\n\n` +
+  `Now ${EP.events.find(e=>e.id===id)?.rsvp_count || '?'} students going.`
+);
+*/
+
+// ── shop.html / app.js — when a new user registers (in auth state change):
+/*
+// In your onAuthStateChange, detect NEW users:
+if (_event === 'SIGNED_IN' && session?.user) {
+  const isNew = session.user.created_at === session.user.last_sign_in_at;
+  if (isNew) {
+    await notifyAdminWA(
+      `🆕 *MNUC Market Alert*\n\n` +
+      `New student joined!\n` +
+      `📧 ${session.user.email}\n` +
+      `⏰ ${new Date().toLocaleTimeString('en-KE')}\n\n` +
+      `Check admin.html for their profile.`
+    );
+  }
+}
+*/
+
+// ── deals.html — in grabDeal(), after successful insert:
+/*
+const dealName = DL.deals.find(d=>d.id===dealId)?.deal_title || 'a deal';
+await notifyAdminWA(
+  `🔥 *MNUC Market Alert*\n\n` +
+  `Deal grabbed!\n` +
+  `🎯 "${dealName}"\n` +
+  `👤 User: ${DL.user.email}\n` +
+  `⏰ ${new Date().toLocaleTimeString('en-KE')}`
+);
+*/
 // Expose everything globally so app.js and inline scripts can use them
 window.sbUserToNavUser  = sbUserToNavUser;
 window.currentAuthToken = currentAuthToken;

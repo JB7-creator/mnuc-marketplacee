@@ -789,6 +789,45 @@ body { background: #f4f6fb; }
 <script src="js/app.js?v=20260601" defer></script>
 
 <script type="module">
+
+  // ============================================================
+// MNUC MARKET — admin_guard.js
+// Paste this as the FIRST thing in admin.html's <script type="module">
+// Blocks non-admin users from reaching admin.html at all
+// ============================================================
+
+(async function adminGuard() {
+  // Show nothing while we verify
+  document.body.style.visibility = 'hidden';
+
+  try {
+    const { data: { session } } = await window._sb.auth.getSession();
+
+    if (!session?.user) {
+      // Not logged in → redirect to login
+      window.location.replace('login.html?next=admin.html');
+      return;
+    }
+
+    const { data: profile, error } = await window._sb.from('profiles')
+      .select('is_admin')
+      .eq('id', session.user.id)
+      .single();
+
+    if (error || !profile?.is_admin) {
+      // Logged in but not admin → kick to home silently
+      window.location.replace('index.html');
+      return;
+    }
+
+    // ✅ Confirmed admin — reveal the page
+    document.body.style.visibility = 'visible';
+
+  } catch (e) {
+    console.error('Admin guard error:', e);
+    window.location.replace('index.html');
+  }
+})();
 const sb = window._sb;
 let currentUser = null;
 let adminUserRows = [];
@@ -1430,6 +1469,110 @@ if (window.innerWidth < 768) {
 }
 
 init();
+
+
+// ══════════════════════════════════════════════════════════════
+// ADMIN.HTML PATCH — My Products Tab + Store Link Fix
+// PASTE THIS right before the closing </script> tag in admin.html
+// ══════════════════════════════════════════════════════════════
+
+// 1. "My Store" sidebar link → go to shop-admin.html directly
+window.openProductEditor = function() {
+  window.location.href = 'shop-admin.html';
+};
+
+// 2. Load products into the "My Products" tab inside admin.html
+window.loadAdminProducts = async function() {
+  const el = document.getElementById('admin-products-table');
+  if (!el) return;
+  el.innerHTML = '<div class="adm-empty"><div class="adm-empty-icon">⏳</div><p>Loading...</p></div>';
+
+  const [{ data: products, error }, { data: orders }] = await Promise.all([
+    sb.from('products').select('id,title,category,price,stock,active,badge,images,created_at').order('created_at', { ascending: false }),
+    sb.from('orders').select('id,status,total_kes')
+  ]);
+
+  const orderList = orders || [];
+
+  // Stat cards
+  if (document.getElementById('prod-total'))     document.getElementById('prod-total').textContent     = (products||[]).length;
+  if (document.getElementById('prod-published')) document.getElementById('prod-published').textContent = (products||[]).filter(p => p.active).length;
+  if (document.getElementById('prod-low-stock')) document.getElementById('prod-low-stock').textContent = (products||[]).filter(p => p.stock > 0 && p.stock <= 5).length;
+  if (document.getElementById('prod-featured'))  document.getElementById('prod-featured').textContent  = orderList.length;
+
+  if (error || !products?.length) {
+    el.innerHTML = `<div class="adm-empty">
+      <div class="adm-empty-icon">🛍️</div>
+      <p>No products yet. Add your first product in the store admin.</p>
+      <a href="shop-admin.html" style="display:inline-flex;align-items:center;gap:7px;margin-top:14px;padding:10px 22px;background:#0052FF;color:#fff;border-radius:10px;font-weight:800;font-size:.86rem;text-decoration:none">
+        Open JBEE Store Admin →
+      </a>
+    </div>`;
+    return;
+  }
+
+  const moneyFmt = v => 'KES ' + Number(v||0).toLocaleString('en-KE');
+
+  el.innerHTML = `
+    <div style="padding:12px 16px;background:#f8faff;border-bottom:1px solid #e8ecf2;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div style="font-size:.82rem;font-weight:700;color:#0E1B3D">${products.length} product${products.length!==1?'s':''} · ${orderList.length} total orders</div>
+      <a href="shop-admin.html" style="display:inline-flex;align-items:center;gap:7px;padding:8px 16px;background:#0052FF;color:#fff;border-radius:10px;font-weight:800;font-size:.8rem;text-decoration:none">
+        ↗ Open Full Store Admin
+      </a>
+    </div>
+    <div class="adm-table-wrap" style="border:none;border-radius:0">
+      <table class="adm-table">
+        <thead><tr>
+          <th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th>
+        </tr></thead>
+        <tbody>
+          ${products.map(p => {
+            const img = p.images?.[0];
+            const stockBadge = p.stock === 0
+              ? '<span class="adm-badge adm-badge-red">Out of stock</span>'
+              : p.stock <= 5
+                ? `<span class="adm-badge adm-badge-amber">Low: ${p.stock}</span>`
+                : `<span class="adm-badge adm-badge-green">${p.stock} in stock</span>`;
+            return `<tr>
+              <td>
+                <div style="display:flex;align-items:center;gap:10px">
+                  ${img
+                    ? `<img src="${img}" style="width:40px;height:40px;border-radius:8px;object-fit:cover;flex-shrink:0" loading="lazy">`
+                    : `<div style="width:40px;height:40px;border-radius:8px;background:#eef2ff;display:grid;place-items:center;font-size:1.2rem;flex-shrink:0">📦</div>`
+                  }
+                  <div>
+                    <div class="td-name">${p.title||'—'}</div>
+                    ${p.badge?`<span class="adm-badge adm-badge-gold" style="font-size:.62rem">${p.badge}</span>`:''}
+                  </div>
+                </div>
+              </td>
+              <td class="td-muted">${p.category||'—'}</td>
+              <td style="font-weight:700">${moneyFmt(p.price)}</td>
+              <td>${stockBadge}</td>
+              <td>${p.active
+                ? '<span class="adm-badge adm-badge-green">Published</span>'
+                : '<span class="adm-badge adm-badge-gray">Draft</span>'
+              }</td>
+              <td>
+                <a href="shop-admin.html" class="adm-btn adm-btn-ghost adm-btn-sm" style="text-decoration:none">
+                  Edit in Store
+                </a>
+              </td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>`;
+};
+
+// 3. Intercept showTab so products tab auto-loads
+(function patchShowTab() {
+  const _orig = window.showTab;
+  window.showTab = function(name) {
+    _orig(name);
+    if (name === 'products') window.loadAdminProducts();
+  };
+})();
 </script>
 </body>
 </html>
