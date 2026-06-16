@@ -973,22 +973,31 @@ async function loadLostAndFound() {
   try {
     const { data: rows } = await sb
       .from('listings')
-      .select('id, title, images, location_address, created_at, price_type')
+      .select('id, title, images, location_address, created_at, description, seller_phone, seller_name, price_type')
       .eq('category', 'lost-found')
       .eq('status', 'active')
       .order('created_at', { ascending: false })
       .limit(6);
 
     const cards = (rows || []).map(r => {
-      const isFound = r.price_type === 'found' || r.title?.toLowerCase().includes('found');
+      const isFound = r.price_type === 'found' || r.title?.toLowerCase().startsWith('found');
       const statusCls  = isFound ? 'lf-status-found' : 'lf-status-lost';
-      const statusText = isFound ? 'Found' : 'Lost';
+      const statusText = isFound ? '✅ Found' : '🔴 Lost';
       const img = r.images?.[0];
+
+      // WhatsApp message differs based on Lost vs Found
+      const phone = (r.seller_phone || '').replace(/\D/g,'');
+      const waPhone = phone.startsWith('0') ? '254'+phone.slice(1) : phone;
+      const waMsg = isFound
+        ? encodeURIComponent(`Hi! I saw you found "${r.title}" on MNUC Market. I think it might be mine. Can we talk?`)
+        : encodeURIComponent(`Hi! I saw you lost "${r.title}" on MNUC Market. I think I may have found it. Can we talk?`);
+      const waUrl = waPhone ? `https://wa.me/${waPhone}?text=${waMsg}` : `listing.html?id=${encodeURIComponent(r.id)}`;
+
       return `
         <a class="lf-card" href="listing.html?id=${encodeURIComponent(r.id)}">
           ${img
-            ? `<img class="lf-img" src="${sanitize(img)}" alt="${sanitize(r.title)}" loading="lazy">`
-            : `<div class="lf-img">🔍</div>`}
+            ? `<img class="lf-img" src="${sanitize(img)}" alt="${sanitize(r.title)}" loading="lazy" style="object-fit:cover">`
+            : `<div class="lf-img" style="font-size:2rem;display:flex;align-items:center;justify-content:center">${isFound ? '✅' : '🔍'}</div>`}
           <div class="lf-body">
             <div class="lf-status ${statusCls}">${statusText}</div>
             <div class="lf-title">${sanitize(r.title)}</div>
@@ -998,10 +1007,16 @@ async function loadLostAndFound() {
     }).join('');
 
     const cta = `
-      <a class="lf-card" href="post.html?cat=lost-found" style="border-style:dashed;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center">
-        <div style="font-size:1.4rem">➕</div>
-        <div style="font-size:.75rem;font-weight:700;color:#6B7280;line-height:1.35">Post a lost or found item</div>
-      </a>`;
+      <div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0">
+        <a class="lf-card" href="post.html?cat=lost-found&type=lost" style="border-style:dashed;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px 12px;text-align:center;min-height:140px">
+          <div style="font-size:1.4rem">🔴</div>
+          <div style="font-size:.72rem;font-weight:800;color:#DC2626;line-height:1.3">I Lost<br>Something</div>
+        </a>
+        <a class="lf-card" href="post.html?cat=lost-found&type=found" style="border-style:dashed;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px 12px;text-align:center;min-height:140px">
+          <div style="font-size:1.4rem">✅</div>
+          <div style="font-size:.72rem;font-weight:800;color:#059669;line-height:1.3">I Found<br>Something</div>
+        </a>
+      </div>`;
 
     el.innerHTML = (cards || '') + cta;
   } catch(e) {
