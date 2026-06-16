@@ -430,9 +430,9 @@
         </div>
         <a class="hp-see-all" href="browse.html?cat=lost-found">See all</a>
       </div>
-      <div class="lf-scroll" id="lf-cards">
-        <!-- Static placeholders — replaced by JS if listings table has lost-found items -->
-        <a class="lf-card" href="browse.html?cat=lost-found">
+    <div class="lf-scroll" id="lf-cards">
+  <!-- Loaded by JS -->
+</div>
           <div class="lf-img">🎒</div>
           <div class="lf-body"><div class="lf-status lf-status-lost">Lost</div><div class="lf-title">Blue backpack — library</div><div class="lf-location">📍 Main library</div></div>
         </a>
@@ -984,6 +984,50 @@ async function loadLiveFeed() {
     el.innerHTML = '<div style="text-align:center;padding:20px;color:#9CA3AF;font-size:.84rem">Could not load activity.</div>';
   }
 }
+/* ══════════════════════════════════════════
+   LOST & FOUND — from listings table
+══════════════════════════════════════════ */
+async function loadLostAndFound() {
+  const el = document.getElementById('lf-cards');
+  if (!el || !sb) return;
+  try {
+    const { data: rows } = await sb
+      .from('listings')
+      .select('id, title, images, location_address, created_at, price_type')
+      .eq('category', 'lost-found')
+      .eq('status', 'active')
+      .order('created_at', { ascending: false })
+      .limit(6);
+
+    const cards = (rows || []).map(r => {
+      const isFound = r.price_type === 'found' || r.title?.toLowerCase().includes('found');
+      const statusCls  = isFound ? 'lf-status-found' : 'lf-status-lost';
+      const statusText = isFound ? 'Found' : 'Lost';
+      const img = r.images?.[0];
+      return `
+        <a class="lf-card" href="listing.html?id=${encodeURIComponent(r.id)}">
+          ${img
+            ? `<img class="lf-img" src="${sanitize(img)}" alt="${sanitize(r.title)}" loading="lazy">`
+            : `<div class="lf-img">🔍</div>`}
+          <div class="lf-body">
+            <div class="lf-status ${statusCls}">${statusText}</div>
+            <div class="lf-title">${sanitize(r.title)}</div>
+            <div class="lf-location">📍 ${sanitize(r.location_address || 'MNUC Campus')}</div>
+          </div>
+        </a>`;
+    }).join('');
+
+    const cta = `
+      <a class="lf-card" href="post.html?cat=lost-found" style="border-style:dashed;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center">
+        <div style="font-size:1.4rem">➕</div>
+        <div style="font-size:.75rem;font-weight:700;color:#6B7280;line-height:1.35">Post a lost or found item</div>
+      </a>`;
+
+    el.innerHTML = (cards || '') + cta;
+  } catch(e) {
+    console.error('Lost & Found error:', e);
+  }
+}
 
 /* ── Search ── */
 window.heroSearch = function() {
@@ -1012,6 +1056,7 @@ loadPoll();
 loadLiveFeed();
 loadStudentRequests();
 loadOpportunities();
+loadLostAndFound();
 </script>
 
 </body>
