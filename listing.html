@@ -273,7 +273,7 @@ async function loadListing() {
   sellerProfile = profileResult;
   applyProfileToListing();
   renderListing();
-  await Promise.all([loadSavedState([listing.id]), loadRelatedListings(), loadSellerListings()]);
+await Promise.all([loadSavedState([listing.id]), loadRelatedListings(), loadSellerListings(), loadSellerRating()]);
   if (typeof injectListingJsonLd === 'function') injectListingJsonLd(listing);
 }
 
@@ -408,10 +408,9 @@ function renderListing() {
         <div class="listing-info-title">${safe(listing.title)}</div>
         <div class="text-muted text-sm">${safe(cat.name)} / ${safe(condition)} / ${safe(listing.priceType || 'item')}</div>
         <div class="seller-card">
-          <div class="seller-avatar">${safe(initialsLocal(sellerName))}</div>
+          <a href="profile.html?id=${safe(listing.sellerId||'')}" class="seller-avatar" style="text-decoration:none;color:inherit;cursor:pointer" title="View ${safe(sellerName)}'s profile">${safe(initialsLocal(sellerName))}</a>
           <div class="seller-info">
-            <div class="seller-info-name" id="listing-seller-name">${safe(sellerName)}</div>
-            ${sellerProfile?.is_verified ? '<span class="badge badge-green seller-verified-badge mt-1">Verified</span>' : ''}
+            <a href="profile.html?id=${safe(listing.sellerId||'')}" class="seller-info-name" id="listing-seller-name" style="text-decoration:none;color:inherit;cursor:pointer">${safe(sellerName)} →</a>
             <div class="seller-info-sub">
               ${sellerProfile?.is_verified ? 'Verified member' : 'Campus seller'} / Member since ${safe(memberSince(sellerProfile?.created_at))}
             </div>
@@ -626,7 +625,206 @@ window.selectPaymentMethod = function() {};
 window.submitPayment = function() {
   notify('Secure checkout is not available for this listing yet. Please confirm with the seller first.', 'info');
 };
+// ============================================================
+// MNUC MARKET — SELLER RATING WIDGET
+// Paste this entire block inside listing.html's <script type="module">
+// Add it just before the closing line: initListingDetail();
+// ============================================================
 
+/* ── Star Rating Widget ── */
+async function loadSellerRating() {
+  if (!listing?.sellerId) return;
+
+  // Fetch avg rating
+  const { data: ratingData } = await sb
+    .from('seller_avg_ratings')
+    .select('avg_rating, total_ratings')
+    .eq('seller_id', listing.sellerId)
+    .maybeSingle();
+
+  const avg   = ratingData?.avg_rating || 0;
+  const total = ratingData?.total_ratings || 0;
+
+  // Fetch current user's existing rating for this listing
+  let myRating = 0;
+  if (currentUser) {
+    const { data: myRow } = await sb
+      .from('seller_ratings')
+      .select('rating, review')
+      .eq('buyer_id', currentUser.id)
+      .eq('seller_id', listing.sellerId)
+      .eq('listing_id', listing.id)
+      .maybeSingle();
+    myRating = myRow?.rating || 0;
+  }
+
+  const isOwner = currentUser?.id === listing.sellerId;
+
+  // Inject rating section into the aside card — after the seller-details-card
+  const aside = document.querySelector('.listing-info-card');
+  if (!aside) return;
+
+  // Remove existing rating block if re-rendering
+  document.getElementById('seller-rating-block')?.remove();
+
+  const starsDisplay = avg
+    ? `<div style="display:flex;align-items:center;gap:6px">
+        ${renderStarDisplay(avg)}
+        <span style="font-size:.92rem;font-weight:800;color:#111">${avg}</span>
+        <span style="font-size:.78rem;color:#9CA3AF">(${total} review${total===1?'':'s'})</span>
+       </div>`
+    : `<div style="font-size:.82rem;color:#9CA3AF">No ratings yet</div>`;
+
+  const rateSection = isOwner ? '' : `
+    <div style="margin-top:10px">
+      <div style="font-size:.76rem;font-weight:800;color:#374151;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">
+        ${myRating ? 'Your Rating' : 'Rate this Seller'}
+      </div>
+      <div id="star-input" style="display:flex;gap:4px;cursor:pointer">
+        ${[1,2,3,4,5].map(n => `
+          <span data-star="${n}" onclick="submitRating(${n})"
+            style="font-size:1.6rem;transition:transform .15s;${n <= myRating ? 'color:#F59E0B' : 'color:#D1D5DB'}"
+            onmouseover="hoverStars(${n})"
+            onmouseout="resetStars(${myRating})">★</span>`).join('')}
+      </div>
+      ${myRating ? `<div style="font-size:.76rem;color:#059669;margin-top:4px;font-weight:700">✓ You rated this seller ${myRating}/5</div>` : ''}
+      <div id="review-area" style="display:none;margin-top:10px">
+        <textarea id="review-input" placeholder="Leave a short review (optional)…"
+          style="width:100%;padding:10px;border:1.5px solid #E5E7EB;border-radius:10px;font-size:.85rem;font-family:inherit;resize:vertical;min-height:72px;box-sizing:border-box"></textarea>
+        <button onclick="confirmRating()" 
+          style="margin-top:8px;width:100%;padding:10px;background:#0E1B3D;color:#fff;border:none;border-radius:10px;font-weight:800;font-size:.88rem;cursor:pointer">
+          Submit Rating
+        </button>
+        <button onclick="cancelRating()"
+          style="margin-top:6px;width:100%;padding:8px;background:none;border:1px solid #E5E7EB;border-radius:10px;font-size:.82rem;color:#6B7280;cursor:pointer">
+          Cancel
+        </button>
+      </div>
+    </div>`;
+
+  const block = document.createElement('div');
+  block.id = 'seller-rating-block';
+  block.style.cssText = 'background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:16px 18px;margin-top:12px';
+  block.innerHTML = `
+    <div style="font-size:.76rem;font-weight:800;color:#374151;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">
+      Seller Reputation
+    </div>
+    ${starsDisplay}
+    ${rateSection}
+    <div id="rating-reviews" style="margin-top:12px"></div>`;
+
+  // Insert after seller-details-card
+  const detailsCard = aside.querySelector('.seller-details-card');
+  if (detailsCard?.nextSibling) {
+    aside.insertBefore(block, detailsCard.nextSibling);
+  } else {
+    aside.appendChild(block);
+  }
+
+  // Load last 3 reviews
+  await loadReviews();
+}
+
+function renderStarDisplay(avg) {
+  return [1,2,3,4,5].map(n => {
+    const filled = n <= Math.round(avg);
+    return `<span style="font-size:1.1rem;color:${filled?'#F59E0B':'#D1D5DB'}">★</span>`;
+  }).join('');
+}
+
+let pendingStar = 0;
+
+window.hoverStars = function(n) {
+  document.querySelectorAll('#star-input span').forEach((s, i) => {
+    s.style.color = i < n ? '#F59E0B' : '#D1D5DB';
+    s.style.transform = i < n ? 'scale(1.15)' : 'scale(1)';
+  });
+};
+
+window.resetStars = function(active = 0) {
+  document.querySelectorAll('#star-input span').forEach((s, i) => {
+    s.style.color = i < active ? '#F59E0B' : '#D1D5DB';
+    s.style.transform = 'scale(1)';
+  });
+};
+
+window.submitRating = function(n) {
+  if (!currentUser) {
+    notify('Login to rate sellers', 'info');
+    setTimeout(() => { window.location.href = `login.html?next=${encodeURIComponent(location.href)}`; }, 700);
+    return;
+  }
+  pendingStar = n;
+  // Show review textarea
+  document.getElementById('review-area').style.display = 'block';
+  // Lock stars at selected
+  document.querySelectorAll('#star-input span').forEach((s, i) => {
+    s.style.color = i < n ? '#F59E0B' : '#D1D5DB';
+  });
+};
+
+window.cancelRating = function() {
+  pendingStar = 0;
+  document.getElementById('review-area').style.display = 'none';
+  resetStars(0);
+};
+
+window.confirmRating = async function() {
+  if (!pendingStar || !currentUser) return;
+  const review = document.getElementById('review-input')?.value?.trim() || null;
+
+  const { error } = await sb.from('seller_ratings').upsert({
+    buyer_id:   currentUser.id,
+    seller_id:  listing.sellerId,
+    listing_id: listing.id,
+    rating:     pendingStar,
+    review:     review || null
+  }, { onConflict: 'buyer_id,seller_id,listing_id' });
+
+  if (error) {
+    notify('Could not submit rating: ' + error.message, 'error');
+    return;
+  }
+
+  notify(`Rated ${pendingStar}/5 ⭐`, 'success');
+  pendingStar = 0;
+  await loadSellerRating(); // re-render with new rating
+};
+
+async function loadReviews() {
+  const el = document.getElementById('rating-reviews');
+  if (!el) return;
+
+  const { data } = await sb
+    .from('seller_ratings')
+    .select('rating, review, created_at, profiles!seller_ratings_buyer_id_fkey(full_name, username)')
+    .eq('seller_id', listing.sellerId)
+    .not('review', 'is', null)
+    .order('created_at', { ascending: false })
+    .limit(3);
+
+  if (!data?.length) { el.innerHTML = ''; return; }
+
+  el.innerHTML = `
+    <div style="font-size:.74rem;font-weight:800;color:#9CA3AF;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">Recent Reviews</div>
+    ${data.map(r => {
+      const name = r.profiles?.full_name || r.profiles?.username || 'Student';
+      return `
+        <div style="padding:10px 0;border-top:1px solid #F3F4F6">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+            <span style="font-size:.8rem;font-weight:700;color:#111">${name}</span>
+            <span style="font-size:.82rem;color:#F59E0B">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span>
+          </div>
+          <div style="font-size:.82rem;color:#374151;line-height:1.5">${r.review}</div>
+        </div>`;
+    }).join('')}`;
+}
+
+// ── Call loadSellerRating after renderListing ──
+// Find this at the bottom of your initListingDetail flow:
+//   await Promise.all([loadSavedState([listing.id]), loadRelatedListings(), loadSellerListings()]);
+// Add loadSellerRating() to that Promise.all:
+//   await Promise.all([loadSavedState([listing.id]), loadRelatedListings(), loadSellerListings(), loadSellerRating()]);
 initListingDetail();
 </script>
 </body>

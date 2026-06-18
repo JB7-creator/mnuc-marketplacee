@@ -215,6 +215,7 @@
         <div class="profile-stat"><strong id="stat-listings-count">—</strong><span>Listings</span></div>
         <div class="profile-stat"><strong id="stat-followers-count">—</strong><span>Followers</span></div>
         <div class="profile-stat"><strong id="stat-following-count">—</strong><span>Following</span></div>
+        <div class="profile-stat"><strong id="stat-rating-display">—</strong><span>Rating</span></div>
         <div class="profile-stat"><strong id="stat-rep-count">—</strong><span>Rep Points</span></div>
       </div>
     </div>
@@ -541,8 +542,93 @@ function showNotFound(){
   if(typeof renderFooter==='function') renderFooter();
 }
 
+async function loadProfileRating() {
+  if (!profileId) return;
+  const { data } = await sb
+    .from('seller_avg_ratings')
+    .select('avg_rating, total_ratings')
+    .eq('seller_id', profileId)
+    .maybeSingle();
+
+  const avg   = data?.avg_rating || 0;
+  const total = data?.total_ratings || 0;
+  const el    = document.getElementById('stat-rating-display');
+  if (!el) return;
+
+  if (!avg) {
+    el.textContent = '—';
+    el.closest('.profile-stat').querySelector('span').textContent = 'Rating';
+    return;
+  }
+
+  el.innerHTML = `<span style="color:#F59E0B">★</span> ${avg}`;
+  el.closest('.profile-stat').querySelector('span').textContent = `${total} review${total===1?'':'s'}`;
+
+  // Also inject a reviews section at the bottom of the Listings tab
+  const reviewsSection = document.getElementById('profile-reviews-section');
+  if (!reviewsSection) {
+    const listingsTab = document.getElementById('tab-listings');
+    if (listingsTab) {
+      const section = document.createElement('div');
+      section.id = 'profile-reviews-section';
+      section.style.cssText = 'margin-top:28px';
+      section.innerHTML = `
+        <div style="font-size:.76rem;font-weight:800;color:#9CA3AF;text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px">
+          ⭐ Reviews from buyers
+        </div>
+        <div id="profile-reviews-list" style="display:grid;gap:12px;max-width:680px"></div>`;
+      listingsTab.appendChild(section);
+    }
+  }
+  await loadProfileReviews();
+}
+
+async function loadProfileReviews() {
+  const el = document.getElementById('profile-reviews-list');
+  if (!el) return;
+
+  const { data } = await sb
+    .from('seller_ratings')
+    .select('rating, review, created_at, profiles!seller_ratings_buyer_id_fkey(id, full_name, username, avatar_url)')
+    .eq('seller_id', profileId)
+    .not('review', 'is', null)
+    .order('created_at', { ascending: false })
+    .limit(10);
+
+  if (!data?.length) {
+    el.innerHTML = `<div style="color:#9CA3AF;font-size:.88rem;padding:12px 0">No reviews yet.</div>`;
+    return;
+  }
+
+  el.innerHTML = data.map(r => {
+    const buyer = r.profiles;
+    const name  = buyer?.full_name || buyer?.username || 'Student';
+    const initEl = buyer?.avatar_url
+      ? `<img src="${san(buyer.avatar_url)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`
+      : `<span style="font-size:.8rem;font-weight:800;color:#fff">${initials(name)}</span>`;
+    const stars = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
+    const date  = new Date(r.created_at).toLocaleDateString('en-KE', { day:'numeric', month:'short', year:'numeric' });
+
+    return `
+      <div style="background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:16px 18px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <div style="display:flex;align-items:center;gap:10px">
+            <a href="profile.html?id=${san(buyer?.id||'')}" style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#0E1B3D,#0052FF);display:grid;place-items:center;flex-shrink:0;overflow:hidden;text-decoration:none">${initEl}</a>
+            <div>
+              <div style="font-size:.88rem;font-weight:700;color:#111">${san(name)}</div>
+              <div style="font-size:.74rem;color:#9CA3AF">${date}</div>
+            </div>
+          </div>
+          <div style="color:#F59E0B;font-size:1rem;letter-spacing:1px">${stars}</div>
+        </div>
+        ${r.review ? `<div style="font-size:.88rem;color:#374151;line-height:1.6">${san(r.review)}</div>` : ''}
+      </div>`;
+  }).join('');
+}
+
 await initAuth();
 await loadProfile();
+await loadProfileRating();
 </script>
 </body>
 </html>

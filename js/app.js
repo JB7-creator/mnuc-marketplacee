@@ -404,7 +404,7 @@ function renderNavbar(user) {
 
   const authArea = user
     ? `<a href="dashboard.html?tab=saved" class="nav-icon-link" title="Wishlist" aria-label="Wishlist">${iconHTML('heart')}</a>
-       <div class="nav-avatar" id="nav-avatar-btn" title="${profileLabel}" aria-label="Profile">${profileInitials}</div>`
+       <a href="dashboard.html" class="nav-avatar" id="nav-avatar-btn" title="${profileLabel}" aria-label="My Profile">${profileInitials}</a>`
     : `<a href="login.html" class="btn btn-secondary btn-sm">Login</a>
        <a href="signup.html" class="btn btn-primary btn-sm">Join Free</a>`;
 
@@ -432,6 +432,7 @@ function renderNavbar(user) {
         ${user ? `
         <div class="nav-dropdown hidden" id="nav-dropdown">
           <a onclick="navigate('dashboard.html')">My Dashboard</a>
+          <a onclick="navigate('profile.html',{id:'${escapeHTML(user.uid||'')}')">My Profile</a>
           <a onclick="navigate('dashboard.html',{tab:'listings'})">My Listings</a>
           <a onclick="navigate('dashboard.html',{tab:'saved'})">Saved Items</a>
           <span id="admin-nav-slot"></span>
