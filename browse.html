@@ -506,7 +506,22 @@ async function loadListings(append = false) {
     isLoadingListings = false;
     if (pendingReload) {
       pendingReload = false;
-      loadListings(false);
+      if (sb?.auth) {
+  sb.auth.getSession().then(({ data: { session } }) => {
+    currentUser = session?.user || null;
+    const navUser = currentUser ? sbUserToNavUser(currentUser) : null;
+    renderNavbar(navUser);
+    renderFooter();
+    refreshSavedButtons();
+    loadListings(false);
+  }).catch(() => {
+    renderNavbar(null);
+    renderFooter();
+    loadListings(false);
+  });
+} else {
+  loadListings(false);
+}
       return;
     }
     renderActiveFilters();
@@ -597,16 +612,17 @@ if (sb?.auth) {
     renderNavbar(navUser);
     renderFooter();
     refreshSavedButtons();
+    loadListings(false);
   }).catch(() => {
     renderNavbar(null);
     renderFooter();
+    loadListings(false);
   });
 } else {
   showBrowseToast('Supabase is not available. Listings cannot load right now.', 'error');
   renderNavbar(null);
   renderFooter();
 }
-
 document.getElementById('browse-search-form')?.addEventListener('submit', event => {
   event.preventDefault();
   if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
@@ -626,7 +642,6 @@ window.addEventListener('popstate', () => {
   loadListings(false);
 });
 
-loadListings(false);
 </script>
 </body>
 </html>

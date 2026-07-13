@@ -4,37 +4,18 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sell on MNUC Market - Post a Free Listing | Mama Ngina University College</title>
 <meta name="description" content="Post a free student marketplace listing near Mama Ngina University College Juja. Sell beddings, gadgets, books, fashion, food, services or accommodation to campus buyers.">
-<meta name="keywords" content="MNUC Market, Mama Ngina University College marketplace, campus buy sell Juja, student marketplace Kenya, MNUC Juja, fresher essentials Juja, student accommodation Juja">
 <meta name="robots" content="index, follow">
 <meta name="author" content="JBEE Creations">
 <link rel="canonical" href="https://mnuc-marketplacee.netlify.app/post.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MNUC Market">
-<meta property="og:title" content="Sell on MNUC Market - Post a Free Listing | Mama Ngina University College">
-<meta property="og:description" content="Post a free student marketplace listing near Mama Ngina University College Juja. Sell beddings, gadgets, books, fashion, food, services or accommodation to campus buyers.">
-<meta property="og:url" content="https://mnuc-marketplacee.netlify.app/post.html">
+<meta property="og:title" content="Sell on MNUC Market - Post a Free Listing">
 <meta property="og:image" content="https://mnu.ac.ke/wp-content/uploads/2022/02/cropped-mamangina_1.png">
-<meta property="og:locale" content="en_KE">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Sell on MNUC Market - Post a Free Listing | Mama Ngina University College">
-<meta name="twitter:description" content="Post a free student marketplace listing near Mama Ngina University College Juja. Sell beddings, gadgets, books, fashion, food, services or accommodation to campus buyers.">
-<meta name="twitter:image" content="https://mnu.ac.ke/wp-content/uploads/2022/02/cropped-mamangina_1.png">
-<meta name="geo.region" content="KE-110">
-<meta name="geo.placename" content="Juja, Kiambu County, Kenya">
-<meta name="geo.position" content="-1.0982;37.0146">
-<meta name="ICBM" content="-1.0982, 37.0146">
+<meta name="theme-color" content="#1a1a2e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://res.cloudinary.com">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%92%3C/text%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="https://mnu.ac.ke/wp-content/uploads/2022/02/cropped-mamangina_1.png">
-<meta name="theme-color" content="#1a1a2e">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css?v=20260601-mvp">
-<!-- CODEX FIX: HTML metadata uses working favicon/OG assets and deferred shared scripts. -->
-<!-- CODEX FIX: Bumped asset query string so localhost pulls updated JS/CSS. -->
-<!-- CODEX FIX: Repaired mojibake in rendered text. -->
-<!-- CODEX FIX: Replaced remaining double-encoded icon fragments. -->
-<!-- CODEX FIX: Bumped asset version after rendered mojibake cleanup. -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20260601-mvp">
 </head>
 <body>
 <nav class="navbar" id="navbar"></nav>
@@ -43,7 +24,6 @@
   <div style="margin-bottom:8px"><a href="index.html" style="color:var(--text2);font-size:.88rem">&larr; Home</a></div>
   <h1 style="font-family:var(--ff-head);font-weight:800;font-size:1.8rem;margin-bottom:32px">Post a Listing</h1>
 
-  <!-- Step Indicators -->
   <div class="post-steps" id="post-steps">
     <div class="post-step active" id="step-ind-1"><div class="step-num">1</div><div class="step-label">Category</div></div>
     <div class="post-step" id="step-ind-2"><div class="step-num">2</div><div class="step-label">Details</div></div>
@@ -61,7 +41,6 @@
   </div>
 
   <div id="post-form">
-    <!-- STEP 1: Category -->
     <div class="step-panel active" id="panel-1">
       <h2 style="font-family:var(--ff-head);font-weight:700;margin-bottom:20px">What are you selling?</h2>
       <div class="categories-grid" id="cat-select-grid"></div>
@@ -72,7 +51,6 @@
       </div>
     </div>
 
-    <!-- STEP 2: Details -->
     <div class="step-panel" id="panel-2">
       <h2 style="font-family:var(--ff-head);font-weight:700;margin-bottom:20px">Listing Details</h2>
       <div style="display:flex;flex-direction:column;gap:16px">
@@ -106,7 +84,6 @@
             <input type="file" class="form-input" id="notes-file" accept="application/pdf">
             <span class="form-hint">Upload the PDF buyers will receive after payment.</span>
           </div>
-          <!-- CODEX FIX: Adds a PDF upload input for study-notes listings. -->
         </div>
         <div class="form-group">
           <label class="form-label">Condition *</label>
@@ -158,7 +135,6 @@
       </div>
     </div>
 
-    <!-- STEP 3: Images -->
     <div class="step-panel" id="panel-3">
       <h2 style="font-family:var(--ff-head);font-weight:700;margin-bottom:8px">Add Photos</h2>
       <p style="color:var(--text2);font-size:.9rem;margin-bottom:20px">Up to 5 images. Good photos = more buyers. First photo is the cover.</p>
@@ -169,51 +145,85 @@
       </div>
       <input type="file" id="img-input" accept="image/*" multiple style="display:none" onchange="handleImgSelect(event)">
       <div class="img-preview-grid" id="img-preview-grid"></div>
-      <p style="color:var(--text2);font-size:.82rem;margin-top:12px">Images will be uploaded when you submit. <a href="post.html" style="color:var(--gold)">Skip photos (not recommended)</a></p>
+      <p style="color:var(--text2);font-size:.82rem;margin-top:12px">Images will be uploaded when you submit.</p>
       <div style="display:flex;justify-content:space-between;margin-top:24px">
         <button class="btn btn-secondary btn-lg" onclick="goStep(2)">&larr; Back</button>
         <button class="btn btn-primary btn-lg" onclick="goStep(4)">Next →</button>
       </div>
     </div>
 
-    <!-- STEP 4: Confirm & Submit -->
     <div class="step-panel" id="panel-4">
       <h2 style="font-family:var(--ff-head);font-weight:700;margin-bottom:20px">Review & Submit</h2>
       <div class="card" id="preview-card" style="margin-bottom:24px"></div>
 
-      <!-- Paid tier note -->
-      <div style="background:rgba(201,164,74,.08);border:1px solid rgba(201,164,74,.24);border-radius:var(--radius-lg);padding:16px;margin-bottom:20px">
-        <strong style="color:var(--gold);font-family:var(--ff-head)">Free Listing</strong>
-        <p style="font-size:.85rem;color:var(--text2);margin-top:4px">Your first listing is free. After that, each listing costs KES 50 via M-Pesa. Premium sellers post unlimited listings for free. You can also <strong style="color:var(--gold)">promote</strong> this listing for KES 200 to appear at the top.</p>
-        <div id="listing-fee-box" class="monetization-card hidden" style="margin-top:12px">
-          <strong style="font-family:var(--ff-head);color:var(--gold)">Payment required</strong>
-          <p style="font-size:.85rem;color:var(--text2);margin:6px 0 12px">You have already posted a free listing. To post more listings, pay KES 50 per listing via M-Pesa.</p>
-          <div class="form-grid">
-            <input type="tel" class="form-input" id="listing-fee-phone" placeholder="0712345678">
-            <button class="btn btn-primary" type="button" id="listing-fee-pay-btn" onclick="payListingFee()">Pay via M-Pesa</button>
-          </div>
-          <p class="form-hint mt-1" id="listing-fee-status">Your listing will publish after this payment is recorded.</p>
-        </div>
-        <label class="filter-check" style="margin-top:10px">
-          <input type="checkbox" id="want-promote"> <strong style="color:var(--blue)">Promote this listing for KES 200 (7 days)</strong>
-        </label>
+      <div id="free-slot-box" style="background:rgba(25,165,111,.08);border:1px solid rgba(25,165,111,.24);border-radius:var(--radius-lg);padding:16px;margin-bottom:16px">
+        <strong style="color:#0b7f68;font-family:var(--ff-head)" id="free-slot-title">Checking your free listings…</strong>
+        <p style="font-size:.85rem;color:var(--text2);margin-top:4px" id="free-slot-sub"></p>
       </div>
 
-      <div style="display:flex;flex-direction:column;gap:10px">
-        <button class="btn btn-primary btn-lg btn-full" id="submit-btn" onclick="submitListing()">
-          🚀 Publish Listing
-        </button>
+      <div id="paywall-box" class="hidden" style="background:rgba(201,164,74,.08);border:1px solid rgba(201,164,74,.24);border-radius:var(--radius-lg);padding:16px;margin-bottom:16px">
+        <strong style="color:var(--gold);font-family:var(--ff-head)">Choose a listing duration</strong>
+        <p style="font-size:.85rem;color:var(--text2);margin:6px 0 14px">You've used your 3 free listings. Pick how long this one stays live:</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px">
+          <div class="duration-option" data-weeks="1" data-price="50" onclick="selectDuration(1,50,this)" style="padding:14px 10px;border:2px solid rgba(0,0,0,.1);border-radius:12px;text-align:center;cursor:pointer">
+            <div style="font-weight:800;color:var(--gold);font-size:1.1rem">KES 50</div>
+            <div style="font-size:.78rem;color:var(--text2)">1 week</div>
+          </div>
+          <div class="duration-option" data-weeks="2" data-price="70" onclick="selectDuration(2,70,this)" style="padding:14px 10px;border:2px solid rgba(0,0,0,.1);border-radius:12px;text-align:center;cursor:pointer">
+            <div style="font-weight:800;color:var(--gold);font-size:1.1rem">KES 70</div>
+            <div style="font-size:.78rem;color:var(--text2)">2 weeks</div>
+          </div>
+          <div class="duration-option" data-weeks="3" data-price="100" onclick="selectDuration(3,100,this)" style="padding:14px 10px;border:2px solid rgba(0,0,0,.1);border-radius:12px;text-align:center;cursor:pointer">
+            <div style="font-weight:800;color:var(--gold);font-size:1.1rem">KES 100</div>
+            <div style="font-size:.78rem;color:var(--text2)">3 weeks · Best value</div>
+          </div>
+        </div>
+
+        <div id="till-instructions" class="hidden" style="background:#f0fdf4;border:1px solid rgba(25,165,111,.2);border-radius:12px;padding:14px;margin-bottom:14px">
+          <div style="font-size:.85rem;font-weight:800;color:#065f46;margin-bottom:8px">Pay via M-Pesa Buy Goods</div>
+          <div style="font-size:.88rem;color:var(--text);line-height:1.7">
+            1. Go to M-Pesa → Lipa Na M-Pesa → Buy Goods and Services<br>
+            2. Till Number: <strong style="color:#059669;letter-spacing:.04em">4763113</strong><br>
+            3. Amount: <strong id="till-amount">KES 0</strong><br>
+            4. Complete the payment and copy the confirmation code from your SMS
+          </div>
+        </div>
+
+        <div class="form-group hidden" id="mpesa-code-group">
+          <label class="form-label">M-Pesa Confirmation Code *</label>
+          <input type="text" class="form-input" id="mpesa-code-input" placeholder="e.g. QGH7X8XXXX" style="text-transform:uppercase">
+          <span class="form-hint">Found in the M-Pesa SMS you received after paying.</span>
+        </div>
+
+        <p class="form-hint" id="paywall-status" style="margin-top:8px"></p>
+      </div>
+
+      <div style="background:rgba(0,82,255,.06);border:1px solid rgba(0,82,255,.2);border-radius:var(--radius-lg);padding:16px">
+        <label class="filter-check" style="margin:0">
+          <input type="checkbox" id="want-promote" onchange="toggleBoostBox()"> <strong style="color:var(--blue)">Boost this listing to the top — KES 40 (3 days)</strong>
+        </label>
+        <div id="boost-box" class="hidden" style="margin-top:12px">
+          <div style="background:#f0fdf4;border:1px solid rgba(25,165,111,.2);border-radius:12px;padding:14px;margin-bottom:12px;font-size:.85rem;line-height:1.7">
+            Pay <strong>KES 40</strong> via Till Number <strong style="color:#059669">4763113</strong>, then paste your confirmation code below.
+          </div>
+          <div class="form-group">
+            <label class="form-label">M-Pesa Confirmation Code *</label>
+            <input type="text" class="form-input" id="boost-mpesa-code" placeholder="e.g. QGH7X8XXXX" style="text-transform:uppercase">
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:20px">
+        <button class="btn btn-primary btn-lg btn-full" id="submit-btn" onclick="submitListing()">🚀 Publish Listing</button>
         <button class="btn btn-secondary btn-lg btn-full" onclick="goStep(3)">&larr; Back</button>
       </div>
     </div>
 
-    <!-- Success -->
     <div class="step-panel" id="panel-success">
       <div style="text-align:center;padding:48px 20px">
         <div style="font-size:4rem">🎉</div>
         <h2 style="font-family:var(--ff-head);font-weight:800;font-size:2rem;margin-top:16px;color:var(--green)">Listing Submitted!</h2>
-        <p style="color:var(--text2);margin:12px 0 28px">Your listing is live on MNUC Market. Buyers can now contact you on WhatsApp.</p>
-        <!-- CODEX FIX: Phase 8 posts publish active listings immediately. -->
+        <p style="color:var(--text2);margin:12px 0 28px">If payment was required, your listing goes live once we confirm it — usually within a few hours. Free listings are live immediately.</p>
         <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
           <a id="view-listing-btn" href="#" class="btn btn-primary btn-lg">View My Listing</a>
           <a href="post.html" class="btn btn-secondary btn-lg">Post Another</a>
@@ -228,7 +238,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="js/config.js?v=20260601-mvp"></script>
 <script src="js/app.js?v=20260601-mvp" defer></script>
-  <script src="js/mpesa.js" defer></script>
+<script src="js/mpesa.js" defer></script>
 <script type="module">
 const sb = window._sb;
 const MAX_IMAGES = 5;
@@ -439,7 +449,7 @@ function setStep(step) {
     indicator?.classList.toggle('active', i === step);
     indicator?.classList.toggle('done', i < step);
   }
-  if (step === 4) renderReview();
+  if (step === 4) { renderReview(); checkFreeSlots(); }
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -524,6 +534,70 @@ async function buildPayload() {
   };
 }
 
+const FREE_LISTING_LIMIT = 3;
+let userActiveListingCount = 0;
+let needsPayment = false;
+let selectedDurationWeeks = null;
+let selectedDurationPrice = null;
+
+async function checkFreeSlots() {
+  if (!currentUser) return;
+  const { count } = await sb
+    .from('listings')
+    .select('id', { count: 'exact', head: true })
+    .eq('seller_id', currentUser.id)
+    .in('status', ['active', 'pending_payment']);
+
+  userActiveListingCount = count || 0;
+  const titleEl = document.getElementById('free-slot-title');
+  const subEl = document.getElementById('free-slot-sub');
+  const paywallBox = document.getElementById('paywall-box');
+  const freeBox = document.getElementById('free-slot-box');
+
+  if (editId) {
+    needsPayment = false;
+    freeBox.style.display = 'none';
+    paywallBox.classList.add('hidden');
+    return;
+  }
+
+  if (userActiveListingCount < FREE_LISTING_LIMIT) {
+    needsPayment = false;
+    const remaining = FREE_LISTING_LIMIT - userActiveListingCount;
+    titleEl.textContent = `✓ Free listing available`;
+    titleEl.style.color = '#0b7f68';
+    subEl.textContent = `You have ${remaining} free listing${remaining === 1 ? '' : 's'} remaining. This one is free.`;
+    freeBox.style.background = 'rgba(25,165,111,.08)';
+    paywallBox.classList.add('hidden');
+  } else {
+    needsPayment = true;
+    titleEl.textContent = `You've used your 3 free listings`;
+    titleEl.style.color = '#92400e';
+    subEl.textContent = `Choose a duration below to publish this listing.`;
+    freeBox.style.background = 'rgba(245,158,11,.08)';
+    paywallBox.classList.remove('hidden');
+  }
+}
+
+window.selectDuration = function(weeks, price, el) {
+  selectedDurationWeeks = weeks;
+  selectedDurationPrice = price;
+  document.querySelectorAll('.duration-option').forEach(d => {
+    d.style.borderColor = 'rgba(0,0,0,.1)';
+    d.style.background = '#fff';
+  });
+  el.style.borderColor = 'var(--gold)';
+  el.style.background = 'rgba(201,164,74,.06)';
+  document.getElementById('till-instructions').classList.remove('hidden');
+  document.getElementById('mpesa-code-group').classList.remove('hidden');
+  document.getElementById('till-amount').textContent = `KES ${price}`;
+};
+
+window.toggleBoostBox = function() {
+  const checked = document.getElementById('want-promote').checked;
+  document.getElementById('boost-box').classList.toggle('hidden', !checked);
+};
+
 window.submitListing = async function() {
   if (!currentUser) {
     notify('Login to post a listing.', 'error');
@@ -531,13 +605,51 @@ window.submitListing = async function() {
     return;
   }
   if (!validateStep(1) || !validateStep(2)) return;
+
+  let paymentStatus = 'free';
+  let mpesaCode = null;
+
+  if (needsPayment && !editId) {
+    if (!selectedDurationWeeks) {
+      notify('Please choose a listing duration.', 'error');
+      return;
+    }
+    mpesaCode = document.getElementById('mpesa-code-input')?.value.trim().toUpperCase();
+    if (!mpesaCode || mpesaCode.length < 6) {
+      notify('Please enter your M-Pesa confirmation code.', 'error');
+      return;
+    }
+    paymentStatus = 'pending_payment';
+  }
+
+  const wantsBoost = document.getElementById('want-promote')?.checked;
+  let boostMpesaCode = null;
+  if (wantsBoost) {
+    boostMpesaCode = document.getElementById('boost-mpesa-code')?.value.trim().toUpperCase();
+    if (!boostMpesaCode || boostMpesaCode.length < 6) {
+      notify('Please enter your M-Pesa code for the boost payment.', 'error');
+      return;
+    }
+  }
+
   const originalText = els.submit?.textContent || 'Publish Listing';
   if (els.submit) {
     els.submit.disabled = true;
     els.submit.textContent = selectedImages.length ? 'Uploading images...' : (editId ? 'Updating...' : 'Publishing...');
   }
+
   try {
     const payload = await buildPayload();
+
+    payload.status = paymentStatus === 'pending_payment' ? 'pending_payment' : 'active';
+    payload.payment_status = paymentStatus;
+    if (paymentStatus === 'pending_payment') {
+      payload.mpesa_code = mpesaCode;
+      payload.paid_duration_weeks = selectedDurationWeeks;
+      payload.expires_at = new Date(Date.now() + selectedDurationWeeks * 7 * 24 * 60 * 60 * 1000).toISOString();
+    }
+    payload.is_promoted = false;
+
     if (els.submit) els.submit.textContent = editId ? 'Updating...' : 'Publishing...';
     let result;
     if (editId) {
@@ -547,10 +659,41 @@ window.submitListing = async function() {
     }
     if (result.error) throw result.error;
     savedListingId = result.data?.id || editId;
+
+  if (paymentStatus === 'pending_payment') {
+      await sb.from('payments').insert({
+        listing_id: savedListingId,
+        user_id: currentUser.id,
+        type: 'listing_fee',
+        amount: selectedDurationPrice,
+        mpesa_ref: mpesaCode,
+        status: 'pending',
+        metadata: { duration_days: selectedDurationWeeks * 7 }
+      });
+    }
+
+  if (wantsBoost) {
+      await sb.from('payments').insert({
+        listing_id: savedListingId,
+        user_id: currentUser.id,
+        type: 'promotion',
+        amount: 40,
+        mpesa_ref: boostMpesaCode,
+        status: 'pending',
+        metadata: { duration_days: 3 }
+      });
+    }
+
     if (els.viewListing && savedListingId) els.viewListing.href = `listing.html?id=${encodeURIComponent(savedListingId)}`;
     selectedImages.forEach((item) => URL.revokeObjectURL(item.previewUrl));
     selectedImages = [];
-    notify(editId ? 'Listing updated.' : 'Listing published.', 'success');
+
+    if (paymentStatus === 'pending_payment' || wantsBoost) {
+      notify('Submitted! Your listing will go live once payment is confirmed (usually within a few hours).', 'success');
+    } else {
+      notify(editId ? 'Listing updated.' : 'Listing published.', 'success');
+    }
+
     document.querySelectorAll('.step-panel').forEach((panel) => panel.classList.remove('active'));
     document.getElementById('panel-success')?.classList.add('active');
     document.querySelectorAll('.post-step').forEach((indicator) => {

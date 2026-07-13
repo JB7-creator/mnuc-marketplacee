@@ -5766,3 +5766,27 @@ body.shop-page .product-price {
 /* ============================================================
    END AIRBNB IMAGE FIX
    ============================================================ */
+   /* ══════ HERO FIX — final override, wins cascade ══════ */
+.hero-inner {
+  grid-template-columns: 1fr !important;
+  max-width: 780px !important;
+}
+.hero-content {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  width: 100%;
+}
+.hero-campus-photo {
+  opacity: 0.22 !important;
+}
+.hero-search-bar {
+  order: -1;
+  margin: 28px auto 20px !important;
+  width: 100%;
+  max-width: 600px;
+}
+.hero-cta-row, .hero-stats {
+  justify-content: center;
+}

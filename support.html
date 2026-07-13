@@ -240,15 +240,198 @@ if (window.emailjs && window.EMAILJS_PUBLIC_KEY) emailjs.init(window.EMAILJS_PUB
 </script>
 <script type="module">
 const sb = window._sb;
+let currentUser = null;
+
+const TICKET_CATEGORIES = [
+  { value: 'account',       label: 'Account & Login' },
+  { value: 'listing',       label: 'Listing Issue' },
+  { value: 'payment',       label: 'Payment / M-Pesa' },
+  { value: 'verification',  label: 'Verification' },
+  { value: 'scam_report',   label: 'Scam / Fraud Report' },
+  { value: 'technical',     label: 'Technical / Bug' },
+  { value: 'other',         label: 'Other' }
+];
+
+function san(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;') }
+function dateShort(d){ if(!d) return '—'; return new Date(d).toLocaleDateString('en-KE',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}) }
+function notify(msg,type='info'){ if(typeof toast==='function') toast(msg,type) }
+
+// ── Auth ──
 sb.auth.onAuthStateChange((_event, session) => {
   const navUser = session?.user ? sbUserToNavUser(session.user) : null;
   if (typeof renderNavbar === "function") renderNavbar(navUser);
   if (typeof renderFooter === "function") renderFooter();
 });
+
 window.doLogout = async function() {
   await sb.auth.signOut();
   window.location.href = "login.html";
 };
+
+// ── Populate category dropdown ──
+function populateCategories(){
+  const sel = document.getElementById('ticket-category');
+  if(!sel) return;
+  sel.innerHTML = '<option value="">Select category…</option>' +
+    TICKET_CATEGORIES.map(c => `<option value="${c.value}">${san(c.label)}</option>`).join('');
+}
+
+// ── Character counters ──
+function setupCounters(){
+  const subj = document.getElementById('ticket-subject');
+  const subjCounter = document.getElementById('subject-counter');
+  subj?.addEventListener('input', () => { subjCounter.textContent = `${subj.value.length}/100`; });
+
+  const desc = document.getElementById('ticket-description');
+  const descCounter = document.getElementById('description-counter');
+  desc?.addEventListener('input', () => { descCounter.textContent = `${desc.value.length}/1000`; });
+}
+
+// ── Init: check auth, show form or gate ──
+async function initSupportForm(){
+  const { data: { session } } = await sb.auth.getSession();
+  currentUser = session?.user || null;
+
+  const gate = document.getElementById('support-auth-gate');
+  const form = document.getElementById('ticket-form');
+
+  if(!currentUser){
+    gate.style.display = 'block';
+    form.style.display = 'none';
+    document.getElementById('my-tickets-wrap').innerHTML =
+      '<p style="color:var(--color-text-secondary);text-align:center;padding:20px">Sign in to view your tickets.</p>';
+    return;
+  }
+
+  gate.style.display = 'none';
+  form.style.display = 'grid';
+  populateCategories();
+  setupCounters();
+  loadMyTickets();
+}
+
+// ── Submit ticket ──
+document.getElementById('ticket-form')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if(!currentUser){ notify('Please sign in first.','error'); return; }
+
+  const subject     = document.getElementById('ticket-subject').value.trim();
+  const category    = document.getElementById('ticket-category').value;
+  const description = document.getElementById('ticket-description').value.trim();
+  const listingId    = document.getElementById('ticket-listing-id').value.trim();
+
+  if(!subject || !category || !description){
+    notify('Please fill in all required fields.','error');
+    return;
+  }
+
+  const btn = document.getElementById('ticket-submit-btn');
+  btn.disabled = true;
+  btn.textContent = 'Submitting…';
+
+  const { data, error } = await sb.from('support_tickets').insert({
+    user_id: currentUser.id,
+    user_email: currentUser.email,
+    subject, category, description,
+    listing_id: listingId || null,
+    status: 'open'
+  }).select().single();
+
+  btn.disabled = false;
+  btn.textContent = 'Submit Ticket';
+
+  if(error){
+    notify('Failed to submit ticket: ' + error.message, 'error');
+    return;
+  }
+
+  // Show success state
+  document.getElementById('ticket-form').style.display = 'none';
+  document.getElementById('success-ticket-id').textContent = data.ticket_code;
+  document.getElementById('success-email-line').textContent =
+    `We'll respond to ${currentUser.email} and update your ticket status here.`;
+  document.getElementById('ticket-success').classList.add('show');
+
+  // Try EmailJS confirmation (optional, fails silently if not configured)
+  try {
+    if(window.emailjs && window.EMAILJS_PUBLIC_KEY && window.EMAILJS_SERVICE_ID){
+      await emailjs.send(window.EMAILJS_SERVICE_ID, 'ticket_confirmation', {
+        to_name: currentUser.user_metadata?.full_name || currentUser.email,
+        ticket_id: data.ticket_code,
+        subject: subject,
+        category: category,
+        date: new Date().toLocaleDateString('en-KE'),
+        user_email: currentUser.email
+      });
+    }
+  } catch(emailErr){ console.warn('Email confirmation skipped:', emailErr); }
+
+  loadMyTickets();
+});
+
+// ── Load my tickets ──
+async function loadMyTickets(){
+  const wrap = document.getElementById('my-tickets-wrap');
+  if(!currentUser){ return; }
+
+  const { data: rows, error } = await sb
+    .from('support_tickets')
+    .select('*')
+    .eq('user_id', currentUser.id)
+    .order('created_at', { ascending: false });
+
+  if(error){
+    wrap.innerHTML = `<p style="color:var(--color-text-secondary)">Could not load tickets.</p>`;
+    return;
+  }
+
+  if(!rows?.length){
+    wrap.innerHTML = `<div style="text-align:center;padding:30px 10px;color:var(--color-text-muted)">
+      <p>You haven't raised any tickets yet.</p>
+    </div>`;
+    return;
+  }
+
+  const STATUS_BADGE = {
+    open: '<span class="badge badge-amber">Open</span>',
+    in_progress: '<span class="badge badge-blue">In Progress</span>',
+    resolved: '<span class="badge badge-green">Resolved</span>',
+    closed: '<span class="badge badge-gray">Closed</span>'
+  };
+
+  wrap.innerHTML = `<div class="ticket-list">` + rows.map(t => `
+    <div class="ticket-row" id="ticket-${san(t.id)}">
+      <div class="ticket-row-head">
+        <span class="ticket-code">${san(t.ticket_code)}</span>
+        <span class="ticket-subject">${san(t.subject)}</span>
+        ${STATUS_BADGE[t.status] || STATUS_BADGE.open}
+        <span class="ticket-date">${dateShort(t.created_at)}</span>
+        <span></span>
+        <button class="ticket-expand" onclick="toggleTicket('${san(t.id)}')">+</button>
+      </div>
+      <div class="ticket-detail">
+        <p><strong>Category:</strong> ${san(t.category)}</p>
+        <p style="margin-top:8px"><strong>Description:</strong></p>
+        <p style="margin-top:4px;white-space:pre-wrap">${san(t.description)}</p>
+        ${t.listing_id ? `<p style="margin-top:8px"><strong>Listing ID:</strong> ${san(t.listing_id)}</p>` : ''}
+        ${t.support_response ? `
+          <div class="support-response">
+            ${san(t.support_response)}
+            <small>— MNUC Market Support Team</small>
+          </div>` : '<p style="margin-top:10px;color:var(--color-text-muted);font-style:italic">No response yet. We typically reply within 2-4 hours.</p>'}
+      </div>
+    </div>`).join('') + `</div>`;
+}
+
+window.toggleTicket = function(id){
+  const row = document.getElementById(`ticket-${id}`);
+  if(!row) return;
+  row.classList.toggle('open');
+  const btn = row.querySelector('.ticket-expand');
+  btn.textContent = row.classList.contains('open') ? '−' : '+';
+};
+
+initSupportForm();
 </script>
 </body>
 </html>

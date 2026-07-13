@@ -615,6 +615,15 @@ function createMobileBottomNav() {
     </a>`;
   document.body.appendChild(nav);
 }
+window._sb.auth.onAuthStateChange((_event, session) => {
+  const navUser = session?.user ? sbUserToNavUser(session.user) : null;
+  renderNavbar(navUser);
+  // Update mobile profile link dynamically
+  const mobileProfileLink = document.getElementById('mobile-nav-profile');
+  if (mobileProfileLink && session?.user) {
+    mobileProfileLink.href = `profile.html?id=${session.user.id}`;
+  }
+});
 
 // ── Floating WhatsApp button ──────────────────────────────────
 function createWhatsAppFloat() {

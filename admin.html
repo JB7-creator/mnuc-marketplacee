@@ -346,8 +346,18 @@ body { background: #f4f6fb; }
         <span class="adm-nav-icon">🎉</span> Events
         <span class="adm-nav-badge amber" id="badge-events">0</span>
       </a>
-      <a class="adm-nav-link" id="asl-deals" onclick="showTab('deals')">
-        <span class="adm-nav-icon">🔥</span> Deals
+    <a class="adm-nav-link" id="asl-vault" onclick="showTab('vault')">
+        <span class="adm-nav-icon">🎓</span> Academic Vault
+        <span class="adm-nav-badge amber" id="badge-vault">0</span>
+      </a>
+      <a class="adm-nav-link" id="asl-requests" onclick="showTab('requests')">
+        <span class="adm-nav-icon">🙋</span> Student Requests
+      </a>
+      <a class="adm-nav-link" id="asl-opportunities" onclick="showTab('opportunities')">
+        <span class="adm-nav-icon">💼</span> Opportunities
+      </a>
+      <a class="adm-nav-link" id="asl-lostfound" onclick="showTab('lostfound')">
+        <span class="adm-nav-icon">🔍</span> Lost & Found
       </a>
       <a class="adm-nav-link" id="asl-matches" onclick="showTab('matches')">
         <span class="adm-nav-icon">⚽</span> Match Days
@@ -754,6 +764,94 @@ body { background: #f4f6fb; }
         <div id="admin-products-table"><div class="adm-empty"><div class="adm-empty-icon">🏷</div><p>No products yet.</p></div></div>
       </div>
 
+      <!-- ═══════════════════════════════════════ -->
+      <!-- TAB: Academic Vault                    -->
+      <!-- ═══════════════════════════════════════ -->
+      <div class="adm-tab" id="atab-vault">
+        <div class="adm-section-head">
+          <div>
+            <div class="adm-section-title">Academic Vault</div>
+            <div class="adm-section-sub">Review uploaded exam papers and notes before they go live</div>
+          </div>
+          <select id="vault-filter" class="adm-form-select" style="margin:0;padding:8px 12px;width:auto" onchange="loadVault()">
+            <option value="pending">Pending approval</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+            <option value="all">All</option>
+          </select>
+        </div>
+        <div class="adm-stats" style="margin-bottom:20px">
+          <div class="adm-stat"><div class="adm-stat-accent" style="background:#F59E0B"></div><span class="adm-stat-icon">⏳</span><div class="adm-stat-val" id="vault-stat-pending">—</div><div class="adm-stat-label">Pending</div></div>
+          <div class="adm-stat"><div class="adm-stat-accent" style="background:#10B981"></div><span class="adm-stat-icon">✅</span><div class="adm-stat-val" id="vault-stat-approved">—</div><div class="adm-stat-label">Approved</div></div>
+          <div class="adm-stat"><div class="adm-stat-accent" style="background:#ef4444"></div><span class="adm-stat-icon">❌</span><div class="adm-stat-val" id="vault-stat-rejected">—</div><div class="adm-stat-label">Rejected</div></div>
+          <div class="adm-stat"><div class="adm-stat-accent" style="background:#8B5CF6"></div><span class="adm-stat-icon">⬇️</span><div class="adm-stat-val" id="vault-stat-downloads">—</div><div class="adm-stat-label">Total Downloads</div></div>
+        </div>
+        <div class="adm-card" style="padding:0;overflow:hidden">
+          <div id="admin-vault-table"><div class="adm-empty"><div class="adm-empty-icon">⏳</div><p>Loading...</p></div></div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════ -->
+      <!-- TAB: Student Requests                  -->
+      <!-- ═══════════════════════════════════════ -->
+      <div class="adm-tab" id="atab-requests">
+        <div class="adm-section-head">
+          <div>
+            <div class="adm-section-title">Student Requests</div>
+            <div class="adm-section-sub">Demand board — what students are looking for</div>
+          </div>
+          <select id="requests-filter" class="adm-form-select" style="margin:0;padding:8px 12px;width:auto" onchange="loadRequests()">
+            <option value="all">All</option>
+            <option value="open">Open</option>
+            <option value="urgent">Urgent</option>
+            <option value="fulfilled">Fulfilled</option>
+          </select>
+        </div>
+        <div class="adm-card" style="padding:0;overflow:hidden">
+          <div id="admin-requests-table"><div class="adm-empty"><div class="adm-empty-icon">⏳</div><p>Loading...</p></div></div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════ -->
+      <!-- TAB: Opportunities                     -->
+      <!-- ═══════════════════════════════════════ -->
+      <div class="adm-tab" id="atab-opportunities">
+        <div class="adm-section-head">
+          <div>
+            <div class="adm-section-title">Opportunities</div>
+            <div class="adm-section-sub">Jobs, internships and gigs posted by the community</div>
+          </div>
+          <select id="opp-filter" class="adm-form-select" style="margin:0;padding:8px 12px;width:auto" onchange="loadOpportunitiesAdmin()">
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+            <option value="all">All</option>
+          </select>
+        </div>
+        <div class="adm-card" style="padding:0;overflow:hidden">
+          <div id="admin-opp-table"><div class="adm-empty"><div class="adm-empty-icon">⏳</div><p>Loading...</p></div></div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════ -->
+      <!-- TAB: Lost & Found                      -->
+      <!-- ═══════════════════════════════════════ -->
+      <div class="adm-tab" id="atab-lostfound">
+        <div class="adm-section-head">
+          <div>
+            <div class="adm-section-title">Lost & Found</div>
+            <div class="adm-section-sub">Items reported lost or found on campus</div>
+          </div>
+          <select id="lf-filter" class="adm-form-select" style="margin:0;padding:8px 12px;width:auto" onchange="loadLostFoundAdmin()">
+            <option value="active">Active</option>
+            <option value="all">All</option>
+            <option value="deleted">Deleted</option>
+          </select>
+        </div>
+        <div class="adm-card" style="padding:0;overflow:hidden">
+          <div id="admin-lf-table"><div class="adm-empty"><div class="adm-empty-icon">⏳</div><p>Loading...</p></div></div>
+        </div>
+      </div>
+
     </div><!-- /adm-content -->
   </div><!-- /adm-main -->
 </div><!-- /adm-shell -->
@@ -837,8 +935,10 @@ const TAB_TITLES = {
   overview:'Overview', events:'Events Queue', listings:'All Listings',
   users:'All Users', verification:'Verification', reports:'Reports',
   support:'Support', payments:'Payments', payouts:'Payouts',
-  deals:'Deals', banners:'Banners', matches:'Match Days',
-  announcements:'Announcements', products:'My Products'
+ deals:'Deals', banners:'Banners', matches:'Match Days',
+  announcements:'Announcements', products:'My Products',
+  vault:'Academic Vault', requests:'Student Requests',
+  opportunities:'Opportunities', lostfound:'Lost & Found'
 };
 
 function showTab(name) {
@@ -856,7 +956,11 @@ function showTab(name) {
   if (name === 'users')         loadAdminUsers();
   if (name === 'reports')       loadAdminReports();
   if (name === 'payments')      loadAdminPayments();
-  if (name === 'announcements') loadAdminAnnouncements();
+ if (name === 'announcements') loadAdminAnnouncements();
+  if (name === 'vault')         loadVault();
+  if (name === 'requests')      loadRequests();
+  if (name === 'opportunities') loadOpportunitiesAdmin();
+  if (name === 'lostfound')     loadLostFoundAdmin();
 }
 window.showTab = showTab;
 
@@ -893,14 +997,17 @@ function showAuthGate() {
 
 // ── Pending badges ────────────────────────────────────────────
 async function loadPendingBadges() {
-  const [evPending, repPending] = await Promise.all([
+  const [evPending, repPending, vaultPending] = await Promise.all([
     dbCount('events', q=>q.eq('status','pending')),
-    dbCount('reports', q=>q.eq('status','pending'))
+    dbCount('reports', q=>q.eq('status','pending')),
+    dbCount('exam_papers', q=>q.eq('is_approved', false))
   ]);
-  const evBadge = document.getElementById('badge-events');
-  const repBadge = document.getElementById('badge-reports');
-  if (evBadge)  { evBadge.textContent = evPending;  evBadge.style.display = evPending  ? '' : 'none'; }
-  if (repBadge) { repBadge.textContent = repPending; repBadge.style.display = repPending ? '' : 'none'; }
+  const evBadge    = document.getElementById('badge-events');
+  const repBadge   = document.getElementById('badge-reports');
+  const vaultBadge = document.getElementById('badge-vault');
+  if (evBadge)    { evBadge.textContent = evPending;  evBadge.style.display = evPending  ? '' : 'none'; }
+  if (repBadge)   { repBadge.textContent = repPending; repBadge.style.display = repPending ? '' : 'none'; }
+  if (vaultBadge) { vaultBadge.textContent = vaultPending; vaultBadge.style.display = vaultPending ? '' : 'none'; }
 }
 
 // ── Overview ──────────────────────────────────────────────────
@@ -1318,7 +1425,7 @@ async function loadAdminPayments() {
   if (!el) return;
   el.innerHTML = '<div class="adm-empty"><div class="adm-empty-icon">⏳</div><p>Loading...</p></div>';
   const filter = document.getElementById('admin-payment-filter')?.value || 'all';
-  const rows = await dbSelect('payments','id,amount,type,phone,mpesa_ref,status,created_at,profiles(full_name,email)',
+const rows = await dbSelect('payments','id,amount,type,phone,mpesa_ref,status,created_at,listing_id,metadata,profiles(full_name,email)', 
     q=>{ let n=q.order('created_at',{ascending:false}).limit(200); if(filter!=='all') n=n.eq('status',filter); return n; }
   );
   const total     = rows.reduce((s,p)=>s+Number(p.amount||0),0);
@@ -1330,8 +1437,8 @@ async function loadAdminPayments() {
       <div class="adm-stat"><div class="adm-stat-accent" style="background:#D4AF37"></div><span class="adm-stat-icon">💰</span><div class="adm-stat-val">${money(total)}</div><div class="adm-stat-label">Total filtered</div></div>
     </div>`;
   }
-  el.innerHTML = tableWrap(
-    ['User','Type','Amount','Status','M-Pesa Ref','Date'],
+ el.innerHTML = tableWrap(
+    ['User','Type','Amount','Status','M-Pesa Ref','Date','Actions'],
     rows.map(p=>`<tr>
       <td>${h(p.profiles?.full_name||p.profiles?.email||'—')}</td>
       <td>${h(p.type||'—')}</td>
@@ -1339,11 +1446,48 @@ async function loadAdminPayments() {
       <td>${badge(p.status)}</td>
       <td class="td-muted">${h(p.mpesa_ref||p.phone||'—')}</td>
       <td class="td-muted">${dateShort(p.created_at)}</td>
+      <td>${p.status==='pending' ? `<div style="display:flex;gap:4px">
+        <button class="adm-btn adm-btn-success adm-btn-sm" onclick="adminApprovePayment('${h(p.id)}')">Approve</button>
+        <button class="adm-btn adm-btn-danger adm-btn-sm" onclick="adminRejectPayment('${h(p.id)}')">Reject</button>
+      </div>` : '—'}</td>
     </tr>`),
     'No payments found.'
   );
 }
 window.loadAdminPayments = loadAdminPayments;
+async function adminApprovePayment(id) {
+  const { data: payment, error: fetchErr } = await sb.from('payments').select('*').eq('id', id).single();
+  if (fetchErr || !payment) { notify('Payment not found.', 'error'); return; }
+
+  const { error } = await sb.from('payments').update({ status: 'completed' }).eq('id', id);
+  if (error) { notify(error.message, 'error'); return; }
+
+  if (payment.listing_id) {
+    if (payment.type === 'listing_fee') {
+      const durationDays = payment.metadata?.duration_days || 7;
+      const expiresAt = new Date(Date.now() + durationDays * 24 * 60 * 60 * 1000).toISOString();
+      await sb.from('listings').update({ status: 'active', payment_status: 'paid', expires_at: expiresAt }).eq('id', payment.listing_id);
+    }
+    if (payment.type === 'promotion') {
+      const durationDays = payment.metadata?.duration_days || 3;
+      const promotedUntil = new Date(Date.now() + durationDays * 24 * 60 * 60 * 1000).toISOString();
+      await sb.from('listings').update({ is_promoted: true, promoted_until: promotedUntil }).eq('id', payment.listing_id);
+    }
+  }
+
+  notify('Payment approved and activated.', 'success');
+  loadAdminPayments();
+}
+window.adminApprovePayment = adminApprovePayment;
+
+async function adminRejectPayment(id) {
+  if (!confirm('Reject this payment? The related listing will stay inactive.')) return;
+  const { error } = await sb.from('payments').update({ status: 'failed' }).eq('id', id);
+  if (error) { notify(error.message, 'error'); return; }
+  notify('Payment rejected.', 'info');
+  loadAdminPayments();
+}
+window.adminRejectPayment = adminRejectPayment;
 
 // ══════════════════════════════════════════════════════════════
 // ANNOUNCEMENTS
@@ -1418,11 +1562,260 @@ Object.assign(window, {
   approveEvent, promoteEvent, removeEvent,
   openRejectModal, closeRejectModal, confirmReject,
   exportPayoutsCSV, openProductEditor, adminAddDeal, adminAddMatch, addBanner,
-  doLogout,
+  doLogout,loadVault, vaultApprove, vaultReject, vaultDelete,
+  loadRequests, requestSetStatus, requestDelete,
+loadOpportunitiesAdmin, oppToggleActive, oppDelete,
+  loadLostFoundAdmin, lfDelete,
+  adminApprovePayment, adminRejectPayment,
   // Legacy aliases from old admin.html
   showAdminTab: showTab,
   loadStats: loadOverview
 });
+
+// ══════════════════════════════════════════════════════════════
+// ACADEMIC VAULT
+// ══════════════════════════════════════════════════════════════
+async function loadVault() {
+  const el = document.getElementById('admin-vault-table');
+  if (!el) return;
+  el.innerHTML = '<div class="adm-empty"><div class="adm-empty-icon">⏳</div><p>Loading...</p></div>';
+
+  const filter = document.getElementById('vault-filter')?.value || 'pending';
+
+  const [pending, approved, rejected, allRows] = await Promise.all([
+    dbCount('exam_papers', q=>q.eq('is_approved', false).is('rejection_reason', null)),
+    dbCount('exam_papers', q=>q.eq('is_approved', true)),
+    dbCount('exam_papers', q=>q.eq('is_approved', false).not('rejection_reason','is',null)),
+    dbSelect('exam_papers','download_count', q=>q.limit(5000))
+  ]);
+  const totalDownloads = allRows.reduce((s,r)=>s+Number(r.download_count||0),0);
+
+  document.getElementById('vault-stat-pending').textContent   = pending;
+  document.getElementById('vault-stat-approved').textContent  = approved;
+  document.getElementById('vault-stat-rejected').textContent  = rejected;
+  document.getElementById('vault-stat-downloads').textContent = totalDownloads;
+
+  let rows = await dbSelect(
+    'exam_papers',
+    '*',
+    q => q.order('created_at',{ascending:false}).limit(150)
+  );
+
+  if (filter === 'pending')  rows = rows.filter(r => !r.is_approved && !r.rejection_reason);
+  if (filter === 'approved') rows = rows.filter(r => r.is_approved);
+  if (filter === 'rejected') rows = rows.filter(r => !r.is_approved && r.rejection_reason);
+
+  el.innerHTML = tableWrap(
+    ['Title','Course','Uploader','Year/Sem','Price','Status','Downloads','Actions'],
+    rows.map(p=>{
+      const id = h(p.id);
+      const statusLabel = p.is_approved ? 'approved' : (p.rejection_reason ? 'rejected' : 'pending');
+      const priceLabel = p.is_free ? '<span class="adm-badge adm-badge-green">Free</span>' : money(p.price||0);
+      return `<tr>
+        <td class="td-name">${h(p.title||'—')}<div class="td-muted">${h(p.course_name||'')}</div></td>
+        <td>${h(p.course_code||'—')}<div class="td-muted">${h(p.institution||'')}</div></td>
+        <td>${h(p.uploader_name||'—')}</td>
+        <td class="td-muted">${p.year||'—'} ${p.semester?`· ${h(p.semester)}`:''}</td>
+        <td>${priceLabel}</td>
+        <td>${badge(statusLabel)}</td>
+        <td style="font-weight:700">${p.download_count||0}</td>
+        <td><div style="display:flex;gap:4px;flex-wrap:wrap">
+          ${!p.is_approved ? `<button class="adm-btn adm-btn-success adm-btn-sm" onclick="vaultApprove('${id}')">Approve</button>` : ''}
+          ${p.file_url ? `<a class="adm-btn adm-btn-ghost adm-btn-sm" href="${h(p.file_url)}" target="_blank" rel="noopener">View File</a>` : ''}
+          ${!p.is_approved ? `<button class="adm-btn adm-btn-danger adm-btn-sm" onclick="vaultReject('${id}')">Reject</button>` : ''}
+          ${p.is_approved ? `<button class="adm-btn adm-btn-danger adm-btn-sm" onclick="vaultDelete('${id}')">Delete</button>` : ''}
+        </div></td>
+      </tr>`;
+    }),
+    'No exam papers found for this filter.'
+  );
+}
+window.loadVault = loadVault;
+
+async function vaultApprove(id) {
+  const {error} = await sb.from('exam_papers').update({is_approved:true, rejection_reason:null}).eq('id',id);
+  if (error) { notify(error.message,'error'); return; }
+  notify('Paper approved and now live in the Vault! 🎓','success');
+  loadVault();
+  loadPendingBadges();
+}
+window.vaultApprove = vaultApprove;
+
+async function vaultReject(id) {
+  const reason = prompt('Reason for rejection (shown to internal records only):', 'Low quality scan / wrong course code');
+  if (reason === null) return;
+  const {error} = await sb.from('exam_papers').update({is_approved:false, rejection_reason: reason || 'Rejected by admin'}).eq('id',id);
+  if (error) { notify(error.message,'error'); return; }
+  notify('Paper rejected.','info');
+  loadVault();
+  loadPendingBadges();
+}
+window.vaultReject = vaultReject;
+
+async function vaultDelete(id) {
+  if (!confirm('Permanently delete this paper?')) return;
+  const {error} = await sb.from('exam_papers').delete().eq('id',id);
+  if (error) { notify(error.message,'error'); return; }
+  notify('Paper deleted.','info');
+  loadVault();
+}
+window.vaultDelete = vaultDelete;
+
+// ══════════════════════════════════════════════════════════════
+// STUDENT REQUESTS
+// ══════════════════════════════════════════════════════════════
+async function loadRequests() {
+  const el = document.getElementById('admin-requests-table');
+  if (!el) return;
+  el.innerHTML = '<div class="adm-empty"><div class="adm-empty-icon">⏳</div><p>Loading...</p></div>';
+
+  const filter = document.getElementById('requests-filter')?.value || 'all';
+  let rows = await dbSelect('student_requests','*', q=>q.order('created_at',{ascending:false}).limit(150));
+  if (filter !== 'all') rows = rows.filter(r => (r.status||'open') === filter);
+
+  el.innerHTML = tableWrap(
+    ['Title','Posted by','Category','Budget','Status','Date','Actions'],
+    rows.map(r=>{
+      const id = h(r.id);
+      return `<tr>
+        <td class="td-name">${h(r.title||'—')}<div class="td-muted">${h((r.description||'').slice(0,60))}</div></td>
+        <td>${h(r.posted_by||'—')}<div class="td-muted">${h(r.contact||'')}</div></td>
+        <td>${h(r.category||'—')}</td>
+        <td style="font-weight:700">${r.budget?money(r.budget):'—'}</td>
+        <td>${badge(r.status||'open')}</td>
+        <td class="td-muted">${dateShort(r.created_at)}</td>
+        <td><div style="display:flex;gap:4px;flex-wrap:wrap">
+          <button class="adm-btn adm-btn-success adm-btn-sm" onclick="requestSetStatus('${id}','fulfilled')">Mark Fulfilled</button>
+          <button class="adm-btn adm-btn-amber adm-btn-sm" onclick="requestSetStatus('${id}','urgent')">Mark Urgent</button>
+          <button class="adm-btn adm-btn-danger adm-btn-sm" onclick="requestDelete('${id}')">Delete</button>
+        </div></td>
+      </tr>`;
+    }),
+    'No student requests found.'
+  );
+}
+window.loadRequests = loadRequests;
+
+async function requestSetStatus(id, status) {
+  const {error} = await sb.from('student_requests').update({status}).eq('id',id);
+  if (error) { notify(error.message,'error'); return; }
+  notify(`Request marked as ${status}.`,'success');
+  loadRequests();
+}
+window.requestSetStatus = requestSetStatus;
+
+async function requestDelete(id) {
+  if (!confirm('Delete this request?')) return;
+  const {error} = await sb.from('student_requests').delete().eq('id',id);
+  if (error) { notify(error.message,'error'); return; }
+  notify('Request deleted.','info');
+  loadRequests();
+}
+window.requestDelete = requestDelete;
+
+// ══════════════════════════════════════════════════════════════
+// OPPORTUNITIES
+// ══════════════════════════════════════════════════════════════
+async function loadOpportunitiesAdmin() {
+  const el = document.getElementById('admin-opp-table');
+  if (!el) return;
+  el.innerHTML = '<div class="adm-empty"><div class="adm-empty-icon">⏳</div><p>Loading...</p></div>';
+
+  const filter = document.getElementById('opp-filter')?.value || 'active';
+  let rows = await dbSelect('opportunities','*', q=>q.order('created_at',{ascending:false}).limit(150));
+  if (filter === 'active')   rows = rows.filter(r => r.is_active);
+  if (filter === 'inactive') rows = rows.filter(r => !r.is_active);
+
+  const TYPE_LABEL = {internship:'💼 Internship', parttime:'⏰ Part-time', gig:'⚡ Gig'};
+
+  el.innerHTML = tableWrap(
+    ['Title','Company','Type','Compensation','Contact','Status','Date','Actions'],
+    rows.map(r=>{
+      const id = h(r.id);
+      return `<tr>
+        <td class="td-name">${h(r.title||'—')}</td>
+        <td>${h(r.company||'—')}</td>
+        <td>${TYPE_LABEL[r.type]||h(r.type||'—')}</td>
+        <td>${h(r.compensation||'—')}</td>
+        <td class="td-muted">${h(r.contact||'—')}</td>
+        <td>${badge(r.is_active?'active':'inactive')}</td>
+        <td class="td-muted">${dateShort(r.created_at)}</td>
+        <td><div style="display:flex;gap:4px;flex-wrap:wrap">
+          <button class="adm-btn adm-btn-${r.is_active?'ghost':'success'} adm-btn-sm" onclick="oppToggleActive('${id}',${!r.is_active})">${r.is_active?'Deactivate':'Activate'}</button>
+          <button class="adm-btn adm-btn-danger adm-btn-sm" onclick="oppDelete('${id}')">Delete</button>
+        </div></td>
+      </tr>`;
+    }),
+    'No opportunities found for this filter.'
+  );
+}
+window.loadOpportunitiesAdmin = loadOpportunitiesAdmin;
+
+async function oppToggleActive(id, active) {
+  const {error} = await sb.from('opportunities').update({is_active:active}).eq('id',id);
+  if (error) { notify(error.message,'error'); return; }
+  notify(active?'Opportunity activated.':'Opportunity deactivated.','success');
+  loadOpportunitiesAdmin();
+}
+window.oppToggleActive = oppToggleActive;
+
+async function oppDelete(id) {
+  if (!confirm('Delete this opportunity?')) return;
+  const {error} = await sb.from('opportunities').delete().eq('id',id);
+  if (error) { notify(error.message,'error'); return; }
+  notify('Opportunity deleted.','info');
+  loadOpportunitiesAdmin();
+}
+window.oppDelete = oppDelete;
+
+// ══════════════════════════════════════════════════════════════
+// LOST & FOUND (uses listings table, category = 'lost-found')
+// ══════════════════════════════════════════════════════════════
+async function loadLostFoundAdmin() {
+  const el = document.getElementById('admin-lf-table');
+  if (!el) return;
+  el.innerHTML = '<div class="adm-empty"><div class="adm-empty-icon">⏳</div><p>Loading...</p></div>';
+
+  const filter = document.getElementById('lf-filter')?.value || 'active';
+  let rows = await dbSelect(
+    'listings',
+    'id,title,description,price_type,status,seller_name,seller_phone,created_at',
+    q => q.eq('category','lost-found').order('created_at',{ascending:false}).limit(150)
+  );
+  if (filter === 'active')  rows = rows.filter(r => r.status === 'active');
+  if (filter === 'deleted') rows = rows.filter(r => r.status === 'deleted');
+
+  el.innerHTML = tableWrap(
+    ['Item','Type','Reported by','Contact','Status','Date','Actions'],
+    rows.map(r=>{
+      const id = h(r.id);
+      const isFound = r.price_type === 'found' || (r.title||'').toLowerCase().startsWith('found');
+      return `<tr>
+        <td class="td-name">${h(r.title||'—')}<div class="td-muted">${h((r.description||'').slice(0,60))}</div></td>
+        <td>${isFound?'<span class="adm-badge adm-badge-green">✅ Found</span>':'<span class="adm-badge adm-badge-red">🔴 Lost</span>'}</td>
+        <td>${h(r.seller_name||'—')}</td>
+        <td class="td-muted">${h(r.seller_phone||'—')}</td>
+        <td>${badge(r.status)}</td>
+        <td class="td-muted">${dateShort(r.created_at)}</td>
+        <td><div style="display:flex;gap:4px;flex-wrap:wrap">
+          <button class="adm-btn adm-btn-ghost adm-btn-sm" onclick="adminViewListing('${id}')">View</button>
+          <button class="adm-btn adm-btn-danger adm-btn-sm" onclick="lfDelete('${id}')">Delete</button>
+        </div></td>
+      </tr>`;
+    }),
+    'No Lost & Found items for this filter.'
+  );
+}
+window.loadLostFoundAdmin = loadLostFoundAdmin;
+
+async function lfDelete(id) {
+  if (!confirm('Delete this Lost & Found item?')) return;
+  const {error} = await sb.from('listings').update({status:'deleted'}).eq('id',id);
+  if (error) { notify(error.message,'error'); return; }
+  notify('Item deleted.','info');
+  loadLostFoundAdmin();
+}
+window.lfDelete = lfDelete;
 
 // ── Mobile menu toggle ────────────────────────────────────────
 if (window.innerWidth < 768) {
