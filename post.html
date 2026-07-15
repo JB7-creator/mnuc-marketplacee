@@ -17,105 +17,41 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20260601-mvp">
 <style>
-/* ── Monetization boxes ── */
-.mono-box {
-  border-radius: var(--radius-lg, 14px);
-  padding: 16px;
-  margin-bottom: 16px;
+.mono-box{border-radius:var(--radius-lg,14px);padding:16px;margin-bottom:16px}
+.mono-free{background:rgba(25,165,111,.08);border:1px solid rgba(25,165,111,.24)}
+.mono-paywall{background:rgba(201,164,74,.08);border:1px solid rgba(201,164,74,.24)}
+.mono-boost{background:rgba(0,82,255,.06);border:1px solid rgba(0,82,255,.2)}
+.duration-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+.duration-option{padding:14px 10px;border:2px solid rgba(0,0,0,.1);border-radius:12px;text-align:center;cursor:pointer;transition:all .18s;background:#fff}
+.duration-option:hover{border-color:var(--gold,#C9A227);background:rgba(201,164,74,.04)}
+.duration-option.selected{border-color:var(--gold,#C9A227);background:rgba(201,164,74,.06)}
+.duration-price{font-weight:800;color:var(--gold,#C9A227);font-size:1.1rem}
+.duration-label{font-size:.78rem;color:var(--text2,#6B7280);margin-top:2px}
+.till-box{background:#f0fdf4;border:1px solid rgba(25,165,111,.2);border-radius:12px;padding:14px;margin-bottom:14px}
+.till-box-title{font-size:.85rem;font-weight:800;color:#065f46;margin-bottom:8px}
+.till-steps{font-size:.88rem;color:var(--text,#111827);line-height:1.8;margin-bottom:14px}
+.till-number{color:#059669;letter-spacing:.04em;font-weight:800}
+/* Pay options grid */
+.mpesa-pay-options{display:grid;gap:8px;margin-bottom:10px}
+.btn-mpesa-option{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  border-radius:12px;padding:12px 20px;
+  font-weight:800;font-size:.88rem;text-decoration:none;
+  border:none;cursor:pointer;width:100%;font-family:inherit;
+  transition:all .18s;color:#fff;
 }
-.mono-free {
-  background: rgba(25,165,111,.08);
-  border: 1px solid rgba(25,165,111,.24);
-}
-.mono-paywall {
-  background: rgba(201,164,74,.08);
-  border: 1px solid rgba(201,164,74,.24);
-}
-.mono-boost {
-  background: rgba(0,82,255,.06);
-  border: 1px solid rgba(0,82,255,.2);
-}
-.duration-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 10px;
-  margin-bottom: 14px;
-}
-.duration-option {
-  padding: 14px 10px;
-  border: 2px solid rgba(0,0,0,.1);
-  border-radius: 12px;
-  text-align: center;
-  cursor: pointer;
-  transition: all .18s;
-  background: #fff;
-}
-.duration-option:hover { border-color: var(--gold, #C9A227); }
-.duration-option.selected {
-  border-color: var(--gold, #C9A227);
-  background: rgba(201,164,74,.06);
-}
-.duration-price { font-weight: 800; color: var(--gold, #C9A227); font-size: 1.1rem; }
-.duration-label { font-size: .78rem; color: var(--text2, #6B7280); }
-/* Till instructions */
-.till-box {
-  background: #f0fdf4;
-  border: 1px solid rgba(25,165,111,.2);
-  border-radius: 12px;
-  padding: 14px;
-  margin-bottom: 14px;
-}
-.till-box-title { font-size: .85rem; font-weight: 800; color: #065f46; margin-bottom: 8px; }
-.till-steps { font-size: .88rem; color: var(--text, #111827); line-height: 1.8; margin-bottom: 14px; }
-.till-number { color: #059669; letter-spacing: .04em; font-weight: 800; }
-/* M-Pesa open button */
-.btn-mpesa-open {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  background: #00a651;
-  color: #fff;
-  border-radius: 12px;
-  padding: 13px 20px;
-  font-weight: 800;
-  font-size: .92rem;
-  text-decoration: none;
-  box-shadow: 0 4px 14px rgba(0,166,81,.3);
-  transition: all .18s;
-  margin-bottom: 8px;
-  border: none;
-  cursor: pointer;
-  width: 100%;
-  font-family: inherit;
-}
-.btn-mpesa-open:hover { background: #008f46; box-shadow: 0 6px 20px rgba(0,166,81,.4); transform: translateY(-1px); }
-.mpesa-hint { font-size: .74rem; color: #9CA3AF; text-align: center; margin: 0; }
-/* Boost toggle */
-.boost-toggle-label {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  cursor: pointer;
-  font-weight: 700;
-  color: var(--blue, #0052FF);
-}
-.boost-details { margin-top: 12px; display: none; }
-.boost-details.open { display: block; }
+.btn-mpesa-option:hover{opacity:.92;transform:translateY(-1px)}
+.btn-mpesa-app{background:#00a651;box-shadow:0 4px 14px rgba(0,166,81,.25)}
+.btn-mpesa-ussd{background:#0E1B3D;box-shadow:0 4px 14px rgba(14,27,61,.2)}
+.btn-mpesa-wa{background:#25D366;box-shadow:0 4px 14px rgba(37,211,102,.25)}
+.mpesa-hint{font-size:.74rem;color:#9CA3AF;text-align:center;margin:0 0 4px}
+/* Boost */
+.boost-toggle-label{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:700;color:var(--blue,#0052FF)}
+.boost-details{margin-top:12px;display:none}
+.boost-details.open{display:block}
 /* Trigger error */
-.trigger-error {
-  background: #FEF3C7;
-  border: 1px solid #F59E0B;
-  border-radius: 12px;
-  padding: 14px 16px;
-  font-size: .88rem;
-  color: #92400E;
-  margin-bottom: 16px;
-  display: none;
-}
-@media(max-width: 480px){
-  .duration-grid { grid-template-columns: 1fr 1fr; }
-}
+.trigger-error{background:#FEF3C7;border:1px solid #F59E0B;border-radius:12px;padding:14px 16px;font-size:.88rem;color:#92400E;margin-bottom:16px;display:none}
+@media(max-width:480px){.duration-grid{grid-template-columns:1fr 1fr}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="js/config.js?v=20260601-mvp"></script>
@@ -128,7 +64,6 @@
   <div style="margin-bottom:8px"><a href="index.html" style="color:var(--text2);font-size:.88rem">&larr; Home</a></div>
   <h1 style="font-family:var(--ff-head);font-weight:800;font-size:1.8rem;margin-bottom:32px">Post a Listing</h1>
 
-  <!-- Step Indicators -->
   <div class="post-steps" id="post-steps">
     <div class="post-step active" id="step-ind-1"><div class="step-num">1</div><div class="step-label">Category</div></div>
     <div class="post-step" id="step-ind-2"><div class="step-num">2</div><div class="step-label">Details</div></div>
@@ -136,17 +71,8 @@
     <div class="post-step" id="step-ind-4"><div class="step-num">4</div><div class="step-label">Review</div></div>
   </div>
 
-  <div id="auth-gate" style="display:none">
-    <div class="card" style="text-align:center;padding:48px">
-      <div style="font-size:3rem">🔒</div>
-      <h3 style="font-family:var(--ff-head);margin-top:12px;font-size:1.3rem">Login Required</h3>
-      <p style="color:var(--text2);margin:10px 0 20px">You must be logged in to post a listing.</p>
-      <a href="login.html" class="btn btn-primary btn-lg">Login Now</a>
-    </div>
-  </div>
-
   <div id="post-form">
-    <!-- STEP 1: Category -->
+    <!-- STEP 1 -->
     <div class="step-panel active" id="panel-1">
       <h2 style="font-family:var(--ff-head);font-weight:700;margin-bottom:20px">What are you selling?</h2>
       <div class="categories-grid" id="cat-select-grid"></div>
@@ -157,7 +83,7 @@
       </div>
     </div>
 
-    <!-- STEP 2: Details -->
+    <!-- STEP 2 -->
     <div class="step-panel" id="panel-2">
       <h2 style="font-family:var(--ff-head);font-weight:700;margin-bottom:20px">Listing Details</h2>
       <div style="display:flex;flex-direction:column;gap:16px">
@@ -237,7 +163,7 @@
       </div>
     </div>
 
-    <!-- STEP 3: Images -->
+    <!-- STEP 3 -->
     <div class="step-panel" id="panel-3">
       <h2 style="font-family:var(--ff-head);font-weight:700;margin-bottom:8px">Add Photos</h2>
       <p style="color:var(--text2);font-size:.9rem;margin-bottom:20px">Up to 5 images. Good photos = more buyers. First photo is the cover.</p>
@@ -258,22 +184,21 @@
     <div class="step-panel" id="panel-4">
       <h2 style="font-family:var(--ff-head);font-weight:700;margin-bottom:20px">Review & Submit</h2>
 
-      <!-- Listing preview -->
       <div class="card" id="preview-card" style="margin-bottom:24px"></div>
 
-      <!-- Trigger/allowance error box -->
+      <!-- Trigger error -->
       <div class="trigger-error" id="trigger-error-box">
         <strong>Listing limit reached</strong>
         <p id="trigger-error-msg" style="margin:4px 0 0"></p>
       </div>
 
-      <!-- ── FREE SLOT STATUS ── -->
+      <!-- Free slot status -->
       <div class="mono-box mono-free" id="free-slot-box">
         <strong style="font-family:var(--ff-head)" id="free-slot-title">Checking your free listings…</strong>
         <p style="font-size:.85rem;color:var(--text2);margin-top:4px" id="free-slot-sub"></p>
       </div>
 
-      <!-- ── PAYWALL (shown when 3 free used) ── -->
+      <!-- Paywall -->
       <div class="mono-box mono-paywall hidden" id="paywall-box">
         <strong style="color:var(--gold);font-family:var(--ff-head)">Choose a listing duration</strong>
         <p style="font-size:.85rem;color:var(--text2);margin:6px 0 14px">You've used your 3 free listings. Pick how long this one stays live:</p>
@@ -293,32 +218,42 @@
           </div>
         </div>
 
-        <!-- Till payment instructions -->
+        <!-- Till instructions + payment options -->
         <div class="till-box hidden" id="till-instructions">
-          <div class="till-box-title">Pay via M-Pesa Buy Goods</div>
+          <div class="till-box-title">Pay via M-Pesa — Choose how</div>
           <div class="till-steps">
-            1. Tap <strong>Open M-Pesa</strong> below or go to M-Pesa → Lipa Na M-Pesa → Buy Goods<br>
-            2. Till Number: <span class="till-number">4763113</span><br>
-            3. Amount: <strong id="till-amount">KES 0</strong><br>
-            4. Copy the confirmation code from your M-Pesa SMS
+            Till Number: <span class="till-number">4763113</span> &nbsp;·&nbsp; Amount: <strong id="till-amount">KES 0</strong><br>
+            Pay using any option below, then paste your M-Pesa code.
           </div>
 
-          <!-- Direct M-Pesa deep link -->
-          <button class="btn-mpesa-open" id="mpesa-direct-btn" onclick="openMpesa(event)">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="17" r="1" fill="currentColor"/></svg>
-            Open M-Pesa App — Pay Now
-          </button>
-          <p class="mpesa-hint">Opens M-Pesa directly on Android · iOS users follow the steps above</p>
+          <div class="mpesa-pay-options">
+            <!-- Option 1: M-Pesa App (Android) -->
+            <a class="btn-mpesa-option btn-mpesa-app" id="mpesa-direct-btn" href="mpesa://pay?till=4763113&amount=50" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="17" r="1" fill="currentColor"/></svg>
+              Open M-Pesa App
+            </a>
+            <!-- Option 2: USSD *334# (any phone) -->
+            <a class="btn-mpesa-option btn-mpesa-ussd" href="tel:*334%23" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Dial *334# (USSD — any phone)
+            </a>
+            <!-- Option 3: WhatsApp fallback -->
+            <a class="btn-mpesa-option btn-mpesa-wa" id="mpesa-wa-btn" href="https://wa.me/254716356483?text=Hi+JBEE!+I+want+to+pay+KES+50+for+a+listing+on+MNUC+Market.+Till%3A+4763113" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.557 4.122 1.533 5.856L.057 24l6.304-1.653A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894a9.877 9.877 0 0 1-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374A9.861 9.861 0 0 1 2.106 12C2.106 6.53 6.53 2.106 12 2.106c5.471 0 9.894 4.424 9.894 9.894 0 5.471-4.423 9.894-9.894 9.894z"/></svg>
+              WhatsApp (any phone)
+            </a>
+          </div>
+          <p class="mpesa-hint">Choose what works for your phone · After paying, paste the code below</p>
         </div>
 
         <div class="form-group hidden" id="mpesa-code-group">
           <label class="form-label">M-Pesa Confirmation Code *</label>
           <input type="text" class="form-input" id="mpesa-code-input" placeholder="e.g. QGH7X8XXXX" style="text-transform:uppercase;letter-spacing:.06em">
-          <span class="form-hint">From the SMS Safaricom sent you after paying.</span>
+          <span class="form-hint">From the SMS Safaricom sent after paying.</span>
         </div>
       </div>
 
-      <!-- ── BOOST OPTION (always visible, separate from paywall) ── -->
+      <!-- Boost option -->
       <div class="mono-box mono-boost">
         <label class="boost-toggle-label">
           <input type="checkbox" id="want-promote" onchange="toggleBoostBox(this)">
@@ -326,15 +261,23 @@
         </label>
         <div class="boost-details" id="boost-details">
           <div class="till-box" style="margin-top:12px;margin-bottom:12px">
-            <div class="till-box-title">Pay KES 40 via M-Pesa Buy Goods</div>
-            <div class="till-steps">
-              Till Number: <span class="till-number">4763113</span> · Amount: <strong>KES 40</strong>
+            <div class="till-box-title">Pay KES 40 — Choose how</div>
+            <div class="till-steps">Till Number: <span class="till-number">4763113</span> · Amount: <strong>KES 40</strong></div>
+            <div class="mpesa-pay-options">
+              <a class="btn-mpesa-option btn-mpesa-app" href="mpesa://pay?till=4763113&amount=40" target="_blank" rel="noopener">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="17" r="1" fill="currentColor"/></svg>
+                Open M-Pesa App
+              </a>
+              <a class="btn-mpesa-option btn-mpesa-ussd" href="tel:*334%23" rel="noopener">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                Dial *334# (any phone)
+              </a>
+              <a class="btn-mpesa-option btn-mpesa-wa" href="https://wa.me/254716356483?text=Hi+JBEE!+I+want+to+boost+my+listing+on+MNUC+Market+for+KES+40.+Till%3A+4763113" target="_blank" rel="noopener">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.557 4.122 1.533 5.856L.057 24l6.304-1.653A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894a9.877 9.877 0 0 1-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374A9.861 9.861 0 0 1 2.106 12C2.106 6.53 6.53 2.106 12 2.106c5.471 0 9.894 4.424 9.894 9.894 0 5.471-4.423 9.894-9.894 9.894z"/></svg>
+                WhatsApp (any phone)
+              </a>
             </div>
-            <button class="btn-mpesa-open" onclick="openMpesaBoost(event)">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="17" r="1" fill="currentColor"/></svg>
-              Open M-Pesa — Pay KES 40
-            </button>
-            <p class="mpesa-hint">Opens M-Pesa directly on Android</p>
+            <p class="mpesa-hint">Choose what works for your phone</p>
           </div>
           <div class="form-group">
             <label class="form-label">Boost M-Pesa Confirmation Code *</label>
@@ -375,16 +318,17 @@
 const sb = window._sb;
 const MAX_IMAGES = 5;
 const FREE_LISTING_LIMIT = 3;
-const TILL_NUMBER = '4763113';
-const params  = new URLSearchParams(location.search);
-const editId  = params.get('edit') || null;
+const TILL = '4763113';
+const JBEE_WA = '254716356483';
+const params = new URLSearchParams(location.search);
+const editId = params.get('edit') || null;
 
-let currentUser          = null;
-let currentStep          = 1;
-let selectedImages       = [];
-let existingImages       = [];
-let savedListingId       = editId;
-let needsPayment         = false;
+let currentUser = null;
+let currentStep = 1;
+let selectedImages = [];
+let existingImages = [];
+let savedListingId = editId;
+let needsPayment = false;
 let selectedDurationWeeks = null;
 let selectedDurationPrice = null;
 
@@ -394,14 +338,13 @@ function notify(msg,type='info'){ if(typeof window.toast==='function') window.to
 function safe(v){ return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function money(v){ return `KES ${Number(v||0).toLocaleString('en-KE')}`; }
 function normalizePhone(v){ return String(v||'').replace(/\s+/g,''); }
-
-function addCounter(el, max, label){
+function addCounter(el,max,label){
   if(!el) return;
   el.setAttribute('maxlength',String(max));
-  const c=document.createElement('span'); c.className='form-hint';
-  const update=()=>{ c.textContent=`${label}: ${el.value.length}/${max}`; };
+  const c=document.createElement('span');c.className='form-hint';
+  const update=()=>{c.textContent=`${label}: ${el.value.length}/${max}`;};
   el.closest('.form-group')?.appendChild(c);
-  el.addEventListener('input',update); update();
+  el.addEventListener('input',update);update();
 }
 
 /* ── Categories ── */
@@ -445,14 +388,14 @@ function fieldValue(el){ return el?.value?.trim()||''; }
 
 function renderCategories(){
   if(!els.categoryGrid) return;
-  els.categoryGrid.innerHTML = getCategories().map(cat=>`
+  els.categoryGrid.innerHTML=getCategories().map(cat=>`
     <button class="cat-card" type="button" data-category-id="${safe(cat.id)}"
-      aria-pressed="${cat.id===els.categoryInput.value}" style="${cat.id===els.categoryInput.value?'border-color:var(--blue);box-shadow:0 18px 40px rgba(22,119,210,.18)':''}">
+      style="${cat.id===els.categoryInput.value?'border-color:var(--blue);box-shadow:0 18px 40px rgba(22,119,210,.18)':''}">
       <div class="cat-icon" style="font-size:2rem">${cat.icon||''}</div>
       <strong>${safe(cat.name)}</strong>
     </button>`).join('');
   els.categoryGrid.querySelectorAll('.cat-card').forEach(card=>{
-    card.classList.toggle('selected', card.dataset.categoryId===els.categoryInput.value);
+    card.classList.toggle('selected',card.dataset.categoryId===els.categoryInput.value);
     card.addEventListener('click',()=>selectCategory(card.dataset.categoryId));
   });
 }
@@ -460,8 +403,8 @@ function renderCategories(){
 function selectCategory(id){
   els.categoryInput.value=id||'';
   if(els.categoryError) els.categoryError.classList.add('hidden');
-  els.studyNotesFields?.classList.toggle('hidden', id!=='study-notes');
-  els.deliveryFields?.classList.toggle('hidden', id!=='delivery');
+  els.studyNotesFields?.classList.toggle('hidden',id!=='study-notes');
+  els.deliveryFields?.classList.toggle('hidden',id!=='delivery');
   renderCategories();
 }
 
@@ -472,41 +415,41 @@ function selectedCategory(){
 /* ── Images ── */
 function renderImages(){
   if(!els.imageGrid) return;
-  const existing = existingImages.map((url,i)=>`
+  const ex=existingImages.map((url,i)=>`
     <div class="img-preview" style="position:relative">
-      <img src="${safe(url)}" alt="Image ${i+1}" style="width:100%;height:120px;object-fit:cover;border-radius:8px">
-      <button type="button" onclick="removeExistingImage(${i})" style="position:absolute;top:4px;right:4px;background:rgba(0,0,0,.6);color:#fff;border:none;border-radius:50%;width:24px;height:24px;cursor:pointer;font-size:.8rem">×</button>
+      <img src="${safe(url)}" alt="" style="width:100%;height:120px;object-fit:cover;border-radius:8px">
+      <button type="button" onclick="removeExistingImage(${i})" style="position:absolute;top:4px;right:4px;background:rgba(0,0,0,.6);color:#fff;border:none;border-radius:50%;width:24px;height:24px;cursor:pointer">×</button>
     </div>`);
-  const local = selectedImages.map((item,i)=>`
+  const lo=selectedImages.map((item,i)=>`
     <div class="img-preview" style="position:relative">
-      <img src="${safe(item.previewUrl)}" alt="Image ${i+1}" style="width:100%;height:120px;object-fit:cover;border-radius:8px">
-      <button type="button" onclick="removeImage(${i})" style="position:absolute;top:4px;right:4px;background:rgba(0,0,0,.6);color:#fff;border:none;border-radius:50%;width:24px;height:24px;cursor:pointer;font-size:.8rem">×</button>
+      <img src="${safe(item.previewUrl)}" alt="" style="width:100%;height:120px;object-fit:cover;border-radius:8px">
+      <button type="button" onclick="removeImage(${i})" style="position:absolute;top:4px;right:4px;background:rgba(0,0,0,.6);color:#fff;border:none;border-radius:50%;width:24px;height:24px;cursor:pointer">×</button>
     </div>`);
-  els.imageGrid.innerHTML=[...existing,...local].join('');
+  els.imageGrid.innerHTML=[...ex,...lo].join('');
 }
 
 function addImageFiles(files){
   const incoming=Array.from(files||[]).filter(f=>f.type.startsWith('image/'));
-  if(!incoming.length){ notify('Choose JPG, PNG or WebP images.','error'); return; }
-  const available=MAX_IMAGES-existingImages.length-selectedImages.length;
-  if(available<=0){ notify(`Max ${MAX_IMAGES} images allowed.`,'error'); return; }
-  incoming.slice(0,available).forEach(f=>{ selectedImages.push({file:f,previewUrl:URL.createObjectURL(f)}); });
-  if(incoming.length>available) notify(`Only ${MAX_IMAGES} images allowed. Extra files ignored.`,'info');
+  if(!incoming.length){notify('Choose JPG, PNG or WebP images.','error');return;}
+  const avail=MAX_IMAGES-existingImages.length-selectedImages.length;
+  if(avail<=0){notify(`Max ${MAX_IMAGES} images allowed.`,'error');return;}
+  incoming.slice(0,avail).forEach(f=>selectedImages.push({file:f,previewUrl:URL.createObjectURL(f)}));
+  if(incoming.length>avail) notify(`Only ${MAX_IMAGES} images allowed. Extra ignored.`,'info');
   renderImages();
   if(els.imageInput) els.imageInput.value='';
 }
 
-window.handleDrag = e=>e.preventDefault();
-window.handleDrop = e=>{ e.preventDefault(); addImageFiles(e.dataTransfer?.files); };
-window.handleImgSelect = e=>addImageFiles(e.target.files);
-window.removeImage = i=>{ URL.revokeObjectURL(selectedImages[i]?.previewUrl); selectedImages.splice(i,1); renderImages(); };
-window.removeExistingImage = i=>{ existingImages.splice(i,1); renderImages(); };
+window.handleDrag=e=>e.preventDefault();
+window.handleDrop=e=>{e.preventDefault();addImageFiles(e.dataTransfer?.files);};
+window.handleImgSelect=e=>addImageFiles(e.target.files);
+window.removeImage=i=>{URL.revokeObjectURL(selectedImages[i]?.previewUrl);selectedImages.splice(i,1);renderImages();};
+window.removeExistingImage=i=>{existingImages.splice(i,1);renderImages();};
 
 /* ── Validation ── */
 function validateStep(step){
   if(step===1){
     const ok=Boolean(els.categoryInput.value);
-    if(!ok){ els.categoryError?.classList.remove('hidden'); notify('Please select a category.','error'); }
+    if(!ok){els.categoryError?.classList.remove('hidden');notify('Please select a category.','error');}
     return ok;
   }
   if(step===2){
@@ -533,11 +476,11 @@ function setStep(step){
     document.getElementById(`step-ind-${i}`)?.classList.toggle('active',i===step);
     document.getElementById(`step-ind-${i}`)?.classList.toggle('done',i<step);
   }
-  if(step===4){ renderReview(); checkFreeSlots(); }
+  if(step===4){renderReview();checkFreeSlots();}
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
-window.goStep = function(step){
+window.goStep=function(step){
   const t=Number(step);
   if(t>currentStep&&!validateStep(currentStep)) return;
   if(t===4&&!validateStep(2)) return;
@@ -567,16 +510,14 @@ function renderReview(){
 }
 
 /* ══════════════════════════════════════════
-   MONETIZATION — Free slot + paywall
+   MONETIZATION
 ══════════════════════════════════════════ */
 async function checkFreeSlots(){
   if(!currentUser) return;
-  const titleEl  = document.getElementById('free-slot-title');
-  const subEl    = document.getElementById('free-slot-sub');
-  const freeBox  = document.getElementById('free-slot-box');
-  const paywall  = document.getElementById('paywall-box');
-  const trigErr  = document.getElementById('trigger-error-box');
-  const trigMsg  = document.getElementById('trigger-error-msg');
+  const titleEl=document.getElementById('free-slot-title');
+  const subEl=document.getElementById('free-slot-sub');
+  const freeBox=document.getElementById('free-slot-box');
+  const paywall=document.getElementById('paywall-box');
 
   if(editId){
     needsPayment=false;
@@ -585,9 +526,8 @@ async function checkFreeSlots(){
     return;
   }
 
-  try {
-    const { count } = await sb
-      .from('listings')
+  try{
+    const {count}=await sb.from('listings')
       .select('id',{count:'exact',head:true})
       .eq('seller_id',currentUser.id)
       .in('status',['active','pending_payment']);
@@ -597,30 +537,24 @@ async function checkFreeSlots(){
 
     if(used<FREE_LISTING_LIMIT){
       needsPayment=false;
-      if(titleEl){ titleEl.textContent='✓ Free listing available'; titleEl.style.color='#0b7f68'; }
+      if(titleEl){titleEl.textContent='✓ Free listing available';titleEl.style.color='#0b7f68';}
       if(subEl) subEl.textContent=`You have ${remaining} free listing${remaining===1?'':'s'} remaining. This one posts for free.`;
       if(freeBox) freeBox.style.background='rgba(25,165,111,.08)';
       if(paywall) paywall.classList.add('hidden');
     } else {
       needsPayment=true;
-      if(titleEl){ titleEl.textContent=`You've used all ${FREE_LISTING_LIMIT} free listings`; titleEl.style.color='#92400e'; }
+      if(titleEl){titleEl.textContent=`You've used all ${FREE_LISTING_LIMIT} free listings`;titleEl.style.color='#92400e';}
       if(subEl) subEl.textContent='Choose a duration below to keep selling.';
       if(freeBox) freeBox.style.background='rgba(245,158,11,.08)';
       if(paywall) paywall.classList.remove('hidden');
     }
-    if(trigErr) trigErr.style.display='none';
   } catch(e){
-    console.error('checkFreeSlots error:',e);
-    // If the database trigger fired and rejected, catch the error message
-    if(trigErr&&trigMsg&&e.message){
-      trigMsg.textContent=e.message;
-      trigErr.style.display='block';
-    }
+    console.error('checkFreeSlots:',e);
   }
 }
 
-/* ── Duration selection ── */
-window.selectDuration = function(weeks,price,el){
+/* ── Duration selection — updates all 3 payment options ── */
+window.selectDuration=function(weeks,price,el){
   selectedDurationWeeks=weeks;
   selectedDurationPrice=price;
   document.querySelectorAll('.duration-option').forEach(d=>d.classList.remove('selected'));
@@ -629,45 +563,34 @@ window.selectDuration = function(weeks,price,el){
   document.getElementById('mpesa-code-group')?.classList.remove('hidden');
   const amountEl=document.getElementById('till-amount');
   if(amountEl) amountEl.textContent=`KES ${price}`;
-};
 
-/* ── M-Pesa deep link — Listing fee ── */
-window.openMpesa = function(e){
-  e.preventDefault();
-  const amount=selectedDurationPrice||50;
-  const deepLink=`mpesa://pay?till=${TILL_NUMBER}&amount=${amount}`;
-  const waMsg=encodeURIComponent(`Hi JBEE! I just paid KES ${amount} for a listing on MNUC Market. Till: ${TILL_NUMBER}. Please confirm.`);
-  const waFallback=`https://wa.me/254716356483?text=${waMsg}`;
-  window.location.href=deepLink;
-  setTimeout(()=>{ window.open(waFallback,'_blank'); },1600);
-};
+  // Update M-Pesa app deep link href
+  const appBtn=document.getElementById('mpesa-direct-btn');
+  if(appBtn) appBtn.href=`mpesa://pay?till=${TILL}&amount=${price}`;
 
-/* ── M-Pesa deep link — Boost ── */
-window.openMpesaBoost = function(e){
-  e.preventDefault();
-  const deepLink=`mpesa://pay?till=${TILL_NUMBER}&amount=40`;
-  const waMsg=encodeURIComponent(`Hi JBEE! I just paid KES 40 to boost my listing on MNUC Market. Till: ${TILL_NUMBER}. Please confirm.`);
-  const waFallback=`https://wa.me/254716356483?text=${waMsg}`;
-  window.location.href=deepLink;
-  setTimeout(()=>{ window.open(waFallback,'_blank'); },1600);
+  // Update WhatsApp fallback message
+  const waBtn=document.getElementById('mpesa-wa-btn');
+  if(waBtn){
+    const msg=encodeURIComponent(`Hi JBEE! I want to pay KES ${price} for a listing on MNUC Market.\nTill Number: ${TILL}\nPlease confirm once received.`);
+    waBtn.href=`https://wa.me/${JBEE_WA}?text=${msg}`;
+  }
 };
 
 /* ── Boost toggle ── */
-window.toggleBoostBox = function(checkbox){
-  const details=document.getElementById('boost-details');
-  if(details) details.classList.toggle('open',checkbox.checked);
+window.toggleBoostBox=function(checkbox){
+  document.getElementById('boost-details')?.classList.toggle('open',checkbox.checked);
 };
 
-/* ── Upload images to Cloudinary ── */
+/* ── Upload images ── */
 async function uploadSelectedImages(){
   if(!selectedImages.length) return [];
   if(typeof window.uploadToCloudinary!=='function'){
-    notify('Image upload unavailable. Try again after page loads fully.','error');
+    notify('Image upload unavailable. Try again after page loads.','error');
     throw new Error('uploadToCloudinary unavailable');
   }
   const uploaded=[];
   for(let i=0;i<selectedImages.length;i++){
-    try {
+    try{
       const url=await window.uploadToCloudinary(selectedImages[i].file);
       if(!url) throw new Error('No URL returned');
       uploaded.push(url);
@@ -682,10 +605,7 @@ async function uploadSelectedImages(){
 /* ── Build payload ── */
 async function buildPayload(){
   let profile={};
-  try {
-    const {data}=await sb.from('profiles').select('full_name,whatsapp_number').eq('id',currentUser.id).single();
-    profile=data||{};
-  } catch(_){}
+  try{const {data}=await sb.from('profiles').select('full_name,whatsapp_number').eq('id',currentUser.id).single();profile=data||{};}catch(_){}
   const uploadedImages=await uploadSelectedImages();
   const images=[...existingImages,...uploadedImages].slice(0,MAX_IMAGES);
   return {
@@ -695,7 +615,7 @@ async function buildPayload(){
     title:        fieldValue(els.title),
     description:  fieldValue(els.description),
     price:        Number(els.price?.value||0),
-    price_type:   fieldValue(els.priceType||els.priceType)||'item',
+    price_type:   fieldValue(els.priceType)||'item',
     condition:    fieldValue(els.condition),
     category:     els.categoryInput.value,
     images,
@@ -704,46 +624,43 @@ async function buildPayload(){
 }
 
 /* ══════════════════════════════════════════
-   SUBMIT — full payment-aware flow
+   SUBMIT
 ══════════════════════════════════════════ */
-window.submitListing = async function(){
-  if(!currentUser){ notify('Please log in first.','error'); window.location.href=loginRedirectUrl(); return; }
+window.submitListing=async function(){
+  if(!currentUser){notify('Please log in first.','error');window.location.href=loginRedirectUrl();return;}
   if(!validateStep(1)||!validateStep(2)) return;
 
-  // Payment validation
   let paymentStatus='free';
   let mpesaCode=null;
   if(needsPayment&&!editId){
-    if(!selectedDurationWeeks){ notify('Please choose a listing duration.','error'); return; }
+    if(!selectedDurationWeeks){notify('Please choose a listing duration.','error');return;}
     mpesaCode=document.getElementById('mpesa-code-input')?.value.trim().toUpperCase();
-    if(!mpesaCode||mpesaCode.length<6){ notify('Please enter your M-Pesa confirmation code.','error'); return; }
+    if(!mpesaCode||mpesaCode.length<6){notify('Please enter your M-Pesa confirmation code.','error');return;}
     paymentStatus='pending_payment';
   }
 
-  // Boost validation
   const wantsBoost=document.getElementById('want-promote')?.checked;
   let boostCode=null;
   if(wantsBoost){
     boostCode=document.getElementById('boost-mpesa-code')?.value.trim().toUpperCase();
-    if(!boostCode||boostCode.length<6){ notify('Please enter your M-Pesa code for the boost.','error'); return; }
+    if(!boostCode||boostCode.length<6){notify('Please enter your M-Pesa code for the boost.','error');return;}
   }
 
   const btn=els.submit;
   const originalText=btn?.textContent||'Publish Listing';
-  if(btn){ btn.disabled=true; btn.textContent=selectedImages.length?'Uploading images…':editId?'Updating…':'Publishing…'; }
+  if(btn){btn.disabled=true;btn.textContent=selectedImages.length?'Uploading images…':editId?'Updating…':'Publishing…';}
 
-  try {
+  try{
     const payload=await buildPayload();
-    payload.status       = paymentStatus==='pending_payment'?'pending_payment':'active';
+    payload.status         = paymentStatus==='pending_payment'?'pending_payment':'active';
     payload.payment_status = paymentStatus;
     if(paymentStatus==='pending_payment'){
-      payload.mpesa_code         = mpesaCode;
+      payload.mpesa_code          = mpesaCode;
       payload.paid_duration_weeks = selectedDurationWeeks;
-      payload.expires_at         = new Date(Date.now()+selectedDurationWeeks*7*24*60*60*1000).toISOString();
+      payload.expires_at          = new Date(Date.now()+selectedDurationWeeks*7*24*60*60*1000).toISOString();
     }
 
     if(btn) btn.textContent=editId?'Updating…':'Publishing…';
-
     let result;
     if(editId){
       result=await sb.from('listings').update(payload).eq('id',editId).eq('seller_id',currentUser.id).select('id').single();
@@ -753,81 +670,73 @@ window.submitListing = async function(){
     if(result.error) throw result.error;
     savedListingId=result.data?.id||editId;
 
-    // Log listing fee payment
     if(paymentStatus==='pending_payment'){
       await sb.from('listing_payments').insert({
-        listing_id:   savedListingId,
-        user_id:      currentUser.id,
-        payment_type: 'listing_fee',
-        amount:       selectedDurationPrice,
+        listing_id:    savedListingId,
+        user_id:       currentUser.id,
+        payment_type:  'listing_fee',
+        amount:        selectedDurationPrice,
         duration_days: selectedDurationWeeks*7,
-        mpesa_code:   mpesaCode,
-        status:       'pending'
+        mpesa_code:    mpesaCode,
+        status:        'pending'
       });
     }
 
-    // Log boost payment
     if(wantsBoost){
       await sb.from('listing_payments').insert({
-        listing_id:   savedListingId,
-        user_id:      currentUser.id,
-        payment_type: 'boost',
-        amount:       40,
+        listing_id:    savedListingId,
+        user_id:       currentUser.id,
+        payment_type:  'boost',
+        amount:        40,
         duration_days: 3,
-        mpesa_code:   boostCode,
-        status:       'pending'
+        mpesa_code:    boostCode,
+        status:        'pending'
       });
     }
 
-    // Update view listing link
     if(els.viewListing&&savedListingId) els.viewListing.href=`listing.html?id=${encodeURIComponent(savedListingId)}`;
-
-    // Cleanup image previews
     selectedImages.forEach(item=>URL.revokeObjectURL(item.previewUrl));
     selectedImages=[];
 
-    // Success message
-    const successMsg  = document.getElementById('success-msg');
-    const successSub  = document.getElementById('success-sub');
+    const successMsg=document.getElementById('success-msg');
+    const successSub=document.getElementById('success-sub');
     if(paymentStatus==='pending_payment'||wantsBoost){
       if(successMsg) successMsg.textContent='Your listing has been submitted!';
-      if(successSub) successSub.textContent='It will go live once we confirm your M-Pesa payment — usually within a few hours. We\'ll notify you on WhatsApp.';
+      if(successSub) successSub.textContent='It will go live once we confirm your M-Pesa payment — usually within a few hours.';
     } else {
       if(successMsg) successMsg.textContent='Your listing is now live on MNUC Market!';
       if(successSub) successSub.textContent='Students can now find and contact you.';
     }
 
-    // Go to success panel
     document.querySelectorAll('.step-panel').forEach(p=>p.classList.remove('active'));
     document.getElementById('panel-success')?.classList.add('active');
-    document.querySelectorAll('.post-step').forEach(ind=>{ ind.classList.remove('active'); ind.classList.add('done'); });
+    document.querySelectorAll('.post-step').forEach(ind=>{ind.classList.remove('active');ind.classList.add('done');});
 
   } catch(err){
-    // Catch trigger errors (listing allowance exceeded)
     const trigErr=document.getElementById('trigger-error-box');
     const trigMsg=document.getElementById('trigger-error-msg');
-    if(trigErr&&trigMsg&&err.message?.includes('allowance')){
+    if(trigErr&&trigMsg&&err.message?.toLowerCase().includes('allowance')){
       trigMsg.textContent=err.message;
       trigErr.style.display='block';
-      window.scrollTo({top:document.getElementById('trigger-error-box').offsetTop-100,behavior:'smooth'});
+      window.scrollTo({top:trigErr.offsetTop-100,behavior:'smooth'});
     } else {
       notify(err.message||'Could not save listing. Please try again.','error');
     }
   } finally {
-    if(btn){ btn.disabled=false; btn.textContent=originalText; }
+    if(btn){btn.disabled=false;btn.textContent=originalText;}
   }
 };
 
-/* ── Load existing listing for edit ── */
+/* ── Load existing for edit ── */
 async function loadExistingListing(){
   const {data,error}=await sb.from('listings').select('*').eq('id',editId).eq('seller_id',currentUser.id).single();
-  if(error||!data){ notify('Listing not found or not yours.','error'); return; }
-  els.title.value       = data.title||'';
-  els.description.value = data.description||'';
-  els.price.value       = data.price||'';
-  els.condition.value   = data.condition||'';
-  els.phone.value       = data.seller_phone||'';
-  existingImages        = Array.isArray(data.images)?data.images.slice(0,MAX_IMAGES):[];
+  if(error||!data){notify('Listing not found or not yours.','error');return;}
+  els.title.value=data.title||'';
+  els.description.value=data.description||'';
+  els.price.value=data.price||'';
+  els.condition.value=data.condition||'';
+  els.phone.value=data.seller_phone||'';
+  existingImages=Array.isArray(data.images)?data.images.slice(0,MAX_IMAGES):[];
   selectCategory(data.category||'');
   renderImages();
   if(els.submit) els.submit.textContent='Update Listing';
@@ -835,9 +744,9 @@ async function loadExistingListing(){
 
 /* ── Init ── */
 async function init(){
-  if(!sb?.auth){ notify('Supabase not ready.','error'); return; }
+  if(!sb?.auth){notify('Supabase not ready.','error');return;}
   const {data:{session}}=await sb.auth.getSession();
-  if(!session){ window.location.href=loginRedirectUrl(); return; }
+  if(!session){window.location.href=loginRedirectUrl();return;}
   currentUser=session.user;
   window.renderNavbar?.(window.sbUserToNavUser?.(currentUser));
   window.renderFooter?.();
@@ -845,7 +754,6 @@ async function init(){
   addCounter(els.description,800,'Description');
   renderCategories();
   renderImages();
-  // Pre-fill category from URL
   const catParam=params.get('cat');
   if(catParam) selectCategory(catParam);
   if(editId) await loadExistingListing();
