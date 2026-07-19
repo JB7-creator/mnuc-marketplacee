@@ -98,9 +98,8 @@ window.doLogout = async function() {
 // ============================================================
 
 // ── Your alert config ────────────────────────────────────────
-const ADMIN_ALERT_PHONE  = '254716356483';   // your WA number, no +
-const CALLMEBOT_API_KEY  = '4435320';  // from CallMeBot setup
-
+const ADMIN_ALERT_PHONE  = '';
+const CALLMEBOT_API_KEY  = '';
 // ── Core alert function ──────────────────────────────────────
 // Sends a WhatsApp message to your phone silently.
 // Fails gracefully — never breaks the user experience.
@@ -154,88 +153,3 @@ if (typeof window !== 'undefined') {
   });
 }
 
-// ============================================================
-// HOW TO USE notifyAdminWA() IN EACH PAGE
-// Copy the relevant snippet into the right place in each file:
-// ============================================================
-
-// ── events.html — in submitPulsePost(), after successful insert:
-/*
-await notifyAdminWA(
-  `🔔 *MNUC Market Alert*\n\n` +
-  `New Pulse Post needs approval!\n` +
-  `👤 From: ${name}\n` +
-  `📂 Category: ${EP.pulseCategory}\n` +
-  `💬 "${content.slice(0,100)}${content.length>100?'…':''}"\n\n` +
-  `👉 Open admin.html to approve or reject.`
-);
-*/
-
-// ── vault.html — in submitPaperUpload(), after successful insert:
-/*
-await notifyAdminWA(
-  `📚 *MNUC Market Alert*\n\n` +
-  `New Vault paper needs review!\n` +
-  `📖 Course: ${courseCode} – ${courseName}\n` +
-  `🏫 Institution: ${institution}\n` +
-  `📅 Year: ${year} | ${semesterLabel(semester)}\n` +
-  `👤 Uploaded by: ${uploaderName}\n\n` +
-  `👉 Open admin.html to approve or reject.`
-);
-*/
-
-// ── events.html — in rsvpEvent(), after successful RSVP:
-/*
-const eventTitle = EP.events.find(e => e.id === id)?.title || 'an event';
-await notifyAdminWA(
-  `🎉 *MNUC Market Alert*\n\n` +
-  `New RSVP!\n` +
-  `👤 Student: ${EP.profile?.full_name || EP.user.email}\n` +
-  `🎯 Event: ${eventTitle}\n\n` +
-  `Now ${EP.events.find(e=>e.id===id)?.rsvp_count || '?'} students going.`
-);
-*/
-
-// ── shop.html / app.js — when a new user registers (in auth state change):
-/*
-// In your onAuthStateChange, detect NEW users:
-if (_event === 'SIGNED_IN' && session?.user) {
-  const isNew = session.user.created_at === session.user.last_sign_in_at;
-  if (isNew) {
-    await notifyAdminWA(
-      `🆕 *MNUC Market Alert*\n\n` +
-      `New student joined!\n` +
-      `📧 ${session.user.email}\n` +
-      `⏰ ${new Date().toLocaleTimeString('en-KE')}\n\n` +
-      `Check admin.html for their profile.`
-    );
-  }
-}
-*/
-
-// ── deals.html — in grabDeal(), after successful insert:
-/*
-const dealName = DL.deals.find(d=>d.id===dealId)?.deal_title || 'a deal';
-await notifyAdminWA(
-  `🔥 *MNUC Market Alert*\n\n` +
-  `Deal grabbed!\n` +
-  `🎯 "${dealName}"\n` +
-  `👤 User: ${DL.user.email}\n` +
-  `⏰ ${new Date().toLocaleTimeString('en-KE')}`
-);
-*/
-// Expose everything globally so app.js and inline scripts can use them
-window.sbUserToNavUser  = sbUserToNavUser;
-window.currentAuthToken = currentAuthToken;
-window.getCurrentUser   = getCurrentUser;
-window.SUPABASE_URL     = SUPABASE_URL;
-window.SUPABASE_ANON    = SUPABASE_ANON;
-window.MNUC_LOGO        = MNUC_LOGO;
-window.JBEE_WHATSAPP_PHONE = JBEE_WHATSAPP_PHONE;
-window.SAVED_LISTINGS_KEY  = SAVED_LISTINGS_KEY;
-window.CATEGORIES          = CATEGORIES;
-window.CLOUDINARY_CONFIG   = CLOUDINARY_CONFIG;
-window.MPESA_CONFIG        = MPESA_CONFIG;
-window.PLATFORM            = PLATFORM;
-window.ADMIN_EMAIL         = ADMIN_EMAIL;
-window.isFresherSeason     = isFresherSeason;

@@ -293,7 +293,7 @@ async function loadProfile(){
   if(!profileId){ showNotFound(); return; }
 
   const { data, error } = await sb
-    .from('profiles')
+    .from('public_public_public_public_profiles')
     .select('id,full_name,username,avatar_url,bio,course,year_of_study,interests,is_verified,reputation_points,listing_count,created_at,whatsapp_number,role,user_type')
     .eq('id', profileId)
     .maybeSingle();
@@ -499,7 +499,7 @@ async function loadFollowers(){
 
   const { data, error } = await sb
     .from('follows')
-    .select('follower_id, profiles!follows_follower_id_fkey(id,full_name,username,avatar_url,is_verified,course)')
+    .select('follower_id, public_public_public_public_profiles!follows_follower_id_fkey(id,full_name,username,avatar_url,is_verified,course)')
     .eq('following_id', profileId)
     .order('created_at',{ascending:false})
     .limit(30);
@@ -510,7 +510,7 @@ async function loadFollowers(){
   }
 
   el.innerHTML = data.map(row => {
-    const f = row.profiles;
+    const f = row.public_public_public_public_profiles;
     if(!f) return '';
     const av = f.avatar_url
       ? `<img src="${san(f.avatar_url)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`
@@ -589,7 +589,7 @@ async function loadProfileReviews() {
 
   const { data } = await sb
     .from('seller_ratings')
-    .select('rating, review, created_at, profiles!seller_ratings_buyer_id_fkey(id, full_name, username, avatar_url)')
+    .select('rating, review, created_at, public_public_public_public_profiles!seller_ratings_buyer_id_fkey(id, full_name, username, avatar_url)')
     .eq('seller_id', profileId)
     .not('review', 'is', null)
     .order('created_at', { ascending: false })
@@ -601,7 +601,8 @@ async function loadProfileReviews() {
   }
 
   el.innerHTML = data.map(r => {
-    const buyer = r.profiles;
+    const buyer = r.public_public_
+  ;
     const name  = buyer?.full_name || buyer?.username || 'Student';
     const initEl = buyer?.avatar_url
       ? `<img src="${san(buyer.avatar_url)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`

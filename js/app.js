@@ -123,31 +123,20 @@ function toast(msg, type = 'info', duration = 3500) {
     container.id = 'toast-container';
     document.body.appendChild(container);
   }
+  const icons = { success:'✓', error:'✕', warning:'⚠', info:'ℹ' };
   const t = document.createElement('div');
   t.className = `toast ${type}`;
-  const icon = document.createElement('span');
-  icon.textContent = { success: '✓', error: '!', info: 'i' }[type] || 'i';
-  const text = document.createElement('span');
-  text.textContent = msg;
-  t.append(icon, text);
+  t.innerHTML = `
+    <span style="font-size:1.1rem;flex-shrink:0">${icons[type]||'ℹ'}</span>
+    <span style="flex:1">${msg}</span>
+    <span onclick="this.parentElement.remove()" style="cursor:pointer;opacity:0.5;padding:0 4px;font-size:1.1rem;flex-shrink:0">×</span>
+  `;
   container.appendChild(t);
   setTimeout(() => {
-    t.style.cssText = 'opacity:0;transform:translateX(40px);transition:.3s';
-    setTimeout(() => t.remove(), 300);
+    t.style.animation = 'toast-out 0.25s ease forwards';
+    setTimeout(() => t.remove(), 250);
   }, duration);
 }
-
-const _rateLimitTs = {};
-function rateLimit(action, limitMs = 3000) {
-  const now = Date.now();
-  if (_rateLimitTs[action] && now - _rateLimitTs[action] < limitMs) {
-    toast(`Please wait before ${action} again.`, 'warning');
-    return false;
-  }
-  _rateLimitTs[action] = now;
-  return true;
-}
-
 // ── Formatting helpers ────────────────────────────────────────
 function formatKES(amount) {
   return 'KES ' + Number(amount).toLocaleString('en-KE');

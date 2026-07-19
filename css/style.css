@@ -5790,3 +5790,46 @@ body.shop-page .product-price {
 .hero-cta-row, .hero-stats {
   justify-content: center;
 }
+
+/* ============================================================
+   TOAST FIX — final override, always wins
+   ============================================================ */
+#toast-container {
+  position: fixed !important;
+  right: 22px !important;
+  bottom: 90px !important;
+  z-index: 999999 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  pointer-events: none !important;
+}
+.toast {
+  min-width: 280px !important;
+  max-width: 360px !important;
+  padding: 14px 16px !important;
+  border-radius: 12px !important;
+  background: #0E2040 !important;
+  border: 1px solid rgba(255,255,255,0.14) !important;
+  border-left: 4px solid #C9A227 !important;
+  color: #ffffff !important;
+  font-size: 0.88rem !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.45) !important;
+  animation: toast-in 0.25s ease forwards !important;
+  pointer-events: all !important;
+  opacity: 1 !important;
+}
+.toast.success { border-left-color: #22c55e !important; background: #052010 !important; }
+.toast.error   { border-left-color: #ef4444 !important; background: #1f0505 !important; }
+.toast.warning { border-left-color: #f59e0b !important; background: #1a1200 !important; }
+.toast.info    { border-left-color: #3b82f6 !important; background: #030d20 !important; }
+@keyframes toast-in  { from { opacity:0; transform:translateX(40px); } to { opacity:1; transform:translateX(0); } }
+@keyframes toast-out { from { opacity:1; transform:translateX(0); }    to { opacity:0; transform:translateX(40px); } }
+/* ============================================================
+   END TOAST FIX
+   ============================================================ */

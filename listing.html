@@ -13,12 +13,12 @@
 <meta property="og:title" content="Listing - MNUC Market | Student Marketplace Juja Kenya">
 <meta property="og:description" content="View a student marketplace listing near Mama Ngina University College Juja with seller details, verification status and safe contact options.">
 <meta property="og:url" content="https://mnuc-marketplacee.netlify.app/listing.html">
-<meta property="og:image" content="https://mnu.ac.ke/wp-content/uploads/2022/02/cropped-mamangina_1.png">
+<meta property="og:image" content="/assets/logo.png">
 <meta property="og:locale" content="en_KE">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Listing - MNUC Market | Student Marketplace Juja Kenya">
 <meta name="twitter:description" content="View a student marketplace listing near Mama Ngina University College Juja with seller details, verification status and safe contact options.">
-<meta name="twitter:image" content="https://mnu.ac.ke/wp-content/uploads/2022/02/cropped-mamangina_1.png">
+<meta name="twitter:image" content="/assets/logo.png">
 <meta name="geo.region" content="KE-110">
 <meta name="geo.placename" content="Juja, Kiambu County, Kenya">
 <meta name="geo.position" content="-1.0982;37.0146">
@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://res.cloudinary.com">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%92%3C/text%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="https://mnu.ac.ke/wp-content/uploads/2022/02/cropped-mamangina_1.png">
+<link rel="apple-touch-icon" href="/assets/logo.png">
 <meta name="theme-color" content="#1a1a2e">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css?v=20260601-mvp">
 <!-- CODEX FIX: HTML metadata uses working favicon/OG assets and deferred shared scripts. -->
@@ -280,7 +280,7 @@ await Promise.all([loadSavedState([listing.id]), loadRelatedListings(), loadSell
 async function loadSellerProfile(sellerId) {
   if (!sellerId) return null;
   const { data, error } = await sb
-    .from('profiles')
+    .from('public_public_profiles')
     .select('id,full_name,username,avatar_url,whatsapp_number,is_verified,created_at,role,bio')
     .eq('id', sellerId)
     .maybeSingle();
@@ -797,7 +797,7 @@ async function loadReviews() {
 
   const { data } = await sb
     .from('seller_ratings')
-    .select('rating, review, created_at, profiles!seller_ratings_buyer_id_fkey(full_name, username)')
+    .select('rating, review, created_at, public_public_profiles!seller_ratings_buyer_id_fkey(full_name, username)')
     .eq('seller_id', listing.sellerId)
     .not('review', 'is', null)
     .order('created_at', { ascending: false })
@@ -808,7 +808,7 @@ async function loadReviews() {
   el.innerHTML = `
     <div style="font-size:.74rem;font-weight:800;color:#9CA3AF;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">Recent Reviews</div>
     ${data.map(r => {
-      const name = r.profiles?.full_name || r.profiles?.username || 'Student';
+      const name = r.public_public_profiles?.full_name || r.public_profiles?.username || 'Student';
       return `
         <div style="padding:10px 0;border-top:1px solid #F3F4F6">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">

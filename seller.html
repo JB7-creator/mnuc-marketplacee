@@ -229,7 +229,7 @@ async function init(){
 
 async function loadSeller(){
   try{
-    var q=window._sb.from('profiles').select('*');
+    var q=window._sb.from('public_profiles').select('*');
     if(sellerId) q=q.eq('id',sellerId); else q=q.eq('username',sellerUsername);
     var res=await q.single();
     if(res.error||!res.data) throw new Error('not found');
@@ -304,7 +304,7 @@ async function loadReviews(rid){
   var list=document.getElementById('reviews-list');
   if(!count){list.innerHTML='<div class="empty-state"><div class="empty-icon">⭐</div><p>No reviews yet. Be the first!</p></div>';return;}
   var ids=[...new Set(reviews.map(function(r){return r.reviewer_id}))];
-  var rr=await window._sb.from('profiles').select('id,full_name,username').in('id',ids);
+  var rr=await window._sb.from('public_profiles').select('id,full_name,username').in('id',ids);
   var rmap={};(rr.data||[]).forEach(function(r){rmap[r.id]=r;});
   list.innerHTML=reviews.map(function(r){
     var rv=rmap[r.reviewer_id]||{};
