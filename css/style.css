@@ -5833,3 +5833,34 @@ body.shop-page .product-price {
 /* ============================================================
    END TOAST FIX
    ============================================================ */
+   /* ============================================================
+   NAVBAR LOGO FIX — dominant, visible, branded
+   ============================================================ */
+.navbar-brand-logo {
+  height: 42px !important;
+  width: auto !important;
+  background: #ffffff !important;
+  border-radius: 8px !important;
+  padding: 4px 8px !important;
+  object-fit: contain !important;
+}
+
+.footer-brand-logo {
+  height: 48px !important;
+  width: auto !important;
+  background: #ffffff !important;
+  border-radius: 8px !important;
+  padding: 4px 8px !important;
+  object-fit: contain !important;
+}
+
+/* Mobile — slightly smaller */
+@media (max-width: 767px) {
+  .navbar-brand-logo {
+    height: 34px !important;
+    padding: 3px 6px !important;
+  }
+}
+/* ============================================================
+   END NAVBAR LOGO FIX
+   ============================================================ */

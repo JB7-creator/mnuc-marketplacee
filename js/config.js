@@ -37,7 +37,7 @@ const PLATFORM = {
 const ADMIN_EMAIL = '-------';
 
 // ── Shared constants — defined ONCE here, NOT in app.js ───────
-const MNUC_LOGO           = 'https://mnu.ac.ke/wp-content/uploads/2022/02/cropped-mamangina_1.png';
+ const MNUC_LOGO = '/assets/logo.png';
 const JBEE_WHATSAPP_PHONE = '254716356483';
 const SAVED_LISTINGS_KEY  = 'mnuc_saved_listing_ids';
 
