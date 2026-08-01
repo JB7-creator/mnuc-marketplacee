@@ -6,7 +6,7 @@ const path = require('path');
 const { envValue } = require('./env-utils');
 const { createSupabaseRestClient } = require('./supabase-rest');
 
-const SITE_URL = (envValue('SITE_URL') || 'https://mnuc-marketplacee.netlify.app').replace(/\/$/, '');
+const SITE_URL = (envValue('SITE_URL') || 'https://mnucmarketplace.me').replace(/\/$/, '');
 const STATIC_PAGES = [
   'index.html',
   'browse.html',

@@ -59,7 +59,7 @@ exports.handler = async (event) => {
   const consumerSecret = envValue('MPESA_CONSUMER_SECRET');
   const shortcode = envValue('MPESA_SHORTCODE', '174379');
   const passkey = envValue('MPESA_PASSKEY');
-  const callbackUrl = envValue('MPESA_CALLBACK_URL', 'https://mnuc-marketplacee.netlify.app/.netlify/functions/mpesa-callback');
+  const callbackUrl = envValue('MPESA_CALLBACK_URL', 'https://mnucmarketplace.me/.netlify/functions/mpesa-callback');
   const isProd = envValue('MPESA_ENV') === 'production';
   const base = isProd ? 'https://api.safaricom.co.ke' : 'https://sandbox.safaricom.co.ke';
 

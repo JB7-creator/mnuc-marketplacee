@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Campus Deals Near MNUC Juja | MNUC Market</title>
 <meta name="description" content="Daily deals on food, printing, laundry, barber and salon services near Mama Ngina University College Juja. Updated every day.">
-<link rel="canonical" href="https://mnuc-marketplacee.netlify.app/deals.html">
+<link rel="canonical" href="https://mnucmarketplace.me/deals.html">
 <meta property="og:title" content="Campus Deals — MNUC Market">
 <meta property="og:description" content="Food, printing, laundry, barber & salon deals near MNUC. Claimed via WhatsApp.">
 <meta property="og:image" content="/assets/logo.png">
@@ -1000,7 +1000,7 @@ function shareDeal(dealId, isDotD) {
   const d = isDotD ? DL.dotd : DL.deals.find(x => x.id === dealId);
   if (!d) return;
   const text = encodeURIComponent(
-    `🔥 Campus deal from MNUC Market!\n\n*${d.deal_title}*\n📍 ${d.business_name}${d.distance_from_gate ? ' · '+d.distance_from_gate : ''}\n💰 ${d.deal_price === 0 ? 'FREE' : 'KES '+d.deal_price.toLocaleString()}${d.original_price ? ' (was KES '+d.original_price.toLocaleString()+')' : ''}\n\nSee all deals 👉 https://mnuc-marketplacee.netlify.app/deals.html`
+    `🔥 Campus deal from MNUC Market!\n\n*${d.deal_title}*\n📍 ${d.business_name}${d.distance_from_gate ? ' · '+d.distance_from_gate : ''}\n💰 ${d.deal_price === 0 ? 'FREE' : 'KES '+d.deal_price.toLocaleString()}${d.original_price ? ' (was KES '+d.original_price.toLocaleString()+')' : ''}\n\nSee all deals 👉 https://mnucmarketplace.me/deals.html`
   );
   window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener');
 }

@@ -20,7 +20,7 @@ const CLOUDINARY_CONFIG = {
 // ── M-Pesa ────────────────────────────────────────────────────
 const MPESA_CONFIG = {
   stkEndpoint: '/.netlify/functions/mpesa-stk-push',
-  callbackUrl:  'https://mnuc-marketplacee.netlify.app/.netlify/functions/mpesa-callback'
+  callbackUrl:  'https://mnucmarketplace.me/.netlify/functions/mpesa-callback'
 };
 
 // ── Platform fees ─────────────────────────────────────────────

@@ -7,18 +7,18 @@
 <meta name="keywords" content="MNUC Market, Mama Ngina University College marketplace, campus buy sell Juja, student marketplace Kenya, MNUC Juja, fresher essentials Juja, student accommodation Juja">
 <meta name="robots" content="index, follow">
 <meta name="author" content="JBEE Creations">
-<link rel="canonical" href="https://mnuc-marketplacee.netlify.app/login.html">
+<link rel="canonical" href="https://mnucmarketplace.me/login.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MNUC Market">
 <meta property="og:title" content="Login - MNUC Market | Mama Ngina University College Marketplace">
 <meta property="og:description" content="Login to MNUC Market to buy, sell, save listings and manage student marketplace activity near Mama Ngina University College Juja.">
-<meta property="og:url" content="https://mnuc-marketplacee.netlify.app/login.html">
-<meta property="og:image" content="https://mnuc-marketplacee.netlify.app/assets/og-image.png">
+<meta property="og:url" content="https://mnucmarketplace.me/login.html">
+<meta property="og:image" content="https://mnucmarketplace.me/assets/og-image.png">
 <meta property="og:locale" content="en_KE">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Login - MNUC Market | Mama Ngina University College Marketplace">
 <meta name="twitter:description" content="Login to MNUC Market to buy, sell, save listings and manage student marketplace activity near Mama Ngina University College Juja.">
-<meta name="twitter:image" content="https://mnuc-marketplacee.netlify.app/assets/og-image.png">
+<meta name="twitter:image" content="https://mnucmarketplace.me/assets/og-image.png">
 <meta name="geo.region" content="KE-110">
 <meta name="geo.placename" content="Juja, Kiambu County, Kenya">
 <meta name="geo.position" content="-1.0982;37.0146">
@@ -185,7 +185,7 @@ tailwind.config = {
     var result = await window._sb.auth.signInWithOAuth({
       provider: 'google',
       options: {
-        redirectTo: 'https://mnuc-marketplacee.netlify.app/index.html'
+        redirectTo: 'https://mnucmarketplace.me/index.html'
       }
     });
     if (result.error) {
@@ -202,7 +202,7 @@ tailwind.config = {
     if (!email) { window.toast('Enter your email first.', 'info'); return; }
     try {
       var result = await window._sb.auth.resetPasswordForEmail(email, {
-        redirectTo: 'https://mnuc-marketplacee.netlify.app/login.html'
+        redirectTo: 'https://mnucmarketplace.me/login.html'
       });
       if (result.error) throw result.error;
       setAuthStatus('Reset email sent. Check your inbox or spam folder.', 'success');
