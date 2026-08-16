@@ -1,417 +1,94 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JBEE Store — Campus Fashion, Beauty & Home | MNUC Market</title>
-<meta name="description" content="Shop clothes, jewellery, beauty products, perfumes, household items. Sourced from Nairobi CBD. Delivered to MNUC Gate in 1–3 days.">
-<meta name="robots" content="index, follow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JBEE Store — Campus Essentials | MNUC Market</title>
+<meta name="description" content="Shop campus fashion, beauty, and home essentials. Delivered to MNUC Gate.">
 <meta name="theme-color" content="#0E2040">
-<meta property="og:title" content="JBEE Store — MNUC Market">
-<meta property="og:description" content="Affordable campus fashion & home essentials. Delivered to MNUC Gate.">
-<meta property="og:url" content="https://mnucmarketplace.me/shop.html">
-<meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230E2040'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-size='46' font-family='Arial' font-weight='700' fill='%23C9A227'%3EJ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20260601-mvp">
-<style>
-/* All colors now reference the site-wide CSS variables from style.css
-   (--mnuc-navy, --mnuc-gold, --wa, --text, --text2, --text3, --white)
-   instead of hardcoded hex — keeps shop.html in sync with brand changes. */
-
-body.shop-page{background:#F5F5F7!important;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif}
-body.shop-page::before,body.shop-page::after{display:none!important}
-
-/* Hero */
-.jbee-hero{position:relative;background:var(--mnuc-navy);overflow:hidden;min-height:480px;display:flex;align-items:center;justify-content:center;text-align:center}
-.jbee-hero-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 80% at 10% 50%,rgba(201,162,39,.18),transparent 55%),radial-gradient(ellipse 60% 60% at 90% 20%,rgba(0,82,255,.14),transparent 50%)}
-.jbee-hero-left{position:relative;z-index:2;padding:clamp(40px,6vw,72px) clamp(24px,5vw,64px);display:flex;flex-direction:column;gap:0;align-items:center;max-width:720px;width:100%}
-
-/* Personalized greeting */
-.jbee-greeting{display:none;font-size:13px;font-weight:700;color:rgba(255,255,255,.6);margin-bottom:4px;letter-spacing:.04em;text-transform:uppercase}
-.jbee-greeting.visible{display:block;animation:fadeSlideUp .5s ease both}
-.jbee-greeting strong{color:var(--mnuc-gold)}
-.jbee-hook{display:block;font-size:clamp(1.1rem,2.5vw,1.4rem);font-weight:800;color:#fff;margin-bottom:14px;line-height:1.3;animation:fadeSlideUp .6s .1s ease both;opacity:0;animation-fill-mode:both}
-@keyframes fadeSlideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-
-.jbee-pill{display:inline-flex;align-items:center;gap:8px;width:max-content;margin-bottom:18px;padding:6px 14px;border-radius:99px;border:1px solid rgba(201,162,39,.35);background:rgba(201,162,39,.1);color:var(--mnuc-gold);font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-.jbee-pill-dot{width:7px;height:7px;border-radius:50%;background:var(--mnuc-gold);box-shadow:0 0 0 3px rgba(201,162,39,.25);animation:dotPulse 2.5s ease-in-out infinite}
-@keyframes dotPulse{0%,100%{box-shadow:0 0 0 3px rgba(201,162,39,.25)}50%{box-shadow:0 0 0 7px rgba(201,162,39,.08)}}
-.jbee-h1{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;line-height:1.05;color:var(--white);margin-bottom:14px}
-.jbee-h1 em{font-style:normal;color:var(--mnuc-gold);display:block}
-.jbee-sub{color:rgba(255,255,255,.68);font-size:.98rem;line-height:1.7;max-width:480px;margin-bottom:20px;text-align:center}
-
-/* Search bar — Airbnb-style pill, matches homepage hero-search-bar */
-.jbee-search-bar{display:flex;align-items:center;width:min(100%,460px);background:#fff;border-radius:999px;box-shadow:0 8px 32px rgba(0,0,0,.28);padding:6px 6px 6px 18px;margin-bottom:22px;transition:box-shadow 200ms}
-.jbee-search-bar:focus-within{box-shadow:0 8px 36px rgba(0,0,0,.32),0 0 0 2px var(--mnuc-gold)}
-.jbee-search-input{flex:1;border:none;outline:none;background:transparent;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:.92rem;min-width:0}
-.jbee-search-input::placeholder{color:var(--text3)}
-.jbee-search-btn{display:flex;align-items:center;gap:7px;padding:11px 20px;border:none;border-radius:999px;background:var(--mnuc-navy);color:#fff;font-size:.86rem;font-weight:700;cursor:pointer;flex-shrink:0;transition:background 180ms}
-.jbee-search-btn:hover{background:var(--mnuc-gold);color:var(--mnuc-navy)}
-
-/* Aggregate trust badge */
-.jbee-trust-agg{display:inline-flex;align-items:center;gap:10px;width:max-content;padding:9px 16px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);margin-bottom:20px}
-.jbee-trust-agg-stars{color:var(--mnuc-gold);font-size:.95rem;letter-spacing:1px}
-.jbee-trust-agg-text{color:rgba(255,255,255,.85);font-size:.82rem;font-weight:700}
-.jbee-trust-agg-text b{color:#fff}
-
-.jbee-trust-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
-.jbee-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:rgba(255,255,255,.82);font-size:.76rem;font-weight:600}
-.jbee-hero-btns{display:flex;gap:10px;flex-wrap:wrap}
-
-/* WhatsApp is the primary hero CTA now */
-.btn-wa-hero{display:inline-flex;align-items:center;gap:9px;padding:14px 24px;border:none;border-radius:12px;background:var(--wa);color:#052016;font-size:.94rem;font-weight:800;cursor:pointer;text-decoration:none;transition:transform 200ms,box-shadow 200ms;box-shadow:0 10px 32px rgba(37,211,102,.36)}
-.btn-wa-hero:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(37,211,102,.46)}
-.btn-ghost-hero{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:12px;border:1.5px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font-size:.9rem;font-weight:700;cursor:pointer;text-decoration:none;transition:background 200ms}
-.btn-ghost-hero:hover{background:rgba(255,255,255,.14)}
-.jbee-hero-right{position:relative;z-index:2;height:100%;min-height:440px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;overflow:hidden}
-.jbee-mosaic-cell{position:relative;background:#132840;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.jbee-mosaic-cell:first-child{grid-row:1/3}
-.jbee-mosaic-cell img{width:100%;height:100%;object-fit:cover;opacity:.9;transition:transform 400ms,opacity 400ms}
-.jbee-mosaic-cell:hover img{transform:scale(1.04);opacity:1}
-.jbee-mosaic-ph{width:100%;height:100%;min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;background:linear-gradient(135deg,#132840,#1a3a60);color:rgba(255,255,255,.3);text-align:center;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
-.jbee-mosaic-label{position:absolute;bottom:10px;left:10px;padding:3px 9px;border-radius:99px;background:rgba(201,162,39,.9);color:var(--mnuc-navy);font-size:.65rem;font-weight:900;text-transform:uppercase;letter-spacing:.04em}
-
-/* Seller bar */
-.seller-bar{background:#fff;border-bottom:1px solid rgba(0,0,0,.07)}
-.seller-inner{width:min(calc(100% - 40px),1220px);margin:0 auto;padding:18px 0;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.seller-avatar{width:50px;height:50px;border-radius:14px;flex-shrink:0;background:linear-gradient(135deg,var(--mnuc-navy),#0052FF);display:grid;place-items:center;font-size:1.3rem;font-weight:800;color:var(--mnuc-gold);font-family:'Plus Jakarta Sans',sans-serif}
-.seller-name{font-size:.98rem;font-weight:800;color:var(--mnuc-navy)}
-.seller-meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
-.seller-stat{display:flex;align-items:center;gap:5px;color:var(--text2);font-size:.76rem;font-weight:600}
-.seller-acts{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
-.btn-seller-wa{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:none;border-radius:10px;background:var(--wa);color:#052016;font-size:.82rem;font-weight:800;cursor:pointer;text-decoration:none;transition:transform 180ms}
-.btn-seller-wa:hover{transform:translateY(-1px)}
-.delivery-chip{display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border-radius:10px;border:1.5px solid rgba(25,165,111,.28);background:rgba(25,165,111,.06);color:#0b7f68;font-size:.82rem;font-weight:700}
-
-/* Shell */
-.jbee-shell{width:min(calc(100% - 40px),1220px);margin:0 auto;padding:36px 0 80px}
-
-/* Featured */
-.feat-banner{display:grid;grid-template-columns:1fr 1fr;border-radius:20px;overflow:hidden;background:var(--mnuc-navy);margin-bottom:28px;min-height:260px;box-shadow:0 20px 60px rgba(14,32,64,.18)}
-.feat-img{position:relative;background:linear-gradient(135deg,#132840,#1e4080);display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:260px}
-.feat-img img{width:100%;height:100%;object-fit:cover;opacity:.85}
-.feat-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;min-height:260px;color:rgba(255,255,255,.35);text-align:center;padding:40px;font-size:.8rem}
-.feat-copy{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;justify-content:center;gap:10px}
-.feat-badge{display:inline-flex;align-items:center;gap:6px;width:max-content;padding:5px 12px;border-radius:99px;background:rgba(201,162,39,.18);border:1px solid rgba(201,162,39,.32);color:var(--mnuc-gold);font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
-.feat-name{font-size:clamp(1.4rem,3vw,2rem);font-weight:800;color:var(--white);line-height:1.1}
-.feat-desc{color:rgba(255,255,255,.58);font-size:.88rem;line-height:1.65;max-width:320px}
-.feat-price{font-size:1.9rem;font-weight:800;color:var(--mnuc-gold)}
-.feat-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
-.btn-feat-wa{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border:none;border-radius:10px;background:var(--wa);color:#031b0c;font-size:.86rem;font-weight:800;cursor:pointer;text-decoration:none;transition:transform 180ms,box-shadow 180ms;box-shadow:0 6px 20px rgba(37,211,102,.28)}
-.btn-feat-wa:hover{transform:translateY(-2px)}
-.btn-feat-order{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;border:1.5px solid rgba(201,162,39,.38);background:rgba(201,162,39,.1);color:var(--mnuc-gold);font-size:.86rem;font-weight:800;cursor:pointer;transition:background 180ms}
-.btn-feat-order:hover{background:rgba(201,162,39,.18)}
-
-/* Section head */
-.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}
-.sec-kicker{display:block;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--mnuc-gold);margin-bottom:4px}
-.sec-title{font-size:clamp(1.2rem,2.5vw,1.6rem);font-weight:800;color:var(--mnuc-navy);line-height:1.1}
-.sec-link{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:99px;text-decoration:none;border:1.5px solid var(--mnuc-navy);color:var(--mnuc-navy);font-size:.78rem;font-weight:800;white-space:nowrap;transition:background 180ms,color 180ms;flex-shrink:0}
-.sec-link:hover{background:var(--mnuc-navy);color:#fff}
-hr.jdiv{border:0;border-top:1px solid rgba(0,0,0,.08);margin:40px 0}
-
-/* Tabs */
-.tabs-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap}
-.jbee-tabs{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
-.jbee-tabs::-webkit-scrollbar{display:none}
-.jbee-tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;white-space:nowrap;border:none;background:#f1f3f8;color:#374151;font-size:.82rem;font-weight:700;cursor:pointer;transition:all .2s cubic-bezier(.16,1,.3,1);letter-spacing:.01em}
-.jbee-tab:hover{background:#e4e8f0;color:#0E1B3D;transform:translateY(-1px)}
-.jbee-tab.active{background:#0E1B3D;color:#D4AF37;box-shadow:0 4px 14px rgba(14,32,64,.25);transform:translateY(-1px)}
-.jbee-sort{padding:8px 14px;border-radius:10px;appearance:none;border:1.5px solid rgba(0,0,0,.1);background:#fff;color:var(--text);font-size:.81rem;font-weight:700;cursor:pointer;flex-shrink:0}
-
-/* Sticky search */
-.jbee-sticky-search{
-  position:sticky;top:0;z-index:50;
-  background:rgba(255,255,255,.92);
-  backdrop-filter:blur(16px);
-  border-bottom:1px solid rgba(0,0,0,.07);
-  padding:10px 20px;
-  display:none;
-  align-items:center;gap:12px;
-}
-.jbee-sticky-search.visible{display:flex}
-.jbee-sticky-search-bar{
-  display:flex;align-items:center;flex:1;max-width:560px;margin:0 auto;
-  background:#f1f3f8;border-radius:999px;padding:8px 8px 8px 18px;
-  border:1.5px solid transparent;transition:border-color .18s,box-shadow .18s;
-}
-.jbee-sticky-search-bar:focus-within{border-color:#0E1B3D;box-shadow:0 0 0 3px rgba(14,27,61,.08);background:#fff}
-.jbee-sticky-search-input{flex:1;border:none;outline:none;background:transparent;font-size:.9rem;color:#0E1B3D;font-family:'Plus Jakarta Sans',sans-serif}
-.jbee-sticky-btn{padding:8px 18px;border:none;border-radius:999px;background:#0E1B3D;color:#D4AF37;font-size:.82rem;font-weight:800;cursor:pointer;flex-shrink:0}
-/* Grid */
-.jbee-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-
-/* Card */
-.jbee-card{background:#fff;border:none;border-radius:20px;overflow:hidden;cursor:pointer;transition:transform 280ms cubic-bezier(.16,1,.3,1),box-shadow 280ms;box-shadow:0 2px 16px rgba(14,32,64,.06);position:relative;display:flex;flex-direction:column;animation:cardFadeIn .4s ease both}
-@keyframes cardFadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-.jbee-card:hover{transform:translateY(-6px);box-shadow:0 20px 48px rgba(14,32,64,.15)}
-.jbee-card-img{position:relative;aspect-ratio:4/5;overflow:hidden;background:#f1f3f8}
-.jbee-card-img img{width:100%;height:100%;object-fit:cover;transition:transform 500ms cubic-bezier(.16,1,.3,1)}
-.jbee-card:hover .jbee-card-img img{transform:scale(1.08)}
-.card-img-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(145deg,#edf2fb,#f8faff);color:rgba(14,32,64,.3)}
-.card-img-ph-icon{font-size:2rem}
-.card-img-ph-text{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
-.card-badge{position:absolute;top:10px;left:10px;padding:4px 10px;border-radius:99px;font-size:.63rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase;z-index:2}
-.badge-hot{background:#FF3B30;color:#fff}.badge-new{background:#0052FF;color:#fff}.badge-pick{background:var(--mnuc-gold);color:var(--mnuc-navy)}.badge-limited{background:#FF9500;color:#fff}
-.sold-overlay{position:absolute;inset:0;background:rgba(14,32,64,.55);backdrop-filter:blur(3px);display:grid;place-items:center;z-index:3}
-.sold-overlay span{padding:8px 18px;border:2px solid rgba(255,255,255,.7);border-radius:99px;color:#fff;font-size:.73rem;font-weight:900;text-transform:uppercase;letter-spacing:.08em}
-.jbee-card-body{padding:13px;display:flex;flex-direction:column;flex:1}
-.card-cat{font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:5px}
-.card-name{font-size:.93rem;font-weight:700;color:var(--text);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:1;margin-bottom:7px}
-.card-price{font-size:1.08rem;font-weight:800;color:var(--mnuc-navy);margin-bottom:4px}
-.card-stock{font-size:.72rem;font-weight:700;margin-bottom:9px}
-.stock-low{color:#FF9500}.stock-out{color:var(--text3)}.stock-ok{color:var(--wa)}
-
-/* WhatsApp-first card actions: two buttons stacked, WA primary */
-.card-btn-row{display:flex;flex-direction:column;gap:6px;margin-top:auto}
-.card-btn{width:100%;min-height:38px;display:flex;align-items:center;justify-content:center;gap:7px;border:none;border-radius:10px;font-size:.8rem;font-weight:800;cursor:pointer;text-decoration:none;transition:background 180ms,transform 180ms}
-.card-btn.wa{background:var(--wa);color:#031b0c}
-.card-btn.wa:hover{background:#1da851;transform:translateY(-1px)}
-.card-btn.secondary{background:transparent;color:var(--mnuc-navy);border:1.5px solid rgba(14,32,64,.16)}
-.card-btn.secondary:hover{background:rgba(14,32,64,.05)}
-.card-btn:disabled{opacity:.45;cursor:not-allowed;transform:none;background:#ccc;color:#666;border-color:transparent}
-
-/* Trust strip */
-.trust-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:40px 0}
-.trust-item{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 14px;border-radius:14px;background:#fff;border:1px solid rgba(0,0,0,.07);text-align:center;box-shadow:0 4px 20px rgba(14,32,64,.06)}
-.trust-icon{font-size:1.6rem}
-.trust-label{font-size:.88rem;font-weight:800;color:var(--mnuc-navy)}
-.trust-sub{font-size:.74rem;color:var(--text2);line-height:1.4}
-
-/* Reviews */
-.reviews-section{margin-top:20px}
-.reviews-list{display:grid;gap:12px;margin-bottom:16px}
-.review-item{padding:14px 16px;border:1px solid rgba(0,0,0,.07);border-radius:12px;background:#fff}
-.review-top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
-.review-avatar{width:34px;height:34px;border-radius:99px;background:var(--mnuc-navy);color:var(--mnuc-gold);display:grid;place-items:center;font-size:.78rem;font-weight:800;flex-shrink:0}
-.review-name{font-size:.86rem;font-weight:800;color:var(--mnuc-navy)}
-.review-date{font-size:.72rem;color:var(--text3);margin-left:auto}
-.review-stars{color:var(--mnuc-gold);font-size:.88rem;letter-spacing:1px}
-.review-text{font-size:.84rem;color:#475569;line-height:1.6}
-.review-form{padding:18px;border:1.5px solid rgba(14,32,64,.12);border-radius:14px;background:#f8faff}
-.review-form h4{font-size:.92rem;font-weight:800;color:var(--mnuc-navy);margin-bottom:14px}
-.star-row{display:flex;gap:6px;margin-bottom:12px}
-.star-btn{background:none;border:none;font-size:1.5rem;cursor:pointer;color:#D1D5DB;transition:color 180ms;padding:0}
-.star-btn.on{color:var(--mnuc-gold)}
-
-/* Empty + skeleton */
-.jbee-empty{grid-column:1/-1;padding:56px 24px;text-align:center;background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:16px;color:var(--text2)}
-.jbee-empty a{color:var(--mnuc-navy);font-weight:800}
-.jbee-skel{border-radius:16px;background:linear-gradient(90deg,#f0f0f0 25%,#e8e8e8 50%,#f0f0f0 75%);background-size:200% 100%;animation:shimmer 1.4s infinite;min-height:300px}
-@keyframes shimmer{to{background-position:-200% 0}}
-
-/* ── ORDER MODAL ── */
-.order-overlay{position:fixed;inset:0;z-index:9000;background:rgba(14,32,64,.72);backdrop-filter:blur(6px);display:none;place-items:center;padding:16px}
-.order-overlay.open{display:grid}
-.order-modal{width:min(100%,480px);background:#fff;border-radius:20px;padding:28px;box-shadow:0 32px 80px rgba(14,32,64,.24);max-height:92vh;overflow-y:auto}
-.order-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
-.order-modal-title{font-size:1.05rem;font-weight:800;color:var(--mnuc-navy)}
-.order-modal-sub{font-size:.8rem;color:var(--text2);margin-top:3px}
-.modal-close{width:32px;height:32px;flex-shrink:0;border:1px solid rgba(0,0,0,.12);border-radius:50%;background:#f5f5f7;color:var(--text2);display:grid;place-items:center;cursor:pointer;font-size:1.1rem;font-weight:700;padding:0}
-.order-product-row{display:flex;gap:12px;padding:12px;border-radius:12px;background:#f8faff;border:1px solid rgba(14,32,64,.08);margin-bottom:18px}
-.order-product-img{width:56px;height:56px;border-radius:10px;object-fit:cover;background:#e0e8f5;flex-shrink:0}
-.order-product-name{font-size:.9rem;font-weight:800;color:var(--mnuc-navy)}
-.order-product-price{font-size:1rem;font-weight:800;color:#0052FF;margin-top:4px}
-
-/* Payment method picker */
-.pay-methods{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
-.pay-method{padding:14px;border-radius:12px;border:2px solid rgba(0,0,0,.1);background:#fff;cursor:pointer;text-align:center;transition:border-color 180ms,background 180ms}
-.pay-method:hover{border-color:var(--mnuc-navy)}
-.pay-method.active{border-color:var(--mnuc-navy);background:rgba(14,32,64,.05)}
-.pay-method-icon{font-size:1.6rem;margin-bottom:6px}
-.pay-method-label{font-size:.82rem;font-weight:800;color:var(--mnuc-navy)}
-.pay-method-sub{font-size:.72rem;color:var(--text2);margin-top:2px}
-.pay-wa-method{padding:12px;border-radius:12px;border:2px solid rgba(37,211,102,.3);background:rgba(37,211,102,.05);cursor:pointer;text-align:center;transition:border-color 180ms,background 180ms;grid-column:1/-1}
-.pay-wa-method:hover,.pay-wa-method.active{border-color:var(--wa);background:rgba(37,211,102,.1)}
-
-.qty-row{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.qty-label{font-size:.82rem;font-weight:700;color:var(--mnuc-navy);flex:1}
-.qty-btns{display:flex;align-items:center;gap:8px}
-.qty-btn{width:32px;height:32px;border:1.5px solid rgba(0,0,0,.12);border-radius:8px;background:#fff;color:var(--mnuc-navy);font-size:1rem;font-weight:700;cursor:pointer;display:grid;place-items:center;transition:background 180ms}
-.qty-btn:hover{background:#f0f4ff}
-.qty-val{font-size:1rem;font-weight:800;color:var(--mnuc-navy);min-width:24px;text-align:center}
-.order-total-row{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:10px;background:#f8faff;border:1px solid rgba(14,32,64,.08);margin-bottom:16px}
-.order-total-label{font-size:.84rem;font-weight:700;color:var(--text2)}
-.order-total-val{font-size:1.2rem;font-weight:800;color:var(--mnuc-navy)}
-
-/* mpesa steps shown when mpesa selected */
-.mpesa-steps-box{padding:14px;border-radius:12px;background:#f0fdf4;border:1px solid rgba(25,165,111,.2);margin-bottom:14px;display:none}
-.mpesa-steps-box.show{display:block}
-.mpesa-step-row{display:flex;gap:10px;margin-bottom:8px;align-items:flex-start}
-.mpesa-step-num{width:22px;height:22px;flex-shrink:0;border-radius:50%;background:var(--mnuc-navy);color:var(--mnuc-gold);font-size:.72rem;font-weight:900;display:grid;place-items:center}
-.mpesa-step-text{font-size:.82rem;color:var(--text);line-height:1.5;padding-top:2px}
-.mpesa-number{font-weight:800;color:var(--wa);letter-spacing:.04em}
-
-.order-submit-btn{width:100%;min-height:48px;display:flex;align-items:center;justify-content:center;gap:10px;border:none;border-radius:12px;background:var(--mnuc-navy);color:#fff;font-size:.92rem;font-weight:800;cursor:pointer;transition:background 180ms,transform 180ms}
-.order-submit-btn:hover{background:#0052FF;transform:translateY(-1px)}
-.order-submit-btn.wa-mode{background:var(--wa);color:#031b0c}
-.order-submit-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
-
-/* product detail panel (side drawer on desktop) */
-.prod-overlay{position:fixed;inset:0;z-index:8000;background:rgba(14,32,64,.72);backdrop-filter:blur(6px);display:none;place-items:center;padding:16px}
-.prod-overlay.open{display:grid}
-.prod-modal{width:min(100%,820px);max-height:90vh;overflow-y:auto;background:#fff;border-radius:20px;padding:24px;box-shadow:0 32px 80px rgba(14,32,64,.24);position:relative}
-.prod-modal-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px}
-.prod-main-img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;background:#f1f5f9}
-.prod-thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.prod-thumb{width:54px;height:54px;border-radius:8px;object-fit:cover;cursor:pointer;border:2px solid transparent;transition:border-color 180ms}
-.prod-thumb.active,.prod-thumb:hover{border-color:var(--mnuc-navy)}
-.prod-copy{display:flex;flex-direction:column;gap:10px}
-.prod-cat-label{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--text3)}
-.prod-name{font-size:1.4rem;font-weight:800;color:var(--mnuc-navy);line-height:1.15}
-.prod-price{font-size:1.7rem;font-weight:800;color:var(--mnuc-navy)}
-.prod-desc{color:#475569;font-size:.88rem;line-height:1.7}
-.prod-delivery{color:#0b7f68;font-size:.82rem;font-weight:700}
-.prod-stock-label{font-size:.82rem;font-weight:700}
-.prod-actions{display:grid;gap:10px;margin-top:auto}
-.prod-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(0,0,0,.12);background:#f5f5f7;color:var(--text2);display:grid;place-items:center;cursor:pointer;font-size:1.1rem;font-weight:700;padding:0}
-
-/* Responsive */
-@media(max-width:1060px){.jbee-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.trust-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:767px){.jbee-hero{grid-template-columns:1fr;min-height:auto}.jbee-hero-right{display:none}.jbee-hero-left{padding:40px 18px 36px}.jbee-h1{font-size:2.2rem}.feat-banner{grid-template-columns:1fr}.feat-img{min-height:180px}.jbee-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tabs-row{flex-direction:column;align-items:stretch}.jbee-sort{width:100%}.trust-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.prod-modal-grid{grid-template-columns:1fr}.pay-methods{grid-template-columns:1fr}}
-@media(max-width:480px){.jbee-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.jbee-card-body{padding:10px}}
-</style>
 </head>
 <body class="shop-page">
 <nav class="navbar" id="navbar"></nav>
 
-<!-- HERO -->
-<div class="jbee-hero">
+<header class="jbee-hero">
   <div class="jbee-hero-glow"></div>
-  <div class="jbee-hero-left">
-    <p class="jbee-greeting" id="jbee-greeting"></p>
-    <span class="jbee-hook" id="jbee-hook">What are you shopping for today?</span>
-    <div class="jbee-pill"><span class="jbee-pill-dot"></span>JBEE Store · MNUC Campus</div>
-   <h1 class="jbee-h1">Everything you need<em>at MNUC Gate.</em></h1>
-<p class="jbee-sub">Clothes, jewellery, beauty, perfumes and home essentials — hand-picked from Nairobi CBD every week. Delivered straight to you at MNUC Gate, Juja.</p>
-
-    <div class="jbee-search-bar" role="search">
-      <input type="text" id="jbee-search-input" class="jbee-search-input" placeholder="Search dresses, perfumes, beddings…" autocomplete="off" aria-label="Search products">
-      <button class="jbee-search-btn" onclick="doProductSearch()" aria-label="Search">
-        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        Search
+  <div class="jbee-hero-content">
+    <span class="jbee-pill"><span class="dot"></span> JBEE Store</span>
+    <h1 class="jbee-h1">Campus Essentials.<br><span>Delivered to MNUC Gate.</span></h1>
+    
+    <div class="jbee-search-bar">
+      <input type="text" id="jbee-search-input" placeholder="Search products…" autocomplete="off">
+      <button onclick="doProductSearch()" aria-label="Search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
       </button>
     </div>
-
-    <div class="jbee-trust-agg" id="jbee-trust-agg" style="display:none">
-      <span class="jbee-trust-agg-stars" id="jbee-trust-agg-stars">★★★★★</span>
-      <span class="jbee-trust-agg-text" id="jbee-trust-agg-text">Loading reviews…</span>
-    </div>
-
-    <div class="jbee-trust-row">
-      <span class="jbee-chip">🛡️ Pay on delivery</span>
-      <span class="jbee-chip">⚡ Replies in &lt;1hr</span>
-      <span class="jbee-chip">❤️ Student prices</span>
-      <span class="jbee-chip">🚚 MNUC Gate delivery</span>
-    </div>
-    <div class="jbee-hero-btns">
-      <a href="https://wa.me/254716356483?text=Hi%20JBEE!%20I'd%20like%20to%20browse%20your%20products." class="btn-wa-hero" target="_blank" rel="noopener">💬 WhatsApp JBEE Now</a>
-      <a href="#jbee-products" class="btn-ghost-hero">Browse Products ↓</a>
-    </div>
   </div>
+</header>
 
-</div>
-
-</div>
-
-<!-- STICKY SEARCH -->
 <div class="jbee-sticky-search" id="jbee-sticky-search">
-  <div class="jbee-sticky-search-bar">
-    <input type="text" id="jbee-sticky-input" class="jbee-sticky-search-input" placeholder="Search products..." autocomplete="off">
-    <button class="jbee-sticky-btn" onclick="doStickySearch()">Search</button>
+  <div class="jbee-sticky-bar">
+    <input type="text" id="jbee-sticky-input" placeholder="Search products..." autocomplete="off">
+    <button class="btn btn-primary btn-sm" onclick="doStickySearch()">Search</button>
   </div>
 </div>
 
-<!-- SELLER BAR -->
 <div class="seller-bar">
   <div class="seller-inner">
     <div class="seller-avatar">J</div>
-    <div style="flex:1;min-width:0">
-      <div class="seller-name">JBEE Store · Verified Campus Seller</div>
+    <div class="seller-info">
+      <div class="seller-name">JBEE Store</div>
       <div class="seller-meta">
-        <span class="seller-stat">⭐ Sourced from Nairobi CBD weekly</span>
-        <span class="seller-stat">🕐 Replies within 1 hour</span>
-        <span class="seller-stat">📍 Delivered to MNUC Gate</span>
+        <span class="seller-stat"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 1hr Replies</span>
+        <span class="seller-stat"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> MNUC Gate</span>
         <span class="seller-stat" id="seller-count">Loading…</span>
       </div>
     </div>
-    <div class="seller-acts">
-      <a href="https://wa.me/254716356483?text=Hi%20JBEE!%20I'd%20like%20to%20place%20an%20order." class="btn-seller-wa" target="_blank" rel="noopener">💬 Chat with JBEE</a>
-      <span class="delivery-chip">🚚 1–3 day delivery</span>
-    </div>
+    <a href="https://wa.me/254716356483?text=Hi%20JBEE!" class="btn btn-wa btn-sm" target="_blank" rel="noopener">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+      Chat
+    </a>
   </div>
 </div>
 
-<!-- MAIN -->
 <main class="jbee-shell" id="jbee-products">
-
-  <!-- Featured -->
-  <div class="sec-head" style="margin-top:0">
-    <div><span class="sec-kicker">Editor's pick</span><div class="sec-title">Featured this week</div></div>
-  </div>
-  <div class="feat-banner" id="jbee-featured">
-    <div class="feat-img"><div class="feat-ph">🛍️<p style="margin-top:8px;font-size:.8rem;color:rgba(255,255,255,.35)">Loading featured…</p></div></div>
-    <div class="feat-copy"><div class="feat-badge">⭐ Featured</div><div class="feat-name" id="feat-name">Loading…</div><div class="feat-price" id="feat-price">—</div><div class="feat-btns" id="feat-btns"></div></div>
-  </div>
-
-  <hr class="jdiv">
-
-  <!-- Tabs + sort -->
   <div class="tabs-row">
     <div class="jbee-tabs" id="jbee-tabs">
-      <button class="jbee-tab active" data-cat="all">🛍️ All</button>
-      <button class="jbee-tab" data-cat="Clothes">👗 Clothes</button>
-      <button class="jbee-tab" data-cat="Jewellery">💍 Jewellery</button>
-      <button class="jbee-tab" data-cat="Beauty & Perfumes">💄 Beauty</button>
-      <button class="jbee-tab" data-cat="Household">🏠 Household</button>
-      <button class="jbee-tab" data-cat="Belts & Accessories">👔 Belts</button>
+      <button class="jbee-tab active" data-cat="all">All</button>
+      <button class="jbee-tab" data-cat="Clothes">Clothes</button>
+      <button class="jbee-tab" data-cat="Jewellery">Jewellery</button>
+      <button class="jbee-tab" data-cat="Beauty & Perfumes">Beauty</button>
+      <button class="jbee-tab" data-cat="Household">Household</button>
+      <button class="jbee-tab" data-cat="Belts & Accessories">Belts</button>
     </div>
-    <select class="jbee-sort" id="jbee-sort" onchange="filterAndRender()">
+    <select class="form-select jbee-sort" id="jbee-sort" onchange="filterAndRender()">
       <option value="default">Default</option>
       <option value="price_asc">Price ↑</option>
       <option value="price_desc">Price ↓</option>
       <option value="newest">Newest</option>
-      <option value="name">A → Z</option>
     </select>
   </div>
 
-  <div class="sec-head">
-    <div><span class="sec-kicker">JBEE Collection</span><div class="sec-title" id="grid-title">All Products</div></div>
-    <a href="https://wa.me/254716356483?text=Hi%20JBEE!%20Full%20catalogue%20please." class="sec-link" target="_blank" rel="noopener">Full catalogue →</a>
-  </div>
-
   <div class="jbee-grid" id="jbee-grid">
-    <div class="jbee-skel"></div><div class="jbee-skel"></div>
-    <div class="jbee-skel"></div><div class="jbee-skel"></div>
-    <div class="jbee-skel"></div><div class="jbee-skel"></div>
-    <div class="jbee-skel"></div><div class="jbee-skel"></div>
-  </div>
-
-  <hr class="jdiv">
-
-  <!-- Trust strip -->
-  <div class="trust-strip">
-    <div class="trust-item"><div class="trust-icon">🚚</div><div class="trust-label">Gate Delivery</div><div class="trust-sub">Delivered to MNUC Gate. 1–3 days from order.</div></div>
-    <div class="trust-item"><div class="trust-icon">💳</div><div class="trust-label">Pay on Delivery</div><div class="trust-sub">M-Pesa or cash when your order arrives.</div></div>
-    <div class="trust-item"><div class="trust-icon">📸</div><div class="trust-label">Real Photos</div><div class="trust-sub">Every photo is the actual item you receive.</div></div>
-    <div class="trust-item"><div class="trust-icon">💬</div><div class="trust-label">Fast Support</div><div class="trust-sub">WhatsApp JBEE directly. Reply under 1 hour.</div></div>
+    <div class="jbee-skel"></div><div class="jbee-skel"></div><div class="jbee-skel"></div><div class="jbee-skel"></div>
+    <div class="jbee-skel"></div><div class="jbee-skel"></div><div class="jbee-skel"></div><div class="jbee-skel"></div>
   </div>
 </main>
 
-<!-- ══ ORDER MODAL ══ -->
-<div class="order-overlay" id="order-overlay" onclick="closeOrderIfOutside(event)">
-  <div class="order-modal">
-    <div class="order-modal-head">
-      <div>
-        <div class="order-modal-title">Place Your Order</div>
-        <div class="order-modal-sub">Fill in your details and choose how to pay</div>
-      </div>
-      <button class="modal-close" onclick="closeOrder()">×</button>
+<!-- Order Modal -->
+<div class="modal-overlay" id="order-overlay" onclick="closeOrderIfOutside(event)">
+  <div class="modal order-modal">
+    <div class="modal-header">
+      <div class="modal-title">Place Order</div>
+      <button class="modal-close" onclick="closeOrder()" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
     </div>
 
-    <!-- Product summary -->
     <div class="order-product-row">
       <img class="order-product-img" id="order-img" src="" alt="">
       <div>
@@ -420,7 +97,6 @@ hr.jdiv{border:0;border-top:1px solid rgba(0,0,0,.08);margin:40px 0}
       </div>
     </div>
 
-    <!-- Quantity -->
     <div class="qty-row">
       <div class="qty-label">Quantity</div>
       <div class="qty-btns">
@@ -430,70 +106,72 @@ hr.jdiv{border:0;border-top:1px solid rgba(0,0,0,.08);margin:40px 0}
       </div>
     </div>
 
-    <!-- Buyer details -->
-    <div style="display:grid;gap:10px;margin-bottom:16px">
+    <div class="order-form-grid">
       <div class="form-group">
         <label class="form-label">Your Name *</label>
         <input class="form-input" id="order-name" placeholder="e.g. Jane Kamau" required>
       </div>
       <div class="form-group">
-        <label class="form-label">Phone Number (M-Pesa / WhatsApp) *</label>
+        <label class="form-label">Phone (M-Pesa / WhatsApp) *</label>
         <input class="form-input" id="order-phone" placeholder="07XX XXX XXX" type="tel" required>
       </div>
-      <div class="form-group">
-        <label class="form-label">Delivery Note</label>
-        <textarea class="form-textarea" id="order-note" rows="2" placeholder="e.g. Deliver to Main Gate Thursday afternoon, call when you arrive"></textarea>
-      </div>
     </div>
 
-    <!-- Payment method -->
-    <div style="font-size:.82rem;font-weight:800;color:var(--mnuc-navy);margin-bottom:10px">Choose payment method</div>
+    <div class="pay-methods-label">Choose Payment Method</div>
     <div class="pay-methods">
-      <div class="pay-method" id="pm-delivery" onclick="selectPay('on_delivery')">
-        <div class="pay-method-icon">🤝</div>
+      <div class="pay-method active" id="pm-delivery" onclick="selectPay('on_delivery')">
+        <div class="pay-method-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg></div>
         <div class="pay-method-label">Pay on Delivery</div>
-        <div class="pay-method-sub">Cash or M-Pesa when it arrives</div>
       </div>
       <div class="pay-method" id="pm-mpesa" onclick="selectPay('mpesa')">
-        <div class="pay-method-icon">📱</div>
-        <div class="pay-method-label">Pay via M-Pesa Now</div>
-        <div class="pay-method-sub">Send money then confirm</div>
+        <div class="pay-method-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+        <div class="pay-method-label">M-Pesa Till</div>
       </div>
       <div class="pay-wa-method" id="pm-wa" onclick="selectPay('whatsapp')">
-        <div class="pay-method-icon">💬</div>
+        <div class="pay-method-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></div>
         <div class="pay-method-label">Order via WhatsApp</div>
-        <div class="pay-method-sub">Chat with JBEE directly to arrange everything</div>
       </div>
     </div>
 
-    <!-- M-Pesa steps (shown when mpesa selected) -->
-    <div class="mpesa-steps-box" id="mpesa-steps-box">
-      <div style="font-size:.82rem;font-weight:800;color:#065f46;margin-bottom:10px">M-Pesa Instructions</div>
-      <div class="mpesa-step-row"><div class="mpesa-step-num">1</div><div class="mpesa-step-text">Open M-Pesa → Send Money</div></div>
-      <div class="mpesa-step-row"><div class="mpesa-step-num">2</div><div class="mpesa-step-text">Number: <span class="mpesa-number">0716 356 483</span></div></div>
-      <div class="mpesa-step-row"><div class="mpesa-step-num">3</div><div class="mpesa-step-text">Amount: <strong id="mpesa-amount-inline">KES 0</strong></div></div>
-      <div class="mpesa-step-row"><div class="mpesa-step-num">4</div><div class="mpesa-step-text">Type your name + product as reference. Screenshot the confirmation.</div></div>
+    <!-- Frictionless Deep-Link M-Pesa Box -->
+    <div class="mpesa-deeplink-box" id="mpesa-steps-box">
+      <div class="mpesa-title">Pay KES <span id="mpesa-amount-inline">0</span> via M-Pesa</div>
+      <p class="mpesa-sub">Till: <strong>4763113</strong> · Click below to pay instantly from your phone.</p>
+      <div class="mpesa-deeplinks">
+        <a class="btn-mpesa-app" id="mpesa-app-link" href="#" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="17" r="1" fill="currentColor"/></svg>
+          Open M-Pesa App
+        </a>
+        <a class="btn-mpesa-ussd" href="tel:*334%23" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Dial *334#
+        </a>
+      </div>
+      <div class="mpesa-code-input-wrap">
+        <label class="form-label">M-Pesa Confirmation Code</label>
+        <input type="text" class="form-input mpesa-code" id="mpesa-code-input" placeholder="e.g. QGH7X8XXXX">
+      </div>
     </div>
 
-    <!-- Total -->
     <div class="order-total-row">
       <span class="order-total-label">Total</span>
       <span class="order-total-val" id="order-total">KES 0</span>
     </div>
 
-    <button class="order-submit-btn" id="order-submit-btn" onclick="submitOrder()">Place Order</button>
+    <button class="btn btn-primary btn-block btn-lg" id="order-submit-btn" onclick="submitOrder()">Place Order</button>
   </div>
 </div>
 
-<!-- ══ PRODUCT DETAIL MODAL ══ -->
-<div class="prod-overlay" id="prod-overlay" onclick="closeProdIfOutside(event)">
-  <div class="prod-modal">
-    <button class="prod-close" onclick="closeProd()">×</button>
+<!-- Product Detail Modal -->
+<div class="modal-overlay" id="prod-overlay" onclick="closeProdIfOutside(event)">
+  <div class="modal prod-modal">
+    <button class="prod-close" onclick="closeProd()" aria-label="Close">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
     <div class="prod-modal-grid">
       <div>
         <img class="prod-main-img" id="pm-img" src="" alt="">
         <div class="prod-thumbs" id="pm-thumbs"></div>
-        <!-- Reviews -->
         <div class="reviews-section" id="reviews-section"></div>
       </div>
       <div class="prod-copy">
@@ -502,12 +180,11 @@ hr.jdiv{border:0;border-top:1px solid rgba(0,0,0,.08);margin:40px 0}
         <div class="prod-name" id="pm-name"></div>
         <div class="prod-price" id="pm-price"></div>
         <p class="prod-desc" id="pm-desc"></p>
-        <div class="prod-delivery" id="pm-delivery">🚚 Delivered to MNUC Gate · 1-3 days</div>
+        <div class="prod-delivery" id="pm-delivery">Delivered to MNUC Gate · 1-3 days</div>
         <div class="prod-stock-label" id="pm-stock"></div>
         <div class="prod-actions">
-          <a id="pm-wa-btn" href="#" class="card-btn wa" target="_blank" rel="noopener" style="min-height:44px;border-radius:10px;text-decoration:none">💬 WhatsApp JBEE to Order</a>
-          <button class="order-submit-btn" id="pm-order-btn" onclick="openOrderFromModal()" style="background:transparent;color:var(--mnuc-navy);border:1.5px solid rgba(14,32,64,.16)">🛒 Order on Site Instead</button>
-          <button onclick="shareProduct()" style="padding:10px;border:1.5px solid rgba(0,0,0,.1);border-radius:10px;background:#fff;cursor:pointer;font-size:.82rem;font-weight:700;color:#475569">🔗 Share Product</button>
+          <a id="pm-wa-btn" href="#" class="btn btn-wa btn-block" target="_blank" rel="noopener">WhatsApp JBEE to Order</a>
+          <button class="btn btn-ghost btn-block" id="pm-order-btn" onclick="openOrderFromModal()">Order on Site Instead</button>
         </div>
       </div>
     </div>
@@ -521,21 +198,16 @@ hr.jdiv{border:0;border-top:1px solid rgba(0,0,0,.08);margin:40px 0}
 <script src="js/app.js?v=20260601-mvp" defer></script>
 <script>
 const JBEE_WA = '254716356483';
+const TILL = '4763113';
 let allProducts = [], filteredProducts = [], activeCategory = 'all';
 let currentProduct = null, orderQty = 1, selectedPayMethod = 'on_delivery';
 let searchQuery = '';
 
-/* ── utils ── */
 function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-function showToast(msg, type='info'){
-  const c = document.getElementById('toast-container');
-  const d = document.createElement('div');
-  d.className = `toast ${type}`; d.textContent = msg; c.appendChild(d);
-  setTimeout(()=>d.remove(), 3500);
-}
+function showToast(msg, type='info'){ const c = document.getElementById('toast-container'); const d = document.createElement('div'); d.className = `toast ${type}`; d.textContent = msg; c.appendChild(d); setTimeout(()=>d.remove(), 3500); }
 
-/* ── Cloudinary smart resize helper ── */
-function cldUrl(url, { w = 600, h = 600, crop = 'fill', gravity = 'auto', q = 'auto:good' } = {}) {
+// Enforce 1:1 square aspect ratio for perfect Airbnb-style grids
+function cldUrl(url, { w = 600, h = 600, crop = 'fill', gravity = 'auto', q = 'auto:best' } = {}) {
   if (!url || !url.includes('res.cloudinary.com')) return url;
   const marker = '/upload/';
   const idx = url.indexOf(marker);
@@ -543,42 +215,23 @@ function cldUrl(url, { w = 600, h = 600, crop = 'fill', gravity = 'auto', q = 'a
   const transform = `c_${crop},g_${gravity},w_${w},h_${h},q_${q},f_auto,dpr_auto`;
   return url.slice(0, idx + marker.length) + transform + '/' + url.slice(idx + marker.length);
 }
+
 function waMsg(p, qty=1){ return encodeURIComponent(`Hi JBEE! I want to order ${qty}x ${p.title} at KES ${Number(p.price).toLocaleString()} each. Please deliver to MNUC Gate.`); }
 function badgeClass(b){ return {'Hot':'hot','New':'new','Fresher Pick':'pick','Limited':'limited'}[b]||'new'; }
 function initials(n){ return (n||'?').split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2); }
 
-function getTimeGreeting(){
-  const h = new Date().getHours();
-  if (h>=5 && h<12) return 'Good morning';
-  if (h>=12 && h<17) return 'Good afternoon';
-  if (h>=17 && h<21) return 'Good evening';
-  return 'Hey';
-}
-
-/* ── Boot ── */
 document.addEventListener('DOMContentLoaded', async()=>{
   if(window._sb){
     const {data:{session}} = await window._sb.auth.getSession();
     const u = session?.user && typeof sbUserToNavUser==='function' ? sbUserToNavUser(session.user) : null;
     if(typeof renderNavbar==='function') renderNavbar(u);
     if(typeof renderFooter==='function') renderFooter();
-    if(session?.user){
-      const firstName = session.user.user_metadata?.full_name?.split(' ')[0] || session.user.email?.split('@')[0] || 'Student';
-      const greetEl = document.getElementById('jbee-greeting');
-      const hookEl = document.getElementById('jbee-hook');
-      if(greetEl){
-        greetEl.innerHTML = `${getTimeGreeting()}, <strong>${esc(firstName)}</strong>`;
-        greetEl.classList.add('visible');
-      }
-      if(hookEl){ hookEl.textContent = 'What are you shopping for today?'; }
-    }
     window._sb.auth.onAuthStateChange((_e,sess)=>{
       const nu = sess?.user && typeof sbUserToNavUser==='function' ? sbUserToNavUser(sess.user) : null;
       if(typeof renderNavbar==='function') renderNavbar(nu);
     });
   }
   await loadProducts();
-  await loadAggregateRating();
   document.querySelectorAll('.jbee-tab').forEach(t=>t.addEventListener('click',()=>{
     document.querySelectorAll('.jbee-tab').forEach(x=>x.classList.remove('active'));
     t.classList.add('active'); activeCategory=t.dataset.cat; filterAndRender();
@@ -586,30 +239,10 @@ document.addEventListener('DOMContentLoaded', async()=>{
   const searchInput = document.getElementById('jbee-search-input');
   if(searchInput){
     searchInput.addEventListener('input', e=>{ searchQuery = e.target.value.trim().toLowerCase(); filterAndRender(); });
-    searchInput.addEventListener('keydown', e=>{ if(e.key==='Enter') doProductSearch(); });
   }
   document.addEventListener('keydown', e=>{ if(e.key==='Escape'){closeProd();closeOrder();} });
 });
 
-/* ── Aggregate rating across all JBEE products ── */
-async function loadAggregateRating(){
-  const wrap = document.getElementById('jbee-trust-agg');
-  const starsEl = document.getElementById('jbee-trust-agg-stars');
-  const textEl = document.getElementById('jbee-trust-agg-text');
-  if(!wrap || !allProducts.length) return;
-  try{
-    const ids = allProducts.map(p=>p.id);
-    const {data} = await window._sb.from('product_reviews').select('rating').in('product_id', ids);
-    if(!data?.length){ wrap.style.display='none'; return; }
-    const avg = data.reduce((s,r)=>s+r.rating,0)/data.length;
-    const rounded = Math.round(avg);
-    starsEl.textContent = '★'.repeat(rounded) + '☆'.repeat(5-rounded);
-    textEl.innerHTML = `<b>${avg.toFixed(1)}</b> from ${data.length} student review${data.length===1?'':'s'}`;
-    wrap.style.display = 'inline-flex';
-  }catch(e){ wrap.style.display='none'; }
-}
-
-/* ── Load products (only real columns) ── */
 async function loadProducts(){
   const {data, error} = await window._sb.from('products')
     .select('id,title,description,price,category,badge,images,stock,active,delivery_info,created_at')
@@ -617,50 +250,16 @@ async function loadProducts(){
     .order('created_at', {ascending:false});
 
   if(error || !data?.length){
-    document.getElementById('jbee-grid').innerHTML =
-      `<div class="jbee-empty"><div style="font-size:2.5rem">🛍️</div><p>No products yet — <a href="https://wa.me/${JBEE_WA}" target="_blank">chat with JBEE</a> to see what's available.</p></div>`;
-    document.getElementById('feat-name').textContent = 'Coming soon';
-    document.getElementById('feat-price').textContent = '—';
-    document.getElementById('seller-count').textContent = 'Products loading…';
+    document.getElementById('jbee-grid').innerHTML = `<div class="jbee-empty"><div class="empty-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div><p>No products available yet.</p></div>`;
+    document.getElementById('seller-count').textContent = '0 products';
     return;
   }
 
   allProducts = data;
   filteredProducts = [...allProducts];
   document.getElementById('seller-count').textContent = `${allProducts.length} products available`;
-  fillMosaic();
-  renderFeatured(allProducts[0]);
   renderGrid(filteredProducts);
 }
-
-/* ── Fill hero mosaic with real images ── */
-function fillMosaic(){
-  const cells = document.querySelectorAll('.jbee-mosaic-cell');
-  const withImg = allProducts.filter(p=>p.images?.length>0);
-  cells.forEach((cell,i)=>{
-    if(withImg[i]){
-      cell.innerHTML = `<img src="${esc(cldUrl(withImg[i].images[0],{w:600,h:700}))}" alt="${esc(withImg[i].title)}" loading="lazy"><span class="jbee-mosaic-label">${esc(withImg[i].category)}</span>`;
-    }
-  });
-}
-
-/* ── Featured banner ── */
-function renderFeatured(p){
-  if(!p) return;
-  const img = p.images?.[0];
-  const fi = document.getElementById('jbee-featured');
-  fi.querySelector('.feat-img').innerHTML = img
-    ? `<img src="${esc(cldUrl(img,{w:700,h:600}))}" alt="${esc(p.title)}" loading="lazy">`
-    : `<div class="feat-ph">🛍️<p style="margin-top:8px;font-size:.8rem;opacity:.4">No photo yet</p></div>`;
-  document.getElementById('feat-name').textContent = p.title;
-  document.getElementById('feat-price').textContent = `KES ${Number(p.price).toLocaleString()}`;
-  document.getElementById('feat-btns').innerHTML = `
-    <a href="https://wa.me/${JBEE_WA}?text=${waMsg(p)}" class="btn-feat-wa" target="_blank" rel="noopener">💬 WhatsApp JBEE</a>
-    <button class="btn-feat-order" onclick="openOrder('${p.id}')">🛒 Order on Site</button>`;
-}
-
-/* ── Render grid ── */
-
 
 function doProductSearch(){
   searchQuery = document.getElementById('jbee-search-input')?.value.trim().toLowerCase() || '';
@@ -670,31 +269,21 @@ function doProductSearch(){
 
 function filterAndRender(){
   let res = activeCategory==='all' ? [...allProducts] : allProducts.filter(p=>p.category===activeCategory);
-
   if(searchQuery){
-    res = res.filter(p =>
-      (p.title||'').toLowerCase().includes(searchQuery) ||
-      (p.description||'').toLowerCase().includes(searchQuery) ||
-      (p.category||'').toLowerCase().includes(searchQuery)
-    );
+    res = res.filter(p => (p.title||'').toLowerCase().includes(searchQuery) || (p.description||'').toLowerCase().includes(searchQuery) || (p.category||'').toLowerCase().includes(searchQuery));
   }
-
   const sort = document.getElementById('jbee-sort').value;
   if(sort==='price_asc') res.sort((a,b)=>a.price-b.price);
   else if(sort==='price_desc') res.sort((a,b)=>b.price-a.price);
   else if(sort==='newest') res.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
-  else if(sort==='name') res.sort((a,b)=>a.title.localeCompare(b.title));
   filteredProducts = res;
-
-  const baseTitle = searchQuery ? `Results for "${searchQuery}"` : (activeCategory==='all'?'All Products':activeCategory);
-  document.getElementById('grid-title').textContent = `${baseTitle} (${res.length})`;
   renderGrid(res);
 }
 
 function renderGrid(products){
   const grid = document.getElementById('jbee-grid');
   if(!products.length){
-    grid.innerHTML = '<div class="jbee-empty"><div style="font-size:2rem">🔍</div><p>No products in this category yet.</p></div>';
+    grid.innerHTML = '<div class="jbee-empty"><div class="empty-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><p>No products found.</p></div>';
     return;
   }
   grid.innerHTML = products.map(p=>{
@@ -702,52 +291,43 @@ function renderGrid(products){
     const out = p.stock===0;
     const low = p.stock>0 && p.stock<=5;
     return `
-    <div class="jbee-card" onclick="openProd('${p.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openProd('${p.id}')">
+    <div class="jbee-card" onclick="openProd('${p.id}')" role="button" tabindex="0">
       <div class="jbee-card-img">
-       ${img ? `<img src="${esc(cldUrl(img,{w:500,h:500}))}" alt="${esc(p.title)}" loading="lazy">` : `<div class="card-img-ph"><span class="card-img-ph-icon">🛍️</span><span class="card-img-ph-text">No photo yet</span></div>`}
+       ${img ? `<img src="${esc(cldUrl(img,{w:500,h:500}))}" alt="${esc(p.title)}" loading="lazy">` : `<div class="card-img-ph"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>`}
         ${p.badge ? `<span class="card-badge badge-${badgeClass(p.badge)}">${esc(p.badge)}</span>` : ''}
         ${out ? '<div class="sold-overlay"><span>Sold Out</span></div>' : ''}
       </div>
       <div class="jbee-card-body">
-        <div class="card-cat">${esc(p.category)}</div>
         <div class="card-name">${esc(p.title)}</div>
-        <div class="card-price">KES ${Number(p.price).toLocaleString()}</div>
-        <div class="card-stock ${out?'stock-out':low?'stock-low':'stock-ok'}">${out?'Out of stock':low?`⚡ Only ${p.stock} left`:`✓ In stock`}</div>
-        <div class="card-btn-row">
-          <a href="https://wa.me/${JBEE_WA}?text=${waMsg(p)}" class="card-btn wa" target="_blank" rel="noopener" onclick="event.stopPropagation()">💬 WhatsApp to Order</a>
-          ${out
-            ? `<button class="card-btn secondary" disabled onclick="event.stopPropagation()">Out of Stock</button>`
-            : `<button class="card-btn secondary" onclick="event.stopPropagation();openOrder('${p.id}')">🛒 Order on Site</button>`}
+        <div class="card-price-row">
+          <div class="card-price">KES ${Number(p.price).toLocaleString()}</div>
+          <div class="card-stock ${out?'stock-out':low?'stock-low':'stock-ok'}">${out?'Sold out':low?`${p.stock} left`:'In stock'}</div>
         </div>
       </div>
     </div>`;
   }).join('');
 }
 
-/* ── Product detail modal ── */
 function openProd(id){
   const p = allProducts.find(x=>x.id===id);
   if(!p) return;
   currentProduct = p;
   const img = p.images?.[0]||'';
- document.getElementById('pm-img').src = cldUrl(img,{w:900,h:900});
+  document.getElementById('pm-img').src = cldUrl(img,{w:800,h:800});
   document.getElementById('pm-img').alt = p.title;
   document.getElementById('pm-cat').textContent = p.category;
   document.getElementById('pm-badge-slot').innerHTML = p.badge ? `<span class="card-badge badge-${badgeClass(p.badge)}" style="position:static;display:inline-flex;margin-bottom:4px">${esc(p.badge)}</span>` : '';
   document.getElementById('pm-name').textContent = p.title;
   document.getElementById('pm-price').textContent = `KES ${Number(p.price).toLocaleString()}`;
   document.getElementById('pm-desc').textContent = p.description || 'Quality campus product. Contact JBEE for more details.';
-  document.getElementById('pm-delivery').textContent = p.delivery_info || '🚚 Delivered to MNUC Gate · 1–3 days';
+  document.getElementById('pm-delivery').textContent = p.delivery_info || 'Delivered to MNUC Gate · 1–3 days';
   const se = document.getElementById('pm-stock');
   se.className = 'prod-stock-label ' + (p.stock===0?'stock-out':p.stock<=5?'stock-low':'stock-ok');
-  se.textContent = p.stock===0 ? 'Out of stock' : p.stock<=5 ? `⚡ Only ${p.stock} left` : `✓ ${p.stock} in stock`;
+  se.textContent = p.stock===0 ? 'Out of stock' : p.stock<=5 ? `Only ${p.stock} left` : `${p.stock} in stock`;
   const th = document.getElementById('pm-thumbs');
-  th.innerHTML = p.images?.length>1 ? p.images.map((u,i)=>
-    `<img class="prod-thumb ${i===0?'active':''}" src="${esc(cldUrl(u,{w:120,h:120}))}" alt="" onclick="switchThumb(this,'${esc(u)}')" loading="lazy">`
-  ).join('') : '';
+  th.innerHTML = p.images?.length>1 ? p.images.map((u,i)=>`<img class="prod-thumb ${i===0?'active':''}" src="${esc(cldUrl(u,{w:120,h:120}))}" alt="" onclick="switchThumb(this,'${esc(u)}')" loading="lazy">`).join('') : '';
   const ob = document.getElementById('pm-order-btn');
-  if(p.stock===0){ ob.disabled=true; ob.textContent='Out of stock'; }
-  else { ob.disabled=false; ob.textContent='🛒 Order on Site Instead'; }
+  if(p.stock===0){ ob.disabled=true; ob.textContent='Out of stock'; } else { ob.disabled=false; ob.textContent='Order on Site Instead'; }
   document.getElementById('pm-wa-btn').href = `https://wa.me/${JBEE_WA}?text=${waMsg(p)}`;
   loadReviews(p.id);
   document.getElementById('prod-overlay').classList.add('open');
@@ -757,56 +337,62 @@ function closeProd(){ document.getElementById('prod-overlay').classList.remove('
 function closeProdIfOutside(e){ if(e.target===document.getElementById('prod-overlay')) closeProd(); }
 function switchThumb(el,url){ document.querySelectorAll('.prod-thumb').forEach(t=>t.classList.remove('active')); el.classList.add('active'); document.getElementById('pm-img').src=url; }
 function openOrderFromModal(){ closeProd(); if(currentProduct) openOrder(currentProduct.id); }
-function shareProduct(){
-  const p = currentProduct; if(!p) return;
-  const text = `Check out ${p.title} on MNUC Market — KES ${Number(p.price).toLocaleString()}. Order: https://wa.me/${JBEE_WA}?text=${waMsg(p)}`;
-  if(navigator.share) navigator.share({title:p.title, text, url:location.href});
-  else navigator.clipboard?.writeText(text).then(()=>showToast('Link copied!','success'));
-}
 
-/* ── Reviews ── */
 async function loadReviews(productId){
   const sec = document.getElementById('reviews-section');
   if(!sec) return;
-  sec.innerHTML = '<div style="font-size:.82rem;color:var(--text2);padding:12px 0">Loading reviews…</div>';
-  const {data} = await window._sb.from('product_reviews')
-    .select('*').eq('product_id', productId)
-    .order('created_at',{ascending:false});
+  sec.innerHTML = '<div class="rv-loading">Loading reviews…</div>';
+  const {data} = await window._sb.from('product_reviews').select('*').eq('product_id', productId).order('created_at',{ascending:false});
   const reviews = data||[];
   const avg = reviews.length ? (reviews.reduce((s,r)=>s+r.rating,0)/reviews.length).toFixed(1) : null;
+  
+  let starsHTML = '';
+  if(avg) {
+    for(let i=1; i<=5; i++) starsHTML += i<=Math.round(avg) ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="color:var(--mnuc-gold)"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>' : '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="color:var(--border-strong)"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>';
+  }
+
   sec.innerHTML = `
-    <div style="margin-top:24px">
-      <div style="font-size:.92rem;font-weight:800;color:var(--mnuc-navy);margin-bottom:${reviews.length?'14px':'8px'}">
-        Reviews ${avg ? `· ⭐ ${avg} (${reviews.length})` : '· Be the first to review'}
+    <div class="rv-section-head">
+      <div class="rv-title">Reviews ${avg ? `· ${avg} (${reviews.length})` : ''}</div>
+      ${avg ? `<div class="rv-stars">${starsHTML}</div>` : ''}
+    </div>
+    ${reviews.length ? `<div class="reviews-list">${reviews.map(r=>`
+      <div class="review-item">
+        <div class="review-top">
+          <div class="review-avatar">${initials(r.reviewer_name)}</div>
+          <div><div class="review-name">${esc(r.reviewer_name)}</div><div class="review-stars">${renderStarsJS(r.rating)}</div></div>
+          <div class="review-date">${new Date(r.created_at).toLocaleDateString('en-KE',{day:'numeric',month:'short'})}</div>
+        </div>
+        ${r.comment ? `<div class="review-text">${esc(r.comment)}</div>` : ''}
+      </div>`).join('')}</div>` : ''}
+    <div class="review-form" id="review-form-${productId}">
+      <h4>Leave a Review</h4>
+      <div class="star-row" id="star-row-${productId}">
+        ${[1,2,3,4,5].map(n=>`<button class="star-btn" data-val="${n}" onclick="setStars(${n},'${productId}')"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>`).join('')}
       </div>
-      ${reviews.length ? `<div class="reviews-list">${reviews.map(r=>`
-        <div class="review-item">
-          <div class="review-top">
-            <div class="review-avatar">${initials(r.reviewer_name)}</div>
-            <div><div class="review-name">${esc(r.reviewer_name)}</div><div class="review-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div></div>
-            <div class="review-date">${new Date(r.created_at).toLocaleDateString('en-KE',{day:'numeric',month:'short'})}</div>
-          </div>
-          ${r.comment ? `<div class="review-text">${esc(r.comment)}</div>` : ''}
-        </div>`).join('')}</div>` : ''}
-      <div class="review-form" id="review-form-${productId}">
-        <h4>Leave a Review</h4>
-        <div class="star-row" id="star-row-${productId}">
-          ${[1,2,3,4,5].map(n=>`<button class="star-btn" data-val="${n}" onclick="setStars(${n},'${productId}')">☆</button>`).join('')}
-        </div>
-        <div style="display:grid;gap:10px">
-          <input class="form-input" id="rv-name-${productId}" placeholder="Your name" style="font-size:14px">
-          <textarea class="form-textarea" id="rv-comment-${productId}" rows="2" placeholder="Share your thoughts…" style="font-size:14px;min-height:70px"></textarea>
-          <button class="order-submit-btn" style="min-height:40px;font-size:.84rem" onclick="submitReview('${productId}')">Submit Review</button>
-        </div>
+      <div class="review-form-grid">
+        <input class="form-input" id="rv-name-${productId}" placeholder="Your name">
+        <textarea class="form-input" id="rv-comment-${productId}" rows="2" placeholder="Share your thoughts…"></textarea>
+        <button class="btn btn-primary btn-block btn-sm" onclick="submitReview('${productId}')">Submit Review</button>
       </div>
     </div>`;
 }
+
+function renderStarsJS(rating) {
+  let html = '';
+  for(let i=1; i<=5; i++) {
+    html += i<=rating ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="color:var(--mnuc-gold)"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>' : '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="color:var(--border-strong)"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>';
+  }
+  return html;
+}
+
 let selectedStars = {};
 function setStars(val, productId){
   selectedStars[productId] = val;
   document.querySelectorAll(`#star-row-${productId} .star-btn`).forEach(btn=>{
-    btn.textContent = Number(btn.dataset.val) <= val ? '★' : '☆';
-    btn.classList.toggle('on', Number(btn.dataset.val) <= val);
+    const btnVal = Number(btn.dataset.val);
+    btn.classList.toggle('on', btnVal <= val);
+    btn.style.color = btnVal <= val ? 'var(--mnuc-gold)' : 'var(--border-strong)';
   });
 }
 async function submitReview(productId){
@@ -816,35 +402,24 @@ async function submitReview(productId){
   if(!name) return showToast('Please enter your name','error');
   if(!rating) return showToast('Please select a star rating','error');
   const {data:{session}} = await window._sb.auth.getSession();
-  const {error} = await window._sb.from('product_reviews').insert({
-    product_id: productId,
-    reviewer_id: session?.user?.id || null,
-    reviewer_name: name,
-    rating,
-    comment: comment || null
-  });
+  const {error} = await window._sb.from('product_reviews').insert({ product_id: productId, reviewer_id: session?.user?.id || null, reviewer_name: name, rating, comment: comment || null });
   if(error){ showToast('Could not submit review. Try again.','error'); return; }
   showToast('Review submitted! Thank you.','success');
   loadReviews(productId);
-  loadAggregateRating();
 }
 
-/* ── Order modal ── */
 async function openOrder(id){
   const p = allProducts.find(x=>x.id===id);
   if(!p || p.stock===0) return;
-
-  // Require login before ordering
   const {data:{session}} = await window._sb.auth.getSession();
   if(!session?.user){
     showToast('Please login to place an order','info');
     setTimeout(()=>{ window.location.href = `login.html?next=${encodeURIComponent(location.pathname+location.search)}`; }, 700);
     return;
   }
-
   currentProduct = p; orderQty = 1;
   const img = p.images?.[0]||'';
-  document.getElementById('order-img').src = cldUrl(img,{w:120,h:120});
+  document.getElementById('order-img').src = cldUrl(img,{w:100,h:100});
   document.getElementById('order-pname').textContent = p.title;
   document.getElementById('order-pprice').textContent = `KES ${Number(p.price).toLocaleString()}`;
   document.getElementById('qty-val').textContent = 1;
@@ -866,8 +441,13 @@ function updateOrderTotal(){
   if(!currentProduct) return;
   const total = Number(currentProduct.price) * orderQty;
   document.getElementById('order-total').textContent = `KES ${total.toLocaleString()}`;
-  document.getElementById('mpesa-amount-inline').textContent = `KES ${total.toLocaleString()}`;
+  document.getElementById('mpesa-amount-inline').textContent = total.toLocaleString();
+  
+  // Update the deep link dynamically
+  const appLink = document.getElementById('mpesa-app-link');
+  if(appLink) appLink.href = `mpesa://pay?till=${TILL}&amount=${total}`;
 }
+
 function selectPay(method){
   selectedPayMethod = method;
   document.querySelectorAll('.pay-method,.pay-wa-method').forEach(el=>el.classList.remove('active'));
@@ -875,9 +455,9 @@ function selectPay(method){
   document.getElementById(idMap[method])?.classList.add('active');
   document.getElementById('mpesa-steps-box').classList.toggle('show', method==='mpesa');
   const btn = document.getElementById('order-submit-btn');
-  if(method==='whatsapp'){ btn.textContent='Open WhatsApp →'; btn.className='order-submit-btn wa-mode'; }
-  else if(method==='mpesa'){ btn.textContent='I have sent the M-Pesa →'; btn.className='order-submit-btn'; }
-  else { btn.textContent='Place Order'; btn.className='order-submit-btn'; }
+  if(method==='whatsapp'){ btn.textContent='Open WhatsApp →'; btn.className='btn btn-wa btn-block btn-lg'; }
+  else if(method==='mpesa'){ btn.textContent='Confirm Order & Code'; btn.className='btn btn-primary btn-block btn-lg'; }
+  else { btn.textContent='Place Order'; btn.className='btn btn-primary btn-block btn-lg'; }
 }
 
 async function submitOrder(){
@@ -885,71 +465,55 @@ async function submitOrder(){
   if(!p) return;
   const name = document.getElementById('order-name').value.trim();
   const phone = document.getElementById('order-phone').value.trim();
-  const note = document.getElementById('order-note').value.trim();
+  const note = document.getElementById('order-note')?.value.trim() || '';
   const total = Number(p.price) * orderQty;
 
   if(!name) return showToast('Please enter your name','error');
   if(!phone) return showToast('Please enter your phone number','error');
 
   if(selectedPayMethod==='whatsapp'){
-    const msg = encodeURIComponent(`Hi JBEE! I want to order:\n\nProduct: ${p.title}\nQuantity: ${orderQty}\nTotal: KES ${total.toLocaleString()}\nName: ${name}\nPhone: ${phone}\nNote: ${note||'None'}\n\nPlease confirm my order.`);
+    const msg = encodeURIComponent(`Hi JBEE! I want to order:\n\nProduct: ${p.title}\nQuantity: ${orderQty}\nTotal: KES ${total.toLocaleString()}\nName: ${name}\nPhone: ${phone}\n\nPlease confirm.`);
     window.open(`https://wa.me/${JBEE_WA}?text=${msg}`, '_blank');
     closeOrder();
     return;
   }
 
-  // Save order to Supabase
+  if(selectedPayMethod==='mpesa'){
+    const code = document.getElementById('mpesa-code-input')?.value.trim().toUpperCase();
+    if(!code || code.length < 6) return showToast('Enter the M-Pesa confirmation code','error');
+  }
+
   const btn = document.getElementById('order-submit-btn');
   btn.disabled = true; btn.textContent = 'Saving…';
 
   const {data:{session}} = await window._sb.auth.getSession();
-  if(!session?.user){
-    showToast('Please login to place an order','info');
-    btn.disabled=false; btn.textContent=selectedPayMethod==='mpesa'?'I have sent the M-Pesa →':'Place Order';
-    setTimeout(()=>{ window.location.href = `login.html?next=${encodeURIComponent(location.pathname+location.search)}`; }, 700);
-    return;
-  }
-
   const {error} = await window._sb.from('orders').insert({
-    product_id: p.id,
-    buyer_id: session.user.id,
-    buyer_name: name,
-    buyer_phone: phone,
-    quantity: orderQty,
-    total_kes: total,
-    status: 'pending',
-    payment_method: selectedPayMethod,
-notes: note || null
+    product_id: p.id, buyer_id: session.user.id, buyer_name: name, buyer_phone: phone,
+    quantity: orderQty, total_kes: total, status: 'pending', payment_method: selectedPayMethod, notes: note || null
   });
 
   if(error){
-    console.error('Order insert failed:', error);
     showToast(`Could not save order: ${error.message}`, 'error');
-    btn.disabled=false; btn.textContent=selectedPayMethod==='mpesa'?'I have sent the M-Pesa →':'Place Order';
+    btn.disabled=false; btn.textContent='Place Order';
     return;
   }
 
-  // Also open WhatsApp to notify JBEE
-  const method_label = selectedPayMethod==='mpesa'?'M-Pesa (payment sent)':'Pay on delivery';
-  const msg = encodeURIComponent(`🛒 NEW ORDER!\n\nProduct: ${p.title}\nQty: ${orderQty}\nTotal: KES ${total.toLocaleString()}\nPayment: ${method_label}\n\nCustomer: ${name}\nPhone: ${phone}\nNote: ${note||'None'}`);
+  const method_label = selectedPayMethod==='mpesa'?'M-Pesa (code sent)':'Pay on delivery';
+  const msg = encodeURIComponent(`🛒 NEW ORDER!\n\nProduct: ${p.title}\nQty: ${orderQty}\nTotal: KES ${total.toLocaleString()}\nPayment: ${method_label}\n\nCustomer: ${name}\nPhone: ${phone}`);
   window.open(`https://wa.me/${JBEE_WA}?text=${msg}`, '_blank');
 
   closeOrder();
-  showToast('Order placed! JBEE has been notified on WhatsApp.','success');
+  showToast('Order placed! JBEE has been notified.','success');
 }
-// Sticky search — show after hero scrolls away
+
 const hero = document.querySelector('.jbee-hero');
 const stickyBar = document.getElementById('jbee-sticky-search');
 if(hero && stickyBar){
-  const obs = new IntersectionObserver(([e])=>{
-    stickyBar.classList.toggle('visible', !e.isIntersecting);
-  },{threshold:0});
+  const obs = new IntersectionObserver(([e])=>{ stickyBar.classList.toggle('visible', !e.isIntersecting); },{threshold:0});
   obs.observe(hero);
 }
-// Wire sticky search input
 document.getElementById('jbee-sticky-input')?.addEventListener('input', e=>{
   searchQuery = e.target.value.trim().toLowerCase();
-  // Sync with hero search
   const heroInput = document.getElementById('jbee-search-input');
   if(heroInput) heroInput.value = e.target.value;
   filterAndRender();

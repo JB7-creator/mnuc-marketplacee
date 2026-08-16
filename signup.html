@@ -27,190 +27,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230E1B3D'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-size='46' font-family='Arial' font-weight='700' fill='%23D4AF37'%3EM%3C/text%3E%3C/svg%3E">
 <meta name="theme-color" content="#1a1a2e">
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script>
-tailwind.config = {
-  darkMode: "class",
-  theme: {
-    extend: {
-      colors: {
-        "mnuc-navy": "#0E1B3D",
-        "electric-blue": "#0052FF",
-        "campus-gold": "#D4AF37",
-        "whatsapp-green": "#25D366",
-        "status-success": "#10B981",
-        "status-warning": "#F59E0B",
-        "surface": "#f8f9fa",
-        "on-surface": "#191c1d",
-        "surface-container": "#edeeef",
-        "outline": "#76767f",
-        "primary": "#00020e",
-        "secondary": "#003ec6",
-        "secondary-container": "#0052fe",
-      },
-      fontFamily: { sans: ["Plus Jakarta Sans", "sans-serif"] },
-      borderRadius: { lg: "1rem", xl: "1.5rem", full: "9999px" }
-    }
-  }
-}
-</script>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="css/style.css?v=20260601">
-<style>
-/* ── Step progress bar ───────────────────────────── */
-.signup-progress {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0;
-  margin: 0 auto 28px;
-  width: 100%;
-  max-width: 320px;
-}
-.sp-dot {
-  width: 32px; height: 32px;
-  border-radius: 999px;
-  background: #e8ecf0;
-  color: #8a96a3;
-  font-size: 0.78rem;
-  font-weight: 800;
-  display: grid; place-items: center;
-  flex-shrink: 0;
-  transition: background 0.25s, color 0.25s;
-  position: relative;
-  z-index: 1;
-}
-.sp-dot.active { background: #0052FF; color: #fff; }
-.sp-dot.done   { background: #10B981; color: #fff; }
-.sp-line {
-  flex: 1;
-  height: 2px;
-  background: #e8ecf0;
-  transition: background 0.25s;
-}
-.sp-line.done { background: #10B981; }
-
-/* ── Role / user-type selection cards ───────────── */
-.pick-grid {
-  display: grid;
-  gap: 10px;
-}
-.pick-card {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 14px 16px;
-  border: 2px solid #e2e8f0;
-  border-radius: 14px;
-  cursor: pointer;
-  transition: border-color 0.18s, background 0.18s;
-  background: #fff;
-  user-select: none;
-}
-.pick-card:hover { border-color: #93b4ff; background: #f0f4ff; }
-.pick-card.selected { border-color: #0052FF; background: #eef2ff; }
-.pick-card input[type="radio"] { display: none; }
-.pick-icon {
-  width: 42px; height: 42px;
-  border-radius: 10px;
-  display: grid; place-items: center;
-  font-size: 20px;
-  flex-shrink: 0;
-}
-.pick-label { flex: 1; }
-.pick-label strong {
-  display: block;
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: #0e1b3d;
-}
-.pick-label span {
-  display: block;
-  font-size: 0.76rem;
-  color: #64748b;
-  margin-top: 2px;
-  line-height: 1.4;
-}
-.pick-check {
-  width: 20px; height: 20px;
-  border-radius: 999px;
-  border: 2px solid #cbd5e1;
-  display: grid; place-items: center;
-  flex-shrink: 0;
-  transition: all 0.18s;
-}
-.pick-card.selected .pick-check {
-  background: #0052FF;
-  border-color: #0052FF;
-}
-.pick-card.selected .pick-check::after {
-  content: '';
-  width: 8px; height: 8px;
-  border-radius: 999px;
-  background: #fff;
-}
-
-/* ── External vendor warning box ────────────────── */
-.vendor-warning {
-  display: none;
-  padding: 12px 14px;
-  background: #fffbeb;
-  border: 1px solid #fcd34d;
-  border-radius: 10px;
-  font-size: 0.78rem;
-  color: #92400e;
-  line-height: 1.5;
-}
-.vendor-warning.show { display: block; }
-
-/* ── Section label ───────────────────────────────── */
-.pick-section-label {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: #64748b;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-bottom: 8px;
-}
-
-/* ── Referral select cards ───────────────────────── */
-.referral-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-.ref-card {
-  padding: 10px 12px;
-  border: 2px solid #e2e8f0;
-  border-radius: 12px;
-  cursor: pointer;
-  text-align: center;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #374151;
-  transition: all 0.18s;
-  background: #fff;
-}
-.ref-card:hover  { border-color: #93b4ff; background: #f0f4ff; }
-.ref-card.selected { border-color: #0052FF; background: #eef2ff; color: #0052FF; }
-
-/* ── Animations ──────────────────────────────────── */
-@keyframes slideInRight {
-  from { opacity: 0; transform: translateX(18px); }
-  to   { opacity: 1; transform: translateX(0); }
-}
-@keyframes slideInLeft {
-  from { opacity: 0; transform: translateX(-18px); }
-  to   { opacity: 1; transform: translateX(0); }
-}
-.step-enter-right { animation: slideInRight 0.22s ease; }
-.step-enter-left  { animation: slideInLeft 0.22s ease; }
-</style>
 </head>
 <body>
 <nav class="navbar" id="navbar"></nav>
-
 <div class="auth-split-page auth-signup-page">
   <!-- Left visual panel -->
   <aside class="auth-visual-panel auth-signup-visual" aria-hidden="true">
@@ -230,7 +52,7 @@ tailwind.config = {
 
   <!-- Right form panel -->
   <main class="auth-form-panel">
-    <div class="auth-card stitch-auth-card signup-card" style="padding: 32px 36px;">
+    <div class="auth-card stitch-auth-card signup-card" >
       <div class="auth-logo-wrap">
         <img src="/assets/logo.png" alt="MNUC" class="auth-brand-logo" onerror="this.style.display='none'">
         <div class="auth-logo">MNUC Market</div>
@@ -422,9 +244,9 @@ tailwind.config = {
 
           <p class="auth-terms" style="margin-top:4px;">
             By creating an account you agree to our
-            <a href="terms.html" target="_blank" style="color:#0052FF;font-weight:700;">Terms of Service</a>,
-            <a href="privacy.html" target="_blank" style="color:#0052FF;font-weight:700;">Privacy Policy</a>
-            and <a href="#" id="seller-agreement-link" target="_blank" style="color:#0052FF;font-weight:700;">Seller Agreement</a>.
+            <a href="terms.html" target="_blank" style="color:var(--mnuc-blue);font-weight:700;">Terms of Service</a>,
+            <a href="privacy.html" target="_blank" style="color:var(--mnuc-blue);font-weight:700;">Privacy Policy</a>
+            and <a href="#" id="seller-agreement-link" target="_blank" style="color:var(--mnuc-blue);font-weight:700;">Seller Agreement</a>.
             You must be 18+ to sell on this platform.
           </p>
 

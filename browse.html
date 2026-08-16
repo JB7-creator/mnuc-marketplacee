@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Browse Listings - Beddings, Electronics, Accommodation & More | MNUC Market</title>
 <meta name="description" content="Browse student listings near Mama Ngina University College Juja, including beddings, accommodation, electronics, fashion, food, books and local campus services.">
 <meta name="keywords" content="MNUC Market, Mama Ngina University College marketplace, campus buy sell Juja, student marketplace Kenya, MNUC Juja, fresher essentials Juja, student accommodation Juja">
@@ -26,91 +27,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://res.cloudinary.com">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230E1B3D'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-size='46' font-family='Arial' font-weight='700' fill='%23D4AF37'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230E2040'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-size='46' font-family='Arial' font-weight='700' fill='%23C9A227'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="/assets/logo.png">
-<meta name="theme-color" content="#1a1a2e">
-<!-- Tailwind (from Stitch) -->
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script>
-tailwind.config = {
-  darkMode: "class",
-  theme: {
-    extend: {
-      colors: {
-        "mnuc-navy": "#0E1B3D",
-        "electric-blue": "#0052FF",
-        "campus-gold": "#D4AF37",
-        "whatsapp-green": "#25D366",
-        "status-success": "#10B981",
-        "status-warning": "#F59E0B",
-        "surface": "#f8f9fa",
-        "on-surface": "#191c1d",
-        "surface-container": "#edeeef",
-        "outline": "#76767f",
-        "primary": "#00020e",
-        "secondary": "#003ec6",
-        "secondary-container": "#0052fe",
-      },
-      fontFamily: {
-        sans: ["Plus Jakarta Sans", "sans-serif"],
-      },
-      borderRadius: {
-        lg: "1rem",
-        xl: "1.5rem",
-        full: "9999px",
-      }
-    }
-  }
-}
-</script>
-<!-- Plus Jakarta Sans -->
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<meta name="theme-color" content="#0E2040">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20260601-mvp">
-<style>
-.browse-search-form { display: flex; gap: 8px; align-items: center; min-width: min(100%, 360px); }
-.browse-search-form .form-input { min-width: 180px; }
-.browse-filter-backdrop { display: none; }
-@media (max-width: 767px) {
-  .browse-page .filter-sidebar {
-    position: fixed !important;
-    inset: auto 0 0 0;
-    z-index: 1001;
-    max-height: 84vh;
-    overflow: auto;
-    border-radius: 22px 22px 0 0;
-    transform: translateY(105%);
-    transition: transform 0.24s ease;
-  }
-  .browse-page.filter-sheet-open .filter-sidebar { transform: translateY(0); }
-  .browse-filter-backdrop {
-    display: block;
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    background: rgba(7, 26, 53, 0.48);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease;
-  }
-  .browse-page.filter-sheet-open .browse-filter-backdrop {
-    opacity: 1;
-    pointer-events: auto;
-  }
-}
-</style>
-<!-- CODEX FIX: HTML metadata uses working favicon/OG assets and deferred shared scripts. -->
-<!-- CODEX FIX: Bumped asset query string so localhost pulls updated JS/CSS. -->
-<!-- CODEX FIX: Repaired mojibake in rendered text. -->
-<!-- CODEX FIX: Bumped asset version after rendered mojibake cleanup. -->
-<!-- CODEX FIX: Bumped browse assets after professional visual polish. -->
-<!-- CODEX FIX: Moves Browse-only inline styling into scoped stylesheet rules. -->
 </head>
 <body class="browse-page">
 <nav class="navbar" id="navbar"></nav>
 
 <div class="browse-page-shell">
-  <!-- CODEX FIX: Upgrades Browse hero composition without changing listing data logic. -->
   <section class="browse-hero" aria-labelledby="browse-page-title">
     <div class="browse-hero-copy">
       <span class="browse-kicker">MNUC Market</span>
@@ -141,7 +67,6 @@ tailwind.config = {
 
   <div class="browse-layout" id="browse-layout">
     <aside class="filter-sidebar" id="filter-sidebar">
-      <!-- CODEX FIX: Adds premium Browse filter header and scoped class hooks. -->
       <div class="browse-filter-head">
         <div class="filter-title">Refine listings</div>
         <p>Shape the campus marketplace around what you need today.</p>
@@ -161,8 +86,8 @@ tailwind.config = {
           <input type="number" class="form-input browse-price-input" id="max-price" placeholder="Max">
         </div>
       </div>
-      <button class="btn btn-primary btn-full" onclick="applyFilters()">Apply Filters</button>
-      <button class="btn btn-ghost btn-full mt-1" onclick="clearFilters()">Clear All</button>
+      <button class="btn btn-primary btn-block" onclick="applyFilters()">Apply Filters</button>
+      <button class="btn btn-ghost btn-block mt-1" onclick="clearFilters()">Clear All</button>
     </aside>
 
     <main class="browse-results" aria-label="Browse listings">
@@ -176,7 +101,10 @@ tailwind.config = {
             <input class="form-input" id="browse-search-input" type="search" placeholder="Search listings" aria-label="Search listings">
             <button class="btn btn-primary btn-sm" type="submit">Search</button>
           </form>
-          <button class="btn btn-ghost btn-sm mobile-filter-btn" type="button" aria-controls="filter-sidebar" aria-expanded="false" onclick="toggleMobileFilter()">Filter</button>
+          <button class="btn btn-ghost btn-sm mobile-filter-btn" type="button" aria-controls="filter-sidebar" aria-expanded="false" onclick="toggleMobileFilter()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+            Filter
+          </button>
           <select class="form-select browse-sort-select" id="sort-select" aria-label="Sort listings">
             <option value="newest">Newest First</option>
             <option value="price_asc">Price: Low to High</option>
@@ -195,7 +123,7 @@ tailwind.config = {
 
       <div class="listings-grid" id="listings-grid"></div>
       <div class="browse-load-more">
-        <button class="btn btn-secondary" id="load-more-btn" style="display:none" onclick="loadMore()">Load More</button>
+        <button class="btn btn-secondary hidden" id="load-more-btn" onclick="loadMore()">Load More</button>
       </div>
     </main>
   </div>
@@ -204,6 +132,7 @@ tailwind.config = {
 <footer class="footer" id="footer"></footer>
 <div class="browse-filter-backdrop" id="browse-filter-backdrop" onclick="closeMobileFilter()" aria-hidden="true"></div>
 <div id="toast-container"></div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="js/config.js?v=20260601-mvp"></script>
 <script src="js/app.js?v=20260601-mvp" defer></script>
@@ -440,7 +369,6 @@ function renderActiveFilters() {
       ${safeHTML(tag.label)} <span aria-hidden="true">&times;</span>
     </button>`).join('');
 }
-
 function renderListings() {
   const grid = document.getElementById('listings-grid');
   const count = document.getElementById('results-count');
@@ -455,20 +383,31 @@ function renderListings() {
       : '0 listings';
   }
   if (!shown) {
-    grid.innerHTML = emptyState('', 'No listings found', 'Try another search, filter, or price range.',
-      '<a href="post.html" class="btn btn-primary mt-2">Post a Listing</a>');
+    grid.innerHTML = `<div class="empty-state">
+      <div class="empty-icon">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16.5 9.4 7.5 4.21"/>
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+          <path d="M3.27 6.96 12 12.01l8.73-5.05"/>
+          <path d="M12 22.08V12"/>
+        </svg>
+      </div>
+      <h3>No listings found</h3>
+      <p>Try another search, filter, or price range.</p>
+      <a href="post.html" class="btn btn-primary mt-2">Post a Listing</a>
+    </div>`;
   } else {
+    // Uses the global app.js listingCardHTML function
     grid.innerHTML = loadedListings.map(row => listingCardHTML(normalizeBrowseListing(row))).join('');
     refreshSavedButtons();
   }
   if (loadMoreBtn) {
     const hasMore = shown < totalResults;
-    loadMoreBtn.style.display = hasMore ? 'inline-flex' : 'none';
+    loadMoreBtn.classList.toggle('hidden', !hasMore);
     loadMoreBtn.textContent = isLoadingListings ? 'Loading...' : 'Load More';
     loadMoreBtn.disabled = isLoadingListings;
   }
 }
-
 async function loadListings(append = false) {
   if (isLoadingListings) {
     if (!append) pendingReload = true;
@@ -507,21 +446,21 @@ async function loadListings(append = false) {
     if (pendingReload) {
       pendingReload = false;
       if (sb?.auth) {
-  sb.auth.getSession().then(({ data: { session } }) => {
-    currentUser = session?.user || null;
-    const navUser = currentUser ? sbUserToNavUser(currentUser) : null;
-    renderNavbar(navUser);
-    renderFooter();
-    refreshSavedButtons();
-    loadListings(false);
-  }).catch(() => {
-    renderNavbar(null);
-    renderFooter();
-    loadListings(false);
-  });
-} else {
-  loadListings(false);
-}
+        sb.auth.getSession().then(({ data: { session } }) => {
+          currentUser = session?.user || null;
+          const navUser = currentUser ? sbUserToNavUser(currentUser) : null;
+          renderNavbar(navUser);
+          renderFooter();
+          refreshSavedButtons();
+          loadListings(false);
+        }).catch(() => {
+          renderNavbar(null);
+          renderFooter();
+          loadListings(false);
+        });
+      } else {
+        loadListings(false);
+      }
       return;
     }
     renderActiveFilters();
@@ -641,7 +580,6 @@ window.addEventListener('popstate', () => {
   setControlsFromURL();
   loadListings(false);
 });
-
 </script>
 </body>
 </html>

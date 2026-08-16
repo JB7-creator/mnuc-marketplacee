@@ -1,32 +1,33 @@
-// MNUC Market - built by JBEE Creations (bildadtechnologies.co.ke)
-// CODEX FIX: Replaced dash with ASCII in service worker header comment.
-// Last updated: May 2025
-// DO NOT remove Firebase config - keys are domain-restricted
-// CODEX FIX: Replaced dash with ASCII in Firebase config warning comment.
-const CACHE_NAME = 'mnuc-market-v1780261446554';
-// CODEX FIX: Bumped local service-worker cache after premium browse update.
+// MNUC Market - built by JBEE Creations
+// Clean MVP Architecture - Service Worker
+
+const CACHE_NAME = 'mnuc-market-mvp-v2'; // Bumped version to purge old corrupted caches
+
+// Core assets to pre-cache (kept minimal to avoid install errors)
 const CORE_ASSETS = [
   '/',
   '/index.html',
-  '/events.html',
-  '/deals.html',
-  '/privacy.html',
-  '/terms.html',
-  '/404.html',
-  'https://mnu.ac.ke/wp-content/uploads/2022/02/cropped-mamangina_1.png'
-  // CODEX FIX: Removed missing local hero asset from the precache list.
+  '/css/style.css'
 ];
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE_ASSETS)).catch(() => null));
-  self.skipWaiting();
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(cache => cache.addAll(CORE_ASSETS)).catch(() => null)
+  );
+  self.skipWaiting(); // Force the waiting SW to become active immediately
 });
 
 self.addEventListener('activate', event => {
   event.waitUntil(
-    caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))))
+    caches.keys().then(keys => 
+      Promise.all(keys.map(key => {
+        if (key !== CACHE_NAME) {
+          return caches.delete(key); // Delete ALL old caches
+        }
+      }))
+    )
   );
-  self.clients.claim();
+  self.clients.claim(); // Take control of all open tabs
 });
 
 self.addEventListener('message', event => {
@@ -36,26 +37,47 @@ self.addEventListener('message', event => {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
-  // ✅ PASSTHROUGH — never intercept these
+  // 🚫 BYPASS — Never intercept these domains (OAuth, APIs, CDNs, Images)
   const passthrough = [
     'cdn.jsdelivr.net',
-    'cdn.tailwindcss.com',
     'supabase.co',
     'fonts.googleapis.com',
     'fonts.gstatic.com',
     'accounts.google.com',
     'mnu.ac.ke',
     'library.mnu.ac.ke',
+    'res.cloudinary.com'
   ];
 
   if (passthrough.some(h => url.hostname.includes(h))) {
-    return; // Don't call event.respondWith() — let browser handle it
+    return; // Let the browser handle it natively
   }
 
-  // Your existing cache-first logic only for local assets
+  // 🌐 NETWORK-FIRST for HTML, CSS, and JS
+  // This ensures users always get the latest UI updates immediately.
+  if (event.request.mode === 'navigate' || event.request.destination === 'style' || event.request.destination === 'script') {
+    event.respondWith(
+      fetch(event.request)
+        .then(response => {
+          const responseClone = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(event.request, responseClone));
+          return response;
+        })
+        .catch(() => caches.match(event.request).then(cached => cached || caches.match('/index.html')))
+    );
+    return;
+  }
+
+  // 📦 CACHE-FIRST for Images and other assets (Faster loading)
   event.respondWith(
     caches.match(event.request)
-      .then(cached => cached || fetch(event.request))
-      .catch(() => caches.match('/offline.html'))
+      .then(cached => {
+        return cached || fetch(event.request).then(response => {
+          const responseClone = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(event.request, responseClone));
+          return response;
+        });
+      })
+      .catch(() => caches.match('/index.html'))
   );
 });

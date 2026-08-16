@@ -2,203 +2,250 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Find Students — MNUC Market</title>
-<meta name="description" content="Search and discover students and sellers on MNUC Market.">
+<title>Profile — MNUC Market</title>
+<meta name="description" content="View student profile, listings and reputation on MNUC Market.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230E1B3D'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-size='46' font-family='Arial' font-weight='700' fill='%23D4AF37'%3EM%3C/text%3E%3C/svg%3E">
 <meta name="theme-color" content="#0E1B3D">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20260601-mvp">
 <style>
-.search-page { background:#F5F7FA; min-height:100vh; padding-bottom:80px; }
+.profile-page { background:#F5F7FA; min-height:100vh; }
 
-.search-hero {
-  background: linear-gradient(135deg,#0E1B3D 0%,#0a2a5e 60%,rgba(201,162,39,.18) 100%);
-  padding: 40px 0 32px;
-  color: #fff;
-}
-.search-hero h1 { font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;margin-bottom:8px }
-.search-hero p  { color:rgba(255,255,255,.7);font-size:.95rem;margin-bottom:20px }
-
-.search-bar-wrap {
-  display: flex;
-  align-items: center;
-  gap: 0;
-  background: #fff;
-  border-radius: 14px;
+.profile-banner {
+  height: 180px;
+  background: linear-gradient(135deg, #0E1B3D 0%, #0a2a5e 55%, rgba(201,162,39,.22) 100%);
+  position: relative;
   overflow: hidden;
-  box-shadow: 0 8px 32px rgba(0,0,0,.18);
-  max-width: 600px;
-}
-.search-bar-wrap input {
-  flex: 1;
-  padding: 16px 18px;
-  border: none;
-  outline: none;
-  font-size: 1rem;
-  font-family: inherit;
-  color: #111;
-  background: transparent;
-}
-.search-bar-wrap button {
-  padding: 16px 22px;
-  background: #C9A227;
-  border: none;
-  color: #0E1B3D;
-  font-weight: 800;
-  font-size: .92rem;
-  cursor: pointer;
-  white-space: nowrap;
 }
 
-/* Filter pills */
-.filter-pills { display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 18px }
-.pill {
-  padding:7px 16px;border-radius:99px;
-  border:1.5px solid #E5E7EB;background:#fff;
-  font-size:.82rem;font-weight:700;color:#374151;
-  cursor:pointer;transition:all .15s;
+.profile-card {
+  background:#fff;
+  border-bottom: 1px solid #E5E7EB;
 }
-.pill.active,.pill:hover { background:#0E1B3D;color:#fff;border-color:#0E1B3D }
+.profile-card-inner {
+  width: min(calc(100% - 40px), 1100px);
+  margin: 0 auto;
+  padding-bottom: 0;
+}
+.profile-avatar-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: -48px;
+  padding-bottom: 18px;
+  flex-wrap: wrap;
+}
+.profile-avatar {
+  width: 96px; height: 96px;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  background: linear-gradient(135deg, #0E1B3D, #0052FF);
+  display: grid; place-items: center;
+  font-size: 2rem; font-weight: 800; color: #fff;
+  flex-shrink: 0;
+  box-shadow: 0 4px 20px rgba(14,32,64,.2);
+  overflow: hidden;
+}
+.profile-avatar img { width:100%;height:100%;object-fit:cover }
+.profile-actions { display:flex;gap:8px;align-items:center;padding-top:52px;flex-wrap:wrap }
 
-/* Student grid */
-.students-grid {
+.profile-name {
+  font-size: clamp(1.3rem,3vw,1.8rem);
+  font-weight: 800; color: #0E1B3D;
+  margin-bottom: 4px;
+}
+.profile-username { font-size:.88rem;color:#6B7280;font-weight:600;margin-bottom:8px }
+.profile-bio { font-size:.92rem;color:#374151;line-height:1.6;max-width:560px;margin-bottom:12px }
+.profile-tags { display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px }
+.profile-tag {
+  display:inline-flex;align-items:center;gap:5px;
+  padding:5px 12px;border-radius:99px;
+  background:#F0F4FF;color:#1D4ED8;
+  font-size:.75rem;font-weight:700;
+}
+.profile-tag.green { background:#D1FAE5;color:#065F46 }
+.profile-tag.gold  { background:#FEF3C7;color:#92400E }
+.profile-tag.navy  { background:#EEF2FF;color:#3730A3 }
+
+.profile-stats {
+  display:flex;gap:0;
+  border-top:1px solid #F3F4F6;
+  margin-top:4px;
+}
+.profile-stat {
+  flex:1;padding:14px 18px;text-align:center;
+  border-right:1px solid #F3F4F6;
+}
+.profile-stat:last-child { border-right:none }
+.profile-stat strong {
+  display:block;font-size:1.4rem;font-weight:900;
+  color:#0E1B3D;line-height:1;margin-bottom:3px;
+}
+.profile-stat span { font-size:.72rem;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:.04em }
+
+.profile-tabs {
+  display:flex;gap:0;
+  border-bottom:2px solid #F3F4F6;
+  background:#fff;
+  position:sticky;top:64px;z-index:50;
+}
+.profile-tab {
+  padding:14px 22px;font-size:.88rem;font-weight:700;
+  color:#6B7280;border:none;background:none;
+  cursor:pointer;border-bottom:2px solid transparent;
+  margin-bottom:-2px;transition:all .18s;
+}
+.profile-tab.active { color:#0E1B3D;border-bottom-color:#0E1B3D }
+.profile-tab:hover { color:#0E1B3D }
+
+.profile-content {
+  width: min(calc(100% - 40px), 1100px);
+  margin: 0 auto;
+  padding: 28px 0 64px;
+}
+.tab-panel { display:none }
+.tab-panel.active { display:block }
+
+.profile-listings-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px,1fr));
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 16px;
 }
 
-/* Student card */
-.student-card {
-  background: #fff;
-  border: 1px solid #E5E7EB;
-  border-radius: 18px;
-  padding: 22px 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 10px;
-  transition: box-shadow .18s, transform .18s;
-  cursor: pointer;
-  text-decoration: none;
-  color: inherit;
+.btn-follow { background:#0E1B3D;color:#fff;border:none }
+.btn-follow:hover { background:#0052FF }
+.btn-follow.following {
+  background:#fff;color:#0E1B3D;
+  border:1.5px solid #E5E7EB;
 }
-.student-card:hover {
-  box-shadow: 0 8px 32px rgba(14,32,64,.12);
-  transform: translateY(-3px);
+.btn-follow.following:hover { background:#FEE2E2;color:#DC2626;border-color:#FCA5A5 }
+
+.rep-badge {
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 12px;border-radius:99px;
+  background:linear-gradient(135deg,rgba(201,162,39,.12),rgba(201,162,39,.06));
+  border:1px solid rgba(201,162,39,.3);
+  color:#92400E;font-size:.78rem;font-weight:800;
 }
-.student-avatar-lg {
-  width: 72px; height: 72px;
-  border-radius: 50%;
-  background: linear-gradient(135deg,#0E1B3D,#0052FF);
-  display: grid; place-items: center;
-  font-size: 1.5rem; font-weight: 900; color: #fff;
-  overflow: hidden;
-  flex-shrink: 0;
-  border: 3px solid #fff;
-  box-shadow: 0 4px 16px rgba(14,32,64,.18);
+
+.profile-empty {
+  text-align:center;padding:52px 20px;
+  color:#9CA3AF;
 }
-.student-avatar-lg img { width:100%;height:100%;object-fit:cover }
-.student-name { font-size:1rem;font-weight:800;color:#0E1B3D }
-.student-username { font-size:.78rem;color:#9CA3AF;font-weight:600 }
-.student-tags { display:flex;gap:6px;flex-wrap:wrap;justify-content:center }
-.student-tag {
+.profile-empty .ei { font-size:2.5rem;margin-bottom:10px }
+.profile-empty p { font-size:.88rem }
+
+.about-grid { display:grid;grid-template-columns:1fr 1fr;gap:16px }
+.about-item { background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:18px 20px }
+.about-item label { font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#9CA3AF;display:block;margin-bottom:4px }
+.about-item span { font-size:.92rem;font-weight:600;color:#111827 }
+.interests-list { display:flex;gap:6px;flex-wrap:wrap;margin-top:10px }
+.interest-chip { padding:4px 10px;border-radius:99px;background:#EEF2FF;color:#3730A3;font-size:.75rem;font-weight:700 }
+
+.verified-ribbon {
+  display:inline-flex;align-items:center;gap:5px;
   padding:3px 10px;border-radius:99px;
-  background:#F0F4FF;color:#1D4ED8;
-  font-size:.72rem;font-weight:700;
-}
-.student-tag.green { background:#D1FAE5;color:#065F46 }
-.student-tag.gold  { background:#FEF3C7;color:#92400E }
-.student-stats {
-  display:flex;gap:12px;
-  font-size:.76rem;color:#6B7280;font-weight:700;
-  border-top:1px solid #F3F4F6;
-  padding-top:10px;width:100%;justify-content:center;
-}
-.student-stats span { display:flex;flex-direction:column;align-items:center;gap:2px }
-.student-stats strong { font-size:.96rem;color:#0E1B3D;font-weight:900 }
-.verified-dot {
-  display:inline-flex;align-items:center;gap:4px;
-  padding:2px 8px;border-radius:99px;
   background:#D1FAE5;color:#065F46;
-  font-size:.68rem;font-weight:800;
-}
-.rating-pill {
-  display:inline-flex;align-items:center;gap:3px;
-  padding:2px 8px;border-radius:99px;
-  background:#FEF3C7;color:#92400E;
   font-size:.72rem;font-weight:800;
 }
 
-/* Empty / loading */
-.search-empty {
-  text-align:center;padding:60px 20px;color:#9CA3AF;
-  grid-column:1/-1;
+.skeleton-card {
+  background:#E5E7EB;border-radius:14px;
+  height:240px;animation:pulse 1.4s ease-in-out infinite;
 }
-.search-empty .ei { font-size:3rem;margin-bottom:12px }
-.search-empty h3 { font-size:1.1rem;font-weight:800;color:#374151;margin-bottom:6px }
-
-/* Skeleton */
-.skel-card {
-  background:#fff;border:1px solid #E5E7EB;border-radius:18px;
-  padding:22px 20px;display:flex;flex-direction:column;align-items:center;gap:10px;
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.5} }
+.skeleton-line {
+  background:#E5E7EB;border-radius:6px;
+  height:14px;animation:pulse 1.4s ease-in-out infinite;
 }
-.skel-circle { width:72px;height:72px;border-radius:50%;background:#E5E7EB;animation:pulse 1.4s infinite }
-.skel-line { height:12px;border-radius:6px;background:#E5E7EB;animation:pulse 1.4s infinite }
-@keyframes pulse { 0%,100%{opacity:1}50%{opacity:.5} }
 
-@media(max-width:600px){
-  .students-grid { grid-template-columns:repeat(2,1fr);gap:10px }
-  .student-card { padding:16px 12px }
+@media(max-width:680px){
+  .profile-banner { height:130px }
+  .profile-avatar { width:80px;height:80px;font-size:1.6rem }
+  .profile-actions { padding-top:44px }
+  .profile-stats { flex-wrap:wrap }
+  .profile-stat { flex:1 1 33% }
+  .about-grid { grid-template-columns:1fr }
+  .profile-tab { padding:12px 14px;font-size:.8rem }
+  .profile-listings-grid { grid-template-columns:repeat(2,1fr);gap:12px }
 }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="js/config.js?v=20260601-mvp"></script>
 <script src="js/app.js?v=20260601-mvp" defer></script>
 </head>
-<body class="search-page">
+<body class="profile-page">
 
 <nav class="navbar" id="navbar"></nav>
 
-<!-- Hero search bar -->
-<div class="search-hero">
-  <div class="container">
-    <span style="color:#D4AF37;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.09em">👥 Find Students</span>
-    <h1>Search MNUC Students & Sellers</h1>
-    <p>Find classmates, follow sellers, see who's active on campus.</p>
-    <div class="search-bar-wrap">
-      <input type="text" id="search-input" placeholder="Search by name or @username…" autocomplete="off" autofocus>
-      <button onclick="doSearch()">Search</button>
+<!-- Skeleton -->
+<div id="profile-skeleton">
+  <div style="height:180px;background:linear-gradient(135deg,#E5E7EB,#F3F4F6)"></div>
+  <div style="background:#fff;padding:20px;border-bottom:1px solid #E5E7EB">
+    <div style="display:flex;align-items:flex-end;gap:16px;margin-top:-40px;padding-bottom:16px">
+      <div style="width:96px;height:96px;border-radius:50%;background:#E5E7EB;border:4px solid #fff;flex-shrink:0;animation:pulse 1.4s ease-in-out infinite"></div>
+      <div style="flex:1;padding-top:52px">
+        <div class="skeleton-line" style="width:180px;margin-bottom:8px"></div>
+        <div class="skeleton-line" style="width:120px"></div>
+      </div>
     </div>
   </div>
 </div>
 
-<!-- Main content -->
-<div class="container" style="padding-top:24px">
+<!-- Main profile -->
+<div id="profile-main" style="display:none">
 
-  <!-- Filter pills -->
-  <div class="filter-pills">
-    <button class="pill active" data-filter="all"      onclick="setFilter('all',this)">All Students</button>
-    <button class="pill"        data-filter="verified" onclick="setFilter('verified',this)">✅ Verified</button>
-    <button class="pill"        data-filter="sellers"  onclick="setFilter('sellers',this)">🏷️ Active Sellers</button>
-    <button class="pill"        data-filter="rated"    onclick="setFilter('rated',this)">⭐ Top Rated</button>
+  <div class="profile-banner"></div>
+
+  <div class="profile-card">
+    <div class="profile-card-inner">
+      <div class="profile-avatar-row">
+        <div class="profile-avatar" id="profile-avatar-el"></div>
+        <div class="profile-actions" id="profile-actions-el"></div>
+      </div>
+
+      <div id="profile-name-el" class="profile-name"></div>
+      <div id="profile-username-el" class="profile-username"></div>
+      <div id="profile-badges-el" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"></div>
+      <div id="profile-bio-el" class="profile-bio"></div>
+      <div id="profile-tags-el" class="profile-tags"></div>
+
+      <div class="profile-stats">
+        <div class="profile-stat"><strong id="stat-listings-count">—</strong><span>Listings</span></div>
+        <div class="profile-stat"><strong id="stat-followers-count">—</strong><span>Followers</span></div>
+        <div class="profile-stat"><strong id="stat-following-count">—</strong><span>Following</span></div>
+        <div class="profile-stat"><strong id="stat-rating-display">—</strong><span>Rating</span></div>
+        <div class="profile-stat"><strong id="stat-rep-count">—</strong><span>Rep Points</span></div>
+      </div>
+    </div>
+
+    <div class="profile-tabs" style="width:min(calc(100% - 40px),1100px);margin:0 auto">
+      <button class="profile-tab active" onclick="switchTab('listings',this)">Listings</button>
+      <button class="profile-tab" onclick="switchTab('about',this)">About</button>
+      <button class="profile-tab" onclick="switchTab('followers',this)">Followers</button>
+    </div>
   </div>
 
-  <!-- Results count -->
-  <div id="results-meta" style="font-size:.82rem;color:#9CA3AF;font-weight:700;margin-bottom:14px"></div>
-
-  <!-- Grid -->
-  <div class="students-grid" id="students-grid">
-    <div class="skel-card"><div class="skel-circle"></div><div class="skel-line" style="width:120px"></div><div class="skel-line" style="width:80px"></div></div>
-    <div class="skel-card"><div class="skel-circle"></div><div class="skel-line" style="width:120px"></div><div class="skel-line" style="width:80px"></div></div>
-    <div class="skel-card"><div class="skel-circle"></div><div class="skel-line" style="width:120px"></div><div class="skel-line" style="width:80px"></div></div>
-    <div class="skel-card"><div class="skel-circle"></div><div class="skel-line" style="width:120px"></div><div class="skel-line" style="width:80px"></div></div>
-    <div class="skel-card"><div class="skel-circle"></div><div class="skel-line" style="width:120px"></div><div class="skel-line" style="width:80px"></div></div>
-    <div class="skel-card"><div class="skel-circle"></div><div class="skel-line" style="width:120px"></div><div class="skel-line" style="width:80px"></div></div>
-    <div class="skel-card"><div class="skel-circle"></div><div class="skel-line" style="width:120px"></div><div class="skel-line" style="width:80px"></div></div>
-    <div class="skel-card"><div class="skel-circle"></div><div class="skel-line" style="width:120px"></div><div class="skel-line" style="width:80px"></div></div>
+  <div class="profile-content">
+    <div class="tab-panel active" id="tab-listings">
+      <div class="profile-listings-grid" id="listings-grid"></div>
+    </div>
+    <div class="tab-panel" id="tab-about">
+      <div class="about-grid" id="about-grid"></div>
+    </div>
+    <div class="tab-panel" id="tab-followers">
+      <div id="followers-list" style="display:grid;gap:12px;max-width:560px"></div>
+    </div>
   </div>
+</div>
 
+<!-- Not found -->
+<div id="profile-not-found" style="display:none;text-align:center;padding:80px 20px">
+  <div style="font-size:3rem;margin-bottom:12px">👤</div>
+  <h2 style="color:#0E1B3D;font-size:1.3rem;font-weight:800;margin-bottom:8px">Profile not found</h2>
+  <p style="color:#6B7280;margin-bottom:20px">This profile doesn't exist or may have been removed.</p>
+  <a href="index.html" class="btn btn-primary">Back to Home</a>
 </div>
 
 <footer class="footer" id="footer"></footer>
@@ -208,24 +255,40 @@
 const sb = window._sb;
 
 function san(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;') }
-function initials(name){ return String(name||'?').split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2)||'?' }
+function timeAgoLocal(d){
+  if(!d) return '';
+  const m=Math.floor((Date.now()-new Date(d))/60000);
+  if(m<1) return 'just now';
+  if(m<60) return `${m}m ago`;
+  const h=Math.floor(m/60);
+  if(h<24) return `${h}h ago`;
+  return `${Math.floor(h/24)}d ago`;
+}
+function memberSince(d){
+  if(!d) return 'Recently joined';
+  return new Date(d).toLocaleDateString('en-KE',{month:'long',year:'numeric'});
+}
+function initials(name){
+  return String(name||'?').split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2)||'?';
+}
+function money(v){ return 'KES '+(Number(v||0)).toLocaleString('en-KE') }
 
-// Auth
-if(sb?.auth){
-  sb.auth.onAuthStateChange((_e,session)=>{
+const params    = new URLSearchParams(location.search);
+const profileId = params.get('id') || '';
+let currentUser  = null;
+let profileData  = null;
+let isFollowing  = false;
+let isOwnProfile = false;
+
+
+async function init(){
+  if(sb?.auth){
+    const { data: { session } } = await sb.auth.getSession();
+    currentUserId = session?.user?.id || null;
     const u = session?.user && typeof sbUserToNavUser==='function' ? sbUserToNavUser(session.user) : null;
     if(typeof renderNavbar==='function') renderNavbar(u);
-  });
-}
-if(typeof renderFooter==='function') renderFooter();
+  }
 
-let allStudents = [];
-let ratings     = {};
-let activeFilter = 'all';
-let searchQuery  = '';
-
-// Load all students + ratings in parallel
-async function init(){
   const [studentsRes, ratingsRes] = await Promise.all([
     sb.from('profiles')
       .select('id,full_name,username,avatar_url,course,year_of_study,is_verified,reputation_points,listing_count,created_at,bio')
@@ -236,117 +299,359 @@ async function init(){
       .select('seller_id,avg_rating,total_ratings')
   ]);
 
-  allStudents = studentsRes.data || [];
+  // Filter out the current user so you don't search yourself
+  allStudents = (studentsRes.data || []).filter(s => s.id !== currentUserId);
   (ratingsRes.data || []).forEach(r => { ratings[r.seller_id] = r; });
 
-  // Pre-fill from URL param
   const q = new URLSearchParams(location.search).get('q') || '';
   if(q){
     document.getElementById('search-input').value = q;
     searchQuery = q.toLowerCase();
   }
-
   render();
 }
 
-function getFiltered(){
-  let list = [...allStudents];
+async function loadProfile(){
+  if(!profileId){ showNotFound(); return; }
 
-  // Search filter
-  if(searchQuery){
-    list = list.filter(s =>
-      (s.full_name||'').toLowerCase().includes(searchQuery) ||
-      (s.username||'').toLowerCase().includes(searchQuery) ||
-      (s.course||'').toLowerCase().includes(searchQuery)
-    );
-  }
+  const { data, error } = await sb
+    .from('public_public_public_public_profiles')
+    .select('id,full_name,username,avatar_url,bio,course,year_of_study,interests,is_verified,reputation_points,listing_count,created_at,whatsapp_number,role,user_type')
+    .eq('id', profileId)
+    .maybeSingle();
 
-  // Tab filter
-  if(activeFilter === 'verified') list = list.filter(s => s.is_verified);
-  if(activeFilter === 'sellers')  list = list.filter(s => (s.listing_count||0) > 0);
-  if(activeFilter === 'rated')    list = list.filter(s => ratings[s.id]).sort((a,b)=>(ratings[b.id]?.avg_rating||0)-(ratings[a.id]?.avg_rating||0));
+  if(error || !data){ showNotFound(); return; }
+  profileData = data;
+  isOwnProfile = currentUser?.id === profileData.id;
 
-  return list;
+  await Promise.all([
+    renderProfile(),
+    loadListings(),
+    loadFollowCounts(),
+    loadFollowState()
+  ]);
+
+  document.getElementById('profile-skeleton').style.display = 'none';
+  document.getElementById('profile-main').style.display = 'block';
+  document.title = `${profileData.full_name||profileData.username||'Profile'} — MNUC Market`;
 }
 
-function render(){
-  const grid = document.getElementById('students-grid');
-  const meta = document.getElementById('results-meta');
-  const list = getFiltered();
+async function renderProfile(){
+  const p = profileData;
 
-  meta.textContent = list.length
-    ? `${list.length} student${list.length===1?'':'s'} found`
-    : '';
+  // Avatar
+  const avEl = document.getElementById('profile-avatar-el');
+  if(p.avatar_url){
+    avEl.innerHTML = `<img src="${san(p.avatar_url)}" alt="${san(p.full_name||'')}" loading="lazy">`;
+  } else {
+    avEl.textContent = initials(p.full_name||p.username||'?');
+  }
 
-  if(!list.length){
+  document.getElementById('profile-name-el').textContent = p.full_name || p.username || 'MNUC Student';
+  document.getElementById('profile-username-el').textContent = p.username ? `@${p.username}` : '';
+
+  const badgesEl = document.getElementById('profile-badges-el');
+  const badges = [];
+  if(p.is_verified) badges.push(`<span class="verified-ribbon">✅ Verified</span>`);
+  if(p.role === 'admin' || p.role === 'moderator') badges.push(`<span class="profile-tag navy">🛡️ ${san(p.role)}</span>`);
+  if(p.reputation_points >= 100) badges.push(`<span class="rep-badge">⭐ ${san(String(p.reputation_points))} Rep</span>`);
+  badgesEl.innerHTML = badges.join('');
+
+  const bioEl = document.getElementById('profile-bio-el');
+  bioEl.textContent = p.bio || '';
+  bioEl.style.display = p.bio ? 'block' : 'none';
+
+  const tagsEl = document.getElementById('profile-tags-el');
+  const tags = [];
+  if(p.course) tags.push(`<span class="profile-tag">📚 ${san(p.course)}</span>`);
+  if(p.year_of_study) tags.push(`<span class="profile-tag green">🎓 Year ${san(p.year_of_study)}</span>`);
+  if(p.user_type) tags.push(`<span class="profile-tag gold">🏷️ ${san(p.user_type)}</span>`);
+  tagsEl.innerHTML = tags.join('');
+  tagsEl.style.display = tags.length ? 'flex' : 'none';
+
+  document.getElementById('stat-rep-count').textContent = p.reputation_points || 0;
+  renderActions();
+  renderAbout();
+}
+
+function renderActions(){
+  const el = document.getElementById('profile-actions-el');
+  const p  = profileData;
+  const phone = (p.whatsapp_number||'').replace(/\D/g,'');
+  const waPhone = phone.startsWith('0') ? '254'+phone.slice(1) : phone;
+  const waMsg = encodeURIComponent(`Hi ${p.full_name||''}! I found your profile on MNUC Market.`);
+
+  let html = '';
+  if(isOwnProfile){
+    html += `<a href="dashboard.html" class="btn btn-primary btn-sm">✏️ Edit Profile</a>`;
+  } else {
+    html += `<button class="btn btn-follow btn-sm ${isFollowing?'following':''}" id="follow-btn" onclick="toggleFollow()">
+      ${isFollowing ? '✓ Following' : '+ Follow'}
+    </button>`;
+    if(waPhone){
+      html += `<a href="https://wa.me/${waPhone}?text=${waMsg}" target="_blank" rel="noopener" class="btn btn-wa btn-sm">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.557 4.122 1.533 5.856L.057 24l6.304-1.653A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894a9.877 9.877 0 0 1-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374A9.861 9.861 0 0 1 2.106 12C2.106 6.53 6.53 2.106 12 2.106c5.471 0 9.894 4.424 9.894 9.894 0 5.471-4.423 9.894-9.894 9.894z"/></svg>
+        WhatsApp
+      </a>`;
+    }
+  }
+  el.innerHTML = html;
+}
+
+async function loadFollowCounts(){
+  const [followersRes, followingRes] = await Promise.all([
+    sb.from('follows').select('*',{count:'exact',head:true}).eq('following_id', profileId),
+    sb.from('follows').select('*',{count:'exact',head:true}).eq('follower_id', profileId)
+  ]);
+  document.getElementById('stat-followers-count').textContent = followersRes.count || 0;
+  document.getElementById('stat-following-count').textContent = followingRes.count || 0;
+}
+
+async function loadFollowState(){
+  if(!currentUser || isOwnProfile) return;
+  const { data } = await sb
+    .from('follows')
+    .select('id')
+    .eq('follower_id', currentUser.id)
+    .eq('following_id', profileId)
+    .maybeSingle();
+  isFollowing = !!data;
+  renderActions();
+}
+
+window.toggleFollow = async function(){
+  if(!currentUser){
+    if(typeof toast==='function') toast('Login to follow students', 'info');
+    setTimeout(()=>{ window.location.href=`login.html?next=${encodeURIComponent(location.href)}`; }, 700);
+    return;
+  }
+  const btn = document.getElementById('follow-btn');
+  if(btn) btn.disabled = true;
+
+  if(isFollowing){
+    await sb.from('follows').delete()
+      .eq('follower_id', currentUser.id)
+      .eq('following_id', profileId);
+    isFollowing = false;
+    if(typeof toast==='function') toast('Unfollowed', 'info');
+  } else {
+    await sb.from('follows').insert({
+      follower_id: currentUser.id,
+      following_id: profileId
+    });
+    isFollowing = true;
+    if(typeof toast==='function') toast(`Following ${san(profileData.full_name||'this student')} 🎉`, 'success');
+  }
+  renderActions();
+  await loadFollowCounts();
+};
+
+async function loadListings(){
+  const grid = document.getElementById('listings-grid');
+  grid.innerHTML = `<div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>`;
+
+  const { data, error } = await sb
+    .from('listings')
+    .select('*')
+    .eq('seller_id', profileId)
+    .eq('status','active')
+    .order('created_at',{ascending:false})
+    .limit(12);
+
+  if(error || !data?.length){
     grid.innerHTML = `
-      <div class="search-empty">
-        <div class="ei">🔍</div>
-        <h3>${searchQuery ? `No results for "${san(searchQuery)}"` : 'No students found'}</h3>
-        <p>Try a different name, username, or filter.</p>
+      <div class="profile-empty" style="grid-column:1/-1">
+        <div class="ei">📦</div>
+        <p>${isOwnProfile ? "You haven't posted any listings yet." : "This student hasn't posted any listings yet."}</p>
+        ${isOwnProfile ? '<a href="post.html" class="btn btn-primary" style="margin-top:14px">Post a Listing</a>' : ''}
       </div>`;
     return;
   }
 
-  grid.innerHTML = list.map(s => {
-    const av = s.avatar_url
-      ? `<img src="${san(s.avatar_url)}" alt="${san(s.full_name||'')}" loading="lazy">`
-      : `<span>${san(initials(s.full_name||s.username||'?'))}</span>`;
-
-    const tags = [];
-    if(s.course)        tags.push(`<span class="student-tag">${san(s.course)}</span>`);
-    if(s.year_of_study) tags.push(`<span class="student-tag green">Year ${san(s.year_of_study)}</span>`);
-
-    const r = ratings[s.id];
-    const ratingBadge = r ? `<span class="rating-pill">★ ${r.avg_rating} <span style="font-weight:400;opacity:.7">(${r.total_ratings})</span></span>` : '';
-    const verifiedBadge = s.is_verified ? `<span class="verified-dot">✅ Verified</span>` : '';
-
+  grid.innerHTML = data.map(row => {
+    const img = Array.isArray(row.images)&&row.images[0]
+      ? `<div style="position:relative;padding-top:100%;overflow:hidden;background:#F0F4F8;border-radius:12px 12px 0 0"><img src="${san(row.images[0])}" alt="${san(row.title)}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>`
+      : `<div style="padding-top:100%;background:#F0F4F8;border-radius:12px 12px 0 0;display:grid;place-items:center;position:relative"><span style="position:absolute;inset:0;display:grid;place-items:center;font-size:2rem">📦</span></div>`;
     return `
-      <a class="student-card" href="profile.html?id=${san(s.id)}">
-        <div class="student-avatar-lg">${av}</div>
-        <div>
-          <div class="student-name">${san(s.full_name||s.username||'MNUC Student')}</div>
-          ${s.username ? `<div class="student-username">@${san(s.username)}</div>` : ''}
+      <a href="listing.html?id=${san(row.id)}" style="text-decoration:none;color:inherit;background:#fff;border:1px solid #E5E7EB;border-radius:14px;overflow:hidden;display:block;transition:box-shadow .18s,transform .18s" onmouseover="this.style.boxShadow='0 8px 24px rgba(14,32,64,.1)';this.style.transform='translateY(-2px)'" onmouseout="this.style.boxShadow='';this.style.transform=''">
+        ${img}
+        <div style="padding:12px 14px">
+          <div style="font-size:.7rem;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px">${san(row.category||'')}</div>
+          <div style="font-size:.9rem;font-weight:700;color:#111827;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${san(row.title||'')}</div>
+          <div style="font-size:1rem;font-weight:900;color:#0E1B3D">${money(row.price)}</div>
+          <div style="font-size:.74rem;color:#9CA3AF;margin-top:4px">${timeAgoLocal(row.created_at)}</div>
         </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center">
-          ${verifiedBadge}
-          ${ratingBadge}
+      </a>`;
+  }).join('');
+
+  document.getElementById('stat-listings-count').textContent = data.length;
+}
+
+function renderAbout(){
+  const p = profileData;
+  const grid = document.getElementById('about-grid');
+  const items = [
+    { label:'Full Name',     value: p.full_name || '—' },
+    { label:'Username',      value: p.username ? `@${p.username}` : '—' },
+    { label:'Course',        value: p.course || '—' },
+    { label:'Year of Study', value: p.year_of_study ? `Year ${p.year_of_study}` : '—' },
+    { label:'Member Since',  value: memberSince(p.created_at) },
+    { label:'Reputation',    value: `${p.reputation_points||0} points` },
+  ];
+  grid.innerHTML = items.map(i=>`
+    <div class="about-item">
+      <label>${san(i.label)}</label>
+      <span>${san(i.value)}</span>
+    </div>`).join('');
+
+  if(p.interests?.length){
+    grid.innerHTML += `
+      <div class="about-item" style="grid-column:1/-1">
+        <label>Interests</label>
+        <div class="interests-list">
+          ${p.interests.map(i=>`<span class="interest-chip">${san(i)}</span>`).join('')}
         </div>
-        ${tags.length ? `<div class="student-tags">${tags.join('')}</div>` : ''}
-        <div class="student-stats">
-          <span><strong>${s.listing_count||0}</strong>Listings</span>
-          <span><strong>${s.reputation_points||0}</strong>Rep</span>
-          ${r ? `<span><strong>★${r.avg_rating}</strong>Rating</span>` : ''}
+      </div>`;
+  }
+}
+
+async function loadFollowers(){
+  const el = document.getElementById('followers-list');
+  el.innerHTML = `<div style="color:#9CA3AF;font-size:.88rem;padding:20px 0">Loading followers…</div>`;
+
+  const { data, error } = await sb
+    .from('follows')
+    .select('follower_id, public_public_public_public_profiles!follows_follower_id_fkey(id,full_name,username,avatar_url,is_verified,course)')
+    .eq('following_id', profileId)
+    .order('created_at',{ascending:false})
+    .limit(30);
+
+  if(error || !data?.length){
+    el.innerHTML = `<div class="profile-empty"><div class="ei">👥</div><p>No followers yet.</p></div>`;
+    return;
+  }
+
+  el.innerHTML = data.map(row => {
+    const f = row.public_public_public_public_profiles;
+    if(!f) return '';
+    const av = f.avatar_url
+      ? `<img src="${san(f.avatar_url)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`
+      : `<span style="font-size:.9rem;font-weight:800;color:#fff">${initials(f.full_name||f.username||'?')}</span>`;
+    return `
+      <a href="profile.html?id=${san(f.id)}" style="display:flex;align-items:center;gap:14px;padding:14px 18px;background:#fff;border:1px solid #E5E7EB;border-radius:14px;text-decoration:none;color:inherit;transition:box-shadow .18s" onmouseover="this.style.boxShadow='0 4px 16px rgba(14,32,64,.08)'" onmouseout="this.style.boxShadow=''">
+        <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#0E1B3D,#0052FF);display:grid;place-items:center;flex-shrink:0;overflow:hidden">${av}</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:.92rem;font-weight:700;color:#111827">${san(f.full_name||f.username||'Student')} ${f.is_verified?'<span style="color:#059669;font-size:.75rem">✅</span>':''}</div>
+          <div style="font-size:.78rem;color:#9CA3AF">${f.username?`@${san(f.username)}`:''} ${f.course?`· ${san(f.course)}`:''}</div>
         </div>
+        <span style="font-size:.78rem;color:#0052FF;font-weight:700">View →</span>
       </a>`;
   }).join('');
 }
 
-window.doSearch = function(){
-  searchQuery = document.getElementById('search-input').value.trim().toLowerCase();
-  render();
-};
-
-window.setFilter = function(filter, btn){
-  activeFilter = filter;
-  document.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));
+window.switchTab = function(name, btn){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.profile-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById(`tab-${name}`)?.classList.add('active');
   btn.classList.add('active');
-  render();
+  if(name==='followers') loadFollowers();
 };
 
-// Live search as you type
-document.getElementById('search-input').addEventListener('input', e => {
-  searchQuery = e.target.value.trim().toLowerCase();
-  render();
-});
+function showNotFound(){
+  document.getElementById('profile-skeleton').style.display = 'none';
+  document.getElementById('profile-not-found').style.display = 'block';
+  if(typeof renderNavbar==='function') renderNavbar(null);
+  if(typeof renderFooter==='function') renderFooter();
+}
 
-// Enter key
-document.getElementById('search-input').addEventListener('keydown', e => {
-  if(e.key === 'Enter') doSearch();
-});
+async function loadProfileRating() {
+  if (!profileId) return;
+  const { data } = await sb
+    .from('seller_avg_ratings')
+    .select('avg_rating, total_ratings')
+    .eq('seller_id', profileId)
+    .maybeSingle();
 
-// Boot
-init();
+  const avg   = data?.avg_rating || 0;
+  const total = data?.total_ratings || 0;
+  const el    = document.getElementById('stat-rating-display');
+  if (!el) return;
+
+  if (!avg) {
+    el.textContent = '—';
+    el.closest('.profile-stat').querySelector('span').textContent = 'Rating';
+    return;
+  }
+
+  el.innerHTML = `<span style="color:#F59E0B">★</span> ${avg}`;
+  el.closest('.profile-stat').querySelector('span').textContent = `${total} review${total===1?'':'s'}`;
+
+  // Also inject a reviews section at the bottom of the Listings tab
+  const reviewsSection = document.getElementById('profile-reviews-section');
+  if (!reviewsSection) {
+    const listingsTab = document.getElementById('tab-listings');
+    if (listingsTab) {
+      const section = document.createElement('div');
+      section.id = 'profile-reviews-section';
+      section.style.cssText = 'margin-top:28px';
+      section.innerHTML = `
+        <div style="font-size:.76rem;font-weight:800;color:#9CA3AF;text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px">
+          ⭐ Reviews from buyers
+        </div>
+        <div id="profile-reviews-list" style="display:grid;gap:12px;max-width:680px"></div>`;
+      listingsTab.appendChild(section);
+    }
+  }
+  await loadProfileReviews();
+}
+
+async function loadProfileReviews() {
+  const el = document.getElementById('profile-reviews-list');
+  if (!el) return;
+
+  const { data } = await sb
+    .from('seller_ratings')
+    .select('rating, review, created_at, public_public_public_public_profiles!seller_ratings_buyer_id_fkey(id, full_name, username, avatar_url)')
+    .eq('seller_id', profileId)
+    .not('review', 'is', null)
+    .order('created_at', { ascending: false })
+    .limit(10);
+
+  if (!data?.length) {
+    el.innerHTML = `<div style="color:#9CA3AF;font-size:.88rem;padding:12px 0">No reviews yet.</div>`;
+    return;
+  }
+
+  el.innerHTML = data.map(r => {
+    const buyer = r.public_public_
+  ;
+    const name  = buyer?.full_name || buyer?.username || 'Student';
+    const initEl = buyer?.avatar_url
+      ? `<img src="${san(buyer.avatar_url)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`
+      : `<span style="font-size:.8rem;font-weight:800;color:#fff">${initials(name)}</span>`;
+    const stars = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
+    const date  = new Date(r.created_at).toLocaleDateString('en-KE', { day:'numeric', month:'short', year:'numeric' });
+
+    return `
+      <div style="background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:16px 18px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <div style="display:flex;align-items:center;gap:10px">
+            <a href="profile.html?id=${san(buyer?.id||'')}" style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#0E1B3D,#0052FF);display:grid;place-items:center;flex-shrink:0;overflow:hidden;text-decoration:none">${initEl}</a>
+            <div>
+              <div style="font-size:.88rem;font-weight:700;color:#111">${san(name)}</div>
+              <div style="font-size:.74rem;color:#9CA3AF">${date}</div>
+            </div>
+          </div>
+          <div style="color:#F59E0B;font-size:1rem;letter-spacing:1px">${stars}</div>
+        </div>
+        ${r.review ? `<div style="font-size:.88rem;color:#374151;line-height:1.6">${san(r.review)}</div>` : ''}
+      </div>`;
+  }).join('');
+}
+
+await initAuth();
+await loadProfile();
+await loadProfileRating();
 </script>
 </body>
 </html>

@@ -1,67 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My Dashboard - MNUC Market</title>
 <meta name="description" content="Manage your MNUC Market listings, profile, premium seller status and campus marketplace activity near Mama Ngina University College Juja.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="JBEE Creations">
 <link rel="canonical" href="https://mnucmarketplace.me/dashboard.html">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230E1B3D'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-size='46' font-family='Arial' font-weight='700' fill='%23D4AF37'%3EM%3C/text%3E%3C/svg%3E">
-<meta name="theme-color" content="#0E1B3D">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230E2040'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-size='46' font-family='Arial' font-weight='700' fill='%23C9A227'%3EM%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0E2040">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20260601-mvp">
-<style>
-.ticket-list{display:grid;gap:12px}
-.ticket-row{padding:16px;border:1px solid var(--color-border-light,#E5E7EB);border-radius:12px;background:#fff}
-.ticket-code{font-family:monospace;font-weight:900;color:#0E1B3D}
-.ticket-subject{color:#0E1B3D;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ticket-date{color:#9CA3AF;font-size:.8rem;font-weight:700}
-.ticket-expand{width:34px;height:34px;border:1px solid #E5E7EB;border-radius:999px;background:#F9FAFB;color:#0E1B3D;cursor:pointer;font-weight:900}
-.ticket-detail{display:none;margin-top:14px;padding-top:14px;border-top:1px solid #E5E7EB;color:#6B7280}
-.ticket-row.open .ticket-detail{display:block}
-.support-response{margin-top:12px;padding:14px;border-left:4px solid #0052FF;border-radius:8px;background:rgba(0,82,255,.06);color:#0E1B3D}
-.support-response small{display:block;margin-top:8px;color:#0052FF;font-weight:800}
-.dashboard-filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.dashboard-filter-btn{border:1px solid #E5E7EB;background:transparent;color:#6B7280;border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer;font-family:inherit;font-size:.84rem}
-.dashboard-filter-btn.active{background:#C9A227;border-color:#C9A227;color:#111}
-.dashboard-listing-card{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;padding:14px;border:1px solid #E5E7EB;border-radius:12px;margin-bottom:12px;background:#fff}
-.listing-thumb{width:72px;height:72px;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#F0F4F8;color:#9CA3AF;font-weight:900;font-size:.8rem;flex-shrink:0}
-.listing-thumb img{width:100%;height:100%;object-fit:cover}
-.listing-dash-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
-.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-.pricing-card{border:1px solid #E5E7EB;border-radius:12px;padding:18px;background:#fff;display:flex;flex-direction:column;gap:12px}
-.pricing-amount{font-size:1.7rem;font-weight:900;color:#C9A227}
-
-/* Avatar picker */
-.avatar-picker-wrap{margin-top:14px}
-.avatar-picker-label{font-size:.74rem;font-weight:800;color:#9CA3AF;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
-.avatar-picker-grid{display:flex;flex-wrap:wrap;gap:8px}
-.avatar-opt{width:46px;height:46px;border-radius:50%;border:2px solid transparent;cursor:pointer;display:grid;place-items:center;font-size:.75rem;font-weight:900;color:#fff;transition:all .15s;flex-shrink:0}
-.avatar-opt:hover{transform:scale(1.1)}
-.avatar-opt.selected{border-color:#C9A227;box-shadow:0 0 0 3px rgba(201,162,39,.35);transform:scale(1.12)}
-.avatar-opt.emoji{background:#F3F4F6;color:#374151;font-size:1.3rem}
-
-/* Preview */
-.profile-photo-preview{width:80px;height:80px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-size:1.5rem;font-weight:900;color:#fff;flex-shrink:0;border:3px solid #E5E7EB}
-.profile-photo-preview img{width:100%;height:100%;object-fit:cover}
-
-@media(max-width:720px){
-  .dashboard-listing-card{grid-template-columns:60px 1fr}
-  .listing-dash-actions{grid-column:1/-1;justify-content:flex-start}
-}
-</style>
 </head>
-<body>
+<body class="dashboard-page">
 <nav class="navbar" id="navbar"></nav>
 
-<div id="auth-gate" style="display:none;padding:80px 20px;text-align:center">
-  <h2 style="color:#C9A227;margin-bottom:10px">Login Required</h2>
-  <p style="color:#9CA3AF;margin-bottom:20px">Please sign in to access your dashboard.</p>
-  <a href="login.html" class="btn btn-primary btn-lg">Sign In</a>
+<div id="auth-gate" class="auth-gate-wrap hidden">
+  <div class="auth-gate-card">
+    <h2>Login Required</h2>
+    <p>Please sign in to access your dashboard.</p>
+    <a href="login.html" class="btn btn-primary btn-lg">Sign In</a>
+  </div>
 </div>
 
-<div id="dashboard" style="display:none">
+<div id="dashboard" class="hidden">
   <div class="dashboard-layout">
     <aside class="sidebar">
       <div class="sidebar-user">
@@ -69,22 +32,65 @@
         <div class="sidebar-user-name" id="sb-name">Loading...</div>
         <div class="sidebar-user-role" id="sb-role">Student · MNUC</div>
       </div>
+      
       <div class="sidebar-section-label">Marketplace</div>
-      <a class="sidebar-link active" onclick="showTab('overview')"  id="sl-overview"><span class="si">📊</span> Overview</a>
-      <a class="sidebar-link"        onclick="showTab('listings')"  id="sl-listings"><span class="si">📦</span> My Listings</a>
-      <a class="sidebar-link"        onclick="showTab('saved')"     id="sl-saved"><span class="si">❤️</span> Saved Items</a>
-      <a class="sidebar-link"        onclick="showTab('reviews')"   id="sl-reviews"><span class="si">⭐</span> My Reviews</a>
-      <a class="sidebar-link"        onclick="showTab('pricing')"   id="sl-pricing"><span class="si">💰</span> Pricing</a>
+      <a class="sidebar-link active" onclick="showTab('overview')" id="sl-overview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+        Overview
+      </a>
+      <a class="sidebar-link" onclick="showTab('listings')" id="sl-listings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+        My Listings
+      </a>
+      <a class="sidebar-link" onclick="showTab('saved')" id="sl-saved">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+        Saved Items
+      </a>
+      <a class="sidebar-link" onclick="showTab('reviews')" id="sl-reviews">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+        My Reviews
+      </a>
+      <a class="sidebar-link" onclick="showTab('pricing')" id="sl-pricing">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+        Pricing
+      </a>
+
       <div class="sidebar-section-label">Account</div>
-      <a class="sidebar-link"        onclick="showTab('profile')"   id="sl-profile"><span class="si">👤</span> My Profile</a>
-      <a class="sidebar-link"        onclick="showTab('broadcasts')" id="sl-broadcasts"><span class="si">📢</span> Announcements</a>
-      <a class="sidebar-link"        onclick="showTab('support')"    id="sl-support"><span class="si">🎫</span> My Tickets</a>
-      <hr style="border:none;border-top:1px solid #E5E7EB;margin:10px 16px">
-      <a class="sidebar-link" href="post.html"><span class="si">➕</span> Post Listing</a>
-      <a class="sidebar-link" href="browse.html"><span class="si">🔍</span> Browse</a>
-      <a class="sidebar-link" href="search-students.html"><span class="si">👥</span> Find Students</a>
-      <a class="sidebar-link" href="index.html"><span class="si">🏠</span> Home</a>
-      <a class="sidebar-link" onclick="doLogout()" style="color:#DC2626"><span class="si">🚪</span> Logout</a>
+      <a class="sidebar-link" onclick="showTab('profile')" id="sl-profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        My Profile
+      </a>
+      <a class="sidebar-link" onclick="showTab('broadcasts')" id="sl-broadcasts">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+        Announcements
+      </a>
+      <a class="sidebar-link" onclick="showTab('support')" id="sl-support">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect><path d="M2 8l10 6 10-6"></path></svg>
+        My Tickets
+      </a>
+      
+      <hr class="sidebar-divider">
+      
+      <a class="sidebar-link" href="post.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        Post Listing
+      </a>
+      <a class="sidebar-link" href="browse.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        Browse
+      </a>
+      <a class="sidebar-link" href="search-students.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        Find Students
+      </a>
+      <a class="sidebar-link" href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        Home
+      </a>
+      <a class="sidebar-link danger" onclick="doLogout()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+        Logout
+      </a>
     </aside>
 
     <div class="dashboard-main">
@@ -92,32 +98,63 @@
       <!-- OVERVIEW TAB -->
       <div class="tab-panel active" id="tab-overview">
         <div class="admin-header">
-          <h2 class="admin-title">My Dashboard</h2>
+          <div>
+            <h2 class="admin-title">My Dashboard</h2>
+            <p class="admin-subtitle">Welcome back, <span id="ov-welcome-name">Student</span>!</p>
+          </div>
           <a href="post.html" class="btn btn-primary">+ Post Listing</a>
         </div>
+        
         <div class="verification-banner hidden" id="verify-banner">
-          <strong>Verify your account</strong>
-          <p style="margin-top:4px">Your admission number is saved but admin approval is pending. Verified sellers get a trust badge on listings.</p>
+          <div class="verify-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          </div>
+          <div>
+            <strong>Verify your account</strong>
+            <p>Your admission number is saved but admin approval is pending. Verified sellers get a trust badge on listings.</p>
+          </div>
         </div>
+        
         <div class="stats-grid">
-          <div class="stat-card"><div class="stat-label">My Listings</div><div class="stat-val" id="st-listings">—</div><div class="stat-sub">Active on platform</div></div>
-          <div class="stat-card"><div class="stat-label">Total Views</div><div class="stat-val" id="st-views">—</div><div class="stat-sub">Across all listings</div></div>
-          <div class="stat-card"><div class="stat-label">WhatsApp Clicks</div><div class="stat-val" id="st-whatsapp">—</div><div class="stat-sub">Contact taps</div></div>
-          <div class="stat-card"><div class="stat-label">Saved Items</div><div class="stat-val" id="st-saved">—</div><div class="stat-sub">Items you saved</div></div>
+          <div class="stat-card">
+            <div class="stat-icon svg-navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg></div>
+            <div class="stat-info"><div class="stat-label">My Listings</div><div class="stat-val" id="st-listings">—</div><div class="stat-sub">Active on platform</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon svg-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></div>
+            <div class="stat-info"><div class="stat-label">Total Views</div><div class="stat-val" id="st-views">—</div><div class="stat-sub">Across all listings</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon svg-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></div>
+            <div class="stat-info"><div class="stat-label">WhatsApp Clicks</div><div class="stat-val" id="st-whatsapp">—</div><div class="stat-sub">Contact taps</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon svg-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></div>
+            <div class="stat-info"><div class="stat-label">Saved Items</div><div class="stat-val" id="st-saved">—</div><div class="stat-sub">Items you saved</div></div>
+          </div>
         </div>
-        <div class="card" style="margin-bottom:20px">
-          <div style="font-weight:700;margin-bottom:16px;font-size:1rem">📊 My Recent Listings</div>
+
+        <div class="card dash-card">
+          <div class="dash-card-head">
+            <h3>My Recent Listings</h3>
+          </div>
           <div id="overview-listings"><div class="loading-screen" style="min-height:120px"><div class="loader"></div></div></div>
         </div>
-        <div class="card">
-          <div style="font-weight:700;margin-bottom:16px;font-size:1rem">🚀 Boost Your Visibility</div>
-          <p style="color:#9CA3AF;font-size:.88rem;margin-bottom:16px">Promoted listings get 5x more views. Upgrade any listing for KES 200/week via M-Pesa.</p>
-          <a href="post.html#pricing" class="btn btn-primary">View Promotion Packages</a>
+
+        <div class="card dash-card">
+          <div class="dash-card-head">
+            <h3>🚀 Boost Your Visibility</h3>
+          </div>
+          <p class="dash-card-text">Promoted listings get 5x more views. Upgrade any listing for KES 200/week via M-Pesa.</p>
+          <a href="#tab-pricing" class="btn btn-primary btn-sm" onclick="showTab('pricing')">View Promotion Packages</a>
         </div>
-        <div class="card" style="margin-top:20px">
-          <div style="font-weight:700;margin-bottom:10px;font-size:1rem">Premium Seller</div>
-          <p id="premium-status" style="color:#9CA3AF;font-size:.88rem;margin-bottom:16px">Checking status...</p>
-          <button class="btn btn-primary" onclick="openPremiumModal()">Go Premium - KES 200/month</button>
+
+        <div class="card dash-card">
+          <div class="dash-card-head">
+            <h3>Premium Seller</h3>
+          </div>
+          <p id="premium-status" class="dash-card-text">Checking status...</p>
+          <button class="btn btn-gold btn-sm" onclick="openPremiumModal()">Go Premium - KES 200/month</button>
         </div>
       </div>
 
@@ -151,26 +188,26 @@
       <!-- PROFILE TAB -->
       <div class="tab-panel" id="tab-profile">
         <div class="admin-header"><h2 class="admin-title">My Profile</h2></div>
-        <div style="max-width:560px">
-          <div class="card">
-            <div id="profile-form" style="display:flex;flex-direction:column;gap:18px">
+        
+        <div class="profile-layout">
+          <div class="card profile-card">
+            <div id="profile-form" class="profile-form-wrap">
 
-              <!-- Avatar section -->
-              <div>
-                <div style="font-size:.76rem;font-weight:800;color:#9CA3AF;text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px">Profile Photo</div>
-                <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px">
-                  <div class="profile-photo-preview" id="p-avatar-preview" style="background:linear-gradient(135deg,#0E1B3D,#0052FF)">?</div>
-                  <div>
-                    <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 16px;background:#F3F4F6;border:1.5px solid #E5E7EB;border-radius:10px;cursor:pointer;font-size:.84rem;font-weight:700;color:#374151">
-                      📷 Upload Photo
-                      <input type="file" id="p-avatar" accept="image/png,image/jpeg,image/webp" style="display:none" onchange="previewUploadedPhoto(this)">
+              <div class="form-section">
+                <div class="form-section-label">Profile Photo</div>
+                <div class="profile-photo-row">
+                  <div class="profile-photo-preview" id="p-avatar-preview">?</div>
+                  <div class="profile-photo-actions">
+                    <label class="btn btn-secondary btn-sm">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                      Upload Photo
+                      <input type="file" id="p-avatar" accept="image/png,image/jpeg,image/webp" class="hidden-file-input" onchange="previewUploadedPhoto(this)">
                     </label>
-                    <p style="font-size:.74rem;color:#9CA3AF;margin-top:6px">JPG, PNG or WebP · Max 5MB</p>
-                    <p style="font-size:.74rem;margin-top:4px;font-weight:700" id="p-verification-badge">Verification status loading...</p>
+                    <p class="form-hint">JPG, PNG or WebP · Max 5MB</p>
+                    <p class="form-hint" id="p-verification-badge">Verification status loading...</p>
                   </div>
                 </div>
 
-                <!-- Avatar picker -->
                 <div class="avatar-picker-wrap">
                   <div class="avatar-picker-label">Or pick an avatar (great if you prefer privacy)</div>
                   <div class="avatar-picker-grid" id="avatar-picker-grid"></div>
@@ -178,7 +215,6 @@
                 <input type="hidden" id="p-avatar-url-selected" value="">
               </div>
 
-              <!-- Name & Phone -->
               <div class="form-grid">
                 <div class="form-group">
                   <label class="form-label">Full Name</label>
@@ -190,7 +226,6 @@
                 </div>
               </div>
 
-              <!-- Course & Year -->
               <div class="form-grid">
                 <div class="form-group">
                   <label class="form-label">Course</label>
@@ -224,7 +259,6 @@
                 </div>
               </div>
 
-              <!-- Admission & Hostel -->
               <div class="form-grid">
                 <div class="form-group">
                   <label class="form-label">Admission Number</label>
@@ -236,18 +270,19 @@
                 </div>
               </div>
 
-              <!-- Bio -->
               <div class="form-group">
-                <label class="form-label">Bio <span style="color:#9CA3AF;font-weight:400">(shown on your public profile)</span></label>
+                <label class="form-label">Bio <span class="label-muted">(shown on your public profile)</span></label>
                 <textarea class="form-input" id="p-bio" name="bio" rows="3" maxlength="200" placeholder="Tell other students what you sell or offer..."></textarea>
               </div>
 
-              <!-- View public profile link -->
-              <div id="public-profile-link-wrap" style="display:none">
-                <a id="public-profile-link" href="#" target="_blank" class="btn btn-secondary btn-sm">👁️ View My Public Profile</a>
+              <div id="public-profile-link-wrap" class="hidden">
+                <a id="public-profile-link" href="#" target="_blank" class="btn btn-ghost btn-sm">
+                  View My Public Profile
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
               </div>
 
-              <button class="btn btn-primary" id="save-profile-btn" style="min-height:48px">Save Profile</button>
+              <button class="btn btn-primary btn-lg btn-block" id="save-profile-btn">Save Profile</button>
             </div>
           </div>
         </div>
@@ -255,32 +290,32 @@
 
       <!-- PRICING TAB -->
       <div class="tab-panel" id="tab-pricing">
-        <div class="admin-header"><h2 class="admin-title">Pricing</h2></div>
+        <div class="admin-header"><h2 class="admin-title">Pricing & Promotions</h2></div>
         <div class="pricing-grid">
           <div class="pricing-card">
             <strong>Free</strong>
             <div class="pricing-amount">KES 0</div>
-            <p style="color:#9CA3AF;font-size:.88rem">Browse, save items and manage your profile.</p>
-            <a href="browse.html" class="btn btn-secondary">Browse Listings</a>
+            <p class="pricing-text">Browse, save items and manage your profile.</p>
+            <a href="browse.html" class="btn btn-secondary btn-block">Browse Listings</a>
           </div>
           <div class="pricing-card">
             <strong>Post a Listing</strong>
             <div class="pricing-amount">KES 30</div>
-            <p style="color:#9CA3AF;font-size:.88rem">Post a standard marketplace listing visible to all students.</p>
-            <a href="post.html" class="btn btn-primary">Post New Listing</a>
+            <p class="pricing-text">Post a standard marketplace listing visible to all students.</p>
+            <a href="post.html" class="btn btn-primary btn-block">Post New Listing</a>
           </div>
-          <div class="pricing-card">
+          <div class="pricing-card featured">
             <strong>Promote a Listing</strong>
             <div class="pricing-amount">KES 200</div>
-            <p style="color:#9CA3AF;font-size:.88rem">Boost one active listing for extra visibility this week.</p>
-            <select class="form-select" id="promo-listing-select" style="margin-bottom:8px"><option value="">Select active listing...</option></select>
-            <button class="btn btn-primary" type="button" onclick="promoteSelectedListing()">Promote Listing</button>
+            <p class="pricing-text">Boost one active listing for extra visibility this week.</p>
+            <select class="form-select" id="promo-listing-select"><option value="">Select active listing...</option></select>
+            <button class="btn btn-gold btn-block" type="button" onclick="promoteSelectedListing()">Promote Listing</button>
           </div>
           <div class="pricing-card">
             <strong>Fresher Banner</strong>
             <div class="pricing-amount">KES 500</div>
-            <p style="color:#9CA3AF;font-size:.88rem">Run a fresher-focused banner campaign on the homepage.</p>
-            <button class="btn btn-secondary" type="button" onclick="payDashboardPackage('banner',500,'Fresher Banner')">Pay for Banner</button>
+            <p class="pricing-text">Run a fresher-focused banner campaign on the homepage.</p>
+            <button class="btn btn-secondary btn-block" type="button" onclick="payDashboardPackage('banner',500,'Fresher Banner')">Pay for Banner</button>
           </div>
         </div>
       </div>
@@ -298,8 +333,8 @@
           <a href="support.html" class="btn btn-primary">Raise New Ticket</a>
         </div>
         <div class="stats-grid">
-          <div class="stat-card"><div class="stat-label">Open</div><div class="stat-val" id="ticket-open-stat">0</div></div>
-          <div class="stat-card"><div class="stat-label">Resolved</div><div class="stat-val" id="ticket-resolved-stat">0</div></div>
+          <div class="stat-card"><div class="stat-info"><div class="stat-label">Open</div><div class="stat-val" id="ticket-open-stat">0</div></div></div>
+          <div class="stat-card"><div class="stat-info"><div class="stat-label">Resolved</div><div class="stat-val" id="ticket-resolved-stat">0</div></div></div>
         </div>
         <div id="dashboard-tickets-wrap"><div class="loading-screen"><div class="loader"></div></div></div>
       </div>
@@ -313,10 +348,12 @@
   <div class="modal">
     <div class="modal-header">
       <div class="modal-title">Mark as Sold?</div>
-      <button class="modal-close" onclick="document.getElementById('sold-modal').classList.add('hidden')">x</button>
+      <button class="modal-close" onclick="document.getElementById('sold-modal').classList.add('hidden')" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
     </div>
-    <p style="color:#9CA3AF;margin-bottom:20px">This will mark your listing as sold and remove it from active listings.</p>
-    <div style="display:flex;gap:10px">
+    <p class="modal-text">This will mark your listing as sold and remove it from active listings.</p>
+    <div class="modal-actions">
       <button class="btn btn-primary" id="confirm-sold-btn">Yes, Mark Sold</button>
       <button class="btn btn-ghost" onclick="document.getElementById('sold-modal').classList.add('hidden')">Cancel</button>
     </div>
@@ -328,9 +365,11 @@
   <div class="modal">
     <div class="modal-header">
       <div class="modal-title">Go Premium - KES 200/month</div>
-      <button class="modal-close" onclick="closePremiumModal()">x</button>
+      <button class="modal-close" onclick="closePremiumModal()" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
     </div>
-    <p style="color:#9CA3AF;margin-bottom:16px">Premium sellers get unlimited free listings and a premium badge across all their listings.</p>
+    <p class="modal-text">Premium sellers get unlimited free listings and a premium badge across all their listings.</p>
     <div class="form-group">
       <label class="form-label">M-Pesa Phone Number</label>
       <input type="tel" class="form-input" id="premium-phone" placeholder="0712345678">
@@ -355,25 +394,38 @@ let phase9ListingFilter = 'all';
 const phase9Params = new URLSearchParams(location.search);
 const phase9InitialTab = phase9Params.get('tab') || 'overview';
 
-const p9Safe = v => typeof escapeHTML==='function' ? escapeHTML(v??''): String(v??''). replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const p9Safe = v => typeof escapeHTML==='function' ? escapeHTML(v??''): String(v??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const p9Money = v => typeof formatKES==='function' ? formatKES(v||0) : `KES ${Number(v||0).toLocaleString('en-KE')}`;
 const p9Toast = (m,t='info') => typeof toast==='function' ? toast(m,t) : console.log(m);
 const p9Img   = (url,w=300) => url && typeof cloudinaryFetchUrl==='function' ? cloudinaryFetchUrl(url,w) : url;
 const p9Ago   = v => { const ms=v?new Date(v).getTime():Date.now(); return typeof timeAgo==='function'?timeAgo(ms):new Date(ms).toLocaleDateString('en-KE'); };
 const p9Init2 = name => String(name||'?').split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2)||'?';
 
+// SVG Constants for dynamic JS
+const SVG_BOX = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>';
+const SVG_STAR_FILLED = '<svg class="star-filled" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>';
+const SVG_STAR_EMPTY = '<svg class="star-empty" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>';
+
+function renderStars(rating) {
+  let html = '';
+  for(let i=1; i<=5; i++) {
+    html += i <= rating ? SVG_STAR_FILLED : SVG_STAR_EMPTY;
+  }
+  return html;
+}
+
 /* ── Avatar Picker ── */
-const AVATAR_STYLES = [
-  {bg:'linear-gradient(135deg,#0E1B3D,#0052FF)',label:'Navy'},
-  {bg:'linear-gradient(135deg,#7C3AED,#A855F7)',label:'Purple'},
-  {bg:'linear-gradient(135deg,#059669,#10B981)',label:'Green'},
-  {bg:'linear-gradient(135deg,#DC2626,#F87171)',label:'Red'},
-  {bg:'linear-gradient(135deg,#D97706,#FBBF24)',label:'Gold'},
-  {bg:'linear-gradient(135deg,#0891B2,#22D3EE)',label:'Cyan'},
-  {bg:'linear-gradient(135deg,#BE185D,#F472B6)',label:'Pink'},
-  {bg:'linear-gradient(135deg,#374151,#9CA3AF)',label:'Grey'},
+/* ── Avatar Picker (Premium App-Grade) ── */
+const AVATAR_PRESETS = [
+  { bg: 'linear-gradient(135deg, #0E2040, #0052FF)', name: 'Navy Blue' },
+  { bg: 'linear-gradient(135deg, #7C3AED, #A855F7)', name: 'Royal Purple' },
+  { bg: 'linear-gradient(135deg, #059669, #10B981)', name: 'Emerald Green' },
+  { bg: 'linear-gradient(135deg, #DC2626, #F87171)', name: 'Crimson Red' },
+  { bg: 'linear-gradient(135deg, #D97706, #C9A227)', name: 'Campus Gold' },
+  { bg: 'linear-gradient(135deg, #0891B2, #22D3EE)', name: 'Ocean Cyan' },
+  { bg: 'linear-gradient(135deg, #BE185D, #F472B6)', name: 'Neon Pink' },
+  { bg: 'linear-gradient(135deg, #374151, #9CA3AF)', name: 'Slate Grey' }
 ];
-const EMOJI_AVATARS = ['🦁','🐯','🦊','🐼','🦅','🌟','🔥','⚡'];
 
 function buildAvatarPicker(){
   const grid = document.getElementById('avatar-picker-grid');
@@ -381,48 +433,52 @@ function buildAvatarPicker(){
   const ini = p9Init2(document.getElementById('p-name')?.value || phase9Profile?.full_name || 'S');
   grid.innerHTML = '';
 
-  AVATAR_STYLES.forEach(style=>{
+  AVATAR_PRESETS.forEach(style => {
     const btn = document.createElement('button');
-    btn.type='button'; btn.className='avatar-opt'; btn.title=style.label;
-    btn.style.background=style.bg; btn.textContent=ini;
-    btn.onclick=()=>selectAvatarOpt(btn,'initials',style.bg,ini);
-    grid.appendChild(btn);
-  });
-  EMOJI_AVATARS.forEach(emoji=>{
-    const btn = document.createElement('button');
-    btn.type='button'; btn.className='avatar-opt emoji'; btn.title='Emoji avatar';
-    btn.textContent=emoji;
-    btn.onclick=()=>selectAvatarOpt(btn,'emoji',null,emoji);
+    btn.type = 'button'; 
+    btn.className = 'avatar-opt'; 
+    btn.title = style.name;
+    btn.style.background = style.bg; 
+    btn.innerHTML = `<span>${ini}</span>`;
+    btn.onclick = () => selectAvatarOpt(btn, 'initials', style.bg, ini);
     grid.appendChild(btn);
   });
 }
 
 function selectAvatarOpt(btn, type, bg, content){
-  document.querySelectorAll('.avatar-opt').forEach(b=>b.classList.remove('selected'));
+  document.querySelectorAll('.avatar-opt').forEach(b => b.classList.remove('selected'));
   btn.classList.add('selected');
   const preview = document.getElementById('p-avatar-preview');
   if(preview){
-    if(type==='emoji'){ preview.style.background='#F3F4F6'; preview.innerHTML=`<span style="font-size:2rem">${content}</span>`; }
-    else { preview.style.background=bg; preview.innerHTML=`<span style="font-size:1.1rem;font-weight:900;color:#fff">${content}</span>`; }
+    preview.style.background = bg;
+    preview.innerHTML = `<span class="initials-prev">${content}</span>`;
   }
-  // Build inline SVG data URL
-  const c1 = (bg.match(/#[0-9a-fA-F]{6}/g)||['#0E1B3D','#0052FF']);
-  const svgContent = type==='emoji'
-    ? `<rect width="100" height="100" rx="50" fill="#F3F4F6"/><text x="50%" y="62%" text-anchor="middle" font-size="52">${content}</text>`
-    : `<defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${c1[0]}"/><stop offset="100%" stop-color="${c1[1]||c1[0]}"/></linearGradient></defs><circle cx="50" cy="50" r="50" fill="url(#g)"/><text x="50%" y="63%" text-anchor="middle" font-size="36" font-weight="900" font-family="Arial" fill="white">${content}</text>`;
-  const dataUrl = 'data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${svgContent}</svg>`)));
+  
+  // Build crisp inline SVG data URL for DB storage
+  const colors = bg.match(/#[0-9a-fA-F]{6}/g) || ['#0E2040', '#0052FF'];
+  const svgContent = `
+    <defs>
+      <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="${colors[0]}"/>
+        <stop offset="100%" stop-color="${colors[1] || colors[0]}"/>
+      </linearGradient>
+    </defs>
+    <circle cx="50" cy="50" r="50" fill="url(#g)"/>
+    <text x="50%" y="65%" text-anchor="middle" font-size="38" font-weight="900" font-family="Arial, sans-serif" fill="white">${content}</text>
+  `;
+  const dataUrl = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${svgContent}</svg>`)));
+  
   document.getElementById('p-avatar-url-selected').value = dataUrl;
   const fileInput = document.getElementById('p-avatar');
-  if(fileInput) fileInput.value='';
+  if(fileInput) fileInput.value = '';
 }
-
 window.previewUploadedPhoto = function(input){
   const file = input?.files?.[0];
   if(!file) return;
   const preview = document.getElementById('p-avatar-preview');
   if(preview){
     preview.style.background='none';
-    preview.innerHTML=`<img src="${URL.createObjectURL(file)}" style="width:100%;height:100%;object-fit:cover">`;
+    preview.innerHTML=`<img src="${URL.createObjectURL(file)}" alt="Profile preview">`;
   }
   document.querySelectorAll('.avatar-opt').forEach(b=>b.classList.remove('selected'));
   document.getElementById('p-avatar-url-selected').value='';
@@ -434,8 +490,8 @@ async function p9Init(){
   const { data:{ session } } = await sb9.auth.getSession();
   if(!session){ window.location.href=`login.html?next=${encodeURIComponent(location.pathname+location.search)}`; return; }
   phase9User = session.user;
-  document.getElementById('auth-gate').style.display='none';
-  document.getElementById('dashboard').style.display='block';
+  document.getElementById('auth-gate').classList.add('hidden');
+  document.getElementById('dashboard').classList.remove('hidden');
   if(typeof sbUserToNavUser==='function'&&typeof renderNavbar==='function') renderNavbar(sbUserToNavUser(phase9User));
   if(typeof renderFooter==='function') renderFooter();
   await p9LoadProfile();
@@ -483,12 +539,19 @@ function p9UpdateChrome(){
   const ini  = p9Init2(name);
   const av   = phase9Profile?.avatar_url;
   const verified = Boolean(phase9Profile?.is_verified);
+  
   document.getElementById('sb-name').textContent = name;
   document.getElementById('sb-role').textContent = verified ? 'Verified Seller' : 'Student · MNUC';
+  document.getElementById('ov-welcome-name').textContent = name.split(' ')[0];
+  
   const sbAv = document.getElementById('sb-avatar');
-  if(sbAv) sbAv.innerHTML = av ? `<img src="${p9Safe(p9Img(av,80))}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">` : ini;
+  if(sbAv) sbAv.innerHTML = av ? `<img src="${p9Safe(p9Img(av,80))}" alt="Avatar">` : ini;
+  
   const badge = document.getElementById('p-verification-badge');
-  if(badge){ badge.textContent=verified?'Verified seller — badge active on all listings.':' Verification pending admin approval.'; badge.style.color=verified?'#059669':'#9CA3AF'; }
+  if(badge){ 
+    badge.textContent = verified ? 'Verified seller — badge active on all listings.' : 'Verification pending admin approval.'; 
+    badge.classList.toggle('verified', verified); 
+  }
   document.getElementById('verify-banner')?.classList.toggle('hidden',verified);
 }
 
@@ -507,7 +570,7 @@ async function p9LoadOverview(){
     p9SetStat('st-saved',saved.length);
     p9RenderRecent(listings.slice(0,4));
     p9LoadPricingListings();
-  } catch(e){ if(recent) recent.innerHTML=`<p style="color:#9CA3AF">Could not load: ${p9Safe(e.message)}</p>`; }
+  } catch(e){ if(recent) recent.innerHTML=`<p class="text-muted">Could not load: ${p9Safe(e.message)}</p>`; }
 }
 
 function p9SetStat(id,val){ const el=document.getElementById(id); if(el) el.textContent=Number(val||0).toLocaleString('en-KE'); }
@@ -515,7 +578,7 @@ function p9SetStat(id,val){ const el=document.getElementById(id); if(el) el.text
 function p9RenderRecent(rows){
   const el=document.getElementById('overview-listings');
   if(!el) return;
-  el.innerHTML = rows.length ? rows.map(p9ListingCard).join('') : `<div class="empty-state"><h3>No listings yet</h3><p>Post your first listing and start selling.</p><a href="post.html" class="btn btn-primary" style="margin-top:12px">Post Listing</a></div>`;
+  el.innerHTML = rows.length ? rows.map(p9ListingCard).join('') : `<div class="empty-state"><h3>No listings yet</h3><p>Post your first listing and start selling.</p><a href="post.html" class="btn btn-primary">Post Listing</a></div>`;
 }
 
 /* ── Listings ── */
@@ -531,7 +594,7 @@ async function p9LoadMyListings(){
   if(!el) return;
   el.innerHTML='<div class="skeleton-card"></div>'.repeat(4);
   try{ await p9FetchListings(); p9RenderMyListings(); }
-  catch(e){ el.innerHTML=`<p style="color:#9CA3AF">Could not load listings: ${p9Safe(e.message)}</p>`; }
+  catch(e){ el.innerHTML=`<p class="text-muted">Could not load listings: ${p9Safe(e.message)}</p>`; }
 }
 
 function p9RenderMyListings(){
@@ -546,13 +609,13 @@ function p9ListingCard(row){
   const imgs = Array.isArray(norm.images)?norm.images:[];
   const status = row.status||'active';
   const sCls = status==='active'?'green':status==='deleted'?'red':'navy';
-  const thumb = imgs[0] ? `<img src="${p9Safe(p9Img(imgs[0],300))}" alt="${p9Safe(norm.title)}" loading="lazy">` : '📦';
+  const thumb = imgs[0] ? `<img src="${p9Safe(p9Img(imgs[0],300))}" alt="${p9Safe(norm.title)}" loading="lazy">` : SVG_BOX;
   return `<div class="dashboard-listing-card">
     <div class="listing-thumb">${thumb}</div>
     <div class="listing-info">
       <strong>${p9Safe(norm.title||'Untitled')}</strong>
-      <div>${p9Money(row.price)} · <span class="badge badge-${sCls}">${p9Safe(status)}</span></div>
-      <small style="color:#9CA3AF">${p9Ago(row.created_at)} · ${Number(row.views||0).toLocaleString('en-KE')} views</small>
+      <div class="listing-meta-row">${p9Money(row.price)} · <span class="badge badge-${sCls}">${p9Safe(status)}</span></div>
+      <small class="listing-sub">${p9Ago(row.created_at)} · ${Number(row.views||0).toLocaleString('en-KE')} views</small>
     </div>
     <div class="listing-dash-actions">
       <a href="listing.html?id=${p9Safe(row.id)}" class="btn btn-secondary btn-sm">View</a>
@@ -580,17 +643,17 @@ async function p9LoadSavedListings(){
     el.innerHTML = rows.length ? rows.map(row=>{
       const l = typeof normalizeListingSellerFields==='function'?normalizeListingSellerFields(row.listings||{}):row.listings||{};
       const imgs = Array.isArray(l.images)?l.images:[];
-      const thumb = imgs[0]?`<img src="${p9Safe(p9Img(imgs[0],300))}" loading="lazy">`:'📦';
+      const thumb = imgs[0]?`<img src="${p9Safe(p9Img(imgs[0],300))}" alt="${p9Safe(l.title)}" loading="lazy">`:SVG_BOX;
       return `<div class="dashboard-listing-card">
         <div class="listing-thumb">${thumb}</div>
-        <div class="listing-info"><strong>${p9Safe(l.title||'Saved listing')}</strong><div>${p9Money(l.price)}</div><small style="color:#9CA3AF">Saved ${p9Ago(row.created_at)}</small></div>
+        <div class="listing-info"><strong>${p9Safe(l.title||'Saved listing')}</strong><div class="listing-meta-row">${p9Money(l.price)}</div><small class="listing-sub">Saved ${p9Ago(row.created_at)}</small></div>
         <div class="listing-dash-actions">
           <a href="listing.html?id=${p9Safe(l.id||row.listing_id)}" class="btn btn-secondary btn-sm">View</a>
           <button class="btn btn-danger btn-sm" onclick="unsaveListing('${p9Safe(row.listing_id)}')">Unsave</button>
         </div>
       </div>`;
-    }).join('') : `<div class="empty-state"><h3>No saved items</h3><p>Browse listings and save items to revisit.</p><a href="browse.html" class="btn btn-primary" style="margin-top:12px">Browse Listings</a></div>`;
-  } catch(e){ el.innerHTML=`<p style="color:#9CA3AF">${p9Safe(e.message)}</p>`; }
+    }).join('') : `<div class="empty-state"><h3>No saved items</h3><p>Browse listings and save items to revisit.</p><a href="browse.html" class="btn btn-primary">Browse Listings</a></div>`;
+  } catch(e){ el.innerHTML=`<p class="text-muted">${p9Safe(e.message)}</p>`; }
 }
 
 /* ── Reviews ── */
@@ -601,21 +664,25 @@ async function p9LoadMyReviews(){
   const { data } = await sb9.from('seller_ratings').select('rating,review,created_at,profiles!seller_ratings_buyer_id_fkey(id,full_name,username,avatar_url)').eq('seller_id',phase9User.id).order('created_at',{ascending:false}).limit(20);
   if(!data?.length){ el.innerHTML=`<div class="empty-state"><h3>No reviews yet</h3><p>Reviews appear here after buyers rate you on listings.</p></div>`; return; }
   const { data:avg } = await sb9.from('seller_avg_ratings').select('avg_rating,total_ratings').eq('seller_id',phase9User.id).maybeSingle();
+  
   el.innerHTML = `
-    <div class="card" style="margin-bottom:20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
-      <div style="font-size:2.5rem;font-weight:900;color:#0E1B3D">${avg?.avg_rating||'—'}</div>
-      <div><div style="color:#F59E0B;font-size:1.2rem">${'★'.repeat(Math.round(avg?.avg_rating||0))}${'☆'.repeat(5-Math.round(avg?.avg_rating||0))}</div><div style="font-size:.82rem;color:#9CA3AF;font-weight:700">${avg?.total_ratings||0} total review${(avg?.total_ratings||0)===1?'':'s'}</div></div>
+    <div class="card rating-summary-card">
+      <div class="rating-big-num">${avg?.avg_rating || '—'}</div>
+      <div class="rating-summary-info">
+        <div class="rating-stars">${renderStars(Math.round(avg?.avg_rating || 0))}</div>
+        <div class="rating-total">${avg?.total_ratings || 0} total review${(avg?.total_ratings || 0)===1?'':'s'}</div>
+      </div>
     </div>
-    <div style="display:grid;gap:12px">
+    <div class="reviews-list">
     ${data.map(r=>{
       const b=r.profiles; const name=b?.full_name||b?.username||'Student';
-      return `<div class="card" style="padding:16px">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-          <a href="profile.html?id=${p9Safe(b?.id||'')})" style="font-size:.9rem;font-weight:700;color:#0E1B3D;text-decoration:none">${p9Safe(name)}</a>
-          <span style="color:#F59E0B">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span>
+      return `<div class="card review-item">
+        <div class="review-head">
+          <a href="profile.html?id=${p9Safe(b?.id||'')}" class="review-author">${p9Safe(name)}</a>
+          <span class="rating-stars">${renderStars(r.rating)}</span>
         </div>
-        ${r.review?`<p style="font-size:.88rem;color:#374151;line-height:1.6">${p9Safe(r.review)}</p>`:''}
-        <small style="color:#9CA3AF">${p9Ago(r.created_at)}</small>
+        ${r.review?`<p class="review-body">${p9Safe(r.review)}</p>`:''}
+        <small class="review-date">${p9Ago(r.created_at)}</small>
       </div>`;
     }).join('')}
     </div>`;
@@ -631,16 +698,15 @@ function p9LoadProfileForm(){
     const name = phase9Profile.full_name||phase9User.email||'Student';
     if(phase9Profile.avatar_url){
       preview.style.background='none';
-      preview.innerHTML=`<img src="${p9Safe(p9Img(phase9Profile.avatar_url,160))}" style="width:100%;height:100%;object-fit:cover">`;
+      preview.innerHTML=`<img src="${p9Safe(p9Img(phase9Profile.avatar_url,160))}" alt="Avatar">`;
     } else {
-      preview.style.background='linear-gradient(135deg,#0E1B3D,#0052FF)';
-      preview.innerHTML=`<span style="font-size:1.2rem;font-weight:900;color:#fff">${p9Init2(name)}</span>`;
+      preview.style.background='linear-gradient(135deg, #0E2040, #0052FF)';
+      preview.innerHTML=`<span class="initials-prev">${p9Init2(name)}</span>`;
     }
   }
-  // Show public profile link
   const linkWrap = document.getElementById('public-profile-link-wrap');
   const linkEl   = document.getElementById('public-profile-link');
-  if(linkWrap&&linkEl){ linkWrap.style.display='block'; linkEl.href=`profile.html?id=${phase9User.id}`; }
+  if(linkWrap&&linkEl){ linkWrap.classList.remove('hidden'); linkEl.href=`profile.html?id=${phase9User.id}`; }
   buildAvatarPicker();
   p9UpdateChrome();
 }
@@ -665,7 +731,7 @@ window.saveProfile = async function(){
     if(error) throw error;
     phase9Profile = { ...phase9Profile, ...payload };
     p9UpdateChrome();
-    p9Toast('Profile saved! ✅','success');
+    p9Toast('Profile saved!','success');
   } catch(e){ p9Toast(e.message,'error'); }
   finally{ if(btn){ btn.disabled=false; btn.textContent='Save Profile'; } }
 };
@@ -696,7 +762,7 @@ async function p9LoadBroadcasts(){
   el.innerHTML='<div class="loading-screen"><div class="loader"></div></div>';
   const { data } = await sb9.from('broadcasts').select('*').eq('is_active',true).order('created_at',{ascending:false}).limit(20);
   if(!data?.length){ el.innerHTML=`<div class="empty-state"><h3>No announcements yet</h3><p>Campus announcements will appear here.</p></div>`; return; }
-  el.innerHTML=data.map(b=>`<div class="card" style="margin-bottom:12px"><strong style="color:#0E1B3D">${p9Safe(b.title)}</strong><p style="color:#6B7280;font-size:.88rem;margin-top:6px;line-height:1.6">${p9Safe(b.message)}</p><small style="color:#9CA3AF">${p9Ago(b.created_at)}</small></div>`).join('');
+  el.innerHTML=data.map(b=>`<div class="card announce-card"><strong>${p9Safe(b.title)}</strong><p>${p9Safe(b.message)}</p><small>${p9Ago(b.created_at)}</small></div>`).join('');
 }
 
 /* ── Tickets ── */
@@ -712,14 +778,14 @@ async function p9LoadTickets(){
   if(!data?.length){ el.innerHTML=`<div class="empty-state"><h3>No tickets yet</h3><p>Raise a support ticket if you need help.</p></div>`; return; }
   el.innerHTML=`<div class="ticket-list">${data.map(t=>`
     <div class="ticket-row">
-      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <div class="ticket-head">
         <span class="ticket-code">${p9Safe(t.ticket_id||t.id?.slice(0,8)||'—')}</span>
         <span class="ticket-subject">${p9Safe(t.subject||'Support request')}</span>
         <span>${typeof supportStatusBadgeHTML==='function'?supportStatusBadgeHTML(t.status):`<span class="badge">${p9Safe(t.status)}</span>`}</span>
         <span class="ticket-date">${p9Ago(t.created_at)}</span>
       </div>
-      ${t.message?`<div class="ticket-detail" style="display:block;margin-top:10px;color:#6B7280;font-size:.88rem">${p9Safe(t.message)}</div>`:''}
-      ${t.admin_response?`<div class="support-response"><strong>Support Reply:</strong><p style="margin-top:6px;font-size:.88rem">${p9Safe(t.admin_response)}</p><small>${p9Ago(t.updated_at)}</small></div>`:''}
+      ${t.message?`<div class="ticket-detail">${p9Safe(t.message)}</div>`:''}
+      ${t.admin_response?`<div class="support-response"><strong>Support Reply:</strong><p>${p9Safe(t.admin_response)}</p><small>${p9Ago(t.updated_at)}</small></div>`:''}
     </div>`).join('')}</div>`;
 }
 

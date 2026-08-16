@@ -1,201 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Profile — MNUC Market</title>
 <meta name="description" content="View student profile, listings and reputation on MNUC Market.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230E1B3D'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-size='46' font-family='Arial' font-weight='700' fill='%23D4AF37'%3EM%3C/text%3E%3C/svg%3E">
-<meta name="theme-color" content="#0E1B3D">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230E2040'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-size='46' font-family='Arial' font-weight='700' fill='%23C9A227'%3EM%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0E2040">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20260601-mvp">
-<style>
-.profile-page { background:#F5F7FA; min-height:100vh; }
-
-.profile-banner {
-  height: 180px;
-  background: linear-gradient(135deg, #0E1B3D 0%, #0a2a5e 55%, rgba(201,162,39,.22) 100%);
-  position: relative;
-  overflow: hidden;
-}
-
-.profile-card {
-  background:#fff;
-  border-bottom: 1px solid #E5E7EB;
-}
-.profile-card-inner {
-  width: min(calc(100% - 40px), 1100px);
-  margin: 0 auto;
-  padding-bottom: 0;
-}
-.profile-avatar-row {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: -48px;
-  padding-bottom: 18px;
-  flex-wrap: wrap;
-}
-.profile-avatar {
-  width: 96px; height: 96px;
-  border-radius: 50%;
-  border: 4px solid #fff;
-  background: linear-gradient(135deg, #0E1B3D, #0052FF);
-  display: grid; place-items: center;
-  font-size: 2rem; font-weight: 800; color: #fff;
-  flex-shrink: 0;
-  box-shadow: 0 4px 20px rgba(14,32,64,.2);
-  overflow: hidden;
-}
-.profile-avatar img { width:100%;height:100%;object-fit:cover }
-.profile-actions { display:flex;gap:8px;align-items:center;padding-top:52px;flex-wrap:wrap }
-
-.profile-name {
-  font-size: clamp(1.3rem,3vw,1.8rem);
-  font-weight: 800; color: #0E1B3D;
-  margin-bottom: 4px;
-}
-.profile-username { font-size:.88rem;color:#6B7280;font-weight:600;margin-bottom:8px }
-.profile-bio { font-size:.92rem;color:#374151;line-height:1.6;max-width:560px;margin-bottom:12px }
-.profile-tags { display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px }
-.profile-tag {
-  display:inline-flex;align-items:center;gap:5px;
-  padding:5px 12px;border-radius:99px;
-  background:#F0F4FF;color:#1D4ED8;
-  font-size:.75rem;font-weight:700;
-}
-.profile-tag.green { background:#D1FAE5;color:#065F46 }
-.profile-tag.gold  { background:#FEF3C7;color:#92400E }
-.profile-tag.navy  { background:#EEF2FF;color:#3730A3 }
-
-.profile-stats {
-  display:flex;gap:0;
-  border-top:1px solid #F3F4F6;
-  margin-top:4px;
-}
-.profile-stat {
-  flex:1;padding:14px 18px;text-align:center;
-  border-right:1px solid #F3F4F6;
-}
-.profile-stat:last-child { border-right:none }
-.profile-stat strong {
-  display:block;font-size:1.4rem;font-weight:900;
-  color:#0E1B3D;line-height:1;margin-bottom:3px;
-}
-.profile-stat span { font-size:.72rem;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:.04em }
-
-.profile-tabs {
-  display:flex;gap:0;
-  border-bottom:2px solid #F3F4F6;
-  background:#fff;
-  position:sticky;top:64px;z-index:50;
-}
-.profile-tab {
-  padding:14px 22px;font-size:.88rem;font-weight:700;
-  color:#6B7280;border:none;background:none;
-  cursor:pointer;border-bottom:2px solid transparent;
-  margin-bottom:-2px;transition:all .18s;
-}
-.profile-tab.active { color:#0E1B3D;border-bottom-color:#0E1B3D }
-.profile-tab:hover { color:#0E1B3D }
-
-.profile-content {
-  width: min(calc(100% - 40px), 1100px);
-  margin: 0 auto;
-  padding: 28px 0 64px;
-}
-.tab-panel { display:none }
-.tab-panel.active { display:block }
-
-.profile-listings-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 16px;
-}
-
-.btn-follow { background:#0E1B3D;color:#fff;border:none }
-.btn-follow:hover { background:#0052FF }
-.btn-follow.following {
-  background:#fff;color:#0E1B3D;
-  border:1.5px solid #E5E7EB;
-}
-.btn-follow.following:hover { background:#FEE2E2;color:#DC2626;border-color:#FCA5A5 }
-
-.rep-badge {
-  display:inline-flex;align-items:center;gap:6px;
-  padding:5px 12px;border-radius:99px;
-  background:linear-gradient(135deg,rgba(201,162,39,.12),rgba(201,162,39,.06));
-  border:1px solid rgba(201,162,39,.3);
-  color:#92400E;font-size:.78rem;font-weight:800;
-}
-
-.profile-empty {
-  text-align:center;padding:52px 20px;
-  color:#9CA3AF;
-}
-.profile-empty .ei { font-size:2.5rem;margin-bottom:10px }
-.profile-empty p { font-size:.88rem }
-
-.about-grid { display:grid;grid-template-columns:1fr 1fr;gap:16px }
-.about-item { background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:18px 20px }
-.about-item label { font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#9CA3AF;display:block;margin-bottom:4px }
-.about-item span { font-size:.92rem;font-weight:600;color:#111827 }
-.interests-list { display:flex;gap:6px;flex-wrap:wrap;margin-top:10px }
-.interest-chip { padding:4px 10px;border-radius:99px;background:#EEF2FF;color:#3730A3;font-size:.75rem;font-weight:700 }
-
-.verified-ribbon {
-  display:inline-flex;align-items:center;gap:5px;
-  padding:3px 10px;border-radius:99px;
-  background:#D1FAE5;color:#065F46;
-  font-size:.72rem;font-weight:800;
-}
-
-.skeleton-card {
-  background:#E5E7EB;border-radius:14px;
-  height:240px;animation:pulse 1.4s ease-in-out infinite;
-}
-@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.5} }
-.skeleton-line {
-  background:#E5E7EB;border-radius:6px;
-  height:14px;animation:pulse 1.4s ease-in-out infinite;
-}
-
-@media(max-width:680px){
-  .profile-banner { height:130px }
-  .profile-avatar { width:80px;height:80px;font-size:1.6rem }
-  .profile-actions { padding-top:44px }
-  .profile-stats { flex-wrap:wrap }
-  .profile-stat { flex:1 1 33% }
-  .about-grid { grid-template-columns:1fr }
-  .profile-tab { padding:12px 14px;font-size:.8rem }
-  .profile-listings-grid { grid-template-columns:repeat(2,1fr);gap:12px }
-}
-</style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=20260601-mvp"></script>
-<script src="js/app.js?v=20260601-mvp" defer></script>
 </head>
 <body class="profile-page">
 
 <nav class="navbar" id="navbar"></nav>
 
-<!-- Skeleton -->
 <div id="profile-skeleton">
-  <div style="height:180px;background:linear-gradient(135deg,#E5E7EB,#F3F4F6)"></div>
-  <div style="background:#fff;padding:20px;border-bottom:1px solid #E5E7EB">
-    <div style="display:flex;align-items:flex-end;gap:16px;margin-top:-40px;padding-bottom:16px">
-      <div style="width:96px;height:96px;border-radius:50%;background:#E5E7EB;border:4px solid #fff;flex-shrink:0;animation:pulse 1.4s ease-in-out infinite"></div>
-      <div style="flex:1;padding-top:52px">
-        <div class="skeleton-line" style="width:180px;margin-bottom:8px"></div>
-        <div class="skeleton-line" style="width:120px"></div>
-      </div>
+  <div class="profile-skel-banner"></div>
+  <div class="profile-skel-body">
+    <div class="profile-skel-avatar"></div>
+    <div class="profile-skel-info">
+      <div class="skel-line" style="width:180px;margin-bottom:8px"></div>
+      <div class="skel-line" style="width:120px"></div>
     </div>
   </div>
 </div>
 
-<!-- Main profile -->
-<div id="profile-main" style="display:none">
-
+<div id="profile-main" class="hidden">
   <div class="profile-banner"></div>
 
   <div class="profile-card">
@@ -207,7 +37,7 @@
 
       <div id="profile-name-el" class="profile-name"></div>
       <div id="profile-username-el" class="profile-username"></div>
-      <div id="profile-badges-el" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"></div>
+      <div id="profile-badges-el" class="profile-badges"></div>
       <div id="profile-bio-el" class="profile-bio"></div>
       <div id="profile-tags-el" class="profile-tags"></div>
 
@@ -220,7 +50,7 @@
       </div>
     </div>
 
-    <div class="profile-tabs" style="width:min(calc(100% - 40px),1100px);margin:0 auto">
+    <div class="profile-tabs">
       <button class="profile-tab active" onclick="switchTab('listings',this)">Listings</button>
       <button class="profile-tab" onclick="switchTab('about',this)">About</button>
       <button class="profile-tab" onclick="switchTab('followers',this)">Followers</button>
@@ -235,22 +65,25 @@
       <div class="about-grid" id="about-grid"></div>
     </div>
     <div class="tab-panel" id="tab-followers">
-      <div id="followers-list" style="display:grid;gap:12px;max-width:560px"></div>
+      <div id="followers-list" class="followers-list"></div>
     </div>
   </div>
 </div>
 
-<!-- Not found -->
-<div id="profile-not-found" style="display:none;text-align:center;padding:80px 20px">
-  <div style="font-size:3rem;margin-bottom:12px">👤</div>
-  <h2 style="color:#0E1B3D;font-size:1.3rem;font-weight:800;margin-bottom:8px">Profile not found</h2>
-  <p style="color:#6B7280;margin-bottom:20px">This profile doesn't exist or may have been removed.</p>
+<div id="profile-not-found" class="profile-not-found hidden">
+  <div class="not-found-icon">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+  </div>
+  <h2>Profile not found</h2>
+  <p>This profile doesn't exist or may have been removed.</p>
   <a href="index.html" class="btn btn-primary">Back to Home</a>
 </div>
 
 <footer class="footer" id="footer"></footer>
 <div id="toast-container"></div>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="js/config.js?v=20260601-mvp"></script>
+<script src="js/app.js?v=20260601-mvp" defer></script>
 <script type="module">
 const sb = window._sb;
 
@@ -268,10 +101,8 @@ function memberSince(d){
   if(!d) return 'Recently joined';
   return new Date(d).toLocaleDateString('en-KE',{month:'long',year:'numeric'});
 }
-function initials(name){
-  return String(name||'?').split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2)||'?';
-}
-function money(v){ return 'KES '+(Number(v||0)).toLocaleString('en-KE') }
+function initials(name){ return String(name||'?').split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2)||'?'; }
+function money(v){ return 'KES '+(Number(v||0)).toLocaleString('en-KE'); }
 
 const params    = new URLSearchParams(location.search);
 const profileId = params.get('id') || '';
@@ -309,15 +140,13 @@ async function loadProfile(){
     loadFollowState()
   ]);
 
-  document.getElementById('profile-skeleton').style.display = 'none';
-  document.getElementById('profile-main').style.display = 'block';
+  document.getElementById('profile-skeleton').classList.add('hidden');
+  document.getElementById('profile-main').classList.remove('hidden');
   document.title = `${profileData.full_name||profileData.username||'Profile'} — MNUC Market`;
 }
 
 async function renderProfile(){
   const p = profileData;
-
-  // Avatar
   const avEl = document.getElementById('profile-avatar-el');
   if(p.avatar_url){
     avEl.innerHTML = `<img src="${san(p.avatar_url)}" alt="${san(p.full_name||'')}" loading="lazy">`;
@@ -330,9 +159,9 @@ async function renderProfile(){
 
   const badgesEl = document.getElementById('profile-badges-el');
   const badges = [];
-  if(p.is_verified) badges.push(`<span class="verified-ribbon">✅ Verified</span>`);
-  if(p.role === 'admin' || p.role === 'moderator') badges.push(`<span class="profile-tag navy">🛡️ ${san(p.role)}</span>`);
-  if(p.reputation_points >= 100) badges.push(`<span class="rep-badge">⭐ ${san(String(p.reputation_points))} Rep</span>`);
+  if(p.is_verified) badges.push(`<span class="badge-verified"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Verified</span>`);
+  if(p.role === 'admin' || p.role === 'moderator') badges.push(`<span class="badge-navy"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg> ${san(p.role)}</span>`);
+  if(p.reputation_points >= 100) badges.push(`<span class="badge-rep"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> ${san(String(p.reputation_points))} Rep</span>`);
   badgesEl.innerHTML = badges.join('');
 
   const bioEl = document.getElementById('profile-bio-el');
@@ -341,9 +170,9 @@ async function renderProfile(){
 
   const tagsEl = document.getElementById('profile-tags-el');
   const tags = [];
-  if(p.course) tags.push(`<span class="profile-tag">📚 ${san(p.course)}</span>`);
-  if(p.year_of_study) tags.push(`<span class="profile-tag green">🎓 Year ${san(p.year_of_study)}</span>`);
-  if(p.user_type) tags.push(`<span class="profile-tag gold">🏷️ ${san(p.user_type)}</span>`);
+  if(p.course) tags.push(`<span class="profile-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> ${san(p.course)}</span>`);
+  if(p.year_of_study) tags.push(`<span class="profile-tag green"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> Year ${san(p.year_of_study)}</span>`);
+  if(p.user_type) tags.push(`<span class="profile-tag gold"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg> ${san(p.user_type)}</span>`);
   tagsEl.innerHTML = tags.join('');
   tagsEl.style.display = tags.length ? 'flex' : 'none';
 
@@ -361,14 +190,17 @@ function renderActions(){
 
   let html = '';
   if(isOwnProfile){
-    html += `<a href="dashboard.html" class="btn btn-primary btn-sm">✏️ Edit Profile</a>`;
+    html += `<a href="dashboard.html" class="btn btn-primary btn-sm">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      Edit Profile
+    </a>`;
   } else {
     html += `<button class="btn btn-follow btn-sm ${isFollowing?'following':''}" id="follow-btn" onclick="toggleFollow()">
-      ${isFollowing ? '✓ Following' : '+ Follow'}
+      ${isFollowing ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Following' : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Follow'}
     </button>`;
     if(waPhone){
       html += `<a href="https://wa.me/${waPhone}?text=${waMsg}" target="_blank" rel="noopener" class="btn btn-wa btn-sm">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.557 4.122 1.533 5.856L.057 24l6.304-1.653A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894a9.877 9.877 0 0 1-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374A9.861 9.861 0 0 1 2.106 12C2.106 6.53 6.53 2.106 12 2.106c5.471 0 9.894 4.424 9.894 9.894 0 5.471-4.423 9.894-9.894 9.894z"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.557 4.122 1.533 5.856L.057 24l6.304-1.653A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
         WhatsApp
       </a>`;
     }
@@ -407,18 +239,13 @@ window.toggleFollow = async function(){
   if(btn) btn.disabled = true;
 
   if(isFollowing){
-    await sb.from('follows').delete()
-      .eq('follower_id', currentUser.id)
-      .eq('following_id', profileId);
+    await sb.from('follows').delete().eq('follower_id', currentUser.id).eq('following_id', profileId);
     isFollowing = false;
     if(typeof toast==='function') toast('Unfollowed', 'info');
   } else {
-    await sb.from('follows').insert({
-      follower_id: currentUser.id,
-      following_id: profileId
-    });
+    await sb.from('follows').insert({ follower_id: currentUser.id, following_id: profileId });
     isFollowing = true;
-    if(typeof toast==='function') toast(`Following ${san(profileData.full_name||'this student')} 🎉`, 'success');
+    if(typeof toast==='function') toast(`Following ${san(profileData.full_name||'this student')}`, 'success');
   }
   renderActions();
   await loadFollowCounts();
@@ -438,26 +265,28 @@ async function loadListings(){
 
   if(error || !data?.length){
     grid.innerHTML = `
-      <div class="profile-empty" style="grid-column:1/-1">
-        <div class="ei">📦</div>
+      <div class="profile-empty">
+        <div class="empty-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+        </div>
         <p>${isOwnProfile ? "You haven't posted any listings yet." : "This student hasn't posted any listings yet."}</p>
-        ${isOwnProfile ? '<a href="post.html" class="btn btn-primary" style="margin-top:14px">Post a Listing</a>' : ''}
+        ${isOwnProfile ? '<a href="post.html" class="btn btn-primary btn-sm">Post a Listing</a>' : ''}
       </div>`;
     return;
   }
 
   grid.innerHTML = data.map(row => {
     const img = Array.isArray(row.images)&&row.images[0]
-      ? `<div style="position:relative;padding-top:100%;overflow:hidden;background:#F0F4F8;border-radius:12px 12px 0 0"><img src="${san(row.images[0])}" alt="${san(row.title)}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>`
-      : `<div style="padding-top:100%;background:#F0F4F8;border-radius:12px 12px 0 0;display:grid;place-items:center;position:relative"><span style="position:absolute;inset:0;display:grid;place-items:center;font-size:2rem">📦</span></div>`;
+      ? `<img src="${san(row.images[0])}" alt="${san(row.title)}" loading="lazy">`
+      : `<div class="listing-placeholder"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>`;
     return `
-      <a href="listing.html?id=${san(row.id)}" style="text-decoration:none;color:inherit;background:#fff;border:1px solid #E5E7EB;border-radius:14px;overflow:hidden;display:block;transition:box-shadow .18s,transform .18s" onmouseover="this.style.boxShadow='0 8px 24px rgba(14,32,64,.1)';this.style.transform='translateY(-2px)'" onmouseout="this.style.boxShadow='';this.style.transform=''">
-        ${img}
-        <div style="padding:12px 14px">
-          <div style="font-size:.7rem;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px">${san(row.category||'')}</div>
-          <div style="font-size:.9rem;font-weight:700;color:#111827;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${san(row.title||'')}</div>
-          <div style="font-size:1rem;font-weight:900;color:#0E1B3D">${money(row.price)}</div>
-          <div style="font-size:.74rem;color:#9CA3AF;margin-top:4px">${timeAgoLocal(row.created_at)}</div>
+      <a href="listing.html?id=${san(row.id)}" class="profile-listing-card">
+        <div class="plc-image-wrap">${img}</div>
+        <div class="plc-body">
+          <div class="plc-category">${san(row.category||'')}</div>
+          <div class="plc-title">${san(row.title||'')}</div>
+          <div class="plc-price">${money(row.price)}</div>
+          <div class="plc-time">${timeAgoLocal(row.created_at)}</div>
         </div>
       </a>`;
   }).join('');
@@ -484,7 +313,7 @@ function renderAbout(){
 
   if(p.interests?.length){
     grid.innerHTML += `
-      <div class="about-item" style="grid-column:1/-1">
+      <div class="about-item about-item-full">
         <label>Interests</label>
         <div class="interests-list">
           ${p.interests.map(i=>`<span class="interest-chip">${san(i)}</span>`).join('')}
@@ -495,7 +324,7 @@ function renderAbout(){
 
 async function loadFollowers(){
   const el = document.getElementById('followers-list');
-  el.innerHTML = `<div style="color:#9CA3AF;font-size:.88rem;padding:20px 0">Loading followers…</div>`;
+  el.innerHTML = `<div class="loading-text">Loading followers…</div>`;
 
   const { data, error } = await sb
     .from('follows')
@@ -505,7 +334,7 @@ async function loadFollowers(){
     .limit(30);
 
   if(error || !data?.length){
-    el.innerHTML = `<div class="profile-empty"><div class="ei">👥</div><p>No followers yet.</p></div>`;
+    el.innerHTML = `<div class="profile-empty"><div class="empty-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><p>No followers yet.</p></div>`;
     return;
   }
 
@@ -513,16 +342,16 @@ async function loadFollowers(){
     const f = row.public_public_public_public_profiles;
     if(!f) return '';
     const av = f.avatar_url
-      ? `<img src="${san(f.avatar_url)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`
-      : `<span style="font-size:.9rem;font-weight:800;color:#fff">${initials(f.full_name||f.username||'?')}</span>`;
+      ? `<img src="${san(f.avatar_url)}" alt="${san(f.full_name||'')}">`
+      : `<span>${initials(f.full_name||f.username||'?')}</span>`;
     return `
-      <a href="profile.html?id=${san(f.id)}" style="display:flex;align-items:center;gap:14px;padding:14px 18px;background:#fff;border:1px solid #E5E7EB;border-radius:14px;text-decoration:none;color:inherit;transition:box-shadow .18s" onmouseover="this.style.boxShadow='0 4px 16px rgba(14,32,64,.08)'" onmouseout="this.style.boxShadow=''">
-        <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#0E1B3D,#0052FF);display:grid;place-items:center;flex-shrink:0;overflow:hidden">${av}</div>
-        <div style="flex:1;min-width:0">
-          <div style="font-size:.92rem;font-weight:700;color:#111827">${san(f.full_name||f.username||'Student')} ${f.is_verified?'<span style="color:#059669;font-size:.75rem">✅</span>':''}</div>
-          <div style="font-size:.78rem;color:#9CA3AF">${f.username?`@${san(f.username)}`:''} ${f.course?`· ${san(f.course)}`:''}</div>
+      <a href="profile.html?id=${san(f.id)}" class="follower-row">
+        <div class="follower-avatar">${av}</div>
+        <div class="follower-info">
+          <div class="follower-name">${san(f.full_name||f.username||'Student')} ${f.is_verified?'<svg class="verify-tick" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>':''}</div>
+          <div class="follower-sub">${f.username?`@${san(f.username)}`:''} ${f.course?`· ${san(f.course)}`:''}</div>
         </div>
-        <span style="font-size:.78rem;color:#0052FF;font-weight:700">View →</span>
+        <span class="view-link">View <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
       </a>`;
   }).join('');
 }
@@ -536,19 +365,15 @@ window.switchTab = function(name, btn){
 };
 
 function showNotFound(){
-  document.getElementById('profile-skeleton').style.display = 'none';
-  document.getElementById('profile-not-found').style.display = 'block';
+  document.getElementById('profile-skeleton').classList.add('hidden');
+  document.getElementById('profile-not-found').classList.remove('hidden');
   if(typeof renderNavbar==='function') renderNavbar(null);
   if(typeof renderFooter==='function') renderFooter();
 }
 
 async function loadProfileRating() {
   if (!profileId) return;
-  const { data } = await sb
-    .from('seller_avg_ratings')
-    .select('avg_rating, total_ratings')
-    .eq('seller_id', profileId)
-    .maybeSingle();
+  const { data } = await sb.from('seller_avg_ratings').select('avg_rating, total_ratings').eq('seller_id', profileId).maybeSingle();
 
   const avg   = data?.avg_rating || 0;
   const total = data?.total_ratings || 0;
@@ -561,22 +386,22 @@ async function loadProfileRating() {
     return;
   }
 
-  el.innerHTML = `<span style="color:#F59E0B">★</span> ${avg}`;
+  el.innerHTML = `<span style="color:var(--mnuc-gold)">★</span> ${avg}`;
   el.closest('.profile-stat').querySelector('span').textContent = `${total} review${total===1?'':'s'}`;
 
-  // Also inject a reviews section at the bottom of the Listings tab
   const reviewsSection = document.getElementById('profile-reviews-section');
   if (!reviewsSection) {
     const listingsTab = document.getElementById('tab-listings');
     if (listingsTab) {
       const section = document.createElement('div');
       section.id = 'profile-reviews-section';
-      section.style.cssText = 'margin-top:28px';
+      section.className = 'profile-reviews-section';
       section.innerHTML = `
-        <div style="font-size:.76rem;font-weight:800;color:#9CA3AF;text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px">
-          ⭐ Reviews from buyers
+        <div class="reviews-header">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          Reviews from buyers
         </div>
-        <div id="profile-reviews-list" style="display:grid;gap:12px;max-width:680px"></div>`;
+        <div id="profile-reviews-list" class="reviews-list"></div>`;
       listingsTab.appendChild(section);
     }
   }
@@ -596,33 +421,39 @@ async function loadProfileReviews() {
     .limit(10);
 
   if (!data?.length) {
-    el.innerHTML = `<div style="color:#9CA3AF;font-size:.88rem;padding:12px 0">No reviews yet.</div>`;
+    el.innerHTML = `<div class="empty-reviews">No reviews yet.</div>`;
     return;
   }
 
   el.innerHTML = data.map(r => {
-    const buyer = r.public_public_
-  ;
+    // Fixed broken variable name here
+    const buyer = r.public_public_public_public_profiles;
     const name  = buyer?.full_name || buyer?.username || 'Student';
     const initEl = buyer?.avatar_url
-      ? `<img src="${san(buyer.avatar_url)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`
-      : `<span style="font-size:.8rem;font-weight:800;color:#fff">${initials(name)}</span>`;
-    const stars = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
+      ? `<img src="${san(buyer.avatar_url)}" alt="${san(name)}">`
+      : `<span>${initials(name)}</span>`;
+    
+    let starsHTML = '';
+    for(let i=1; i<=5; i++) {
+      starsHTML += i <= r.rating 
+        ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="color:var(--mnuc-gold)"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>'
+        : '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="color:var(--border-strong)"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>';
+    }
     const date  = new Date(r.created_at).toLocaleDateString('en-KE', { day:'numeric', month:'short', year:'numeric' });
 
     return `
-      <div style="background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:16px 18px">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-          <div style="display:flex;align-items:center;gap:10px">
-            <a href="profile.html?id=${san(buyer?.id||'')}" style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#0E1B3D,#0052FF);display:grid;place-items:center;flex-shrink:0;overflow:hidden;text-decoration:none">${initEl}</a>
+      <div class="review-card">
+        <div class="review-head">
+          <div class="reviewer-info">
+            <a href="profile.html?id=${san(buyer?.id||'')}" class="reviewer-avatar">${initEl}</a>
             <div>
-              <div style="font-size:.88rem;font-weight:700;color:#111">${san(name)}</div>
-              <div style="font-size:.74rem;color:#9CA3AF">${date}</div>
+              <div class="reviewer-name">${san(name)}</div>
+              <div class="review-date">${date}</div>
             </div>
           </div>
-          <div style="color:#F59E0B;font-size:1rem;letter-spacing:1px">${stars}</div>
+          <div class="review-stars">${starsHTML}</div>
         </div>
-        ${r.review ? `<div style="font-size:.88rem;color:#374151;line-height:1.6">${san(r.review)}</div>` : ''}
+        ${r.review ? `<div class="review-body">${san(r.review)}</div>` : ''}
       </div>`;
   }).join('');
 }

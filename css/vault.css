@@ -1,0 +1,51 @@
+/* ============================================================
+   VAULT.CSS - Academic Past Papers Vault
+   ============================================================ */
+
+.vault-hero {
+  position: relative;
+  padding: 120px 0 80px;
+  text-align: center;
+  color: var(--white);
+  background: linear-gradient(135deg, rgba(14,32,64,0.95) 0%, rgba(0,82,255,0.8) 100%),
+              url('https://library.mnu.ac.ke/wp-content/uploads/2022/08/MNUC-Library-6-scaled.jpg') center/cover no-repeat fixed;
+  border-bottom-left-radius: 40px;
+  border-bottom-right-radius: 40px;
+  overflow: hidden;
+}
+.vault-hero h1 { font-family: var(--ff-head); font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 16px; }
+.vault-hero p { max-width: 600px; margin: 0 auto 32px; font-size: 1.1rem; color: rgba(255,255,255,0.8); }
+
+.vault-search {
+  max-width: 600px; margin: 0 auto;
+  display: flex; align-items: center; gap: 8px;
+  background: var(--white); border-radius: var(--radius-pill);
+  padding: 8px;
+  box-shadow: var(--shadow-lg);
+}
+.vault-search input { flex: 1; border: 0; outline: 0; padding: 0 16px; font-size: 1rem; color: var(--text); }
+
+.vault-stats {
+  display: flex; justify-content: center; gap: 48px;
+  margin-top: 48px; flex-wrap: wrap;
+}
+.vault-stat strong { display: block; font-family: var(--ff-head); font-size: 2rem; font-weight: 800; color: var(--mnuc-gold-lt); }
+.vault-stat span { font-size: 0.9rem; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 0.05em; }
+
+.vault-section { padding: 80px 0; }
+.papers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+
+.paper-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex; flex-direction: column; gap: 12px;
+  transition: all var(--trans);
+}
+.paper-card:hover { border-color: var(--mnuc-blue); box-shadow: var(--shadow-md); transform: translateY(-4px); }
+.paper-icon { width: 48px; height: 48px; display: grid; place-items: center; background: #F0F4FF; color: var(--mnuc-blue); border-radius: 12px; font-size: 1.5rem; }
+.paper-title { font-family: var(--ff-head); font-size: 1.1rem; font-weight: 700; color: var(--mnuc-navy); }
+.paper-meta { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border); }
+.paper-meta span { font-size: 0.85rem; color: var(--text-muted); }
+.paper-download { color: var(--mnuc-blue); font-weight: 700; font-size: 0.9rem; display: flex; align-items: center; gap: 6px; }

@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-site-verification" content="wsdWlwbMN8Gb-X8sCDrpSI055_3InMafVgk8piQqkrs" />
-<title>MNUC Market — Campus Life, Buy, Sell & More | Mama Ngina University Juja</title>
+<title>MNUC Market — Student Marketplace for Mama Ngina University College</title>
 <meta name="description" content="Everything happening at MNUC — buy, sell, find rooms, notes, deals and campus conversations. The digital home of Mama Ngina University College students, Juja.">
 <meta name="keywords" content="MNUC Market, Mama Ngina University College, campus marketplace Juja, student marketplace Kenya, MNUC Juja">
 <meta name="robots" content="index, follow">
@@ -23,154 +24,9 @@
 <link rel="preconnect" href="https://res.cloudinary.com">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230E1B3D'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-size='46' font-family='Arial' font-weight='700' fill='%23D4AF37'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="/assets/logo.png">
-<meta name="theme-color" content="#0E1B3D">
+<meta name="theme-color" content="#0E2040">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20260601-mvp">
-
-<style>
-/* ═══════════════════════════════════════════
-   HOMEPAGE STYLES — scoped to .home-page
-═══════════════════════════════════════════ */
-
-/* ── Greeting ── */
-.hero-greeting { display:none;font-size:15px;font-weight:500;color:rgba(255,255,255,.72);margin-bottom:6px;letter-spacing:.01em }
-.hero-greeting.visible { display:block }
-.hero-greeting strong { color:#D4AF37;font-weight:700 }
-.hero-greeting-sub { display:none;font-size:24px;font-weight:800;color:#fff;margin-bottom:16px;line-height:1.2 }
-.hero-greeting-sub.visible { display:block }
-
-/* ── Quick Actions ── */
-.quick-actions-grid {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:10px;
-  margin-top:-40px;
-  position:relative;
-  z-index:20;
-}
-@media(max-width:680px){ .quick-actions-grid{gap:8px;margin-top:-32px} }
-@media(max-width:380px){ .quick-actions-grid{gap:6px} }
-.qa-item {
-  display:flex;flex-direction:column;align-items:center;gap:7px;
-  padding:16px 8px;
-  background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:16px;
-  text-decoration:none;color:#0E1B3D;
-  box-shadow:0 4px 20px rgba(14,32,64,.1);
-  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
-  cursor:pointer;
-}
-.qa-item:hover { transform:translateY(-3px);box-shadow:0 10px 32px rgba(14,32,64,.14);border-color:rgba(0,82,255,.18) }
-.qa-icon { width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:1.3rem;flex-shrink:0 }
-.qa-label { font-size:.68rem;font-weight:800;color:#0E1B3D;text-align:center;line-height:1.25;letter-spacing:.01em }
-@media(max-width:680px){ .qa-item{padding:12px 6px} .qa-icon{width:38px;height:38px;font-size:1.1rem;border-radius:12px} .qa-label{font-size:.62rem} }
-
-/* ── Section header ── */
-.hp-section-head { display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:18px }
-.hp-section-head h2 { font-size:clamp(1.25rem,3vw,1.6rem);font-weight:800;color:#0E1B3D;letter-spacing:0;line-height:1.15;margin-top:4px }
-.hp-kicker { display:block;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:#D4AF37;margin-bottom:3px }
-.hp-see-all { font-size:.8rem;font-weight:700;color:#0052FF;white-space:nowrap;padding:7px 14px;border:1.5px solid rgba(0,82,255,.2);border-radius:99px;transition:all .18s;flex-shrink:0;text-decoration:none }
-.hp-see-all:hover { background:#0052FF;color:#fff;border-color:#0052FF }
-
-/* ── Student Requests ── */
-.requests-list { border:1px solid #E5E7EB;border-radius:16px;overflow:hidden;background:#fff }
-.request-item { display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid #F3F4F6;cursor:pointer;text-decoration:none;color:inherit;transition:background .15s }
-.request-item:last-child { border-bottom:none }
-.request-item:hover { background:#fafafa }
-.req-icon { width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;flex-shrink:0 }
-.req-icon-rental { background:#EDE9FE } .req-icon-books { background:#D1FAE5 } .req-icon-electronics { background:#FEF3C7 } .req-icon-beddings { background:#FCE7F3 } .req-icon-services { background:#DBEAFE } .req-icon-other { background:#F3F4F6 }
-.req-body { flex:1;min-width:0 }
-.req-title { font-size:13.5px;font-weight:600;color:#111827;line-height:1.4;margin-bottom:2px }
-.req-meta { font-size:11.5px;color:#9CA3AF }
-.req-status { font-size:10.5px;font-weight:700;padding:4px 10px;border-radius:100px;flex-shrink:0;letter-spacing:.02em }
-.req-urgent { background:#FEE2E2;color:#DC2626 } .req-open { background:#D1FAE5;color:#059669 } .req-fulfilled { background:#F3F4F6;color:#6B7280 }
-.requests-footer { text-align:center;padding:13px;background:#fafafa;border-top:1px solid #F3F4F6 }
-.requests-footer a { font-size:13px;font-weight:700;color:#0052FF;text-decoration:none }
-.requests-footer a:hover { text-decoration:underline }
-
-/* ── Opportunities ── */
-.opp-list { display:grid;gap:10px }
-.opp-card { display:flex;align-items:center;gap:14px;padding:14px 18px;background:#fff;border:1px solid #E5E7EB;border-radius:14px;text-decoration:none;color:inherit;transition:all .18s;cursor:pointer }
-.opp-card:hover { border-color:rgba(0,82,255,.2);box-shadow:0 4px 20px rgba(14,32,64,.08);transform:translateX(3px) }
-.opp-ico { width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.2rem;flex-shrink:0 }
-.opp-body { flex:1;min-width:0 }
-.opp-title { font-size:13.5px;font-weight:700;color:#111827;margin-bottom:2px }
-.opp-meta { font-size:11.5px;color:#9CA3AF }
-.opp-type { font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:99px;flex-shrink:0 }
-.opp-internship { background:#DBEAFE;color:#1D4ED8 }
-.opp-parttime { background:#D1FAE5;color:#065F46 }
-.opp-gig { background:#FEF3C7;color:#92400E }
-/* Post opportunity CTA */
-.opp-post-cta { display:flex;align-items:center;gap:14px;padding:12px 18px;border:1.5px dashed rgba(0,82,255,.25);border-radius:14px;background:rgba(0,82,255,.02);cursor:pointer;transition:all .18s }
-.opp-post-cta:hover { background:rgba(0,82,255,.05);border-color:#0052FF }
-.opp-post-cta span { font-size:13px;font-weight:700;color:#0052FF }
-.opp-post-cta small { font-size:11.5px;color:#9CA3AF;display:block }
-
-/* ── Lost & Found ── */
-.lf-scroll { display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none }
-.lf-scroll::-webkit-scrollbar { display:none }
-.lf-card { flex-shrink:0;width:160px;border:1px solid #E5E7EB;border-radius:14px;overflow:hidden;background:#fff;text-decoration:none;color:inherit;transition:transform .18s,box-shadow .18s }
-.lf-card:hover { transform:translateY(-2px);box-shadow:0 6px 20px rgba(14,32,64,.1) }
-.lf-img { width:100%;height:100px;object-fit:cover;background:linear-gradient(135deg,#F0F4FF,#E8EFFF);display:flex;align-items:center;justify-content:center;font-size:2rem }
-.lf-body { padding:10px 12px }
-.lf-status { font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px }
-.lf-status-lost { color:#DC2626 } .lf-status-found { color:#059669 }
-.lf-title { font-size:12.5px;font-weight:700;color:#111827;line-height:1.3;margin-bottom:3px }
-.lf-location { font-size:11px;color:#9CA3AF }
-
-/* ── Poll ── */
-.poll-card { background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:24px;overflow:hidden;position:relative }
-.poll-card::before { content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#D4AF37,#0052FF) }
-.poll-question { font-size:1.05rem;font-weight:800;color:#0E1B3D;margin-bottom:18px;line-height:1.35 }
-.poll-options { display:grid;gap:10px }
-.poll-option {
-  position:relative;border:1.5px solid #E5E7EB;border-radius:12px;overflow:hidden;
-  cursor:pointer;transition:border-color .18s;
-  display:flex;align-items:center;
-}
-.poll-option:hover { border-color:#0052FF }
-.poll-option.voted { border-color:#0052FF;background:#F0F7FF }
-.poll-option.disabled { cursor:default }
-.poll-option-fill { position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(0,82,255,.1),rgba(0,82,255,.06));border-radius:10px;transition:width .6s cubic-bezier(.16,1,.3,1) }
-.poll-option-text { position:relative;z-index:1;padding:12px 14px;font-size:14px;font-weight:600;color:#111827;flex:1 }
-.poll-option-pct { position:relative;z-index:1;padding:12px 14px;font-size:12px;font-weight:800;color:#0052FF;flex-shrink:0 }
-.poll-meta { margin-top:14px;font-size:11.5px;color:#9CA3AF;display:flex;align-items:center;gap:6px }
-
-/* ── Live activity ── */
-.live-feed { display:flex;flex-direction:column;gap:0 }
-.live-item { display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #F3F4F6 }
-.live-item:last-child { border-bottom:none }
-.live-avatar { width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:800;color:#fff;flex-shrink:0;background:linear-gradient(135deg,#0E1B3D,#0052FF) }
-.live-text { font-size:13px;color:#374151;line-height:1.4;flex:1;min-width:0 }
-.live-text strong { color:#0E1B3D;font-weight:700 }
-.live-time { font-size:11px;color:#9CA3AF;flex-shrink:0 }
-.live-dot { width:8px;height:8px;border-radius:50%;background:#10B981;box-shadow:0 0 0 3px rgba(16,185,129,.2);flex-shrink:0;animation:livePulse 2.5s ease-in-out infinite }
-@keyframes livePulse { 0%,100%{box-shadow:0 0 0 3px rgba(16,185,129,.2)} 50%{box-shadow:0 0 0 7px rgba(16,185,129,.06)} }
-
-/* ── Section divider ── */
-.hp-divider { border:none;border-top:1px solid rgba(14,32,64,.07);margin:0 }
-
-/* ── WhatsApp CTA ── */
-.wa-cta-strip { background:#0E1B3D;border-radius:20px;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap }
-.wa-cta-strip h2 { font-size:1.15rem;font-weight:800;color:#fff;margin-bottom:4px }
-.wa-cta-strip p { font-size:.84rem;color:rgba(255,255,255,.65) }
-@media(max-width:600px){ .wa-cta-strip{ flex-direction:column;align-items:flex-start } }
-
-/* ── JBEE Store strip ── */
-.store-strip { background:linear-gradient(135deg,#0E1B3D 0%,#0a2a5e 50%,rgba(201,162,39,.15) 100%);border-radius:20px;padding:22px 24px;display:flex;align-items:center;gap:18px;border:1px solid rgba(201,162,39,.2) }
-.store-strip-icon { font-size:2.5rem;flex-shrink:0 }
-.store-strip-text { flex:1;min-width:0 }
-.store-strip-text h3 { font-size:1rem;font-weight:800;color:#fff;margin-bottom:4px }
-.store-strip-text p { font-size:.82rem;color:rgba(255,255,255,.65) }
-
-/* ── Poll/Activity responsive grid ── */
-.poll-activity-grid { display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start }
-@media(max-width:767px){ .poll-activity-grid{grid-template-columns:1fr} }
-
-/* ── Skeleton ── */
-.skeleton-line { height:13px;border-radius:6px;background:#F3F4F6;margin-bottom:8px }
-.skeleton-line.short { width:55% }
-.skeleton-line.price { width:35%;background:#E9EAEC }
-</style>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="js/config.js?v=20260601-mvp"></script>
@@ -189,30 +45,24 @@
 <nav class="navbar" id="navbar"></nav>
 
 <main>
-
   <!-- ════════════════ HERO ════════════════ -->
   <section class="hero">
     <div class="hero-mesh"></div>
-    <div class="hero-campus-photo"></div>
     <div class="hero-overlay"></div>
     <div class="hero-inner home-hero-inner">
       <div class="hero-content">
 
         <p class="hero-greeting" id="hero-greeting"></p>
-        <p class="hero-greeting-sub" id="hero-greeting-sub">What do you need today?</p>
 
         <div class="hero-pill">
           <span class="hero-pill-dot"></span>
-          Built exclusively for MNUC Students · Juja Campus
+          The #1 Student Marketplace at MNUC, Juja
         </div>
 
         <h1 class="hero-headline" id="hero-headline">
           Everything happening<br><em>around MNUC.</em>
         </h1>
-<p style="font-size:.78rem;font-weight:700;color:rgba(255,255,255,.5);margin-bottom:12px;letter-spacing:.04em">
-  MNUC Market — Student Marketplace for Mama Ngina University College
-</p>
-        <p class="hero-sub">Find rooms, notes, deals, opportunities and campus conversations — one trusted place for every MNUC student.</p>
+        <p class="hero-sub">Find rooms, notes, deals, and campus opportunities — all in one trusted place.</p>
 
         <div class="hero-search-bar" role="search">
           <select class="hero-search-cat" id="hero-cat-select" aria-label="Category">
@@ -228,27 +78,19 @@
           <div class="hero-search-divider" aria-hidden="true"></div>
           <input type="text" id="hero-search-input" class="hero-search-input" placeholder="Search listings, notes, rooms..." autocomplete="off" aria-label="Search">
           <button class="hero-search-btn" onclick="heroSearch()" aria-label="Search">
-            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
             Search
           </button>
-        </div>
-
-        <div class="hero-cta-row">
-          <a href="post.html" class="hero-sell-link">+ List something free</a>
-          <span class="hero-cta-sep">·</span>
-          <a href="browse.html" class="hero-sell-link">Browse all listings</a>
         </div>
 
         <div class="hero-stats">
           <div class="hero-stat"><strong id="stat-listings">—</strong><span>Active Listings</span></div>
           <div class="hero-stat"><strong id="stat-students">—</strong><span>Students</span></div>
-          <div class="hero-stat"><strong>12</strong><span>Categories</span></div>
         </div>
 
       </div>
     </div>
   </section>
-
   <!-- ════════════════ QUICK ACTIONS ════════════════ -->
   <div class="container">
     <div class="quick-actions-grid">
@@ -432,7 +274,7 @@
         </div>
         <a class="hp-see-all" href="browse.html?cat=lost-found">See all</a>
       </div>
- <div class="lf-scroll" id="lf-cards">
+      <div class="lf-scroll" id="lf-cards">
         <!-- Loaded by JS -->
       </div>
     </div>
@@ -449,7 +291,7 @@
           <h3>Shop JBEE Store — Campus Fashion & Home</h3>
           <p>Clothes, jewellery, beauty, perfumes and household essentials. Sourced from Nairobi CBD. Delivered to MNUC Gate in 1–3 days.</p>
         </div>
-        <a href="shop.html" class="btn btn-gold btn-sm" style="background:#C9A227;color:#0E2040;border:none;font-weight:800;flex-shrink:0;white-space:nowrap">Shop Now →</a>
+        <a href="shop.html" class="btn btn-gold btn-sm" style="flex-shrink:0;white-space:nowrap">Shop Now →</a>
       </div>
     </div>
   </section>
@@ -477,7 +319,7 @@
     <div class="container">
       <div class="wa-cta-strip">
         <div>
-          <span style="color:#D4AF37;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.09em;display:block;margin-bottom:4px">WhatsApp Channel</span>
+          <span style="color:var(--mnuc-gold);font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.09em;display:block;margin-bottom:4px">WhatsApp Channel</span>
           <h2>Get campus deals as they drop</h2>
           <p>Follow MNUC Market for new listings, campus updates, and student offers.</p>
         </div>
@@ -489,45 +331,45 @@
     </div>
   </section>
 
-</main>
-
-<!-- Support CTA -->
-<section class="section-sm">
-  <div class="container">
-    <div class="wa-cta-strip">
-      <div>
-        <span style="color:#D4AF37;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.09em;display:block;margin-bottom:4px">Support Centre</span>
-        <h2>Need help?</h2>
-        <p>Account, listing, payment and verification support — we reply within 2–4 hours.</p>
+  <!-- Support CTA -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="wa-cta-strip" style="background: var(--mnuc-navy);">
+        <div>
+          <span style="color: var(--mnuc-gold); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; display: block; margin-bottom: 6px;">Support Centre</span>
+          <h2 style="font-family: var(--ff-head); font-size: 1.5rem; font-weight: 800; color: var(--white); margin-bottom: 6px;">Need help?</h2>
+          <p style="color: rgba(255,255,255,0.7); max-width: 500px;">Account, listing, payment and verification support — we reply within 2–4 hours.</p>
+        </div>
+        <a class="btn btn-gold btn-lg" href="support.html" style="white-space: nowrap;">Visit Support Centre</a>
       </div>
-      <a class="btn btn-secondary btn-lg" href="support.html" style="background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.2);white-space:nowrap">Visit Support Centre</a>
     </div>
-  </div>
-</section>
+  </section>
 
-<div style="background:#F9FAFB;border-top:1px solid #E5E7EB;padding:16px 20px;text-align:center;font-size:.82rem;color:#6B7280;line-height:1.7">
-  <strong style="color:#0E1B3D">MNUC Market</strong> is a student marketplace platform for Mama Ngina University College students, Juja, Kenya. We use Google Sign-In only to create and manage your student account. We do not sell or share your data with third parties.
-  &nbsp;·&nbsp;
-  <a href="privacy.html" style="color:#0052FF;font-weight:700">Privacy Policy</a>
-</div>
-<!-- Google OAuth verification — app purpose statement -->
-<section id="about-mnuc-market" style="background:#0E1B3D;padding:32px 20px;text-align:center">
-  <div style="max-width:640px;margin:0 auto">
-    <h2 style="font-size:1.1rem;font-weight:800;color:#fff;margin-bottom:10px">About MNUC Market</h2>
-    <p style="font-size:.88rem;color:rgba(255,255,255,.65);line-height:1.8;margin-bottom:12px">
+  <!-- Privacy Disclaimer Bar -->
+  <div style="background: var(--bg); border-top: 1px solid var(--border); padding: 16px 20px; text-align: center; font-size: 0.82rem; color: var(--text-muted); line-height: 1.7">
+    <strong style="color: var(--mnuc-navy)">MNUC Market</strong> is a student marketplace platform for Mama Ngina University College students, Juja, Kenya. We use Google Sign-In only to create and manage your student account. We do not sell or share your data with third parties.
+    &nbsp;·&nbsp;
+    <a href="privacy.html" style="color: var(--mnuc-blue); font-weight: 700">Privacy Policy</a>
+  </div>
+
+  <!-- Google OAuth verification — app purpose statement -->
+<section id="about-mnuc-market" style="background: var(--mnuc-navy); padding: 48px 20px; text-align: center; border-top: 4px solid var(--mnuc-gold);">
+  <div style="max-width: 720px; margin: 0 auto;">
+    <h2 style="font-family: var(--ff-head); font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 800; color: var(--white); margin-bottom: 16px;">About MNUC Market</h2>
+    <p style="font-size: 1rem; color: rgba(255,255,255,0.8); line-height: 1.7; margin-bottom: 20px;">
       MNUC Market is a student marketplace platform built exclusively for students at 
       Mama Ngina University College (MNUC), Juja, Kenya. Students can buy and sell items, 
       find accommodation, access academic resources, and discover campus opportunities.
     </p>
-    <p style="font-size:.82rem;color:rgba(255,255,255,.45);line-height:1.7">
+    <p style="font-size: 0.9rem; color: rgba(255,255,255,0.6); line-height: 1.6; margin-bottom: 28px;">
       We use Google Sign-In solely to create and manage your student account. 
       We request only your name and email address. We do not access any other Google services 
       and never sell or share your data with third parties.
     </p>
-    <div style="margin-top:14px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
-      <a href="/privacy.html" style="color:#D4AF37;font-size:.8rem;font-weight:700">Privacy Policy</a>
-      <a href="/support.html" style="color:#D4AF37;font-size:.8rem;font-weight:700">Support</a>
-      <span style="color:rgba(255,255,255,.3);font-size:.8rem">© 2026 MNUC Market · JBEE Creations</span>
+    <div style="display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; align-items: center; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+      <a href="/privacy.html" style="color: var(--mnuc-gold); font-size: 0.9rem; font-weight: 700; text-decoration: none;">Privacy Policy</a>
+      <a href="/support.html" style="color: var(--mnuc-gold); font-size: 0.9rem; font-weight: 700; text-decoration: none;">Support Centre</a>
+      <span style="color: rgba(255,255,255,0.4); font-size: 0.85rem; width: 100%; margin-top: 12px;">© 2024 MNUC Market · Built by JBEE Creations</span>
     </div>
   </div>
 </section>
@@ -568,21 +410,18 @@ if (sb?.auth) {
 }
 function getTimeGreeting() {
   const h = new Date().getHours();
-  if (h >= 5 && h < 12) return 'Good morning';
-  if (h >= 12 && h < 17) return 'Good afternoon';
-  if (h >= 17 && h < 21) return 'Good evening';
-  return 'Hey';
+  if (h >= 5 && h < 12) return { text: 'Good morning', icon: '☀️' };
+  if (h >= 12 && h < 17) return { text: 'Good afternoon', icon: '🌤️' };
+  if (h >= 17 && h < 21) return { text: 'Good evening', icon: '🌆' };
+  return { text: 'Burning the midnight oil', icon: '🌙' };
 }
 function updateHeroGreeting(user) {
   const greetEl = document.getElementById('hero-greeting');
-  const subEl   = document.getElementById('hero-greeting-sub');
-  const headEl  = document.getElementById('hero-headline');
   if (!greetEl || !user) return;
   const firstName = user.user_metadata?.full_name?.split(' ')[0] || user.user_metadata?.name?.split(' ')[0] || user.email?.split('@')[0] || 'Student';
-  greetEl.innerHTML = `${getTimeGreeting()}, <strong>${sanitize(firstName)}</strong> 👋`;
+  const g = getTimeGreeting();
+  greetEl.innerHTML = `${g.text}, <strong>${sanitize(firstName)}</strong> ${g.icon}`;
   greetEl.classList.add('visible');
-  if (subEl) subEl.classList.add('visible');
-  if (headEl) headEl.style.fontSize = 'clamp(26px,4vw,42px)';
 }
 
 /* ── Banners ── */

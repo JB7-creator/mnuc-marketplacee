@@ -1,0 +1,119 @@
+/* ============================================================
+   BASE.CSS - Variables, Reset, Typography, Utilities
+   ============================================================ */
+
+:root {
+  /* MNUC Brand */
+  --mnuc-navy: #0E2040;
+  --mnuc-gold: #C9A227;
+  --mnuc-gold-lt: #F0D060;
+  --mnuc-blue: #0052FF;
+  --mnuc-blue-bright: #1677d2;
+
+  /* Surfaces & Backgrounds */
+  --bg: #F5F5F7;
+  --surface: #FFFFFF;
+  --surface-dim: rgba(255, 255, 255, 0.8);
+  --card-bg: #FFFFFF;
+  --border: rgba(14, 32, 64, 0.08);
+  --border-strong: rgba(14, 32, 64, 0.14);
+
+  /* Text */
+  --text: #1D1D1F;
+  --text-muted: #6E6E73;
+  --text-light: #A1A1A6;
+  --white: #FFFFFF;
+
+  /* Accent Colors */
+  --green: #25D366;
+  --red: #FF3B30;
+  --amber: #FF9500;
+
+  /* Typography */
+  --ff-head: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+  --ff-body: 'Inter', 'Plus Jakarta Sans', sans-serif;
+
+  /* Spacing & Radius */
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.04);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.10);
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.04), 0 10px 30px rgba(0,0,0,0.06);
+  --shadow-card-hover: 0 8px 24px rgba(0,0,0,0.10);
+  --shadow-blue: 0 8px 24px rgba(0, 82, 255, 0.2);
+  --shadow-gold: 0 8px 24px rgba(201, 162, 39, 0.25);
+
+  /* Transitions */
+  --trans: 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --trans-slow: 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after { 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0; 
+}
+
+html { 
+  scroll-behavior: smooth; 
+  font-size: 16px; 
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--ff-body);
+  color: var(--text);
+  line-height: 1.6;
+  background: var(--bg);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; height: auto; }
+input, textarea, select, button { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: none; }
+ul, ol { list-style: none; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(14, 32, 64, 0.15); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(14, 32, 64, 0.3); }
+
+/* Utilities */
+.container, .container-sm { width: min(calc(100% - 48px), 1200px); margin: 0 auto; }
+.container-sm { max-width: 800px; }
+.hidden { display: none !important; }
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.gap-1 { gap: 8px; }
+.gap-2 { gap: 16px; }
+.gap-3 { gap: 24px; }
+.w-full { width: 100%; }
+.text-center { text-align: center; }
+.font-head { font-family: var(--ff-head); }
+.fw-600 { font-weight: 600; }
+.fw-700 { font-weight: 700; }
+.fw-800 { font-weight: 800; }
+.text-sm { font-size: 0.85rem; }
+.text-xs { font-size: 0.75rem; }
+.text-muted { color: var(--text-muted); }
+.text-blue { color: var(--mnuc-blue); }
+.text-gold { color: var(--mnuc-gold); }
+.text-green { color: var(--green); }
+.text-red { color: var(--red); }
+.rounded { border-radius: var(--radius); }
+.rounded-full { border-radius: var(--radius-pill); }
+
+.section { padding: 80px 0; }
+.section-sm { padding: 48px 0; }

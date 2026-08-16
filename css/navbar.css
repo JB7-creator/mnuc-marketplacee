@@ -1,0 +1,114 @@
+/* ============================================================
+   NAVBAR.CSS - Navigation & Menus (Desktop Fix)
+   ============================================================ */
+
+.navbar {
+  position: sticky; top: 0; z-index: 1000;
+  height: 68px;
+  display: flex; align-items: center;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar-inner {
+  width: min(calc(100% - 48px), 1280px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: auto 1fr auto; /* Brand | Links | Actions */
+  align-items: center;
+  gap: 16px;
+}
+
+.navbar-brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.navbar-brand-logo { height: 36px; width: auto; object-fit: contain; }
+.navbar-brand-sep { display: none; }
+.navbar-logo { font-family: var(--ff-head); font-size: 1.1rem; font-weight: 800; color: var(--mnuc-navy); white-space: nowrap; }
+.navbar-logo span { color: var(--mnuc-gold); }
+
+.nav-center-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  overflow-x: auto; /* Allow scrolling if needed, but shouldn't break layout */
+  scrollbar-width: none;
+}
+.nav-center-links::-webkit-scrollbar { display: none; }
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap; /* PREVENTS LINKS FROM WRAPPING TO TWO LINES */
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--mnuc-navy);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background var(--trans);
+}
+.nav-link:hover { background: var(--bg); color: var(--mnuc-blue); }
+.nav-link .ui-icon { width: 16px; height: 16px; margin-right: 6px; flex-shrink: 0; }
+
+.navbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.nav-post-btn { background: var(--mnuc-gold); color: var(--mnuc-navy); padding: 8px 16px; border-radius: var(--radius-pill); font-weight: 700; white-space: nowrap; transition: background var(--trans); }
+.nav-post-btn:hover { background: var(--mnuc-gold-lt); }
+.nav-icon-link { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--radius-pill); color: var(--mnuc-navy); }
+.nav-icon-link:hover { background: var(--bg); }
+.nav-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--mnuc-navy); color: var(--white); display: grid; place-items: center; font-weight: 700; cursor: pointer; }
+
+.mobile-menu-toggle { display: none; font-size: 1.5rem; color: var(--mnuc-navy); background: none; border: none; cursor: pointer; }
+
+/* Mobile Bottom Nav & Overlay (Hidden on Desktop) */
+.mobile-bottom-nav { display: none; }
+.mobile-nav-overlay { display: none; }
+
+/* ─── BREAKPOINT FIX ─── */
+/* Hide the 7 links on smaller laptops/tablets to prevent squishing */
+/* Fix Mobile Bottom Nav & Menu Toggle */
+@media (max-width: 1024px) {
+  .nav-center-links { display: none; }
+  .mobile-menu-toggle { display: block; }
+}
+
+@media (max-width: 768px) {
+  .navbar-inner {
+    width: min(calc(100% - 32px), 100%);
+    grid-template-columns: auto 1fr auto;
+  }
+  
+  .mobile-bottom-nav {
+    display: flex; 
+    justify-content: space-around; 
+    align-items: center;
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000;
+    height: 68px; 
+    padding: 8px 0 env(safe-area-inset-bottom);
+    background: rgba(255,255,255,0.98);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+  }
+  
+  .mobile-nav-item { 
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 4px; color: var(--text-muted); font-size: 0.65rem; font-weight: 700; text-decoration: none;
+    flex: 1; height: 100%;
+  }
+  .mobile-nav-item.active { color: var(--mnuc-blue); }
+  .mobile-nav-item .ui-icon { width: 22px; height: 22px; }
+  
+  /* Fix Center Sell Button */
+  .mobile-nav-sell { 
+    background: var(--mnuc-gold); 
+    color: var(--mnuc-navy) !important; 
+    width: 52px; height: 52px;
+    border-radius: 50%; 
+    display: grid; place-items: center;
+    margin-top: -24px; 
+    box-shadow: var(--shadow-md);
+    border: 3px solid var(--surface);
+  }
+  .mobile-nav-sell .ui-icon { width: 24px; height: 24px; color: var(--mnuc-navy); }
+  .mobile-nav-sell span { display: none; }
+}

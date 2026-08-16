@@ -1,0 +1,51 @@
+/* ============================================================
+   ANIMATIONS.CSS - Keyframes & Motion
+   ============================================================ */
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes skeletonSweep { to { transform: translateX(100%); } }
+@keyframes toast-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes toast-out { to { opacity: 0; transform: translateX(40px); } }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes mnucHeroFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes mnucStatFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes mnucPrimaryPulse {
+  0%, 100% { box-shadow: 0 8px 20px rgba(0, 82, 255, 0.2); }
+  50% { box-shadow: 0 12px 32px rgba(0, 82, 255, 0.35); }
+}
+
+@keyframes meshFloat {
+  0% { transform: scale(1) translate(0, 0); }
+  50% { transform: scale(1.05) translate(-12px, 8px); }
+  100% { transform: scale(1) translate(8px, -6px); }
+}
+
+@keyframes pillPulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(201,162,39,0.25); }
+  50% { box-shadow: 0 0 0 6px rgba(201,162,39,0.1); }
+}
+
+/* Animation Utilities */
+.animate-fade-up { animation: fadeUp 0.6s var(--trans-slow) both; }
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { 
+    scroll-behavior: auto !important; 
+    animation-duration: 0.001ms !important; 
+    transition-duration: 0.001ms !important; 
+  }
+}

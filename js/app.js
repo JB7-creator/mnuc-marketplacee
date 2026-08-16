@@ -82,23 +82,29 @@ const DEFAULT_LISTING_DESCRIPTIONS = {
 };
 
 // ── SVG icon helper ───────────────────────────────────────────
+// ── SVG icon helper ───────────────────────────────────────────
 function iconHTML(name) {
   const icons = {
-    bed:     '<svg viewBox="0 0 24 24"><path d="M3.8 19.5V8.2a2.7 2.7 0 0 1 2.7-2.7h2.1a2.2 2.2 0 0 1 2.2 2.2v3.6"/><path d="M10.8 11.3h6.8a2.8 2.8 0 0 1 2.8 2.8v5.4"/><path d="M3.8 14.8h16.6"/><path d="M6.2 8.6h3.2"/><path d="M5.5 19.5v-1.6M18.5 19.5v-1.6"/></svg>',
-    home:    '<svg viewBox="0 0 24 24"><path d="M3.4 11.6 12 4.2l8.6 7.4"/><path d="M5.6 10.4v9.1h12.8v-9.1"/><path d="M9.1 19.5v-5.7h5.8v5.7"/></svg>',
-    laptop:  '<svg viewBox="0 0 24 24"><rect x="5.2" y="5" width="13.6" height="9.4" rx="1.4"/><path d="M3.6 18.4h16.8l-1.6-4H5.2l-1.6 4Z"/></svg>',
-    shirt:   '<svg viewBox="0 0 24 24"><path d="M8.8 4.5h6.4l1.3 2.1 3.7 1.6-1.9 4.2-2.2-1v8.1H7.9v-8.1l-2.2 1-1.9-4.2 3.7-1.6 1.3-2.1Z"/></svg>',
-    book:    '<svg viewBox="0 0 24 24"><path d="M5.2 4.7h8.2a3.6 3.6 0 0 1 3.6 3.6v11.1H8.8a3.6 3.6 0 0 0-3.6-3.6V4.7Z"/><path d="M14 4.8v14.4"/></svg>',
-    bowl:    '<svg viewBox="0 0 24 24"><path d="M4.1 12.3h15.8a7.9 7.9 0 0 1-15.8 0Z"/><path d="M7.2 18.7h9.6"/></svg>',
-    tools:   '<svg viewBox="0 0 24 24"><path d="M14.7 5.7a4 4 0 0 0 4.8 4.8l-7.9 7.9a2.1 2.1 0 0 1-3-3l7.9-7.9Z"/></svg>',
-    gamepad: '<svg viewBox="0 0 24 24"><path d="M7.6 9h8.8a4.7 4.7 0 0 1 4.4 3.1l.8 2.3a3 3 0 0 1-5 3.1L14.8 16H9.2l-1.8 1.5a3 3 0 0 1-5-3.1l.8-2.3A4.7 4.7 0 0 1 7.6 9Z"/><path d="M8 12v3M6.5 13.5h3"/></svg>',
-    beauty:  '<svg viewBox="0 0 24 24"><path d="M8.1 20h7.8l.8-7.8H7.3L8.1 20Z"/><path d="M9.5 12.2V8.3a2.5 2.5 0 0 1 5 0v3.9"/></svg>',
-    compass: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><path d="m14.9 8.4-1.8 4.7-4 2.5 1.8-4.7 4-2.5Z"/></svg>',
-    package: '<svg viewBox="0 0 24 24"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5v-7Z"/><path d="m4.5 8.8 7.5 4.3 7.5-4.3M12 13v7"/></svg>',
-    search:  '<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg>',
-    plus:    '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
-    heart:   '<svg viewBox="0 0 24 24"><path d="M12 20.3s-7.4-4.4-8.8-9.2C2.1 7.4 4.3 4.5 7.4 4.5c1.8 0 3.3.9 4.1 2.2.8-1.3 2.3-2.2 4.1-2.2 3.1 0 5.3 2.9 4.2 6.6-1.4 4.8-7.8 9.2-7.8 9.2Z"/></svg>',
-    user:    '<svg viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.5"/><path d="M5.4 20.2a6.6 6.6 0 0 1 13.2 0"/></svg>'
+    bed:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 19.5V8.2a2.7 2.7 0 0 1 2.7-2.7h2.1a2.2 2.2 0 0 1 2.2 2.2v3.6"/><path d="M10.8 11.3h6.8a2.8 2.8 0 0 1 2.8 2.8v5.4"/><path d="M3.8 14.8h16.6"/><path d="M6.2 8.6h3.2"/><path d="M5.5 19.5v-1.6M18.5 19.5v-1.6"/></svg>',
+    home:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 11.6 12 4.2l8.6 7.4"/><path d="M5.6 10.4v9.1h12.8v-9.1"/><path d="M9.1 19.5v-5.7h5.8v5.7"/></svg>',
+    laptop:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5.2" y="5" width="13.6" height="9.4" rx="1.4"/><path d="M3.6 18.4h16.8l-1.6-4H5.2l-1.6 4Z"/></svg>',
+    shirt:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.8 4.5h6.4l1.3 2.1 3.7 1.6-1.9 4.2-2.2-1v8.1H7.9v-8.1l-2.2 1-1.9-4.2 3.7-1.6 1.3-2.1Z"/></svg>',
+    book:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 4.7h8.2a3.6 3.6 0 0 1 3.6 3.6v11.1H8.8a3.6 3.6 0 0 0-3.6-3.6V4.7Z"/><path d="M14 4.8v14.4"/></svg>',
+    bowl:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.1 12.3h15.8a7.9 7.9 0 0 1-15.8 0Z"/><path d="M7.2 18.7h9.6"/></svg>',
+    tools:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 5.7a4 4 0 0 0 4.8 4.8l-7.9 7.9a2.1 2.1 0 0 1-3-3l7.9-7.9Z"/></svg>',
+    gamepad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.6 9h8.8a4.7 4.7 0 0 1 4.4 3.1l.8 2.3a3 3 0 0 1-5 3.1L14.8 16H9.2l-1.8 1.5a3 3 0 0 1-5-3.1l.8-2.3A4.7 4.7 0 0 1 7.6 9Z"/><path d="M8 12v3M6.5 13.5h3"/></svg>',
+    beauty:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.1 20h7.8l.8-7.8H7.3L8.1 20Z"/><path d="M9.5 12.2V8.3a2.5 2.5 0 0 1 5 0v3.9"/></svg>',
+    compass: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.7"/><path d="m14.9 8.4-1.8 4.7-4 2.5 1.8-4.7 4-2.5Z"/></svg>',
+    package: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5v-7Z"/><path d="m4.5 8.8 7.5 4.3 7.5-4.3M12 13v7"/></svg>',
+    search:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg>',
+    plus:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>',
+    heart:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.3s-7.4-4.4-8.8-9.2C2.1 7.4 4.3 4.5 7.4 4.5c1.8 0 3.3.9 4.1 2.2.8-1.3 2.3-2.2 4.1-2.2 3.1 0 5.3 2.9 4.2 6.6-1.4 4.8-7.8 9.2-7.8 9.2Z"/></svg>',
+    user:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.2" r="3.5"/><path d="M5.4 20.2a6.6 6.6 0 0 1 13.2 0"/></svg>',
+    shop:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18l-1.5 11.5a1 1 0 0 1-1 .9H5.5a1 1 0 0 1-1-.9L3 9Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg>',
+    vault:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15Z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></svg>',
+    calendar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',
+    clipboard:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="18" rx="2"/><path d="M9 4V2h6v2"/></svg>',
+    tag:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V5a2 2 0 0 1 2-2h7l9 9-9 9-9-9Z"/><circle cx="8" cy="8" r="1.5"/></svg>'
   };
   return `<span class="ui-icon" aria-hidden="true">${icons[name] || icons.package}</span>`;
 }
@@ -250,7 +256,9 @@ function refreshSavedButtons() {
 function savedListingButtonHTML(listingId='') {
   const id = escapeHTML(listingId);
   const saved = isListingSaved(listingId);
-  return `<button class="save-listing-btn ${saved?'saved':''}" type="button" data-save-listing="${id}" aria-pressed="${saved}" onclick="event.stopPropagation();toggleSaveListing('${id}')"><span data-save-label>${saved?'Saved':'Save'}</span></button>`;
+  // SVG Heart Icon
+  const heartIcon = `<svg viewBox="0 0 24 24"><path d="M12 20.3s-7.4-4.4-8.8-9.2C2.1 7.4 4.3 4.5 7.4 4.5c1.8 0 3.3.9 4.1 2.2.8-1.3 2.3-2.2 4.1-2.2 3.1 0 5.3 2.9 4.2 6.6-1.4 4.8-7.8 9.2-7.8 9.2Z"/></svg>`;
+  return `<button class="save-listing-btn ${saved?'saved':''}" type="button" data-save-listing="${id}" aria-pressed="${saved}" onclick="event.stopPropagation();toggleSaveListing('${id}')">${heartIcon}</button>`;
 }
 if (typeof window !== 'undefined' && !window.toggleSaveListing) {
   window.toggleSaveListing = function() {
@@ -333,39 +341,38 @@ function sellerTrustBadges(listing={}) {
 }
 
 // ── Listing card HTML ─────────────────────────────────────────
-function listingCardHTML(listing) {
-  listing = normalizeListingSellerFields(listing);
-  const cat = getCat(listing.category);
-  const sellerContact = listing.sellerContact || listing.sellerPhone || '';
-  const listingId = escapeHTML(listing.id || '');
-  const img = listing.images?.[0]
-    ? `<img class="listing-img" src="${escapeHTML(cloudinaryFetchUrl(listing.images[0],400))}" ${responsiveImageAttrs(listing.images[0])} alt="${escapeHTML(listing.title)}" loading="lazy" decoding="async">`
-    : `<div class="listing-img-placeholder"><img src="${MNUC_LOGO}" alt="" class="listing-placeholder-logo" loading="lazy"><span>Photo pending</span></div>`;
-  const promo     = isPromotionActive(listing) ? `<div class="promoted-ribbon">PROMOTED</div>` : '';
-  const condBadge = listing.condition ? `<span class="badge ${listing.condition==='Brand New'?'badge-green':'badge-navy'}">${escapeHTML(listing.condition)}</span>` : '';
-  const whatsappAction = sellerContact
-    ? `<a class="btn btn-wa btn-sm listing-wa-btn" href="${waLink(sellerContact,listing.title)}" target="_blank" rel="noreferrer" onclick="event.stopPropagation();return rateLimit('wa-order',2000)">WhatsApp Seller</a>`
-    : '';
-  return `
-  <div class="listing-card" role="link" tabindex="0" onclick="navigate('listing.html',{id:'${listingId}'})" onkeydown="if(event.key==='Enter'){navigate('listing.html',{id:'${listingId}'})}">
-    <div style="position:relative">${img}${promo}${savedListingButtonHTML(listing.id)}</div>
-    <div class="listing-body">
-      <div class="listing-cat">${cat.icon} ${cat.name}</div>
-      <div class="listing-title">${escapeHTML(listing.title)}</div>
-      <div class="listing-price">${formatKES(listing.price)}<small> / ${escapeHTML(listing.priceType||'item')}</small></div>
-      <div class="listing-meta">
-        <div class="listing-seller">
-          <div class="seller-avatar-sm">${escapeHTML(initials(listing.sellerName||'?'))}</div>
-          <span>${escapeHTML(listing.sellerName?.split(' ')[0]||'Seller')}</span>
-        </div>
-        <div class="listing-badges">${sellerTrustBadges(listing)}${condBadge}</div>
-      </div>
-      <div class="listing-trust-line">${listing.sellerVerified?'Verified seller':'Meet at MNUC gate'} · ${timeAgo(toMillis(listing.createdAt))||'Recently posted'}</div>
-      ${whatsappAction}
-    </div>
-  </div>`;
-}
+function listingCardHTML(item) {
+  const safe = escapeHTML;
+  const money = formatKES(item.price);
+  const img = item.images?.[0] ? cloudinaryFetchUrl(item.images[0], 600) : '';
+  
+  const imageHTML = img 
+    ? `<img src="${safe(img)}" alt="${safe(item.title)}" class="listing-image" loading="lazy" decoding="async">`
+    : `<div class="listing-img-placeholder"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16.5 9.4 7.5 4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>`;
 
+  const savedBtn = savedListingButtonHTML(item.id);
+  const promotedBadge = item.promoted ? `<span class="listing-badge promoted">Featured</span>` : '';
+
+  return `
+    <a href="listing.html?id=${encodeURIComponent(item.id)}" class="listing-card">
+      <div class="listing-image-wrap">
+        ${imageHTML}
+        ${promotedBadge}
+        ${savedBtn}
+      </div>
+      <div class="listing-body">
+        <div class="listing-row-top">
+          <div class="listing-title">${safe(item.title)}</div>
+          <div class="listing-price">${money}</div>
+        </div>
+        <div class="listing-meta">
+          ${item.condition ? `<span>${safe(item.condition)}</span>` : ''}
+          ${item.category ? `<span>${safe(item.category)}</span>` : ''}
+        </div>
+      </div>
+    </a>
+  `;
+}
 // ── Navbar ────────────────────────────────────────────────────
 function listingActionHTML(listing={}, user=null) {
   const listingId = escapeHTML(listing.id || '');
@@ -404,14 +411,14 @@ function renderNavbar(user) {
       <div class="navbar-brand-sep"></div>
       <div class="navbar-logo">MNUC<span>Market</span></div>
     </a>
-<nav class="nav-center-links" aria-label="Primary navigation">
-      <a href="index.html"  class="nav-link">Home</a>
-      <a href="browse.html" class="nav-link">Browse</a>
-      <a href="shop.html"   class="nav-link">Shop 🛍️</a>
-      <a href="vault.html"  class="nav-link">📚 Vault</a>
-      <a href="events.html" class="nav-link">Events</a>
-      <a href="requests.html" class="nav-link">📋 Requests</a>
-      <a href="deals.html"  class="nav-link">Deals</a>
+    <nav class="nav-center-links" aria-label="Primary navigation">
+      <a href="index.html"  class="nav-link">${iconHTML('home')} Home</a>
+      <a href="browse.html" class="nav-link">${iconHTML('search')} Browse</a>
+      <a href="shop.html"   class="nav-link">${iconHTML('shop')} Shop</a>
+      <a href="vault.html"  class="nav-link">${iconHTML('vault')} Vault</a>
+      <a href="events.html" class="nav-link">${iconHTML('calendar')} Events</a>
+      <a href="requests.html" class="nav-link">${iconHTML('clipboard')} Requests</a>
+      <a href="deals.html"  class="nav-link">${iconHTML('tag')} Deals</a>
     </nav>
     <div class="navbar-actions">
       ${!user ? `<a href="dashboard.html?tab=saved" class="nav-icon-link" title="Wishlist" aria-label="Wishlist">${iconHTML('heart')}</a>` : ''}
@@ -441,15 +448,15 @@ function renderNavbar(user) {
     overlay.innerHTML = `
       <aside class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
         <button class="mobile-nav-close" id="mobile-nav-close" type="button" aria-label="Close menu">×</button>
-        <nav class="mobile-nav-links" aria-label="Mobile navigation">
-          <a href="index.html">Home</a>
-          <a href="browse.html">Browse</a>
-       <a href="shop.html">Shop 🛍️</a>
-          <a href="vault.html">📚 Vault</a>
-          <a href="events.html">Events</a>
-          <a href="deals.html">Deals</a>
-          <a href="requests.html">📋 Requests</a>
-          <a href="post.html">Post Listing</a>
+               <nav class="mobile-nav-links" aria-label="Mobile navigation">
+          <a href="index.html">${iconHTML('home')} Home</a>
+          <a href="browse.html">${iconHTML('search')} Browse</a>
+          <a href="shop.html">${iconHTML('shop')} Shop</a>
+          <a href="vault.html">${iconHTML('vault')} Vault</a>
+          <a href="events.html">${iconHTML('calendar')} Events</a>
+          <a href="deals.html">${iconHTML('tag')} Deals</a>
+          <a href="requests.html">${iconHTML('clipboard')} Requests</a>
+          <a href="post.html">${iconHTML('plus')} Post Listing</a>
           <a href="${dashHref}" id="mobile-auth-link">${dashLabel}</a>
         </nav>
       </aside>`;
@@ -477,7 +484,8 @@ function setupMobileNavDrawer() {
   const overlay = document.getElementById('mobile-nav-overlay');
   const drawer  = document.getElementById('mobile-nav-drawer');
   const close   = document.getElementById('mobile-nav-close');
-  if (!toggle || !overlay || !drawer || toggle.dataset.bound==='1') return;
+  if (!toggle || !overlay || !drawer) return;
+  
   const closeDrawer = () => {
     overlay.classList.remove('open');
     drawer.setAttribute('aria-hidden','true');
@@ -489,16 +497,12 @@ function setupMobileNavDrawer() {
     drawer.setAttribute('aria-hidden','false');
     toggle.setAttribute('aria-expanded','true');
     document.body.classList.add('mobile-nav-open');
-    close?.focus();
   };
-  toggle.addEventListener('click', openDrawer);
-  close?.addEventListener('click', closeDrawer);
-  overlay.addEventListener('click', e => { if(e.target===overlay) closeDrawer(); });
-  overlay.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
-  document.addEventListener('keydown', e => { if(e.key==='Escape') closeDrawer(); });
-  toggle.dataset.bound = '1';
+  
+  toggle.onclick = openDrawer;
+  close.onclick = closeDrawer;
+  overlay.onclick = (e) => { if(e.target === overlay) closeDrawer(); };
 }
-
 async function addAdminNavLinkIfNeeded(user) {
   const slot = document.getElementById('admin-nav-slot');
   if (!slot || !user?.uid) return;
@@ -823,6 +827,18 @@ if (typeof window !== 'undefined') {
   window.DEFAULT_LISTING_DESCRIPTIONS = DEFAULT_LISTING_DESCRIPTIONS;
   window.iconHTML               = iconHTML;
   window.openAdminWA            = openAdminWA;
+}
+
+// ── Rate Limiter (Fix for missing function) ─────────────────
+const _rateLimits = {};
+function rateLimit(key, ms = 2000) {
+  const now = Date.now();
+  if (_rateLimits[key] && now - _rateLimits[key] < ms) {
+    toast('Please wait a moment before doing that again.', 'info');
+    return false;
+  }
+  _rateLimits[key] = now;
+  return true;
 }
 
 if (typeof module !== 'undefined' && module.exports) {
