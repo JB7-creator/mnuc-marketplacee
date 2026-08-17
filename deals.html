@@ -9,630 +9,27 @@
 <meta property="og:title" content="Campus Deals — MNUC Market">
 <meta property="og:description" content="Food, printing, laundry, barber & salon deals near MNUC. Claimed via WhatsApp.">
 <meta property="og:image" content="/assets/logo.png">
-<meta name="theme-color" content="#0A1628">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230A1628'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-size='46' font-family='Arial' font-weight='700' fill='%23D4AF37'%3ED%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0E2040">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230E2040'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-size='46' font-family='Arial' font-weight='700' fill='%23C9A227'%3ED%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20260601-mvp">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=20260601-mvp"></script>
-<script src="js/app.js?v=20260601-mvp" defer></script>
-
-<style>
-/* ════════════════════════════════════════════════════════════
-   MNUC DEALS — Clean, honest, vibrant
-   Font: Plus Jakarta Sans (consistent with site)
-   Palette: Navy ink · Gold · Hot coral · WhatsApp green
-   ════════════════════════════════════════════════════════════ */
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-:root {
-  --navy:       #0A1628;
-  --navy-2:     #0E2040;
-  --navy-card:  #111E35;
-  --gold:       #D4AF37;
-  --gold-dim:   rgba(212,175,55,0.15);
-  --coral:      #FF4D2D;
-  --coral-dim:  rgba(255,77,45,0.12);
-  --wa:         #25D366;
-  --wa-dim:     rgba(37,211,102,0.15);
-  --muted:      #8A90A0;
-  --surface:    #F5F6F8;
-  --card-bg:    #FFFFFF;
-  --border:     rgba(0,0,0,0.07);
-  --border-dark: rgba(255,255,255,0.08);
-  --font-head:  'Plus Jakarta Sans', sans-serif;
-  --font-body:  'Plus Jakarta Sans', sans-serif;
-  --radius-lg:  18px;
-  --radius-md:  12px;
-  --radius-sm:  8px;
-}
-
-body.deals-page {
-  font-family: var(--font-body);
-  background: var(--surface);
-  color: var(--navy);
-  -webkit-font-smoothing: antialiased;
-}
-body.deals-page::before,
-body.deals-page::after { display: none !important; }
-
-/* ── HERO ────────────────────────────────────────────── */
-.dh-hero {
-  background: var(--navy);
-  position: relative;
-  overflow: hidden;
-  padding: clamp(40px, 6vw, 72px) 20px 0;
-}
-
-/* Background image */
-.dh-hero-bg {
-  position: absolute; inset: 0; pointer-events: none;
-  background-image: url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=1400&q=80');
-  background-size: cover;
-  background-position: center;
-  opacity: 0.22;
-  filter: saturate(0.6);
-}
-.dh-hero-bg::before {
-  content: '';
-  position: absolute; inset: 0;
-  background: linear-gradient(135deg, rgba(10,22,40,0.95) 0%, rgba(10,22,40,0.72) 60%, rgba(10,22,40,0.88) 100%);
-  opacity: 1;
-}
-
-
-
-.dh-hero-inner {
-  position: relative; z-index: 2;
-  max-width: 860px;
-  margin: 0 auto;
-}
-
-/* Live pill */
-.dh-live-pill {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 6px 14px;
-  border: 1px solid rgba(212,175,55,0.35);
-  border-radius: 99px;
-  background: rgba(212,175,55,0.1);
-  color: var(--gold);
-  font-family: var(--font-body);
-  font-size: 11px; font-weight: 700;
-  letter-spacing: 0.1em; text-transform: uppercase;
-  margin-bottom: 20px;
-}
-.dh-live-dot {
-  width: 7px; height: 7px; border-radius: 50%;
-  background: var(--gold);
-  box-shadow: 0 0 0 3px rgba(212,175,55,0.25);
-  animation: dhPulse 2.5s ease-in-out infinite;
-  flex-shrink: 0;
-}
-@keyframes dhPulse {
-  0%,100% { box-shadow: 0 0 0 3px rgba(212,175,55,0.25); }
-  50%      { box-shadow: 0 0 0 8px rgba(212,175,55,0.06); }
-}
-
-.dh-hero-title {
-  font-family: var(--font-head);
-  font-size: clamp(36px, 6vw, 72px);
-  font-weight: 800;
-  color: #fff;
-  line-height: 1.0;
-  letter-spacing: -0.02em;
-  margin-bottom: 14px;
-}
-.dh-hero-title em {
-  font-style: normal;
-  color: var(--gold);
-  position: relative;
-}
-
-.dh-hero-sub {
-  font-size: clamp(14px, 1.6vw, 16px);
-  color: rgba(255,255,255,0.55);
-  line-height: 1.7;
-  max-width: 540px;
-  margin-bottom: 28px;
-  font-weight: 400;
-}
-
-/* Countdown */
-.dh-countdown-row {
-  display: flex; align-items: center; gap: 12px;
-  margin-bottom: 36px; flex-wrap: wrap;
-}
-.dh-countdown-label {
-  font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
-  text-transform: uppercase; color: rgba(255,255,255,0.35);
-}
-.dh-countdown {
-  display: flex; align-items: center; gap: 6px;
-}
-.dh-cd-unit {
-  display: flex; flex-direction: column; align-items: center;
-  min-width: 44px; padding: 7px 8px;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 10px;
-}
-.dh-cd-num {
-  font-family: var(--font-head);
-  font-size: 20px; font-weight: 800; color: var(--gold); line-height: 1;
-}
-.dh-cd-lbl {
-  font-size: 9px; color: rgba(255,255,255,0.35);
-  font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px;
-}
-.dh-cd-sep { color: rgba(255,255,255,0.2); font-weight: 800; font-size: 18px; }
-
-/* Category filter tabs — inside hero */
-.dh-filter-scroll {
-  display: flex; gap: 8px;
-  overflow-x: auto; scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-  padding-bottom: 0; /* flush with bottom border */
-}
-.dh-filter-scroll::-webkit-scrollbar { display: none; }
-
-.dh-cat-tab {
-  flex-shrink: 0;
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 10px 18px;
-  border: none; border-bottom: 3px solid transparent;
-  background: transparent;
-  color: rgba(255,255,255,0.45);
-  font-family: var(--font-body); font-size: 13px; font-weight: 600;
-  cursor: pointer; white-space: nowrap;
-  transition: all 200ms ease;
-  border-radius: 0;
-}
-.dh-cat-tab:hover { color: rgba(255,255,255,0.8); }
-.dh-cat-tab.active {
-  color: var(--gold);
-  border-bottom-color: var(--gold);
-}
-
-/* ── MAIN CONTENT ─────────────────────────────────────── */
-.dh-shell {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 36px 20px 80px;
-}
-
-/* ── DEAL OF THE DAY CARD ─────────────────────────────── */
-.dh-dotd {
-  border-radius: 20px;
-  overflow: hidden;
-  background: var(--navy-2);
-  border: 1px solid rgba(212,175,55,0.2);
-  margin-bottom: 32px;
-  display: grid;
-  grid-template-columns: 1fr 360px;
-  min-height: 260px;
-  box-shadow: 0 20px 60px rgba(10,22,40,0.18);
-}
-.dh-dotd-left {
-  padding: 36px 40px;
-  display: flex; flex-direction: column; justify-content: center;
-  position: relative; z-index: 1;
-}
-.dh-dotd-kicker {
-  font-size: 10px; font-weight: 800; letter-spacing: 0.14em;
-  text-transform: uppercase; color: var(--gold);
-  display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
-}
-.dh-dotd-kicker::before {
-  content: ''; width: 24px; height: 2px; background: var(--gold); flex-shrink: 0;
-}
-.dh-dotd-title {
-  font-family: var(--font-head);
-  font-size: clamp(22px, 2.8vw, 34px);
-  font-weight: 800; color: #fff;
-  line-height: 1.15; letter-spacing: -0.02em;
-  margin-bottom: 8px;
-}
-.dh-dotd-biz {
-  font-size: 13px; color: rgba(255,255,255,0.5);
-  font-weight: 500; margin-bottom: 20px;
-  display: flex; align-items: center; gap: 6px;
-}
-.dh-dotd-price-row {
-  display: flex; align-items: baseline; gap: 12px; margin-bottom: 24px;
-}
-.dh-dotd-price {
-  font-family: var(--font-head);
-  font-size: clamp(28px, 3vw, 42px);
-  font-weight: 800; color: var(--gold); line-height: 1;
-}
-.dh-dotd-was {
-  font-size: 16px; color: rgba(255,255,255,0.28);
-  text-decoration: line-through; font-weight: 400;
-}
-.dh-save-tag {
-  padding: 4px 10px; border-radius: 7px;
-  background: rgba(37,211,102,0.15);
-  border: 1px solid rgba(37,211,102,0.25);
-  color: #34d399; font-size: 11px; font-weight: 800;
-}
-.dh-dotd-actions { display: flex; gap: 10px; }
-.dh-dotd-right {
-  position: relative; overflow: hidden;
-  background: var(--navy-card);
-}
-.dh-dotd-img {
-  width: 100%; height: 100%;
-  object-fit: cover; opacity: 0.8;
-  display: block;
-}
-.dh-dotd-placeholder {
-  width: 100%; height: 100%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 64px;
-  background: linear-gradient(135deg, #0E2040, #1a3560);
-}
-.dh-dotd-location {
-  position: absolute; bottom: 14px; left: 14px;
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 6px 12px; border-radius: 99px;
-  background: rgba(10,22,40,0.85);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255,255,255,0.12);
-  color: rgba(255,255,255,0.85); font-size: 12px; font-weight: 600;
-}
-
-/* ── SECTION HEADER ───────────────────────────────────── */
-.dh-section-head {
-  display: flex; align-items: center;
-  justify-content: space-between; gap: 14px;
-  margin-bottom: 20px;
-}
-.dh-section-kicker {
-  font-size: 10px; font-weight: 800; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--muted); margin-bottom: 3px;
-  display: flex; align-items: center; gap: 8px;
-}
-.dh-section-kicker::before {
-  content: ''; width: 16px; height: 2px; background: var(--coral); flex-shrink: 0;
-}
-.dh-section-title {
-  font-family: var(--font-head);
-  font-size: clamp(20px, 2.2vw, 26px);
-  font-weight: 800; color: var(--navy);
-  letter-spacing: -0.02em;
-}
-.dh-count-tag {
-  font-size: 13px; color: var(--muted); font-weight: 500;
-  background: rgba(0,0,0,0.05); padding: 4px 12px; border-radius: 99px;
-}
-
-/* ── DEALS GRID ───────────────────────────────────────── */
-.dh-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-  gap: 16px;
-  margin-bottom: 48px;
-}
-
-/* ── DEAL CARD ────────────────────────────────────────── */
-.dh-card {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  display: flex; flex-direction: column;
-  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
-  position: relative;
-  box-shadow: 0 2px 12px rgba(10,22,40,0.05);
-}
-.dh-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 16px 48px rgba(10,22,40,0.12);
-  border-color: rgba(10,22,40,0.14);
-}
-
-/* Card badge */
-.dh-badge {
-  position: absolute; top: 12px; left: 12px; z-index: 2;
-  padding: 4px 10px; border-radius: 99px;
-  font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
-}
-.dh-badge-dotd  { background: var(--gold); color: var(--navy); }
-.dh-badge-feat  { background: var(--navy); color: #fff; }
-.dh-badge-free  { background: var(--wa); color: #031b0c; }
-.dh-badge-hot   { background: var(--coral); color: #fff; }
-
-/* Card image */
-.dh-card-img-wrap { overflow: hidden; position: relative; }
-.dh-card-img {
-  width: 100%; aspect-ratio: 3/2;
-  object-fit: cover; display: block;
-  transition: transform 400ms ease;
-  background: #edf2fb;
-}
-.dh-card:hover .dh-card-img { transform: scale(1.04); }
-.dh-card-img-ph {
-  width: 100%; aspect-ratio: 3/2;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 40px;
-  background: linear-gradient(135deg, #EEF2FF, #F5F5FF);
-}
-
-/* Card body */
-.dh-card-body {
-  padding: 16px; display: flex; flex-direction: column; flex: 1; gap: 0;
-}
-.dh-card-cat {
-  font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em;
-  text-transform: uppercase; color: var(--muted); margin-bottom: 5px;
-}
-.dh-card-title {
-  font-family: var(--font-head);
-  font-size: 15.5px; font-weight: 800; color: var(--navy);
-  line-height: 1.3; margin-bottom: 5px;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-}
-.dh-card-biz {
-  font-size: 12px; color: var(--muted); font-weight: 500;
-  margin-bottom: 10px;
-  display: flex; align-items: center; gap: 5px;
-}
-.dh-card-desc {
-  font-size: 13px; color: #555; line-height: 1.6; margin-bottom: 12px;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-}
-
-/* Price row */
-.dh-price-row {
-  display: flex; align-items: baseline; gap: 8px; margin-bottom: 14px;
-}
-.dh-price {
-  font-family: var(--font-head);
-  font-size: 22px; font-weight: 800; color: var(--navy); line-height: 1;
-}
-.dh-price.free { color: var(--wa); }
-.dh-was {
-  font-size: 13px; color: var(--muted); text-decoration: line-through; font-weight: 400;
-}
-.dh-save {
-  font-size: 11px; font-weight: 800;
-  background: rgba(37,211,102,0.1); color: #059669;
-  padding: 2px 8px; border-radius: 6px;
-}
-
-/* Distance */
-.dh-distance {
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 4px 10px; border-radius: 99px;
-  background: rgba(10,22,40,0.05); color: var(--navy);
-  font-size: 11.5px; font-weight: 600; margin-bottom: 14px;
-  width: max-content;
-}
-
-/* Card footer */
-.dh-card-foot {
-  margin-top: auto;
-  display: flex; gap: 8px;
-}
-.dh-claim-btn {
-  flex: 1;
-  display: flex; align-items: center; justify-content: center; gap: 7px;
-  padding: 11px 14px;
-  background: var(--wa); color: #031b0c;
-  border: none; border-radius: var(--radius-md);
-  font-family: var(--font-body); font-size: 13px; font-weight: 700;
-  cursor: pointer; text-decoration: none;
-  transition: background 200ms ease, transform 200ms ease;
-}
-.dh-claim-btn:hover { background: #1daa55; transform: translateY(-1px); }
-.dh-share-btn {
-  padding: 11px 13px; border: 1px solid var(--border);
-  border-radius: var(--radius-md); background: #fff;
-  color: var(--muted); font-size: 14px; cursor: pointer;
-  transition: border-color 200ms ease, color 200ms ease;
-}
-.dh-share-btn:hover { border-color: var(--wa); color: var(--wa); }
-
-/* ── SKELETON ─────────────────────────────────────────── */
-.dh-skel {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg); overflow: hidden;
-}
-.dh-skel-img {
-  width: 100%; aspect-ratio: 3/2;
-  background: linear-gradient(90deg,#eef2fb 25%,#e3e9f5 50%,#eef2fb 75%);
-  background-size: 300% 100%; animation: dhSkel 1.4s infinite linear;
-}
-.dh-skel-body { padding: 16px; display: grid; gap: 10px; }
-.dh-skel-line {
-  height: 11px; border-radius: 6px;
-  background: linear-gradient(90deg,#eef2fb 25%,#e3e9f5 50%,#eef2fb 75%);
-  background-size: 300% 100%; animation: dhSkel 1.4s infinite linear;
-}
-.dh-skel-line.w30 { width: 30%; }
-.dh-skel-line.w60 { width: 60%; }
-.dh-skel-line.w45 { width: 45%; }
-.dh-skel-line.h18 { height: 18px; }
-@keyframes dhSkel { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
-
-/* ── EMPTY STATE ──────────────────────────────────────── */
-.dh-empty {
-  grid-column: 1 / -1;
-  display: flex; flex-direction: column; align-items: center;
-  padding: 64px 20px; text-align: center;
-  background: var(--card-bg);
-  border: 1px solid var(--border); border-radius: 20px;
-}
-.dh-empty-icon {
-  width: 72px; height: 72px; border-radius: 20px;
-  background: var(--surface);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 36px; margin-bottom: 20px;
-}
-.dh-empty h3 {
-  font-family: var(--font-head); font-size: 20px; font-weight: 800;
-  color: var(--navy); margin-bottom: 8px;
-}
-.dh-empty p { font-size: 14px; color: var(--muted); max-width: 360px; line-height: 1.7; margin-bottom: 24px; }
-
-/* ── BUSINESS ONBOARD CTA ─────────────────────────────── */
-.dh-biz-cta {
-  background: var(--navy-2);
-  border-radius: 20px;
-  padding: clamp(32px, 5vw, 52px) clamp(24px, 5vw, 52px);
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 32px; align-items: center;
-  border: 1px solid rgba(212,175,55,0.18);
-  position: relative; overflow: hidden;
-  margin-bottom: 24px;
-}
-.dh-biz-cta::before {
-  content: '';
-  position: absolute; inset: 0;
-  background:
-    radial-gradient(ellipse 50% 100% at 95% 50%, rgba(212,175,55,0.12), transparent 60%),
-    radial-gradient(ellipse 40% 70% at 5% 50%,  rgba(255,77,45,0.08), transparent 55%);
-  pointer-events: none;
-}
-.dh-biz-cta-left { position: relative; z-index: 1; }
-.dh-biz-eyebrow {
-  font-size: 10px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--gold); margin-bottom: 10px;
-  display: flex; align-items: center; gap: 8px;
-}
-.dh-biz-eyebrow::before {
-  content: ''; width: 20px; height: 2px; background: var(--gold); flex-shrink: 0;
-}
-.dh-biz-title {
-  font-family: var(--font-head);
-  font-size: clamp(20px, 2.5vw, 30px);
-  font-weight: 800; color: #fff;
-  letter-spacing: -0.02em; line-height: 1.15;
-  margin-bottom: 10px;
-}
-.dh-biz-sub {
-  font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.7; max-width: 480px;
-}
-.dh-biz-cta-right { position: relative; z-index: 1; flex-shrink: 0; }
-.dh-biz-tiers {
-  display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px;
-}
-.dh-tier {
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 5px 12px; border-radius: 99px;
-  font-size: 11.5px; font-weight: 700;
-}
-.dh-tier-free { background: rgba(37,211,102,0.15); color: #34d399; border: 1px solid rgba(37,211,102,0.25); }
-.dh-tier-paid { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(212,175,55,0.25); }
-
-/* ── Demand board */
-.dh-demand-board { display: none; margin-bottom: 32px; }
-.dh-demand-board.visible { display: block; }
-.dh-demand-title {
-  font-size: 17px; font-weight: 800; color: var(--navy);
-  margin-bottom: 5px; letter-spacing: -0.01em;
-}
-.dh-demand-sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; line-height: 1.6; }
-.dh-demand-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-  gap: 10px;
-}
-.dh-demand-cat {
-  background: var(--card-bg); border: 1.5px solid var(--border);
-  border-radius: 14px; padding: 16px 12px;
-  cursor: pointer; transition: all 180ms ease; text-align: center;
-  user-select: none;
-}
-.dh-demand-cat:hover { border-color: var(--navy); transform: translateY(-2px); }
-.dh-demand-cat.voted { border-color: var(--wa); background: rgba(37,211,102,0.06); }
-.dh-dc-emoji { font-size: 26px; display: block; margin-bottom: 7px; }
-.dh-dc-name { font-size: 12.5px; font-weight: 700; color: var(--navy); display: block; margin-bottom: 3px; }
-.dh-dc-label { font-size: 11px; color: var(--muted); font-weight: 500; }
-.dh-demand-cat.voted .dh-dc-label { color: var(--wa); font-weight: 700; }
-
-/* ── BUTTONS ──────────────────────────────────────────── */
-.dh-btn-wa {
-  display: inline-flex; align-items: center; gap: 9px;
-  padding: 14px 24px;
-  background: var(--wa); color: #031b0c;
-  border: none; border-radius: var(--radius-md);
-  font-family: var(--font-body); font-size: 14px; font-weight: 800;
-  cursor: pointer; text-decoration: none;
-  transition: transform 200ms ease, box-shadow 200ms ease;
-  box-shadow: 0 6px 24px rgba(37,211,102,0.28);
-  white-space: nowrap;
-}
-.dh-btn-wa:hover { transform: translateY(-2px); box-shadow: 0 10px 36px rgba(37,211,102,0.38); }
-
-.dh-btn-ghost {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 14px 24px;
-  border: 1.5px solid rgba(255,255,255,0.18); border-radius: var(--radius-md);
-  background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.75);
-  font-family: var(--font-body); font-size: 14px; font-weight: 700;
-  cursor: pointer; text-decoration: none;
-  transition: background 200ms ease;
-}
-.dh-btn-ghost:hover { background: rgba(255,255,255,0.14); }
-
-.dh-btn-dark {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 14px 24px;
-  background: var(--navy); color: #fff;
-  border: none; border-radius: var(--radius-md);
-  font-family: var(--font-body); font-size: 14px; font-weight: 700;
-  cursor: pointer; text-decoration: none;
-  transition: background 200ms ease;
-}
-.dh-btn-dark:hover { background: #1a3560; }
-
-/* ── RESPONSIVE ───────────────────────────────────────── */
-@media (max-width: 768px) {
-  .dh-dotd { grid-template-columns: 1fr; }
-  .dh-dotd-right { display: none; }
-  .dh-dotd-left { padding: 24px; }
-  .dh-biz-cta { grid-template-columns: 1fr; }
-  .dh-biz-cta-right { width: 100%; }
-  .dh-biz-cta-right .dh-btn-wa { width: 100%; justify-content: center; }
-  .dh-demand-grid { grid-template-columns: repeat(3,1fr); }
-}
-@media (max-width: 480px) {
-  .dh-grid { grid-template-columns: 1fr; }
-  .dh-hero { padding: 32px 16px 0; }
-  .dh-shell { padding: 24px 14px 60px; }
-}
-</style>
+<link rel="stylesheet" href="css/deals.css?v=20260601-mvp">
 </head>
-
 <body class="deals-page">
 <nav class="navbar" id="navbar"></nav>
 
-<!-- ══════════════════════════════════════════════════════════
-     HERO
-══════════════════════════════════════════════════════════════ -->
 <div class="dh-hero">
   <div class="dh-hero-bg"></div>
   <div class="dh-hero-inner">
-
     <div class="dh-live-pill">
       <span class="dh-live-dot"></span>
       Updated daily · MNUC & Juja area
     </div>
+    <h1 class="dh-hero-title">Campus deals.<br><em>Claimed on WhatsApp.</em></h1>
+    <p class="dh-hero-sub">The cheapest prices near MNUC — negotiated for students, claimed in one tap. Every deal resets at midnight. Check back daily.</p>
 
-    <h1 class="dh-hero-title">
-      Campus deals.<br><em>Claimed on WhatsApp.</em>
-    </h1>
-    <p class="dh-hero-sub">
-      The cheapest prices near MNUC — negotiated for students, claimed in one WhatsApp tap. Every deal resets at midnight. Check back daily.
-    </p>
-
-    <!-- Countdown to midnight -->
     <div class="dh-countdown-row">
       <span class="dh-countdown-label">Today's deals expire in</span>
       <div class="dh-countdown">
@@ -644,55 +41,53 @@ body.deals-page::after { display: none !important; }
       </div>
     </div>
 
-    <!-- Category tabs — shown only when deals exist -->
-    <div class="dh-filter-scroll" id="dh-filter-scroll" style="display:none">
-      <button class="dh-cat-tab active" data-filter="all">🌟 All Deals</button>
-      <button class="dh-cat-tab" data-filter="Food">🍔 Food</button>
-      <button class="dh-cat-tab" data-filter="Drinks">🥤 Drinks</button>
-      <button class="dh-cat-tab" data-filter="Printing">🖨️ Printing</button>
-      <button class="dh-cat-tab" data-filter="Laundry">👕 Laundry</button>
-      <button class="dh-cat-tab" data-filter="Barber">✂️ Barber</button>
-      <button class="dh-cat-tab" data-filter="Salon">💅 Salon</button>
+    <div class="dh-filter-scroll hidden" id="dh-filter-scroll">
+      <button class="dh-cat-tab active" data-filter="all">All Deals</button>
+      <button class="dh-cat-tab" data-filter="Food">Food</button>
+      <button class="dh-cat-tab" data-filter="Drinks">Drinks</button>
+      <button class="dh-cat-tab" data-filter="Printing">Printing</button>
+      <button class="dh-cat-tab" data-filter="Laundry">Laundry</button>
+      <button class="dh-cat-tab" data-filter="Barber">Barber</button>
+      <button class="dh-cat-tab" data-filter="Salon">Salon</button>
     </div>
   </div>
 </div>
 
-<!-- ══════════════════════════════════════════════════════════
-     MAIN SHELL
-══════════════════════════════════════════════════════════════ -->
 <div class="dh-shell">
-
-  <!-- Deal of the Day card — shown when a deal has is_deal_of_day = true -->
-  <div class="dh-dotd" id="dh-dotd" style="display:none">
+  <div class="dh-dotd hidden" id="dh-dotd">
     <div class="dh-dotd-left">
       <div class="dh-dotd-kicker">Deal of the Day</div>
       <div class="dh-dotd-title" id="dh-dotd-title">Loading…</div>
       <div class="dh-dotd-biz">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
         <span id="dh-dotd-biz">—</span>
       </div>
       <div class="dh-dotd-price-row">
         <div class="dh-dotd-price" id="dh-dotd-price">—</div>
-        <div class="dh-dotd-was" id="dh-dotd-was" style="display:none">—</div>
-        <div class="dh-save-tag" id="dh-dotd-save" style="display:none">—</div>
+        <div class="dh-dotd-was hidden" id="dh-dotd-was">—</div>
+        <div class="dh-save-tag hidden" id="dh-dotd-save">—</div>
       </div>
       <div class="dh-dotd-actions">
-        <a class="dh-btn-wa" id="dh-dotd-claim" href="#" target="_blank" rel="noopener">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.557 4.122 1.533 5.856L.057 24l6.304-1.653A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894a9.877 9.877 0 0 1-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374A9.861 9.861 0 0 1 2.106 12C2.106 6.53 6.53 2.106 12 2.106c5.471 0 9.894 4.424 9.894 9.894 0 5.471-4.423 9.894-9.894 9.894z"/></svg>
+        <a class="btn btn-wa btn-lg" id="dh-dotd-claim" href="#" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.557 4.122 1.533 5.856L.057 24l6.304-1.653A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
           Claim via WhatsApp
         </a>
-        <button class="dh-btn-ghost" id="dh-dotd-share" onclick="shareDeal(null, true)">📲 Share</button>
+        <button class="btn btn-ghost btn-lg" id="dh-dotd-share" onclick="shareDeal(null, true)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          Share
+        </button>
       </div>
     </div>
     <div class="dh-dotd-right">
       <div id="dh-dotd-img">
-        <div class="dh-dotd-placeholder">🏷️</div>
+        <div class="dh-dotd-placeholder">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+        </div>
       </div>
-      <div class="dh-dotd-location" id="dh-dotd-location" style="display:none"></div>
+      <div class="dh-dotd-location hidden" id="dh-dotd-location"></div>
     </div>
   </div>
 
-  <!-- Section header -->
   <div class="dh-section-head">
     <div>
       <div class="dh-section-kicker">Around MNUC · Juja</div>
@@ -701,7 +96,6 @@ body.deals-page::after { display: none !important; }
     <span class="dh-count-tag" id="dh-count-tag"></span>
   </div>
 
-  <!-- Deals grid -->
   <div class="dh-grid" id="dh-grid">
     <div class="dh-skel"><div class="dh-skel-img"></div><div class="dh-skel-body"><div class="dh-skel-line w30"></div><div class="dh-skel-line h18 w60"></div><div class="dh-skel-line w45"></div></div></div>
     <div class="dh-skel"><div class="dh-skel-img"></div><div class="dh-skel-body"><div class="dh-skel-line w30"></div><div class="dh-skel-line h18 w60"></div><div class="dh-skel-line w45"></div></div></div>
@@ -709,90 +103,52 @@ body.deals-page::after { display: none !important; }
     <div class="dh-skel"><div class="dh-skel-img"></div><div class="dh-skel-body"><div class="dh-skel-line w30"></div><div class="dh-skel-line h18 w60"></div><div class="dh-skel-line w45"></div></div></div>
   </div>
 
-  <!-- DEMAND BOARD — shown when no deals exist yet -->
-  <div class="dh-demand-board" id="dh-demand-board">
-    <div class="dh-demand-title">What deals do you want near MNUC?</div>
-    <div class="dh-demand-sub">Tap the categories you want. We'll use this to onboard the right businesses first.</div>
-    <div class="dh-demand-grid" id="dh-demand-grid">
-      <div class="dh-demand-cat" data-cat="Food"     onclick="voteCategory(this,'Food')">
-        <span class="dh-dc-emoji">🍔</span>
-        <span class="dh-dc-name">Food & Drinks</span>
-        <span class="dh-dc-label">Tap to vote</span>
-      </div>
-      <div class="dh-demand-cat" data-cat="Printing" onclick="voteCategory(this,'Printing')">
-        <span class="dh-dc-emoji">🖨️</span>
-        <span class="dh-dc-name">Printing</span>
-        <span class="dh-dc-label">Tap to vote</span>
-      </div>
-      <div class="dh-demand-cat" data-cat="Laundry"  onclick="voteCategory(this,'Laundry')">
-        <span class="dh-dc-emoji">👕</span>
-        <span class="dh-dc-name">Laundry</span>
-        <span class="dh-dc-label">Tap to vote</span>
-      </div>
-      <div class="dh-demand-cat" data-cat="Barber"   onclick="voteCategory(this,'Barber')">
-        <span class="dh-dc-emoji">✂️</span>
-        <span class="dh-dc-name">Barber</span>
-        <span class="dh-dc-label">Tap to vote</span>
-      </div>
-      <div class="dh-demand-cat" data-cat="Salon"    onclick="voteCategory(this,'Salon')">
-        <span class="dh-dc-emoji">💅</span>
-        <span class="dh-dc-name">Salon</span>
-        <span class="dh-dc-label">Tap to vote</span>
-      </div>
-      <div class="dh-demand-cat" data-cat="Other"    onclick="voteCategory(this,'Other')">
-        <span class="dh-dc-emoji">💡</span>
-        <span class="dh-dc-name">Something else</span>
-        <span class="dh-dc-label">Tap to vote</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- BUSINESS CTA — always shown -->
   <div class="dh-biz-cta">
     <div class="dh-biz-cta-left">
       <div class="dh-biz-eyebrow">For Business Owners Near MNUC</div>
       <div class="dh-biz-title">Students are waiting.<br>List your deal today.</div>
-      <div class="dh-biz-sub">
-        Every day, hundreds of MNUC students look for the cheapest chapati, fastest printing, and best laundry prices near campus. Your business should be the one they find. First month is free. Deal goes live within 2 hours of WhatsApp registration.
-      </div>
+      <div class="dh-biz-sub">Every day, hundreds of MNUC students look for the cheapest chapati, fastest printing, and best laundry prices near campus. Your business should be the one they find. First month is free. Deal goes live within 2 hours of WhatsApp registration.</div>
       <div class="dh-biz-tiers">
-        <span class="dh-tier dh-tier-free">✓ Free to start</span>
-        <span class="dh-tier dh-tier-paid">⭐ Featured — KES 300/mo</span>
-        <span class="dh-tier dh-tier-paid">🏅 Deal of the Day — KES 150/day</span>
+        <span class="dh-tier dh-tier-free"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Free to start</span>
+        <span class="dh-tier dh-tier-paid"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> Featured — KES 300/mo</span>
+        <span class="dh-tier dh-tier-paid"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> Deal of the Day — KES 150/day</span>
       </div>
     </div>
     <div class="dh-biz-cta-right">
-      <a class="dh-btn-wa"
-         href="https://wa.me/254716356483?text=Hi%20JBEE!%20I%20want%20to%20list%20my%20business%20on%20MNUC%20Market%20Deals."
-         target="_blank" rel="noopener">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.557 4.122 1.533 5.856L.057 24l6.304-1.653A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894a9.877 9.877 0 0 1-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374A9.861 9.861 0 0 1 2.106 12C2.106 6.53 6.53 2.106 12 2.106c5.471 0 9.894 4.424 9.894 9.894 0 5.471-4.423 9.894-9.894 9.894z"/></svg>
-        Register Your Business Free →
+      <a class="btn btn-gold btn-lg" href="https://wa.me/254716356483?text=Hi%20JBEE!%20I%20want%20to%20list%20my%20business%20on%20MNUC%20Market%20Deals." target="_blank" rel="noopener">
+        Register Your Business Free
       </a>
     </div>
   </div>
-
-</div><!-- /dh-shell -->
+</div>
 
 <footer class="footer" id="footer"></footer>
 <div id="toast-container"></div>
 
-<!-- ══════════════════════════════════════════════════════════
-     JAVASCRIPT
-══════════════════════════════════════════════════════════════ -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="js/config.js?v=20260601-mvp"></script>
+<script src="js/app.js?v=20260601-mvp" defer></script>
 <script>
 const DL = { filter:'all', deals:[], dotd:null };
 const JBEE_WA = '254716356483';
 
-const CAT_EMOJI = { Food:'🍔', Drinks:'🥤', Printing:'🖨️', Laundry:'👕', Barber:'✂️', Salon:'💅' };
+const CAT_SVGS = {
+  Food: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>',
+  Drinks: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5-.3.5-.2 1 .3 1.3L7 12l-4 4c-.5.5-.5 1.2-.2 1.8.4.6 1.1.8 1.7.5L10 16l1 3.3c.1.5.6.8 1.1.7.6-.1 1-.6 1-1.2V11l2 7c.2.8 1 1.3 1.8 1.1.8-.2 1.3-1 1.1-1.8z"/></svg>',
+  Printing: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>',
+  Laundry: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>',
+  Barber: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>',
+  Salon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2"/><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>',
+  default: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>'
+};
 const TITLE_MAP = { all:'All Deals Today', Food:'Food Deals', Drinks:'Drinks Deals', Printing:'Printing Deals', Laundry:'Laundry Deals', Barber:'Barber Deals', Salon:'Salon Deals' };
 
-/* ── AUTH ─── */
 document.addEventListener('DOMContentLoaded', async () => {
   startCountdown();
   setupFilters();
 
   const sb = window._sb;
-  if (!sb) { renderEmpty(); return; }
+  if (!sb) { renderEmpty('Supabase is not connected.'); return; }
 
   const { data:{ session } } = await sb.auth.getSession();
   sb.auth.onAuthStateChange((_e, sess) => {
@@ -805,7 +161,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   await loadDeals();
 });
 
-/* ── COUNTDOWN ─── */
 function startCountdown() {
   const tick = () => {
     const now = new Date();
@@ -821,7 +176,6 @@ function startCountdown() {
   tick(); setInterval(tick,1000);
 }
 
-/* ── FILTERS ─── */
 function setupFilters() {
   document.querySelectorAll('.dh-cat-tab').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -834,7 +188,6 @@ function setupFilters() {
   });
 }
 
-/* ── LOAD DEALS ─── */
 async function loadDeals() {
   try {
     const { data, error } = await window._sb
@@ -857,10 +210,9 @@ async function loadDeals() {
   }
 }
 
-/* ── DEAL OF THE DAY ─── */
 function renderDotD(d) {
   const card = document.getElementById('dh-dotd');
-  card.style.display = 'grid';
+  card.classList.remove('hidden');
 
   document.getElementById('dh-dotd-title').textContent = d.deal_title;
   document.getElementById('dh-dotd-biz').textContent   = d.business_name + (d.distance_from_gate ? ' · ' + d.distance_from_gate : '');
@@ -872,19 +224,19 @@ function renderDotD(d) {
     const saveEl = document.getElementById('dh-dotd-save');
     wasEl.textContent  = 'was KES ' + d.original_price.toLocaleString();
     saveEl.textContent = `Save ${save}%`;
-    wasEl.style.display  = '';
-    saveEl.style.display = '';
+    wasEl.classList.remove('hidden');
+    saveEl.classList.remove('hidden');
   }
 
   const imgWrap = document.getElementById('dh-dotd-img');
   imgWrap.innerHTML = d.cover_image
     ? `<img class="dh-dotd-img" src="${esc(d.cover_image)}" alt="${esc(d.deal_title)}" loading="lazy">`
-    : `<div class="dh-dotd-placeholder">${CAT_EMOJI[d.category] || '🏷️'}</div>`;
+    : `<div class="dh-dotd-placeholder">${CAT_SVGS[d.category] || CAT_SVGS.default}</div>`;
 
   if (d.distance_from_gate) {
     const loc = document.getElementById('dh-dotd-location');
-    loc.innerHTML = `📍 ${esc(d.distance_from_gate)}`;
-    loc.style.display = '';
+    loc.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> ${esc(d.distance_from_gate)}`;
+    loc.classList.remove('hidden');
   }
 
   const msg = encodeURIComponent(`Hi! I saw your Deal of the Day on MNUC Market: *${d.deal_title}* at KES ${d.deal_price}. Is it available?`);
@@ -892,30 +244,22 @@ function renderDotD(d) {
   document.getElementById('dh-dotd-claim').href = `https://wa.me/${wa}?text=${msg}`;
 }
 
-/* ── RENDER DEALS GRID ─── */
 function renderDeals() {
   const grid       = document.getElementById('dh-grid');
   const countEl    = document.getElementById('dh-count-tag');
-  const demandEl   = document.getElementById('dh-demand-board');
   const filterEl   = document.getElementById('dh-filter-scroll');
 
-  let list = DL.filter === 'all'
-    ? DL.deals
-    : DL.deals.filter(d => d.category === DL.filter);
+  let list = DL.filter === 'all' ? DL.deals : DL.deals.filter(d => d.category === DL.filter);
 
   countEl.textContent = list.length ? `${list.length} deal${list.length !== 1 ? 's' : ''}` : '';
 
-  // Hide category filter tabs when no deals at all
-  if (filterEl) filterEl.style.display = DL.deals.length ? '' : 'none';
+  if (filterEl) filterEl.classList.toggle('hidden', DL.deals.length === 0);
 
   if (!list.length) {
-    // Show demand board only when there are genuinely no deals
-    if (demandEl) demandEl.classList.add('visible');
     grid.innerHTML = emptyCard();
     return;
   }
 
-  if (demandEl) demandEl.classList.remove('visible');
   grid.innerHTML = list.map(d => dealCard(d)).join('');
 }
 
@@ -924,22 +268,23 @@ function dealCard(d) {
     ? Math.round(((d.original_price - d.deal_price) / d.original_price) * 100) : 0;
   const msg = encodeURIComponent(`Hi! I saw your deal on MNUC Market: *${d.deal_title}* at KES ${d.deal_price}. Is it available?`);
   const wa  = (d.whatsapp || JBEE_WA).replace(/\D/g,'');
+  const catSvg = CAT_SVGS[d.category] || CAT_SVGS.default;
 
   return `
   <div class="dh-card">
-    ${d.is_deal_of_day  ? `<span class="dh-badge dh-badge-dotd">⭐ Deal of Day</span>` : ''}
+    ${d.is_deal_of_day  ? `<span class="dh-badge dh-badge-dotd"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> Deal of Day</span>` : ''}
     ${d.is_featured && !d.is_deal_of_day ? `<span class="dh-badge dh-badge-feat">Featured</span>` : ''}
     ${d.deal_price === 0 ? `<span class="dh-badge dh-badge-free">FREE</span>` : ''}
-    ${d.is_hot          ? `<span class="dh-badge dh-badge-hot">🔥 Hot</span>` : ''}
+    ${d.is_hot          ? `<span class="dh-badge dh-badge-hot">Hot</span>` : ''}
     <div class="dh-card-img-wrap">
       ${d.cover_image
         ? `<img class="dh-card-img" src="${esc(d.cover_image)}" alt="${esc(d.deal_title)}" loading="lazy">`
-        : `<div class="dh-card-img-ph">${CAT_EMOJI[d.category] || '🏷️'}</div>`}
+        : `<div class="dh-card-img-ph">${catSvg}</div>`}
     </div>
     <div class="dh-card-body">
       <div class="dh-card-cat">${esc(d.category)}</div>
       <div class="dh-card-title">${esc(d.deal_title)}</div>
-      <div class="dh-card-biz">📍 ${esc(d.business_name)}${d.distance_from_gate ? ' · '+esc(d.distance_from_gate) : ''}</div>
+      <div class="dh-card-biz"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> ${esc(d.business_name)}${d.distance_from_gate ? ' · '+esc(d.distance_from_gate) : ''}</div>
       ${d.description ? `<div class="dh-card-desc">${esc(d.description)}</div>` : ''}
       <div class="dh-price-row">
         <div class="dh-price ${d.deal_price === 0 ? 'free' : ''}">${d.deal_price === 0 ? 'FREE' : 'KES ' + (d.deal_price||0).toLocaleString()}</div>
@@ -948,10 +293,12 @@ function dealCard(d) {
       </div>
       <div class="dh-card-foot">
         <a class="dh-claim-btn" href="https://wa.me/${wa}?text=${msg}" target="_blank" rel="noopener">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.557 4.122 1.533 5.856L.057 24l6.304-1.653A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894a9.877 9.877 0 0 1-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374A9.861 9.861 0 0 1 2.106 12C2.106 6.53 6.53 2.106 12 2.106c5.471 0 9.894 4.424 9.894 9.894 0 5.471-4.423 9.894-9.894 9.894z"/></svg>
-          Claim via WhatsApp
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.557 4.122 1.533 5.856L.057 24l6.304-1.653A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+          Claim
         </a>
-        <button class="dh-share-btn" onclick="shareDeal('${esc(d.id)}', false)" title="Share deal">📲</button>
+        <button class="dh-share-btn" onclick="shareDeal('${esc(d.id)}', false)" title="Share deal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        </button>
       </div>
     </div>
   </div>`;
@@ -963,100 +310,53 @@ function emptyCard() {
   const referMsg = encodeURIComponent(`Hi JBEE! I want to see ${isCatFilter ? catName : 'more'} deals on MNUC Market. Can you add some?`);
   return `
   <div class="dh-empty">
-    <div class="dh-empty-icon">${isCatFilter ? (CAT_EMOJI[DL.filter] || '🏷️') : '🔥'}</div>
+    <div class="dh-empty-icon">
+      ${isCatFilter ? (CAT_SVGS[DL.filter] || CAT_SVGS.default) : '<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>'}
+    </div>
     <h3>${isCatFilter ? `No ${catName} deals today` : 'No deals live yet'}</h3>
     <p>${isCatFilter
       ? `No ${catName} businesses have listed today. Know one near MNUC? Send them our way — they list free.`
       : 'We are personally onboarding businesses near MNUC gate right now. Check back tomorrow — or help us move faster.'
     }</p>
-    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:4px">
-      <a class="dh-btn-dark"
-         href="https://wa.me/254716356483?text=${referMsg}"
-         target="_blank" rel="noopener">📲 Tell a Business to List</a>
-      <a class="dh-btn-dark" style="background:transparent;border:1.5px solid var(--navy)"
-         href="https://whatsapp.com/channel/0029VbCZJsl3AzNNgRpd7u31"
-         target="_blank" rel="noopener">🔔 Get notified on WhatsApp</a>
+    <div class="dh-empty-actions">
+      <a class="btn btn-primary" href="https://wa.me/254716356483?text=${referMsg}" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        Tell a Business to List
+      </a>
+      <a class="btn btn-ghost" href="https://whatsapp.com/channel/0029VbCZJsl3AzNNgRpd7u31" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        Get notified
+      </a>
     </div>
   </div>`;
 }
 
 function renderEmpty(msg) {
   const grid     = document.getElementById('dh-grid');
-  const demandEl = document.getElementById('dh-demand-board');
   const filterEl = document.getElementById('dh-filter-scroll');
-  if (filterEl) filterEl.style.display = 'none';
-  if (demandEl) demandEl.classList.add('visible');
+  if (filterEl) filterEl.classList.add('hidden');
   grid.innerHTML = `
   <div class="dh-empty">
-    <div class="dh-empty-icon">😕</div>
+    <div class="dh-empty-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
     <h3>Could not load deals</h3>
     <p>${esc(msg || 'Please check your connection and try again.')}</p>
-    <button class="dh-btn-dark" onclick="loadDeals()">Try Again</button>
+    <button class="btn btn-primary" onclick="loadDeals()">Try Again</button>
   </div>`;
 }
 
-/* ── SHARE ─── */
 function shareDeal(dealId, isDotD) {
   const d = isDotD ? DL.dotd : DL.deals.find(x => x.id === dealId);
   if (!d) return;
   const text = encodeURIComponent(
-    `🔥 Campus deal from MNUC Market!\n\n*${d.deal_title}*\n📍 ${d.business_name}${d.distance_from_gate ? ' · '+d.distance_from_gate : ''}\n💰 ${d.deal_price === 0 ? 'FREE' : 'KES '+d.deal_price.toLocaleString()}${d.original_price ? ' (was KES '+d.original_price.toLocaleString()+')' : ''}\n\nSee all deals 👉 https://mnucmarketplace.me/deals.html`
+    `Campus deal from MNUC Market!\n\n*${d.deal_title}*\n${d.business_name}${d.distance_from_gate ? ' · '+d.distance_from_gate : ''}\n${d.deal_price === 0 ? 'FREE' : 'KES '+d.deal_price.toLocaleString()}${d.original_price ? ' (was KES '+d.original_price.toLocaleString()+')' : ''}\n\nSee all deals -> https://mnucmarketplace.me/deals.html`
   );
   window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener');
 }
-
-/* ── DEMAND BOARD VOTING ─── */
-const VOTED_KEY = 'mnuc_deal_votes';
-
-function voteCategory(el, cat) {
-  const votes = JSON.parse(localStorage.getItem(VOTED_KEY) || '[]');
-  const labelEl = el.querySelector('.dh-dc-label');
-
-  if (el.classList.contains('voted')) {
-    // unvote
-    el.classList.remove('voted');
-    if (labelEl) labelEl.textContent = 'Tap to vote';
-    const updated = votes.filter(v => v !== cat);
-    localStorage.setItem(VOTED_KEY, JSON.stringify(updated));
-    return;
-  }
-
-  // vote
-  el.classList.add('voted');
-  if (labelEl) labelEl.textContent = '✓ Voted';
-  if (!votes.includes(cat)) votes.push(cat);
-  localStorage.setItem(VOTED_KEY, JSON.stringify(votes));
-
-  // Save vote to Supabase silently (non-blocking)
-  if (window._sb) {
-    window._sb.from('deal_interest')
-      .upsert({ category: cat, updated_at: new Date().toISOString() }, { onConflict: 'category' })
-      .then(() => {}) // fire and forget
-      .catch(() => {});
-  }
-}
-
-function restoreVotes() {
-  const votes = JSON.parse(localStorage.getItem(VOTED_KEY) || '[]');
-  votes.forEach(cat => {
-    const el = document.querySelector(`.dh-demand-cat[data-cat="${cat}"]`);
-    if (el) {
-      el.classList.add('voted');
-      const lbl = el.querySelector('.dh-dc-label');
-      if (lbl) lbl.textContent = '✓ Voted';
-    }
-  });
-}
-
-// Restore votes on load
-document.addEventListener('DOMContentLoaded', () => restoreVotes());
 
 function esc(s) {
   if (!s) return '';
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
-
-document.addEventListener('keydown', e => { if(e.key==='Escape') {} });
 </script>
 </body>
 </html>

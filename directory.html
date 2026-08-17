@@ -1,48 +1,170 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Campus Business Directory | MNUC Market</title>
 <meta name="description" content="Verified local businesses near Mama Ngina University College: salons, cyber cafes, printers, chemists, hostels and M-Pesa agents.">
 <link rel="canonical" href="https://mnucmarketplace.me/directory.html">
 <meta property="og:image" content="/assets/logo.png">
 <meta name="twitter:image" content="/assets/logo.png">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%92%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230E2040'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-size='46' font-family='Arial' font-weight='700' fill='%23C9A227'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css?v=20260601-mvp">
-<!-- CODEX FIX: HTML metadata uses working favicon/OG assets and deferred shared scripts. -->
-<!-- CODEX FIX: Bumped asset query string so localhost pulls updated JS/CSS. -->
-<!-- CODEX FIX: Bumped asset version after rendered mojibake cleanup. -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20260601-mvp">
+<link rel="stylesheet" href="css/directory.css?v=20260601-mvp">
 </head>
-<body>
+<body class="directory-page">
 <nav class="navbar" id="navbar"></nav>
-<main class="container" style="padding-top:36px;padding-bottom:72px">
-  <div class="admin-header">
-    <div>
-      <h1 class="admin-title">Campus Business Directory</h1>
-      <p class="text-muted">Verified services around MNUC and Juja.</p>
+
+<section class="dir-hero">
+  <div class="dir-hero-bg"></div>
+  <div class="container dir-hero-inner">
+    <div class="dir-hero-badge"><span class="dot"></span> Trusted by MNUC Students</div>
+    <h1 class="dir-hero-title">Campus Business<br><em>Directory</em></h1>
+    <p class="dir-hero-sub">Find verified salons, cyber cafes, printers, chemists, hostels, and M-Pesa agents around MNUC and Juja.</p>
+    
+    <div class="dir-search-bar">
+      <input type="text" id="dir-search-input" placeholder="Search businesses e.g. Salon, Printing, Hostel..." autocomplete="off">
+      <button class="btn btn-primary" onclick="doDirectorySearch()">Search</button>
     </div>
-    <a class="btn btn-primary" href="mailto:info@jbeecreations.co.ke?subject=List%20my%20business%20on%20MNUC%20Market">List Business - KES 200/month</a>
   </div>
-  <div class="listings-grid" id="business-directory"><div class="loading-screen"><div class="loader"></div></div></div>
+</section>
+
+<main class="container dir-main">
+  <div class="dir-layout">
+    <div>
+      <div class="dir-section-head">
+        <div>
+          <div class="dir-section-title">All Businesses</div>
+          <div class="dir-section-sub" id="dir-results-count">Loading businesses...</div>
+        </div>
+      </div>
+
+      <div class="dir-grid" id="business-directory">
+        <div class="dir-skel"></div>
+        <div class="dir-skel"></div>
+        <div class="dir-skel"></div>
+        <div class="dir-skel"></div>
+      </div>
+    </div>
+
+    <aside class="dir-sidebar">
+      <div class="dir-card">
+        <div class="dir-card-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          List Your Business
+        </div>
+        <p class="dir-card-text">Reach thousands of MNUC students looking for services near campus. Get verified and featured for just KES 200/month.</p>
+        <a href="https://wa.me/254716356483?text=Hi%20JBEE!%20I%20want%20to%20list%20my%20business%20on%20the%20MNUC%20Directory." target="_blank" rel="noopener" class="btn btn-gold btn-block">List Business</a>
+      </div>
+
+      <div class="dir-card">
+        <div class="dir-card-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Verified Safe
+        </div>
+        <p class="dir-card-text">All businesses in this directory are vetted by the MNUC Market admin team to ensure student safety and service quality.</p>
+      </div>
+    </aside>
+  </div>
 </main>
+
 <footer class="footer" id="footer"></footer>
 <div id="toast-container"></div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="js/config.js?v=20260601-mvp"></script>
 <script src="js/app.js?v=20260601-mvp" defer></script>
 <script type="module">
 const sb = window._sb;
-sb.auth.onAuthStateChange((_event, session) => {
-  const navUser = session?.user ? sbUserToNavUser(session.user) : null;
-  if (typeof renderNavbar === "function") renderNavbar(navUser);
-  if (typeof renderFooter === "function") renderFooter();
+let allBusinesses = [];
+let searchQuery = '';
+
+document.addEventListener('DOMContentLoaded', async () => {
+  if (sb?.auth) {
+    const { data: { session } } = await sb.auth.getSession();
+    const u = session?.user && typeof sbUserToNavUser === 'function' ? sbUserToNavUser(session.user) : null;
+    if (typeof renderNavbar === 'function') renderNavbar(u);
+    if (typeof renderFooter === 'function') renderFooter();
+  } else {
+    if (typeof renderNavbar === 'function') renderNavbar(null);
+    if (typeof renderFooter === 'function') renderFooter();
+  }
+
+  await loadBusinesses();
+
+  document.getElementById('dir-search-input')?.addEventListener('input', (e) => {
+    searchQuery = e.target.value.trim().toLowerCase();
+    renderBusinesses();
+  });
 });
-window.doLogout = async function() {
-  await sb.auth.signOut();
-  window.location.href = "login.html";
+
+async function loadBusinesses() {
+  const grid = document.getElementById('business-directory');
+  try {
+    const { data, error } = await sb.from('directory').select('*').order('is_verified', { ascending: false }).order('created_at', { ascending: false });
+    if (error) throw error;
+    allBusinesses = data || [];
+    renderBusinesses();
+  } catch (err) {
+    grid.innerHTML = `<div class="dir-empty"><div class="empty-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><h3>Could not load</h3><p>Please check your connection and try again.</p></div>`;
+  }
+}
+
+function renderBusinesses() {
+  const grid = document.getElementById('business-directory');
+  const countEl = document.getElementById('dir-results-count');
+  
+  let filtered = allBusinesses;
+  if (searchQuery) {
+    filtered = allBusinesses.filter(b => 
+      (b.name || '').toLowerCase().includes(searchQuery) ||
+      (b.category || '').toLowerCase().includes(searchQuery) ||
+      (b.description || '').toLowerCase().includes(searchQuery)
+    );
+  }
+
+  countEl.textContent = `${filtered.length} businesses found`;
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="dir-empty"><div class="empty-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><h3>No businesses found</h3><p>Try a different search, or list your business to be the first!</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(b => {
+    const img = b.image_url ? `<img src="${esc(b.image_url)}" alt="${esc(b.name)}" loading="lazy">` : `<div class="dir-card-ph"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>`;
+    const waUrl = b.whatsapp ? `https://wa.me/${b.whatsapp.replace(/\D/g,'')}` : '#';
+    const callUrl = b.phone ? `tel:${b.phone.replace(/\s/g,'')}` : '#';
+    
+    return `
+    <div class="biz-card">
+      <div class="biz-img-wrap">
+        ${img}
+        ${b.is_verified ? '<span class="biz-badge verified"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Verified</span>' : ''}
+      </div>
+      <div class="biz-body">
+        <div class="biz-cat">${esc(b.category || 'Business')}</div>
+        <div class="biz-title">${esc(b.name)}</div>
+        ${b.description ? `<div class="biz-desc">${esc(b.description)}</div>` : ''}
+        ${b.location ? `<div class="biz-meta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> ${esc(b.location)}</div>` : ''}
+        <div class="biz-actions">
+          ${waUrl !== '#' ? `<a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-wa btn-sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.557 4.122 1.533 5.856L.057 24l6.304-1.653A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg> WhatsApp</a>` : ''}
+          ${callUrl !== '#' ? `<a href="${callUrl}" class="btn btn-ghost btn-sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call</a>` : ''}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+window.doDirectorySearch = function() {
+  searchQuery = document.getElementById('dir-search-input')?.value.trim().toLowerCase() || '';
+  renderBusinesses();
+  document.querySelector('.dir-main')?.scrollIntoView({ behavior: 'smooth' });
 };
+
+function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 </script>
 </body>
 </html>

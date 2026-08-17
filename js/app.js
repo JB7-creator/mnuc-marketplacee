@@ -428,7 +428,7 @@ function renderNavbar(user) {
         ${user ? `
         <div class="nav-dropdown hidden" id="nav-dropdown">
           <a onclick="navigate('dashboard.html')">My Dashboard</a>
-          <a onclick="navigate('profile.html',{id:'${escapeHTML(user.uid||'')}')">My Profile</a>
+          <a onclick="navigate('profile.html',{id:'${escapeHTML(user.uid||'')}'})">My Profile</a>
           <a onclick="navigate('dashboard.html',{tab:'listings'})">My Listings</a>
           <a onclick="navigate('dashboard.html',{tab:'saved'})">Saved Items</a>
           <span id="admin-nav-slot"></span>
@@ -846,3 +846,11 @@ if (typeof module !== 'undefined' && module.exports) {
     listingActionHTML
   };
 }
+// Prevent Flash of Unstyled Content (FOUC)
+window.addEventListener('load', function() {
+  document.body.classList.add('loaded');
+});
+// Fallback in case 'load' takes too long due to a slow CDN
+setTimeout(function() {
+  document.body.classList.add('loaded');
+}, 1000);

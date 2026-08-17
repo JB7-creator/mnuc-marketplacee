@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 Disallow: /dashboard.html
-Sitemap: https://mnuc-marketplace.netlify.app/sitemap.xml
+Sitemap: https://mnucmarketplace.me/sitemap.xml

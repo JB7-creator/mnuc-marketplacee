@@ -3,7 +3,8 @@
    MVP Architecture - Premium Campus Marketplace
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap');
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 /* 1. Core Foundation */
 @import url('base.css');
@@ -23,9 +24,19 @@
 @import url('listing.css');
 @import url('post.css');
 
-/* 5. JBEE Store & Vault */
+/* 5. JBEE Store & Academic Vault */
 @import url('shop.css');
 @import url('vault.css');
 
-/* 6. Misc Pages */
+/* 6. Campus Life & Community Pages */
+@import url('events.css');
+@import url('requests.css');
+@import url('deals.css');
+@import url('directory.css');
+
+/* 7. Misc Pages (Profile, Search Students, etc.) */
 @import url('pages.css');
+
+/* 8. Admin Panels */
+@import url('admin.css');
+@import url('admin-shop.css');

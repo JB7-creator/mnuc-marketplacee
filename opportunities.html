@@ -1,195 +1,131 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Opportunities — MNUC Market</title>
 <meta name="description" content="Jobs, internships and gigs for MNUC students. Part-time work, campus gigs and attachment opportunities near Juja.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230E1B3D'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-size='46' font-family='Arial' font-weight='700' fill='%23D4AF37'%3EM%3C/text%3E%3C/svg%3E">
-<meta name="theme-color" content="#0E1B3D">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230E2040'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-size='46' font-family='Arial' font-weight='700' fill='%23C9A227'%3EM%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0E2040">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20260601-mvp">
-<style>
-.opp-page { background:#F5F7FA; min-height:100vh; }
-.opp-hero {
-  background: linear-gradient(135deg,#0E1B3D 0%,#0a2a5e 60%,rgba(201,162,39,.18) 100%);
-  padding: 48px 0 36px;
-  color: #fff;
-}
-.opp-hero h1 { font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;margin-bottom:8px }
-.opp-hero p { color:rgba(255,255,255,.7);font-size:1rem;max-width:560px }
-.opp-hero-actions { display:flex;gap:10px;margin-top:20px;flex-wrap:wrap }
-.opp-tabs { display:flex;gap:8px;margin:24px 0 18px;flex-wrap:wrap }
-.opp-tab {
-  padding:8px 18px;border:1.5px solid #E5E7EB;border-radius:99px;
-  background:#fff;color:#374151;font-size:.84rem;font-weight:700;
-  cursor:pointer;transition:all .18s;
-}
-.opp-tab.active,.opp-tab:hover { background:#0E1B3D;color:#fff;border-color:#0E1B3D }
-.opp-grid { display:grid;gap:14px }
-.opp-full-card {
-  background:#fff;border:1px solid #E5E7EB;border-radius:16px;
-  padding:20px 22px;display:grid;
-  grid-template-columns:52px 1fr auto;
-  gap:16px;align-items:center;
-  transition:box-shadow .18s,border-color .18s,transform .18s;
-  cursor:pointer;
-}
-.opp-full-card:hover { border-color:rgba(0,82,255,.25);box-shadow:0 6px 24px rgba(14,32,64,.1);transform:translateY(-2px) }
-.opp-full-ico { width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;flex-shrink:0 }
-.opp-full-body { min-width:0 }
-.opp-full-title { font-size:1rem;font-weight:800;color:#111827;margin-bottom:4px }
-.opp-full-meta { font-size:.8rem;color:#6B7280;display:flex;gap:10px;flex-wrap:wrap }
-.opp-full-meta span { display:flex;align-items:center;gap:4px }
-.opp-badge { font-size:.72rem;font-weight:800;padding:4px 11px;border-radius:99px;white-space:nowrap }
-.opp-badge-internship { background:#DBEAFE;color:#1D4ED8 }
-.opp-badge-parttime   { background:#D1FAE5;color:#065F46 }
-.opp-badge-gig        { background:#FEF3C7;color:#92400E }
-.opp-right { display:flex;flex-direction:column;align-items:flex-end;gap:8px }
-/* Post modal */
-.modal-backdrop { position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);z-index:900;display:none;align-items:center;justify-content:center;padding:20px }
-.modal-backdrop.open { display:flex }
-.modal-box { background:#fff;border-radius:20px;padding:28px;width:min(96vw,520px);max-height:90vh;overflow-y:auto;box-shadow:0 24px 60px rgba(0,0,0,.2) }
-.modal-title { font-size:1.1rem;font-weight:800;color:#0E1B3D;margin-bottom:20px }
-.form-group { display:flex;flex-direction:column;gap:6px;margin-bottom:14px }
-.form-label { font-size:.76rem;font-weight:800;color:#374151 }
-.form-input,.form-select,.form-textarea {
-  width:100%;padding:11px 13px;border:1.5px solid #E5E7EB;
-  border-radius:10px;font-size:.9rem;font-family:inherit;
-  transition:border-color .15s;background:#fff;color:#111;
-}
-.form-input:focus,.form-select:focus,.form-textarea:focus { outline:none;border-color:#0052FF;box-shadow:0 0 0 3px rgba(0,82,255,.1) }
-.form-textarea { min-height:90px;resize:vertical }
-.form-row { display:grid;grid-template-columns:1fr 1fr;gap:12px }
-.empty-opp { text-align:center;padding:60px 20px;color:#9CA3AF }
-.empty-opp .empty-ico { font-size:3rem;margin-bottom:12px }
-.empty-opp h3 { font-size:1.1rem;font-weight:800;color:#374151;margin-bottom:6px }
-/* Detail panel */
-.opp-detail-overlay { position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);z-index:800;display:none;align-items:flex-end;justify-content:center;padding:0 }
-.opp-detail-overlay.open { display:flex }
-.opp-detail-panel {
-  background:#fff;border-radius:24px 24px 0 0;
-  width:min(100%,640px);max-height:88vh;overflow-y:auto;
-  padding:28px 24px 40px;
-  box-shadow:0 -12px 48px rgba(0,0,0,.18);
-}
-.opp-detail-header { display:flex;align-items:flex-start;gap:16px;margin-bottom:20px }
-.opp-detail-ico { width:60px;height:60px;border-radius:16px;display:grid;place-items:center;font-size:1.8rem;flex-shrink:0 }
-.opp-detail-title { font-size:1.3rem;font-weight:800;color:#0E1B3D;margin-bottom:6px }
-.opp-detail-company { font-size:.9rem;color:#6B7280;font-weight:600 }
-.opp-detail-tags { display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 }
-.opp-detail-desc { font-size:.92rem;color:#374151;line-height:1.7;margin-bottom:20px }
-.opp-detail-actions { display:grid;gap:10px }
-@media(max-width:600px){
-  .opp-full-card { grid-template-columns:44px 1fr;gap:12px }
-  .opp-right { flex-direction:row;grid-column:1/-1 }
-  .form-row { grid-template-columns:1fr }
-}
-</style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=20260601-mvp"></script>
-<script src="js/app.js?v=20260601-mvp" defer></script>
+<link rel="stylesheet" href="css/opportunities.css?v=20260601-mvp">
 </head>
 <body class="opp-page">
 
 <nav class="navbar" id="navbar"></nav>
 
-<!-- HERO -->
 <div class="opp-hero">
-  <div class="container">
-    <span style="color:#D4AF37;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.09em">💼 Career & Gigs</span>
+  <div class="container opp-hero-inner">
+    <div class="opp-hero-kicker">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+      Career & Gigs
+    </div>
     <h1>Opportunities for MNUC Students</h1>
     <p>Internships, part-time jobs and campus gigs — all within reach of Juja. Post free, get noticed.</p>
     <div class="opp-hero-actions">
-      <button class="btn btn-gold" onclick="openPostModal()" style="background:#C9A227;color:#0E1B3D;border:none;font-weight:800">+ Post an Opportunity</button>
-      <a href="index.html" class="btn btn-ghost" style="background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.2)">← Back home</a>
+      <button class="btn btn-gold btn-lg" onclick="openPostModal()">+ Post an Opportunity</button>
+      <a href="index.html" class="btn btn-ghost btn-lg opp-btn-ghost-hero">Back home</a>
     </div>
   </div>
 </div>
 
-<!-- MAIN -->
-<div class="container" style="padding-top:28px;padding-bottom:60px">
-
-  <!-- Filter tabs -->
+<main class="container opp-main">
   <div class="opp-tabs">
     <button class="opp-tab active" data-filter="all" onclick="filterOpps('all',this)">All</button>
-    <button class="opp-tab" data-filter="internship" onclick="filterOpps('internship',this)">💼 Internships</button>
-    <button class="opp-tab" data-filter="parttime" onclick="filterOpps('parttime',this)">⏰ Part-time</button>
-    <button class="opp-tab" data-filter="gig" onclick="filterOpps('gig',this)">⚡ Gigs</button>
+    <button class="opp-tab" data-filter="internship" onclick="filterOpps('internship',this)">Internships</button>
+    <button class="opp-tab" data-filter="parttime" onclick="filterOpps('parttime',this)">Part-time</button>
+    <button class="opp-tab" data-filter="gig" onclick="filterOpps('gig',this)">Gigs</button>
   </div>
 
-  <!-- Cards -->
   <div class="opp-grid" id="opp-grid">
-    <div class="opp-full-card" style="opacity:.5"><div class="opp-full-ico" style="background:#F0F4FF">⏳</div><div class="opp-full-body"><div class="opp-full-title">Loading opportunities…</div></div></div>
+    <div class="opp-card skeleton-card">
+      <div class="skel-avatar"></div>
+      <div class="skel-body">
+        <div class="skel-line w-60"></div>
+        <div class="skel-line w-40"></div>
+      </div>
+    </div>
+    <div class="opp-card skeleton-card">
+      <div class="skel-avatar"></div>
+      <div class="skel-body">
+        <div class="skel-line w-50"></div>
+        <div class="skel-line w-30"></div>
+      </div>
+    </div>
   </div>
 
-  <!-- Empty -->
-  <div class="empty-opp" id="opp-empty" style="display:none">
-    <div class="empty-ico">💼</div>
+  <div class="opp-empty hidden" id="opp-empty">
+    <div class="empty-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
     <h3>No opportunities yet in this category</h3>
     <p>Be the first to post one — it's free for the first 3.</p>
-    <button class="btn btn-primary" style="margin-top:16px" onclick="openPostModal()">Post an Opportunity</button>
+    <button class="btn btn-primary" onclick="openPostModal()">Post an Opportunity</button>
   </div>
-
-</div>
+</main>
 
 <!-- POST MODAL -->
-<div class="modal-backdrop" id="post-modal">
-  <div class="modal-box">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
-      <div class="modal-title" style="margin:0">Post an Opportunity</div>
-      <button onclick="closePostModal()" style="border:none;background:none;font-size:1.4rem;cursor:pointer;color:#9CA3AF">×</button>
+<div class="modal-overlay" id="post-modal" onclick="closePostModal(event)">
+  <div class="modal opp-modal">
+    <div class="modal-header">
+      <div class="modal-title">Post an Opportunity</div>
+      <button class="modal-close" onclick="closePostModal()" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
     </div>
-    <div class="form-group">
-      <label class="form-label">Job Title *</label>
-      <input class="form-input" id="opp-title" placeholder="e.g. Campus Brand Rep, ICT Attachment">
-    </div>
-    <div class="form-row">
+    <div class="modal-body">
       <div class="form-group">
-        <label class="form-label">Type *</label>
-        <select class="form-select" id="opp-type">
-          <option value="gig">⚡ Gig</option>
-          <option value="parttime">⏰ Part-time</option>
-          <option value="internship">💼 Internship</option>
-        </select>
+        <label class="form-label">Job Title *</label>
+        <input class="form-input" id="opp-title" placeholder="e.g. Campus Brand Rep, ICT Attachment">
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Type *</label>
+          <select class="form-select" id="opp-type">
+            <option value="gig">Gig</option>
+            <option value="parttime">Part-time</option>
+            <option value="internship">Internship</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Compensation</label>
+          <input class="form-input" id="opp-comp" placeholder="e.g. KES 500/day">
+        </div>
       </div>
       <div class="form-group">
-        <label class="form-label">Compensation</label>
-        <input class="form-input" id="opp-comp" placeholder="e.g. KES 500/day, Stipend">
+        <label class="form-label">Company / Organisation</label>
+        <input class="form-input" id="opp-company" placeholder="Your business or organisation name">
       </div>
+      <div class="form-group">
+        <label class="form-label">Description *</label>
+        <textarea class="form-input" id="opp-desc" rows="4" placeholder="What does the role involve? Requirements, hours, location…"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Contact (WhatsApp / Email)</label>
+        <input class="form-input" id="opp-contact" placeholder="e.g. 0712345678">
+      </div>
+      <button class="btn btn-primary btn-block btn-lg" id="opp-submit-btn" onclick="submitOpportunity()">Post Opportunity — Free</button>
+      <p class="modal-footer-text">First 3 posts are free · Reviewed within 2 hours</p>
     </div>
-    <div class="form-group">
-      <label class="form-label">Company / Organisation</label>
-      <input class="form-input" id="opp-company" placeholder="Your business or organisation name">
-    </div>
-    <div class="form-group">
-      <label class="form-label">Description *</label>
-      <textarea class="form-textarea" id="opp-desc" placeholder="What does the role involve? Requirements, hours, location…"></textarea>
-    </div>
-    <div class="form-group">
-      <label class="form-label">Contact (WhatsApp / Email)</label>
-      <input class="form-input" id="opp-contact" placeholder="e.g. 0712345678">
-    </div>
-    <button class="btn btn-primary" id="opp-submit-btn" onclick="submitOpportunity()" style="width:100%;min-height:48px;margin-top:4px;font-size:.95rem">
-      Post Opportunity — Free
-    </button>
-    <p style="text-align:center;font-size:.76rem;color:#9CA3AF;margin-top:10px">First 3 posts are free · Reviewed within 2 hours</p>
   </div>
 </div>
 
-<!-- DETAIL PANEL -->
+<!-- DETAIL BOTTOM SHEET -->
 <div class="opp-detail-overlay" id="detail-overlay" onclick="closeDetail(event)">
-  <div class="opp-detail-panel" id="detail-panel">
-    <!-- filled by JS -->
-  </div>
+  <div class="opp-detail-panel" id="detail-panel"></div>
 </div>
 
 <footer class="footer" id="footer"></footer>
 <div id="toast-container"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="js/config.js?v=20260601-mvp"></script>
+<script src="js/app.js?v=20260601-mvp" defer></script>
 <script type="module">
 const sb = window._sb;
 
-function sanitize(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;') }
+function sanitize(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function timeAgo(d){
   if(!d) return 'recently';
   const m=Math.floor((Date.now()-new Date(d))/60000);
@@ -200,16 +136,24 @@ function timeAgo(d){
   return `${Math.floor(h/24)}d ago`;
 }
 
+const svgBriefcase = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>';
+const svgClock = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>';
+const svgZap = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>';
+const svgBuilding = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>';
+const svgDollar = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>';
+const svgWhatsApp = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.557 4.122 1.533 5.856L.057 24l6.304-1.653A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894a9.877 9.877 0 0 1-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374A9.861 9.861 0 0 1 2.106 12C2.106 6.53 6.53 2.106 12 2.106c5.471 0 9.894 4.424 9.894 9.894 0 5.471-4.423 9.894-9.894 9.894z"/></svg>';
+const svgX = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+const svgArrowRight = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+
 const OPP_TYPE = {
-  internship: { cls:'opp-badge-internship', label:'Internship', ico:'💼', bg:'#DBEAFE' },
-  parttime:   { cls:'opp-badge-parttime',   label:'Part-time',  ico:'⏰', bg:'#D1FAE5' },
-  gig:        { cls:'opp-badge-gig',        label:'Gig',        ico:'⚡', bg:'#FEF3C7' }
+  internship: { cls:'badge-blue', label:'Internship', icon: svgBriefcase, bg:'svg-blue' },
+  parttime:   { cls:'badge-green', label:'Part-time', icon: svgClock, bg:'svg-green' },
+  gig:        { cls:'badge-gold', label:'Gig', icon: svgZap, bg:'svg-gold' }
 };
 
 let allOpps = [];
 let currentFilter = 'all';
 
-// Auth
 if(sb?.auth){
   sb.auth.onAuthStateChange((_e,session)=>{
     const u = session?.user ? sbUserToNavUser(session.user) : null;
@@ -217,22 +161,16 @@ if(sb?.auth){
   });
 }
 
-// Load
 async function loadOpportunities(){
   const grid = document.getElementById('opp-grid');
   const empty = document.getElementById('opp-empty');
   try {
-    const { data, error } = await sb
-      .from('opportunities')
-      .select('*')
-      .eq('is_active', true)
-      .order('created_at', { ascending: false });
-
+    const { data, error } = await sb.from('opportunities').select('*').eq('is_active', true).order('created_at', { ascending: false });
     if(error) throw error;
     allOpps = data || [];
     renderOpps();
   } catch(e){
-    grid.innerHTML = `<div class="empty-opp"><div class="empty-ico">⚠️</div><h3>Could not load opportunities</h3><p>${sanitize(e.message)}</p></div>`;
+    grid.innerHTML = `<div class="opp-empty"><div class="empty-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><h3>Could not load opportunities</h3><p>${sanitize(e.message)}</p></div>`;
   }
 }
 
@@ -243,26 +181,27 @@ function renderOpps(){
 
   if(!rows.length){
     grid.innerHTML = '';
-    empty.style.display = 'block';
+    empty.classList.remove('hidden');
     return;
   }
-  empty.style.display = 'none';
+  empty.classList.add('hidden');
+  
   grid.innerHTML = rows.map(r => {
     const t = OPP_TYPE[r.type] || OPP_TYPE.gig;
     return `
-      <div class="opp-full-card" onclick="openDetail('${sanitize(r.id)}')">
-        <div class="opp-full-ico" style="background:${t.bg}">${t.ico}</div>
-        <div class="opp-full-body">
-          <div class="opp-full-title">${sanitize(r.title)}</div>
-          <div class="opp-full-meta">
-            <span>🏢 ${sanitize(r.company || 'Campus Opportunity')}</span>
-            <span>💰 ${sanitize(r.compensation || 'Flexible')}</span>
-            <span>🕐 ${timeAgo(r.created_at)}</span>
+      <div class="opp-card" onclick="openDetail('${sanitize(r.id)}')">
+        <div class="opp-ico ${t.bg}">${t.icon}</div>
+        <div class="opp-body">
+          <div class="opp-title">${sanitize(r.title)}</div>
+          <div class="opp-meta">
+            <span>${svgBuilding} ${sanitize(r.company || 'Campus Opportunity')}</span>
+            <span>${svgDollar} ${sanitize(r.compensation || 'Flexible')}</span>
+            <span>${svgClock} ${timeAgo(r.created_at)}</span>
           </div>
         </div>
         <div class="opp-right">
-          <span class="opp-badge ${t.cls}">${t.label}</span>
-          <button class="btn btn-primary btn-sm" onclick="event.stopPropagation();openDetail('${sanitize(r.id)}')">View →</button>
+          <span class="badge ${t.cls}">${t.label}</span>
+          <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();openDetail('${sanitize(r.id)}')">View</button>
         </div>
       </div>`;
   }).join('');
@@ -275,7 +214,6 @@ window.filterOpps = function(filter, btn){
   renderOpps();
 };
 
-// Detail panel
 window.openDetail = function(id){
   const r = allOpps.find(x => x.id === id);
   if(!r) return;
@@ -286,28 +224,27 @@ window.openDetail = function(id){
   const waPhone = phone.startsWith('0') ? '254'+phone.slice(1) : phone;
 
   document.getElementById('detail-panel').innerHTML = `
-    <div style="display:flex;justify-content:flex-end;margin-bottom:8px">
-      <button onclick="closeDetail()" style="border:none;background:none;font-size:1.5rem;cursor:pointer;color:#9CA3AF">×</button>
+    <div class="opp-detail-head">
+      <button class="opp-detail-close" onclick="closeDetail()">${svgX}</button>
     </div>
     <div class="opp-detail-header">
-      <div class="opp-detail-ico" style="background:${t.bg}">${t.ico}</div>
+      <div class="opp-detail-ico ${t.bg}">${t.icon}</div>
       <div>
         <div class="opp-detail-title">${sanitize(r.title)}</div>
         <div class="opp-detail-company">${sanitize(r.company || 'Campus Opportunity')}</div>
       </div>
     </div>
     <div class="opp-detail-tags">
-      <span class="opp-badge ${t.cls}">${t.label}</span>
-      ${r.compensation ? `<span class="opp-badge" style="background:#F3F4F6;color:#374151">💰 ${sanitize(r.compensation)}</span>` : ''}
+      <span class="badge ${t.cls}">${t.label}</span>
+      ${r.compensation ? `<span class="badge badge-navy">${svgDollar} ${sanitize(r.compensation)}</span>` : ''}
     </div>
     <div class="opp-detail-desc">${sanitize(r.description || 'No description provided.')}</div>
     <div class="opp-detail-actions">
       ${contact ? `
-        <a class="btn btn-wa" href="https://wa.me/${waPhone}?text=${waMsg}" target="_blank" rel="noopener" style="justify-content:center">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.557 4.122 1.533 5.856L.057 24l6.304-1.653A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894a9.877 9.877 0 0 1-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374A9.861 9.861 0 0 1 2.106 12C2.106 6.53 6.53 2.106 12 2.106c5.471 0 9.894 4.424 9.894 9.894 0 5.471-4.423 9.894-9.894 9.894z"/></svg>
-          Apply on WhatsApp
+        <a class="btn btn-wa btn-block btn-lg" href="https://wa.me/${waPhone}?text=${waMsg}" target="_blank" rel="noopener">
+          ${svgWhatsApp} Apply on WhatsApp
         </a>` : ''}
-      <button class="btn btn-ghost" onclick="closeDetail()" style="justify-content:center">Close</button>
+      <button class="btn btn-ghost btn-block" onclick="closeDetail()">Close</button>
     </div>`;
   document.getElementById('detail-overlay').classList.add('open');
   document.body.style.overflow = 'hidden';
@@ -319,13 +256,14 @@ window.closeDetail = function(e){
   document.body.style.overflow = '';
 };
 
-// Post modal
 window.openPostModal = function(){
-  document.getElementById('post-modal').classList.add('open');
+  document.getElementById('post-modal').classList.remove('hidden');
   document.body.style.overflow = 'hidden';
 };
-window.closePostModal = function(){
-  document.getElementById('post-modal').classList.remove('open');
+
+window.closePostModal = function(e){
+  if(e && e.target !== document.getElementById('post-modal')) return;
+  document.getElementById('post-modal').classList.add('hidden');
   document.body.style.overflow = '';
 };
 
@@ -337,12 +275,12 @@ window.submitOpportunity = async function(){
   const desc    = document.getElementById('opp-desc').value.trim();
   const contact = document.getElementById('opp-contact').value.trim();
 
-  if(!title){ alert('Please enter a job title'); return; }
-  if(!desc){  alert('Please add a description'); return; }
+  if(!title){ toast('Please enter a job title', 'error'); return; }
+  if(!desc){ toast('Please add a description', 'error'); return; }
 
   const btn = document.getElementById('opp-submit-btn');
   btn.disabled = true;
-  btn.textContent = 'Posting…';
+  btn.innerHTML = '<div class="loader" style="width:16px;height:16px;border-width:2px;margin:0;"></div> Posting...';
 
   const { error } = await sb.from('opportunities').insert({
     title, type, compensation: comp||null,
@@ -354,25 +292,20 @@ window.submitOpportunity = async function(){
   btn.textContent = 'Post Opportunity — Free';
 
   if(error){
-    alert('Failed to post: ' + error.message);
+    toast('Failed to post: ' + error.message, 'error');
     return;
   }
 
   closePostModal();
-  // Clear form
-  ['opp-title','opp-comp','opp-company','opp-desc','opp-contact'].forEach(id => {
-    document.getElementById(id).value = '';
-  });
+  ['opp-title','opp-comp','opp-company','opp-desc','opp-contact'].forEach(id => document.getElementById(id).value = '');
   document.getElementById('opp-type').value = 'gig';
 
-  if(typeof toast === 'function') toast('Opportunity posted! 🎉', 'success');
+  toast('Opportunity posted!', 'success');
   await loadOpportunities();
 };
 
-// Check URL for direct ID link from homepage
-const urlId = new URLSearchParams(location.search).get('id');
-
 loadOpportunities().then(() => {
+  const urlId = new URLSearchParams(location.search).get('id');
   if(urlId) openDetail(urlId);
 });
 </script>
