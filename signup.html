@@ -340,10 +340,9 @@ function initPickGrid(gridId, onSelect) {
 initPickGrid('user-type-grid', val => {
   const studentFields = document.getElementById('student-fields');
   const vendorWarn = document.getElementById('vendor-warning');
-  studentFields.classList.toggle('hidden', val === 'external');
+  studentFields.classList.toggle('hidden', val !== 'student');
   vendorWarn.classList.toggle('hidden', val !== 'external');
 });
-
 initPickGrid('role-grid');
 
 document.querySelectorAll('.ref-card').forEach(card => {
@@ -375,7 +374,7 @@ document.getElementById('btn-next-2').addEventListener('click', () => {
   const role = document.querySelector('input[name="role"]:checked')?.value;
   if (!userType) return toast('Select who you are.', 'error');
   if (!role) return toast('Select what you want to do.', 'error');
-  if (userType !== 'external') {
+  if (userType === 'student') {
     const course = document.getElementById('course').value;
     const year = document.getElementById('year_of_study').value;
     if (!course) return toast('Select your course.', 'error');
@@ -404,7 +403,7 @@ document.getElementById('btn-create').addEventListener('click', async () => {
   try {
     const { error } = await window._sb.auth.signUp({
       email, password: pass,
-      options: { data: { full_name: fullName, whatsapp_number: phone, role, user_type: userType, referral_source: selectedReferral || null, course: userType !== 'external' ? course : null, year_of_study: userType !== 'external' ? year : null } }
+      options: { data: { full_name: fullName, whatsapp_number: phone, role, user_type: userType, referral_source: selectedReferral || null, course: userType === 'student' ? course : null, year_of_study: userType === 'student' ? year : null } }
     });
     if (error) throw error;
     setStatus('Account created! Check your email to verify.', 'success');

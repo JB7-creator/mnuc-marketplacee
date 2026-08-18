@@ -125,3 +125,15 @@ body {
 body.loaded { 
   opacity: 1; 
 }
+.cookie-consent-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+}
+@media (max-width: 768px) {
+  body {
+    padding-bottom: 80px;
+  }
+}

@@ -185,6 +185,28 @@ function getTimeAgo(value) {
 function initials(name='') {
   return name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2) || '?';
 }
+function sbUserToNavUser(user) {
+  if (!user) return null;
+  return {
+    uid:         user.id,
+    email:       user.email || '',
+    displayName: user.user_metadata?.full_name
+                 || user.user_metadata?.name
+                 || user.email?.split('@')[0]
+                 || 'Student',
+    photoURL:    user.user_metadata?.avatar_url || null,
+    isAnonymous: false
+  };
+}
+
+async function doLogout() {
+  try {
+    await window._sb.auth.signOut();
+    window.location.href = 'index.html';
+  } catch(e) {
+    toast('Could not sign out. Try again.', 'error');
+  }
+}
 
 function getCat(id) {
   return CATEGORIES.find(c => c.id === id) || { name: id, icon: '📦' };
@@ -339,19 +361,30 @@ function sellerTrustBadges(listing={}) {
   if (isTodayTimestamp(listing.createdAt)) b.push('<span class="badge badge-blue">New Today</span>');
   return b.join(' ');
 }
-
-// ── Listing card HTML ─────────────────────────────────────────
 function listingCardHTML(item) {
-  const safe = escapeHTML;
+  const safe  = escapeHTML;
   const money = formatKES(item.price);
-  const img = item.images?.[0] ? cloudinaryFetchUrl(item.images[0], 600) : '';
-  
-  const imageHTML = img 
-    ? `<img src="${safe(img)}" alt="${safe(item.title)}" class="listing-image" loading="lazy" decoding="async">`
-    : `<div class="listing-img-placeholder"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16.5 9.4 7.5 4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>`;
+  const img   = item.images?.[0] ? cloudinaryFetchUrl(item.images[0], 600) : '';
+  const ago   = item.createdAt
+    ? getTimeAgo(item.createdAt)
+    : item.created_at
+    ? getTimeAgo(new Date(item.created_at).getTime())
+    : '';
 
-  const savedBtn = savedListingButtonHTML(item.id);
-  const promotedBadge = item.promoted ? `<span class="listing-badge promoted">Featured</span>` : '';
+  const imageHTML = img
+    ? `<img src="${safe(img)}" alt="${safe(item.title)}" class="listing-image" loading="lazy" decoding="async">`
+    : `<div class="listing-img-placeholder">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+        </svg>
+      </div>`;
+
+  const savedBtn      = savedListingButtonHTML(item.id);
+  const promotedBadge = item.promoted
+    ? `<span class="listing-badge promoted">Featured</span>`
+    : '';
+
+  const waPhone = item.sellerPhone || item.seller_phone || '';
 
   return `
     <a href="listing.html?id=${encodeURIComponent(item.id)}" class="listing-card">
@@ -361,15 +394,26 @@ function listingCardHTML(item) {
         ${savedBtn}
       </div>
       <div class="listing-body">
-        <div class="listing-row-top">
-          <div class="listing-title">${safe(item.title)}</div>
-          <div class="listing-price">${money}</div>
-        </div>
+        <div class="listing-title">${safe(item.title)}</div>
+        <div class="listing-price">${money}</div>
         <div class="listing-meta">
-          ${item.condition ? `<span>${safe(item.condition)}</span>` : ''}
-          ${item.category ? `<span>${safe(item.category)}</span>` : ''}
+          ${item.condition ? `<span class="meta-tag">${safe(item.condition)}</span>` : ''}
+          ${item.category  ? `<span class="meta-tag">${safe(item.category)}</span>`  : ''}
         </div>
+        ${ago ? `<div class="listing-time">${ago}</div>` : ''}
       </div>
+      ${waPhone ? `
+      <div class="listing-card-footer">
+         <button class="listing-wa-btn"
+           type="button"
+           onclick="event.stopPropagation();window.open('${waLink(waPhone, item.title)}','_blank')">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.557 4.122 1.533 5.856L.057 24l6.304-1.653A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894a9.877 9.877 0 0 1-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374A9.861 9.861 0 0 1 2.106 12C2.106 6.53 6.53 2.106 12 2.106c5.471 0 9.894 4.424 9.894 9.894 0 5.471-4.423 9.894-9.894 9.894z"/>
+          </svg>
+          Chat
+        </button>
+      </div>` : ''}
     </a>
   `;
 }
@@ -390,119 +434,192 @@ function listingActionHTML(listing={}, user=null) {
     </div>`;
 }
 
+// ── Navbar ────────────────────────────────────────────────────
+let _navbarRendered = false;
+
 function renderNavbar(user) {
   const nav = document.getElementById('navbar');
   if (!nav) return;
-  const dashHref  = user ? 'dashboard.html' : 'login.html';
-  const dashLabel = user ? 'Dashboard' : 'Login';
-  const profileInitials = user ? escapeHTML(initials(user.displayName||user.email||'U')) : '';
-  const profileLabel    = user ? escapeHTML(user.displayName||user.email||'Profile') : '';
 
-  const authArea = user
-    ? `<a href="dashboard.html?tab=saved" class="nav-icon-link" title="Wishlist" aria-label="Wishlist">${iconHTML('heart')}</a>
-       <a href="dashboard.html" class="nav-avatar" id="nav-avatar-btn" title="${profileLabel}" aria-label="My Profile">${profileInitials}</a>`
-    : `<a href="login.html" class="btn btn-secondary btn-sm">Login</a>
-       <a href="signup.html" class="btn btn-primary btn-sm">Join Free</a>`;
-
-  nav.innerHTML = `
-  <div class="navbar-inner">
-    <a href="index.html" class="navbar-brand">
-      <img src="${MNUC_LOGO}" alt="MNUC" class="navbar-brand-logo" onerror="this.style.display='none'">
-      <div class="navbar-brand-sep"></div>
-      <div class="navbar-logo">MNUC<span>Market</span></div>
-    </a>
-    <nav class="nav-center-links" aria-label="Primary navigation">
-      <a href="index.html"  class="nav-link">${iconHTML('home')} Home</a>
-      <a href="browse.html" class="nav-link">${iconHTML('search')} Browse</a>
-      <a href="shop.html"   class="nav-link">${iconHTML('shop')} Shop</a>
-      <a href="vault.html"  class="nav-link">${iconHTML('vault')} Vault</a>
-      <a href="events.html" class="nav-link">${iconHTML('calendar')} Events</a>
-      <a href="requests.html" class="nav-link">${iconHTML('clipboard')} Requests</a>
-      <a href="deals.html"  class="nav-link">${iconHTML('tag')} Deals</a>
-    </nav>
-    <div class="navbar-actions">
-      ${!user ? `<a href="dashboard.html?tab=saved" class="nav-icon-link" title="Wishlist" aria-label="Wishlist">${iconHTML('heart')}</a>` : ''}
-      <a href="post.html" class="btn btn-primary btn-sm nav-post-btn">${iconHTML('plus')} Post Listing</a>
-      <div style="position:relative">
-        ${authArea}
-        ${user ? `
-        <div class="nav-dropdown hidden" id="nav-dropdown">
-          <a onclick="navigate('dashboard.html')">My Dashboard</a>
-          <a onclick="navigate('profile.html',{id:'${escapeHTML(user.uid||'')}'})">My Profile</a>
-          <a onclick="navigate('dashboard.html',{tab:'listings'})">My Listings</a>
-          <a onclick="navigate('dashboard.html',{tab:'saved'})">Saved Items</a>
-          <span id="admin-nav-slot"></span>
-          <hr>
-          <a onclick="doLogout()" style="color:var(--red)">Logout</a>
-        </div>` : ''}
+  // ── First render: build the full shell ──
+  if (!_navbarRendered) {
+    nav.innerHTML = `
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-brand">
+        <img src="${MNUC_LOGO}" alt="MNUC" class="navbar-brand-logo" onerror="this.style.display='none'">
+        <div class="navbar-brand-sep"></div>
+        <div class="navbar-logo">MNUC<span>Market</span></div>
+      </a>
+      <nav class="nav-center-links" aria-label="Primary navigation">
+        <a href="index.html"  class="nav-link">${iconHTML('home')} Home</a>
+        <a href="browse.html" class="nav-link">${iconHTML('search')} Browse</a>
+        <a href="shop.html"   class="nav-link">${iconHTML('shop')} Shop</a>
+        <a href="vault.html"  class="nav-link">${iconHTML('vault')} Vault</a>
+        <a href="events.html" class="nav-link">${iconHTML('calendar')} Events</a>
+        <a href="requests.html" class="nav-link">${iconHTML('clipboard')} Requests</a>
+        <a href="deals.html"  class="nav-link">${iconHTML('tag')} Deals</a>
+      </nav>
+      <div class="navbar-actions">
+        <a href="post.html" class="btn btn-primary btn-sm nav-post-btn">${iconHTML('plus')} Post Listing</a>
+        <div id="nav-auth-area" style="display:flex;align-items:center;gap:8px;position:relative"></div>
       </div>
-    </div>
-    <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">☰</button>
-  </div>`;
+      <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>`;
 
-  // Mobile drawer
-  if (!document.getElementById('mobile-nav-overlay')) {
-    const overlay = document.createElement('div');
-    overlay.id = 'mobile-nav-overlay';
-    overlay.className = 'mobile-nav-overlay';
-    overlay.innerHTML = `
-      <aside class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
-        <button class="mobile-nav-close" id="mobile-nav-close" type="button" aria-label="Close menu">×</button>
-               <nav class="mobile-nav-links" aria-label="Mobile navigation">
-          <a href="index.html">${iconHTML('home')} Home</a>
-          <a href="browse.html">${iconHTML('search')} Browse</a>
-          <a href="shop.html">${iconHTML('shop')} Shop</a>
-          <a href="vault.html">${iconHTML('vault')} Vault</a>
-          <a href="events.html">${iconHTML('calendar')} Events</a>
-          <a href="deals.html">${iconHTML('tag')} Deals</a>
-          <a href="requests.html">${iconHTML('clipboard')} Requests</a>
-          <a href="post.html">${iconHTML('plus')} Post Listing</a>
-          <a href="${dashHref}" id="mobile-auth-link">${dashLabel}</a>
-        </nav>
-      </aside>`;
-    document.body.appendChild(overlay);
-  } else {
-    const a = document.getElementById('mobile-auth-link');
-    if (a) { a.href = dashHref; a.textContent = dashLabel; }
+    // Build mobile drawer once — never rebuild it
+    if (!document.getElementById('mobile-nav-overlay')) {
+      const overlay = document.createElement('div');
+      overlay.id = 'mobile-nav-overlay';
+      overlay.className = 'mobile-nav-overlay';
+      overlay.innerHTML = `
+        <aside class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
+          <button class="mobile-nav-close" id="mobile-nav-close" type="button" aria-label="Close menu">×</button>
+          <nav class="mobile-nav-links" aria-label="Mobile navigation">
+            <a href="index.html">${iconHTML('home')} Home</a>
+            <a href="browse.html">${iconHTML('search')} Browse</a>
+            <a href="shop.html">${iconHTML('shop')} Shop</a>
+            <a href="vault.html">${iconHTML('vault')} Vault</a>
+            <a href="events.html">${iconHTML('calendar')} Events</a>
+            <a href="deals.html">${iconHTML('tag')} Deals</a>
+            <a href="requests.html">${iconHTML('clipboard')} Requests</a>
+            <a href="post.html">${iconHTML('plus')} Post Listing</a>
+            <div id="mobile-auth-slot"></div>
+          </nav>
+        </aside>`;
+      document.body.appendChild(overlay);
+    }
+
+    setupMobileNavDrawer();
+    _navbarRendered = true;
+
+    // Highlight active nav link
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('.nav-link').forEach(link => {
+      if (link.getAttribute('href') === currentPage) link.classList.add('active');
+    });
   }
 
-  setupMobileNavDrawer();
+  // ── Every render: only swap the auth area ──
+  updateNavAuthArea(user);
+}
+
+// ── Auth area swap — touch nothing else ──────────────────────
+function updateNavAuthArea(user) {
+  const area = document.getElementById('nav-auth-area');
+  const mobileSlot = document.getElementById('mobile-auth-slot');
+  if (!area) return;
+
   if (user) {
+    const profileLabel    = escapeHTML(user.displayName || user.email || 'Profile');
+    const profileInitials = escapeHTML(initials(user.displayName || user.email || 'U'));
+
+    area.innerHTML = `
+      <a href="dashboard.html?tab=saved" class="nav-icon-link" title="Wishlist" aria-label="Wishlist">${iconHTML('heart')}</a>
+      <button class="nav-avatar" id="nav-avatar-btn" title="${profileLabel}" aria-label="My Profile" type="button">${profileInitials}</button>
+      <div class="nav-dropdown hidden" id="nav-dropdown">
+        <a onclick="navigate('dashboard.html')">My Dashboard</a>
+        <a onclick="navigate('profile.html',{id:'${escapeHTML(user.uid || '')}'})">My Profile</a>
+        <a onclick="navigate('dashboard.html',{tab:'listings'})">My Listings</a>
+        <a onclick="navigate('dashboard.html',{tab:'saved'})">Saved Items</a>
+        <span id="admin-nav-slot"></span>
+        <hr>
+        <a onclick="doLogout()" style="color:var(--red)">Logout</a>
+      </div>`;
+
+    // Dropdown toggle
+    const avatarBtn = document.getElementById('nav-avatar-btn');
+    const dropdown  = document.getElementById('nav-dropdown');
+    if (avatarBtn && dropdown) {
+      avatarBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        dropdown.classList.toggle('hidden');
+      });
+      document.addEventListener('click', function closeDropdown(e) {
+        if (!dropdown.contains(e.target) && e.target !== avatarBtn) {
+          dropdown.classList.add('hidden');
+          // Self-removing listener — no stale handlers
+          document.removeEventListener('click', closeDropdown);
+        }
+      });
+    }
+
+    // Mobile auth slot
+    if (mobileSlot) {
+      mobileSlot.innerHTML = `
+        <a href="dashboard.html">${iconHTML('user')} My Dashboard</a>
+        <a href="dashboard.html?tab=saved">${iconHTML('heart')} Saved Items</a>
+        <a href="#" id="mobile-logout-btn" style="color:var(--red)">${iconHTML('user')} Logout</a>`;
+      document.getElementById('mobile-logout-btn')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        doLogout();
+      });
+    }
+
+    // Check admin role — non-blocking
     addAdminNavLinkIfNeeded(user);
-    document.getElementById('nav-avatar-btn')?.addEventListener('click', () => {
-      document.getElementById('nav-dropdown')?.classList.toggle('hidden');
-    });
-    document.addEventListener('click', e => {
-      if (!e.target.closest('#nav-avatar-btn') && !e.target.closest('#nav-dropdown'))
-        document.getElementById('nav-dropdown')?.classList.add('hidden');
-    });
+
+  } else {
+    // Logged out state
+    area.innerHTML = `
+      <a href="dashboard.html?tab=saved" class="nav-icon-link" title="Wishlist" aria-label="Wishlist">${iconHTML('heart')}</a>
+      <a href="login.html" class="btn btn-secondary btn-sm">Login</a>
+      <a href="signup.html" class="btn btn-primary btn-sm">Join Free</a>`;
+
+    if (mobileSlot) {
+      mobileSlot.innerHTML = `
+        <a href="login.html">${iconHTML('user')} Login</a>
+        <a href="signup.html">${iconHTML('plus')} Join Free</a>`;
+    }
   }
 }
 
+// ── Mobile drawer — wired ONCE, never re-wired ───────────────
 function setupMobileNavDrawer() {
   const toggle  = document.getElementById('mobile-menu-toggle');
   const overlay = document.getElementById('mobile-nav-overlay');
   const drawer  = document.getElementById('mobile-nav-drawer');
   const close   = document.getElementById('mobile-nav-close');
-  if (!toggle || !overlay || !drawer) return;
-  
+  if (!toggle || !overlay || !drawer || !close) return;
+
   const closeDrawer = () => {
     overlay.classList.remove('open');
-    drawer.setAttribute('aria-hidden','true');
-    toggle.setAttribute('aria-expanded','false');
+    drawer.setAttribute('aria-hidden', 'true');
+    toggle.setAttribute('aria-expanded', 'false');
     document.body.classList.remove('mobile-nav-open');
   };
+
   const openDrawer = () => {
     overlay.classList.add('open');
-    drawer.setAttribute('aria-hidden','false');
-    toggle.setAttribute('aria-expanded','true');
+    drawer.setAttribute('aria-hidden', 'false');
+    toggle.setAttribute('aria-expanded', 'true');
     document.body.classList.add('mobile-nav-open');
   };
-  
-  toggle.onclick = openDrawer;
-  close.onclick = closeDrawer;
-  overlay.onclick = (e) => { if(e.target === overlay) closeDrawer(); };
+
+  toggle.addEventListener('click', openDrawer);
+  close.addEventListener('click', closeDrawer);
+
+  // Tap outside drawer (on the dark overlay) to close
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) closeDrawer();
+  });
+
+  // Close drawer when a nav link is tapped — UX standard
+  drawer.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', closeDrawer);
+  });
+
+  // ESC key closes drawer
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeDrawer();
+  });
 }
+
 async function addAdminNavLinkIfNeeded(user) {
   const slot = document.getElementById('admin-nav-slot');
   if (!slot || !user?.uid) return;
@@ -608,16 +725,6 @@ function createMobileBottomNav() {
     </a>`;
   document.body.appendChild(nav);
 }
-window._sb.auth.onAuthStateChange((_event, session) => {
-  const navUser = session?.user ? sbUserToNavUser(session.user) : null;
-  renderNavbar(navUser);
-  // Update mobile profile link dynamically
-  const mobileProfileLink = document.getElementById('mobile-nav-profile');
-  if (mobileProfileLink && session?.user) {
-    mobileProfileLink.href = `profile.html?id=${session.user.id}`;
-  }
-});
-
 // ── Floating WhatsApp button ──────────────────────────────────
 function createWhatsAppFloat() {
   if (document.getElementById('wa-float')) return;
@@ -657,7 +764,7 @@ function createCookieConsentBar() {
     bar.classList.add('is-hiding');
     setTimeout(()=>bar.remove(),240);
   });
-  document.body.prepend(bar);
+  document.body.appendChild(bar);
 }
 
 // ── WhatsApp channel banner ───────────────────────────────────
@@ -827,6 +934,8 @@ if (typeof window !== 'undefined') {
   window.DEFAULT_LISTING_DESCRIPTIONS = DEFAULT_LISTING_DESCRIPTIONS;
   window.iconHTML               = iconHTML;
   window.openAdminWA            = openAdminWA;
+  window.sbUserToNavUser        = sbUserToNavUser;
+window.doLogout               = doLogout;
 }
 
 // ── Rate Limiter (Fix for missing function) ─────────────────

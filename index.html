@@ -896,7 +896,7 @@ async function loadLostAndFound() {
 window.heroSearch = function() {
   const q   = document.getElementById('hero-search-input')?.value.trim() || '';
   const cat = document.getElementById('hero-cat-select')?.value || '';
-  const url = new URL('browse.html', location.href);
+  const url = new URL('/browse', location.href);
   if (q)   url.searchParams.set('q', q);
   if (cat) url.searchParams.set('cat', cat);
   window.location.href = url.toString();

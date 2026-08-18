@@ -34,7 +34,12 @@
 .filter-label { display: block; font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: var(--text-muted); margin-bottom: 12px; }
 .filter-check { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; cursor: pointer; font-weight: 600; color: var(--text); }
 .filter-check input { width: 18px; height: 18px; accent-color: var(--mnuc-blue); }
-
+.filter-check span svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
 .browse-top {
   display: flex; justify-content: space-between; align-items: center;
   margin-bottom: 24px; flex-wrap: wrap; gap: 16px;

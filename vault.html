@@ -51,11 +51,11 @@
     </div>
     <div class="filter-sep"></div>
     <div class="filter-pill-group" role="group" aria-label="Year filter">
-      <button class="filter-pill active" data-filter="year" data-val="" onclick="setFilter('year','',this)">Any Year</button>
-      <button class="filter-pill" data-filter="year" data-val="2025" onclick="setFilter('year','2025',this)">2025</button>
-      <button class="filter-pill" data-filter="year" data-val="2024" onclick="setFilter('year','2024',this)">2024</button>
-      <button class="filter-pill" data-filter="year" data-val="2023" onclick="setFilter('year','2023',this)">2023</button>
-      <button class="filter-pill" data-filter="year" data-val="2022" onclick="setFilter('year','2022',this)">2022</button>
+     <button class="filter-pill" data-filter="year" data-val="2027" onclick="setFilter('year','2027',this)">2027</button>
+<button class="filter-pill" data-filter="year" data-val="2026" onclick="setFilter('year','2026',this)">2026</button>
+<button class="filter-pill" data-filter="year" data-val="2025" onclick="setFilter('year','2025',this)">2025</button>
+<button class="filter-pill" data-filter="year" data-val="2024" onclick="setFilter('year','2024',this)">2024</button>
+<button class="filter-pill" data-filter="year" data-val="2023" onclick="setFilter('year','2023',this)">2023</button>
     </div>
     <div class="filter-sep"></div>
     <div class="filter-pill-group" role="group" aria-label="Paper type filter">
@@ -216,12 +216,13 @@
           <div class="form-group">
             <label class="form-label">Year *</label>
             <select class="form-select" id="up-year">
-              <option value="2025">2025</option>
-              <option value="2024">2024</option>
-              <option value="2023">2023</option>
-              <option value="2022">2022</option>
-              <option value="2021">2021</option>
-              <option value="2020">2020</option>
+            <option value="2027">2027</option>
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+            <option value="2022">2022</option>
+            <option value="2021">2021</option>
             </select>
           </div>
           <div class="form-group">
@@ -305,7 +306,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="js/config.js?v=20260601-mvp"></script>
-<script src="js/app.js?v=20260601-mvp" defer></script>
+<script src="js/app.js?v=20260601-mvp"></script>
 <script>
 const VAULT_PAGE_SIZE = 12;
 let vaultState = {
@@ -385,6 +386,12 @@ function renderPapers(papers, append) {
     const el = document.createElement('div');
     el.className = 'paper-card';
     el.innerHTML = paperCardHTML(p);
+    // Store paper data on the element — no JSON in onclick
+    el.dataset.paperId = p.id;
+    el._paperData = p;
+    el.querySelector('.paper-btn-preview')?.addEventListener('click', () => openDetailModal(p));
+    el.querySelector('.paper-btn-download')?.addEventListener('click', () => downloadPaper(p));
+    el.querySelector('.paper-btn-share')?.addEventListener('click', () => openShareModal(p));
     grid.appendChild(el);
   });
 }
@@ -394,7 +401,6 @@ function paperCardHTML(p) {
   const semLabel = semesterLabel(p.semester);
   const isPending = !p.is_approved;
   const isMine = vaultState.currentUser && vaultState.currentUser.id === p.uploader_id;
-  const pJson = JSON.stringify(p).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
   return `
   <div class="paper-card-top">
@@ -421,15 +427,15 @@ function paperCardHTML(p) {
     </div>
   </div>
   <div class="paper-actions">
-    <button class="paper-btn paper-btn-preview" onclick="openDetailModal('${pJson}')">
+    <button class="paper-btn paper-btn-preview" type="button">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
       Preview
     </button>
-    <button class="paper-btn paper-btn-download" onclick="downloadPaper('${pJson}')">
+       <button class="paper-btn paper-btn-download" type="button">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
       Download
     </button>
-    <button class="paper-btn paper-btn-share" onclick="openShareModal('${pJson}')" title="Share on WhatsApp">
+      <button class="paper-btn paper-btn-share" type="button" title="Share on WhatsApp">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
     </button>
   </div>`;
@@ -516,7 +522,14 @@ function updateResultsHeader() {
 }
 
 async function downloadPaper(paper) {
-  if (typeof paper === 'string') paper = JSON.parse(paper.replace(/&quot;/g, '"').replace(/&#39;/g, "'"));
+  if (typeof paper === 'string') {
+    try {
+      paper = JSON.parse(paper.replace(/&quot;/g, '"').replace(/&#39;/g, "'"));
+    } catch(e) {
+      if (typeof toast === 'function') toast('Could not read paper data. Try refreshing.', 'error');
+      return;
+    }
+  }
   if (!vaultState.currentUser) { if (typeof toast === 'function') toast('Login to download papers.', 'info'); setTimeout(() => window.location.href = 'login.html?next=vault.html', 1000); return; }
   if (!paper.file_url || paper.file_url === 'https://placeholder.pdf') { if (typeof toast === 'function') toast('This paper is not yet available for download.', 'info'); return; }
   try { await window._sb.from('exam_papers').update({ download_count: (paper.download_count || 0) + 1 }).eq('id', paper.id); } catch (e) {}
@@ -525,7 +538,14 @@ async function downloadPaper(paper) {
 }
 
 function openDetailModal(paper) {
-  if (typeof paper === 'string') paper = JSON.parse(paper.replace(/&quot;/g, '"').replace(/&#39;/g, "'"));
+  if (typeof paper === 'string') {
+    try {
+      paper = JSON.parse(paper.replace(/&quot;/g, '"').replace(/&#39;/g, "'"));
+    } catch(e) {
+      if (typeof toast === 'function') toast('Could not open paper details. Try refreshing.', 'error');
+      return;
+    }
+  }
   vaultState.activePaper = paper;
   const instClass = paper.institution === 'MNUC' ? 'badge-mnuc' : paper.institution === 'KU' ? 'badge-ku' : 'badge-other';
   document.getElementById('detail-modal-title').textContent = `${paper.course_code} — ${semesterLabel(paper.semester)} ${paper.year}`;

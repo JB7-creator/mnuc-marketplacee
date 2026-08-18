@@ -188,11 +188,17 @@ function renderFilterOptions() {
   const catWrap = document.getElementById('cat-filters');
   const condWrap = document.getElementById('cond-filters');
   if (catWrap) {
-    catWrap.innerHTML = categoryOptions.map(c => `
-      <label class="filter-check">
-        <input type="checkbox" name="cat" value="${safeHTML(c.id)}">
-        <span>${safeHTML(c.icon || '')} ${safeHTML(c.name)}</span>
-      </label>`).join('');
+  catWrap.innerHTML = categoryOptions.map(c => {
+  const icon = (c.icon || '').replace(/<svg\b([^>]*)>/i, (match, attrs) => {
+    const cleaned = attrs.replace(/\s*(width|height)="[^"]*"/gi, '');
+    return `<svg${cleaned} width="16" height="16">`;
+  });
+  return `
+  <label class="filter-check">
+    <input type="checkbox" name="cat" value="${safeHTML(c.id)}">
+    <span>${icon} ${safeHTML(c.name)}</span>
+  </label>`;
+}).join('');
   }
   if (condWrap) {
     condWrap.innerHTML = conditionOptions.map(condition => `
@@ -273,6 +279,10 @@ function applyBaseFilters(query, mode) {
   }
   if (activeQuick === 'budget') query = query.gt('price', 0).lte('price', 500);
   return query;
+}
+const fresherParam = new URLSearchParams(location.search).get('fresher');
+if (fresherParam === '1') {
+  query = query.in('category', ['beddings', 'rentals', 'books', 'electronics']);
 }
 
 function applySort(query) {
@@ -376,6 +386,13 @@ function renderListings() {
   if (!grid) return;
 
   renderActiveFilters();
+  const { cats, q } = readFiltersFromControls();
+  const heading = document.getElementById('browse-heading');
+  if (heading) {
+    if (q) heading.textContent = `Results for "${q}"`;
+    else if (cats.length === 1) heading.textContent = categoryName(cats[0]);
+    else heading.textContent = 'All Listings';
+  }
   const shown = loadedListings.length;
   if (count) {
     count.textContent = totalResults
