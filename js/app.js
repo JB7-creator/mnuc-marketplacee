@@ -461,7 +461,7 @@ function renderNavbar(user) {
       </nav>
       <div class="navbar-actions">
         <a href="post.html" class="btn btn-primary btn-sm nav-post-btn">${iconHTML('plus')} Post Listing</a>
-        <div id="nav-auth-area" style="display:flex;align-items:center;gap:8px;position:relative"></div>
+        <div id="nav-auth-area" style="display:flex;align-items:center;gap:8px;position:relative;z-index:1100"></div>
       </div>
       <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
@@ -524,7 +524,7 @@ function updateNavAuthArea(user) {
       <button class="nav-avatar" id="nav-avatar-btn" title="${profileLabel}" aria-label="My Profile" type="button">${profileInitials}</button>
       <div class="nav-dropdown hidden" id="nav-dropdown">
         <a onclick="navigate('dashboard.html')">My Dashboard</a>
-        <a onclick="navigate('profile.html',{id:'${escapeHTML(user.uid || '')}'})">My Profile</a>
+        <a href="profile.html?id=${escapeHTML(user.uid || '')}">My Profile</a>
         <a onclick="navigate('dashboard.html',{tab:'listings'})">My Listings</a>
         <a onclick="navigate('dashboard.html',{tab:'saved'})">Saved Items</a>
         <span id="admin-nav-slot"></span>

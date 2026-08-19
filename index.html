@@ -26,11 +26,11 @@
 <link rel="apple-touch-icon" href="/assets/logo.png">
 <meta name="theme-color" content="#0E2040">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20260601-mvp">
+<link rel="stylesheet" href="css/style.css?v=mvp-clean-architecture-1">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=20260601-mvp"></script>
-<script src="js/app.js?v=20260601-mvp" defer></script>
+<script src="js/config.js?v=mvp-clean-architecture-1"></script>
+<script src="js/app.js?v=mvp-clean-architecture-1" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"MNUC Market","url":"https://mnucmarketplace.me/","potentialAction":{"@type":"SearchAction","target":"https://mnucmarketplace.me/browse.html?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
 </head>
 <body class="home-page">
@@ -51,29 +51,24 @@
     <div class="hero-overlay"></div>
     <div class="hero-inner home-hero-inner">
       <div class="hero-content">
-
         <p class="hero-greeting" id="hero-greeting"></p>
-
         <div class="hero-pill">
           <span class="hero-pill-dot"></span>
           The #1 Student Marketplace at MNUC, Juja
         </div>
-
-        <h1 class="hero-headline" id="hero-headline">
-          Everything happening<br><em>around MNUC.</em>
-        </h1>
+        <h1 class="hero-headline" id="hero-headline">Everything happening<br><em>around MNUC.</em></h1>
         <p class="hero-sub">Find rooms, notes, deals, and campus opportunities — all in one trusted place.</p>
 
         <div class="hero-search-bar" role="search">
           <select class="hero-search-cat" id="hero-cat-select" aria-label="Category">
-            <option value="">All</option>
-            <option value="electronics">📱 Electronics</option>
-            <option value="clothes">👗 Clothes</option>
-            <option value="books">📚 Books</option>
-            <option value="food">🍱 Food</option>
-            <option value="beddings">🛏️ Beddings</option>
-            <option value="rentals">🏠 Rentals</option>
-            <option value="services">💡 Services</option>
+            <option value="">All Categories</option>
+            <option value="electronics">Electronics</option>
+            <option value="clothes">Clothes</option>
+            <option value="books">Books</option>
+            <option value="food">Food</option>
+            <option value="beddings">Beddings</option>
+            <option value="rentals">Rentals</option>
+            <option value="services">Services</option>
           </select>
           <div class="hero-search-divider" aria-hidden="true"></div>
           <input type="text" id="hero-search-input" class="hero-search-input" placeholder="Search listings, notes, rooms..." autocomplete="off" aria-label="Search">
@@ -87,43 +82,43 @@
           <div class="hero-stat"><strong id="stat-listings">—</strong><span>Active Listings</span></div>
           <div class="hero-stat"><strong id="stat-students">—</strong><span>Students</span></div>
         </div>
-
       </div>
     </div>
   </section>
+
   <!-- ════════════════ QUICK ACTIONS ════════════════ -->
   <div class="container">
     <div class="quick-actions-grid">
       <a class="qa-item" href="browse.html?cat=rentals">
-        <div class="qa-icon" style="background:#EDE9FE">🏠</div>
+        <div class="qa-icon" style="background:#EDE9FE; color:#7C3AED;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
         <span class="qa-label">Find a Room</span>
       </a>
       <a class="qa-item" href="browse.html?cat=books">
-        <div class="qa-icon" style="background:#D1FAE5">📚</div>
+        <div class="qa-icon" style="background:#D1FAE5; color:#059669;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
         <span class="qa-label">Find Notes</span>
       </a>
       <a class="qa-item" href="browse.html?cat=electronics">
-        <div class="qa-icon" style="background:#FEF3C7">💻</div>
+        <div class="qa-icon" style="background:#FEF3C7; color:#D97706;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
         <span class="qa-label">Electronics</span>
       </a>
       <a class="qa-item" href="post.html">
-        <div class="qa-icon" style="background:#D1FAE5">💰</div>
+        <div class="qa-icon" style="background:#DBEAFE; color:#2563EB;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></div>
         <span class="qa-label">Sell Something</span>
       </a>
       <a class="qa-item" href="vault.html">
-        <div class="qa-icon" style="background:#DBEAFE">🎓</div>
+        <div class="qa-icon" style="background:#F3E8FF; color:#9333EA;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
         <span class="qa-label">Academic Vault</span>
       </a>
       <a class="qa-item" href="opportunities.html">
-        <div class="qa-icon" style="background:#FEF3C7">💼</div>
+        <div class="qa-icon" style="background:#FEF3C7; color:#D97706;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
         <span class="qa-label">Opportunities</span>
       </a>
       <a class="qa-item" href="browse.html?cat=lost-found">
-        <div class="qa-icon" style="background:#FCE7F3">🔍</div>
+        <div class="qa-icon" style="background:#FCE7F3; color:#DB2777;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
         <span class="qa-label">Lost & Found</span>
       </a>
       <a class="qa-item" href="browse.html?cat=beddings">
-        <div class="qa-icon" style="background:#FEE2E2">🛏️</div>
+        <div class="qa-icon" style="background:#FEE2E2; color:#DC2626;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/></svg></div>
         <span class="qa-label">Beddings</span>
       </a>
     </div>
@@ -162,7 +157,7 @@
     <div class="container">
       <div class="hp-section-head">
         <div>
-          <span class="hp-kicker">⭐ Featured</span>
+          <span class="hp-kicker">Featured</span>
           <h2>Promoted Listings</h2>
         </div>
         <a class="hp-see-all" href="browse.html?sort=promoted">View all</a>
@@ -173,23 +168,22 @@
     </div>
   </section>
 
+  <hr class="hp-divider">
+
   <!-- ════════════════ POLL + LIVE ACTIVITY ════════════════ -->
   <section class="section-sm" id="poll-section">
     <div class="container">
       <div class="poll-activity-grid">
-
-        <!-- Poll of the Day -->
         <div>
           <div class="hp-section-head">
             <div>
-              <span class="hp-kicker">📊 Daily Poll</span>
+              <span class="hp-kicker">Daily Poll</span>
               <h2>Today's Question</h2>
             </div>
           </div>
           <div class="poll-card" id="poll-card">
             <div class="poll-question" id="poll-question">Loading poll…</div>
             <div class="poll-options" id="poll-options">
-              <!-- dynamically rendered by JS -->
               <div style="text-align:center;padding:20px;color:#9CA3AF;font-size:.84rem">Loading options…</div>
             </div>
             <div class="poll-meta">
@@ -198,12 +192,10 @@
             </div>
           </div>
         </div>
-
-        <!-- Live Activity Feed -->
         <div>
           <div class="hp-section-head">
             <div>
-              <span class="hp-kicker">⚡ Live</span>
+              <span class="hp-kicker">Live</span>
               <h2>Campus Activity</h2>
             </div>
           </div>
@@ -213,7 +205,6 @@
             </div>
           </div>
         </div>
-
       </div>
     </div>
   </section>
@@ -233,7 +224,7 @@
       <div id="student-requests-list">
         <div class="requests-list">
           <div class="request-item">
-            <div class="req-icon req-icon-rental">🛏️</div>
+            <div class="req-icon req-icon-other"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg></div>
             <div class="req-body"><div class="req-title">Loading requests…</div><div class="req-meta"></div></div>
             <span class="req-status req-open">Open</span>
           </div>
@@ -249,7 +240,7 @@
     <div class="container">
       <div class="hp-section-head">
         <div>
-          <span class="hp-kicker">💼 Career</span>
+          <span class="hp-kicker">Career</span>
           <h2>Opportunities</h2>
         </div>
         <a class="hp-see-all" href="opportunities.html">View all</a>
@@ -269,14 +260,12 @@
     <div class="container">
       <div class="hp-section-head">
         <div>
-          <span class="hp-kicker">🔍 Lost & Found</span>
+          <span class="hp-kicker">Lost & Found</span>
           <h2>Recently Reported</h2>
         </div>
         <a class="hp-see-all" href="browse.html?cat=lost-found">See all</a>
       </div>
-      <div class="lf-scroll" id="lf-cards">
-        <!-- Loaded by JS -->
-      </div>
+      <div class="lf-scroll" id="lf-cards"></div>
     </div>
   </section>
 
@@ -286,7 +275,6 @@
   <section class="section-sm">
     <div class="container">
       <div class="store-strip">
-        <div class="store-strip-icon">🛍️</div>
         <div class="store-strip-text">
           <h3>Shop JBEE Store — Campus Fashion & Home</h3>
           <p>Clothes, jewellery, beauty, perfumes and household essentials. Sourced from Nairobi CBD. Delivered to MNUC Gate in 1–3 days.</p>
@@ -301,7 +289,7 @@
     <div class="container">
       <div class="hp-section-head">
         <div>
-          <span class="hp-kicker">🎓 First year picks</span>
+          <span class="hp-kicker">First year picks</span>
           <h2>Fresher Essentials</h2>
         </div>
         <a class="hp-see-all" href="browse.html?fresher=1">View all</a>
@@ -353,574 +341,482 @@
   </div>
 
   <!-- Google OAuth verification — app purpose statement -->
-<section id="about-mnuc-market" style="background: var(--mnuc-navy); padding: 48px 20px; text-align: center; border-top: 4px solid var(--mnuc-gold);">
-  <div style="max-width: 720px; margin: 0 auto;">
-    <h2 style="font-family: var(--ff-head); font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 800; color: var(--white); margin-bottom: 16px;">About MNUC Market</h2>
-    <p style="font-size: 1rem; color: rgba(255,255,255,0.8); line-height: 1.7; margin-bottom: 20px;">
-      MNUC Market is a student marketplace platform built exclusively for students at 
-      Mama Ngina University College (MNUC), Juja, Kenya. Students can buy and sell items, 
-      find accommodation, access academic resources, and discover campus opportunities.
-    </p>
-    <p style="font-size: 0.9rem; color: rgba(255,255,255,0.6); line-height: 1.6; margin-bottom: 28px;">
-      We use Google Sign-In solely to create and manage your student account. 
-      We request only your name and email address. We do not access any other Google services 
-      and never sell or share your data with third parties.
-    </p>
-    <div style="display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; align-items: center; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
-      <a href="/privacy.html" style="color: var(--mnuc-gold); font-size: 0.9rem; font-weight: 700; text-decoration: none;">Privacy Policy</a>
-      <a href="/support.html" style="color: var(--mnuc-gold); font-size: 0.9rem; font-weight: 700; text-decoration: none;">Support Centre</a>
-      <span style="color: rgba(255,255,255,0.4); font-size: 0.85rem; width: 100%; margin-top: 12px;">© 2024 MNUC Market · Built by JBEE Creations</span>
+  <section id="about-mnuc-market" style="background: var(--mnuc-navy); padding: 48px 20px; text-align: center; border-top: 4px solid var(--mnuc-gold);">
+    <div style="max-width: 720px; margin: 0 auto;">
+      <h2 style="font-family: var(--ff-head); font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 800; color: var(--white); margin-bottom: 16px;">About MNUC Market</h2>
+      <p style="font-size: 1rem; color: rgba(255,255,255,0.8); line-height: 1.7; margin-bottom: 20px;">
+        MNUC Market is a student marketplace platform built exclusively for students at 
+        Mama Ngina University College (MNUC), Juja, Kenya. Students can buy and sell items, 
+        find accommodation, access academic resources, and discover campus opportunities.
+      </p>
+      <p style="font-size: 0.9rem; color: rgba(255,255,255,0.6); line-height: 1.6; margin-bottom: 28px;">
+        We use Google Sign-In solely to create and manage your student account. 
+        We request only your name and email address. We do not access any other Google services 
+        and never sell or share your data with third parties.
+      </p>
+      <div style="display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; align-items: center; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+        <a href="/privacy.html" style="color: var(--mnuc-gold); font-size: 0.9rem; font-weight: 700; text-decoration: none;">Privacy Policy</a>
+        <a href="/support.html" style="color: var(--mnuc-gold); font-size: 0.9rem; font-weight: 700; text-decoration: none;">Support Centre</a>
+        <span style="color: rgba(255,255,255,0.4); font-size: 0.85rem; width: 100%; margin-top: 12px;">© 2024 MNUC Market · Built by JBEE Creations</span>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<footer class="footer" id="footer"></footer>
-<div id="toast-container"></div>
+  <footer class="footer" id="footer"></footer>
+  <div id="toast-container"></div>
 
-<!-- ════════════════ PAGE SCRIPTS ════════════════ -->
-<script type="module">
-const sb = window._sb;
+  <script type="module">
+  const sb = window._sb;
 
-/* ── Helpers ── */
-function sanitize(str) {
-  if (!str) return '';
-  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-function notify(msg, type='error') { if (typeof toast === 'function') toast(msg, type); }
-function isFresherSeasonActive() { return typeof isFresherSeason === 'function' && isFresherSeason(); }
-function timeAgo(d) {
-  if (!d) return 'recently';
-  const diff = Date.now() - new Date(d).getTime();
-  const m = Math.floor(diff / 60000);
-  if (m < 1) return 'just now';
-  if (m < 60) return `${m}m ago`;
-  const h = Math.floor(m / 60);
-  if (h < 24) return `${h}h ago`;
-  return `${Math.floor(h / 24)}d ago`;
-}
-
-/* ── Auth / Greeting ── */
-if (sb?.auth) {
-  sb.auth.onAuthStateChange((_event, session) => {
-    const navUser = session?.user ? sbUserToNavUser(session.user) : null;
-    renderNavbar(navUser);
-    renderFooter();
-    if (session?.user) updateHeroGreeting(session.user);
-  });
-}
-function getTimeGreeting() {
-  const h = new Date().getHours();
-  if (h >= 5 && h < 12) return { text: 'Good morning', icon: '☀️' };
-  if (h >= 12 && h < 17) return { text: 'Good afternoon', icon: '🌤️' };
-  if (h >= 17 && h < 21) return { text: 'Good evening', icon: '🌆' };
-  return { text: 'Burning the midnight oil', icon: '🌙' };
-}
-function updateHeroGreeting(user) {
-  const greetEl = document.getElementById('hero-greeting');
-  if (!greetEl || !user) return;
-  const firstName = user.user_metadata?.full_name?.split(' ')[0] || user.user_metadata?.name?.split(' ')[0] || user.email?.split('@')[0] || 'Student';
-  const g = getTimeGreeting();
-  greetEl.innerHTML = `${g.text}, <strong>${sanitize(firstName)}</strong> ${g.icon}`;
-  greetEl.classList.add('visible');
-}
-
-/* ── Banners ── */
-function setupWhatsAppBanner() {
-  const banner = document.getElementById('channel-session-banner');
-  if (!banner) return;
-  if (sessionStorage.getItem('wa_banner_dismissed') === '1') { banner.remove(); return; }
-  banner.style.display = 'flex';
-  document.getElementById('channel-banner-dismiss')?.addEventListener('click', () => {
-    sessionStorage.setItem('wa_banner_dismissed', '1'); banner.remove();
-  });
-}
-function setupFresherBanner() {
-  const banner = document.getElementById('fresher-countdown-banner');
-  if (!banner) return;
-  if (!isFresherSeasonActive()) { banner.remove(); return; }
-  banner.innerHTML = `Fresher season is live: find essentials, rooms, notes and services near MNUC. <a href="browse.html?fresher=1">Browse fresher picks</a>`;
-  banner.style.display = 'flex';
-}
-
-/* ── Stats ── */
-function animateCounter(el, target, duration=1400) {
-  if (!el) return;
-  if (!target) { el.textContent = '0'; return; }
-  const start = performance.now();
-  const update = (t) => {
-    const p = Math.min((t - start) / duration, 1);
-    el.textContent = Math.round((1 - Math.pow(1 - p, 3)) * target).toLocaleString('en-KE');
-    if (p < 1) requestAnimationFrame(update);
-  };
-  requestAnimationFrame(update);
-}
-async function loadHomepageStats() {
-  const sl = document.getElementById('stat-listings');
-  const ss = document.getElementById('stat-students');
-  if (!sb) return;
-  try {
-    const [lr, ur] = await Promise.allSettled([
-      sb.from('listings').select('*', { count: 'exact', head: true }).eq('status', 'active'),
-      sb.from('public_profiles').select('*', { count: 'exact', head: true })
-    ]);
-    animateCounter(sl, lr.status === 'fulfilled' && !lr.value.error ? lr.value.count : 0);
-    animateCounter(ss, ur.status === 'fulfilled' && !ur.value.error ? ur.value.count : 0);
-  } catch(e) { if (sl) sl.textContent = '0'; if (ss) ss.textContent = '0'; }
-}
-
-/* ── Category Pills ── */
-function renderHomepageCategoryPills() {
-  const el = document.getElementById('category-pills');
-  if (!el) return;
-  const cats = typeof CATEGORIES !== 'undefined' ? CATEGORIES : [];
-  if (!cats.length) return;
-  el.innerHTML = cats.map(c =>
-    `<a class="category-pill" href="browse.html?cat=${encodeURIComponent(c.id)}">
-      <span>${c.icon}</span><strong>${sanitize(c.name)}</strong>
-    </a>`).join('');
-}
-
-/* ── Listing helpers ── */
-function renderSkeletons(el, n=4) {
-  if (!el) return;
-  el.innerHTML = Array.from({length:n}).map(() =>
-    `<div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line short"></div><div class="skeleton-line"></div><div class="skeleton-line price"></div></div></div>`).join('');
-}
-function adaptListingForCard(row={}) {
-  const listing = {
-    ...row,
-    createdAt: row.created_at ? new Date(row.created_at) : undefined,
-    promotedUntil: row.promoted_until ? new Date(row.promoted_until) : undefined,
-    promoted: Boolean(row.promoted || row.is_promoted),
-    sellerName: row.seller_name || 'MNUC Seller',
-    sellerContact: row.seller_phone || row.phone || row.contact || '',
-    sellerPhone: row.seller_phone || row.phone || '',
-    sellerType: row.seller_type || 'Campus seller',
-    locationAddress: row.location_address || row.address || 'Mama Ngina University area',
-    priceType: row.price_type || 'item',
-    isPremiumSeller: Boolean(row.is_premium_seller),
-    sellerVerified: Boolean(row.seller_verified || row.verified)
-  };
-  return typeof normalizeListingSellerFields === 'function' ? normalizeListingSellerFields(listing) : listing;
-}
-function renderListingCards(rows=[]) {
-  const html = rows.map(row => {
-    const l = adaptListingForCard(row);
-    return typeof listingCardHTML === 'function' ? listingCardHTML(l) :
-      `<a class="listing-card" href="listing.html?id=${encodeURIComponent(l.id||'')}"><div class="listing-body"><div class="listing-cat">${sanitize(l.category||'')}</div><div class="listing-title">${sanitize(l.title||'')}</div><div class="listing-price">KES ${Number(l.price||0).toLocaleString()}</div></div></a>`;
-  }).join('');
-  if (typeof refreshSavedButtons === 'function') requestAnimationFrame(refreshSavedButtons);
-  return html;
-}
-
-/* ── Recent Listings ── */
-async function loadHomepageRecentListings() {
-  const el = document.getElementById('recent-listings');
-  if (!el || !sb) return;
-  renderSkeletons(el, 8);
-  try {
-    const { data: rows, error } = await sb.from('listings').select('*').eq('status','active').order('created_at',{ascending:false}).limit(8);
-    if (error) throw error;
-    if (!rows?.length) {
-      el.innerHTML = `<div class="empty-state"><div class="empty-icon">📦</div><h3>No listings yet</h3><p>Be the first MNUC student to post something.</p><a href="post.html" class="btn btn-primary mt-2">Sell Something</a></div>`;
-      return;
-    }
-    el.innerHTML = renderListingCards(rows);
-  } catch(e) {
-    el.innerHTML = `<div class="empty-state"><div class="empty-icon">⚠️</div><h3>Could not load listings</h3><p>Try browsing all listings instead.</p><a href="browse.html" class="btn btn-primary mt-2">Browse</a></div>`;
+  /* ── Helpers ── */
+  function sanitize(str) {
+    if (!str) return '';
+    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
-}
-
-/* ── Promoted Listings ── */
-async function loadHomepagePromotedListings() {
-  const section = document.getElementById('promoted-section');
-  const el = document.getElementById('promoted-listings');
-  if (!el || !sb) return;
-  renderSkeletons(el, 3);
-  try {
-    const { data: rows, error } = await sb.from('listings').select('*').eq('status','active').eq('is_promoted',true).order('created_at',{ascending:false}).limit(6);
-    if (error) throw error;
-    if (!rows?.length) { if (section) section.style.display = 'none'; return; }
-    el.innerHTML = renderListingCards(rows);
-    if (section) section.style.display = 'block';
-  } catch(e) { if (section) section.style.display = 'none'; }
-}
-
-/* ── Fresher Essentials ── */
-async function loadHomepageFresherEssentials() {
-  const section = document.getElementById('fresher-section');
-  const el = document.getElementById('fresher-listings');
-  if (!el || !sb || !isFresherSeasonActive()) { if (section) section.style.display = 'none'; return; }
-  renderSkeletons(el, 3);
-  try {
-    const { data: rows, error } = await sb.from('listings').select('*').eq('status','active').in('category',['beddings','rentals','books']).order('created_at',{ascending:false}).limit(6);
-    if (error) throw error;
-    if (!rows?.length) { if (section) section.style.display = 'none'; return; }
-    el.innerHTML = renderListingCards(rows);
-    if (section) section.style.display = 'block';
-  } catch(e) { if (section) section.style.display = 'none'; }
-}
-
-/* ══════════════════════════════════════════
-   SUPABASE POLL
-   Tables: polls, poll_options, poll_votes
-══════════════════════════════════════════ */
-let _activePoll = null; // { id, options: [{option_key, option_label}] }
-
-function getVoterFingerprint() {
-  let fp = localStorage.getItem('mnuc_voter_fp');
-  if (!fp) {
-    fp = Math.random().toString(36).slice(2) + Date.now().toString(36);
-    localStorage.setItem('mnuc_voter_fp', fp);
+  function notify(msg, type='error') { if (typeof toast === 'function') toast(msg, type); }
+  function isFresherSeasonActive() { return typeof isFresherSeason === 'function' && isFresherSeason(); }
+  function timeAgo(d) {
+    if (!d) return 'recently';
+    const diff = Date.now() - new Date(d).getTime();
+    const m = Math.floor(diff / 60000);
+    if (m < 1) return 'just now';
+    if (m < 60) return `${m}m ago`;
+    const h = Math.floor(m / 60);
+    if (h < 24) return `${h}h ago`;
+    return `${Math.floor(h / 24)}d ago`;
   }
-  return fp;
-}
 
-async function loadPoll() {
-  const qEl    = document.getElementById('poll-question');
-  const optsEl = document.getElementById('poll-options');
-  const metaEl = document.getElementById('poll-votes');
-  if (!sb || !optsEl) return;
+  /* ── Auth / Greeting ── */
+  if (sb?.auth) {
+    sb.auth.onAuthStateChange((_event, session) => {
+      const navUser = session?.user ? sbUserToNavUser(session.user) : null;
+      renderNavbar(navUser);
+      renderFooter();
+      if (session?.user) updateHeroGreeting(session.user);
+    });
+  }
+  function getTimeGreeting() {
+    const h = new Date().getHours();
+    if (h >= 5 && h < 12) return { text: 'Good morning', icon: '☀️' };
+    if (h >= 12 && h < 17) return { text: 'Good afternoon', icon: '🌤️' };
+    if (h >= 17 && h < 21) return { text: 'Good evening', icon: '🌆' };
+    return { text: 'Burning the midnight oil', icon: '🌙' };
+  }
+  function updateHeroGreeting(user) {
+    const greetEl = document.getElementById('hero-greeting');
+    if (!greetEl || !user) return;
+    const firstName = user.user_metadata?.full_name?.split(' ')[0] || user.user_metadata?.name?.split(' ')[0] || user.email?.split('@')[0] || 'Student';
+    const g = getTimeGreeting();
+    greetEl.innerHTML = `${g.text}, <strong>${sanitize(firstName)}</strong> ${g.icon}`;
+    greetEl.classList.add('visible');
+  }
 
-  try {
-    // 1. Active poll
-    const { data: poll, error: pe } = await sb
-      .from('polls')
-      .select('id, question')
-      .eq('is_active', true)
-      .limit(1)
-      .maybeSingle();
+  /* ── Banners ── */
+  function setupWhatsAppBanner() {
+    const banner = document.getElementById('channel-session-banner');
+    if (!banner) return;
+    if (sessionStorage.getItem('wa_banner_dismissed') === '1') { banner.remove(); return; }
+    banner.style.display = 'flex';
+    document.getElementById('channel-banner-dismiss')?.addEventListener('click', () => {
+      sessionStorage.setItem('wa_banner_dismissed', '1'); banner.remove();
+    });
+  }
+  function setupFresherBanner() {
+    const banner = document.getElementById('fresher-countdown-banner');
+    if (!banner) return;
+    if (!isFresherSeasonActive()) { banner.remove(); return; }
+    banner.innerHTML = `Fresher season is live: find essentials, rooms, notes and services near MNUC. <a href="browse.html?fresher=1">Browse fresher picks</a>`;
+    banner.style.display = 'flex';
+  }
 
-    if (pe || !poll) {
-      if (qEl) qEl.textContent = 'No poll running right now. Check back soon!';
-      if (optsEl) optsEl.innerHTML = '';
-      return;
-    }
-    _activePoll = poll;
-    if (qEl) qEl.textContent = poll.question;
+  /* ── Stats ── */
+  function animateCounter(el, target, duration=1400) {
+    if (!el) return;
+    if (!target) { el.textContent = '0'; return; }
+    const start = performance.now();
+    const update = (t) => {
+      const p = Math.min((t - start) / duration, 1);
+      el.textContent = Math.round((1 - Math.pow(1 - p, 3)) * target).toLocaleString('en-KE');
+      if (p < 1) requestAnimationFrame(update);
+    };
+    requestAnimationFrame(update);
+  }
+  async function loadHomepageStats() {
+    const sl = document.getElementById('stat-listings');
+    const ss = document.getElementById('stat-students');
+    if (!sb) return;
+    try {
+      const [lr, ur] = await Promise.allSettled([
+        sb.from('listings').select('*', { count: 'exact', head: true }).eq('status', 'active'),
+        sb.from('public_profiles').select('*', { count: 'exact', head: true })
+      ]);
+      animateCounter(sl, lr.status === 'fulfilled' && !lr.value.error ? lr.value.count : 0);
+      animateCounter(ss, ur.status === 'fulfilled' && !ur.value.error ? ur.value.count : 0);
+    } catch(e) { if (sl) sl.textContent = '0'; if (ss) ss.textContent = '0'; }
+  }
 
-    // 2. Options
-    const { data: options } = await sb
-      .from('poll_options')
-      .select('option_key, option_label')
-      .eq('poll_id', poll.id)
-      .order('sort_order', { ascending: true });
+  /* ── Category Pills ── */
+  function renderHomepageCategoryPills() {
+    const el = document.getElementById('category-pills');
+    if (!el) return;
+    const cats = typeof CATEGORIES !== 'undefined' ? CATEGORIES : [];
+    if (!cats.length) return;
+    el.innerHTML = cats.map(c =>
+      `<a class="category-pill" href="browse.html?cat=${encodeURIComponent(c.id)}">
+        <span>${c.icon}</span><strong>${sanitize(c.name)}</strong>
+      </a>`).join('');
+  }
 
-    if (!options?.length) return;
-    _activePoll.options = options;
-
-    // 3. Vote counts
-    const { data: votes } = await sb
-      .from('poll_votes')
-      .select('option_key')
-      .eq('poll_id', poll.id);
-
-    const counts = {};
-    options.forEach(o => { counts[o.option_key] = 0; });
-    votes?.forEach(v => { if (counts[v.option_key] !== undefined) counts[v.option_key]++; });
-    const total = Object.values(counts).reduce((a,b) => a+b, 0);
-    if (metaEl) metaEl.textContent = `${total} student${total !== 1 ? 's' : ''} voted`;
-
-    // 4. Check if this device already voted
-    const fp = getVoterFingerprint();
-    const { data: myVote } = await sb
-      .from('poll_votes')
-      .select('option_key')
-      .eq('poll_id', poll.id)
-      .eq('voter_fingerprint', fp)
-      .maybeSingle();
-    const alreadyVoted = !!myVote;
-    const myKey = myVote?.option_key;
-
-    // 5. Render options
-    optsEl.innerHTML = options.map(opt => {
-      const pct = total > 0 ? Math.round((counts[opt.option_key] / total) * 100) : 0;
-      const isVoted = alreadyVoted && myKey === opt.option_key;
-      const disabledClass = alreadyVoted ? 'disabled' : '';
-      const votedClass = isVoted ? 'voted' : '';
-      const clickHandler = alreadyVoted ? '' : `onclick="votePoll('${opt.option_key}')"`;
-      return `
-        <div class="poll-option ${disabledClass} ${votedClass}" data-key="${opt.option_key}" ${clickHandler}>
-          <div class="poll-option-fill" id="fill-${opt.option_key}" style="width:0%"></div>
-          <span class="poll-option-text">${sanitize(opt.option_label)}</span>
-          <span class="poll-option-pct" id="pct-${opt.option_key}">${alreadyVoted ? pct + '%' : '—'}</span>
-        </div>`;
+  /* ── Listing helpers ── */
+  function renderSkeletons(el, n=4) {
+    if (!el) return;
+    el.innerHTML = Array.from({length:n}).map(() =>
+      `<div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line short"></div><div class="skeleton-line"></div><div class="skeleton-line price"></div></div></div>`).join('');
+  }
+  function adaptListingForCard(row={}) {
+    const listing = {
+      ...row,
+      createdAt: row.created_at ? new Date(row.created_at) : undefined,
+      promotedUntil: row.promoted_until ? new Date(row.promoted_until) : undefined,
+      promoted: Boolean(row.promoted || row.is_promoted),
+      sellerName: row.seller_name || 'MNUC Seller',
+      sellerContact: row.seller_phone || row.phone || row.contact || '',
+      sellerPhone: row.seller_phone || row.phone || '',
+      sellerType: row.seller_type || 'Campus seller',
+      locationAddress: row.location_address || row.address || 'Mama Ngina University area',
+      priceType: row.price_type || 'item',
+      isPremiumSeller: Boolean(row.is_premium_seller),
+      sellerVerified: Boolean(row.seller_verified || row.verified)
+    };
+    return typeof normalizeListingSellerFields === 'function' ? normalizeListingSellerFields(listing) : listing;
+  }
+  function renderListingCards(rows=[]) {
+    const html = rows.map(row => {
+      const l = adaptListingForCard(row);
+      return typeof listingCardHTML === 'function' ? listingCardHTML(l) :
+        `<a class="listing-card" href="listing.html?id=${encodeURIComponent(l.id||'')}"><div class="listing-body"><div class="listing-cat">${sanitize(l.category||'')}</div><div class="listing-title">${sanitize(l.title||'')}</div><div class="listing-price">KES ${Number(l.price||0).toLocaleString()}</div></div></a>`;
     }).join('');
+    if (typeof refreshSavedButtons === 'function') requestAnimationFrame(refreshSavedButtons);
+    return html;
+  }
 
-    // 6. Animate fills after render
-    setTimeout(() => {
-      options.forEach(opt => {
+  /* ── Recent Listings ── */
+  async function loadHomepageRecentListings() {
+    const el = document.getElementById('recent-listings');
+    if (!el || !sb) return;
+    renderSkeletons(el, 8);
+    try {
+      const { data: rows, error } = await sb.from('listings').select('*').eq('status','active').order('created_at',{ascending:false}).limit(8);
+      if (error) throw error;
+      if (!rows?.length) {
+        el.innerHTML = `<div class="empty-state"><div class="empty-icon">📦</div><h3>No listings yet</h3><p>Be the first MNUC student to post something.</p><a href="post.html" class="btn btn-primary mt-2">Sell Something</a></div>`;
+        return;
+      }
+      el.innerHTML = renderListingCards(rows);
+    } catch(e) {
+      el.innerHTML = `<div class="empty-state"><div class="empty-icon">⚠️</div><h3>Could not load listings</h3><p>Try browsing all listings instead.</p><a href="browse.html" class="btn btn-primary mt-2">Browse</a></div>`;
+    }
+  }
+
+  /* ── Promoted Listings ── */
+  async function loadHomepagePromotedListings() {
+    const section = document.getElementById('promoted-section');
+    const el = document.getElementById('promoted-listings');
+    if (!el || !sb) return;
+    renderSkeletons(el, 3);
+    try {
+      const { data: rows, error } = await sb.from('listings').select('*').eq('status','active').eq('is_promoted',true).order('created_at',{ascending:false}).limit(6);
+      if (error) throw error;
+      if (!rows?.length) { if (section) section.style.display = 'none'; return; }
+      el.innerHTML = renderListingCards(rows);
+      if (section) section.style.display = 'block';
+    } catch(e) { if (section) section.style.display = 'none'; }
+  }
+
+  /* ── Fresher Essentials ── */
+  async function loadHomepageFresherEssentials() {
+    const section = document.getElementById('fresher-section');
+    const el = document.getElementById('fresher-listings');
+    if (!el || !sb || !isFresherSeasonActive()) { if (section) section.style.display = 'none'; return; }
+    renderSkeletons(el, 3);
+    try {
+      const { data: rows, error } = await sb.from('listings').select('*').eq('status','active').in('category',['beddings','rentals','books']).order('created_at',{ascending:false}).limit(6);
+      if (error) throw error;
+      if (!rows?.length) { if (section) section.style.display = 'none'; return; }
+      el.innerHTML = renderListingCards(rows);
+      if (section) section.style.display = 'block';
+    } catch(e) { if (section) section.style.display = 'none'; }
+  }
+
+  /* ══════════════════════════════════════════
+     SUPABASE POLL
+  ══════════════════════════════════════════ */
+  let _activePoll = null;
+
+  function getVoterFingerprint() {
+    let fp = localStorage.getItem('mnuc_voter_fp');
+    if (!fp) {
+      fp = Math.random().toString(36).slice(2) + Date.now().toString(36);
+      localStorage.setItem('mnuc_voter_fp', fp);
+    }
+    return fp;
+  }
+
+  async function loadPoll() {
+    const qEl    = document.getElementById('poll-question');
+    const optsEl = document.getElementById('poll-options');
+    const metaEl = document.getElementById('poll-votes');
+    if (!sb || !optsEl) return;
+
+    try {
+      const { data: poll, error: pe } = await sb.from('polls').select('id, question').eq('is_active', true).limit(1).maybeSingle();
+      if (pe || !poll) {
+        if (qEl) qEl.textContent = 'No poll running right now. Check back soon!';
+        if (optsEl) optsEl.innerHTML = '';
+        return;
+      }
+      _activePoll = poll;
+      if (qEl) qEl.textContent = poll.question;
+
+      const { data: options } = await sb.from('poll_options').select('option_key, option_label').eq('poll_id', poll.id).order('sort_order', { ascending: true });
+      if (!options?.length) return;
+      _activePoll.options = options;
+
+      const { data: votes } = await sb.from('poll_votes').select('option_key').eq('poll_id', poll.id);
+      const counts = {};
+      options.forEach(o => { counts[o.option_key] = 0; });
+      votes?.forEach(v => { if (counts[v.option_key] !== undefined) counts[v.option_key]++; });
+      const total = Object.values(counts).reduce((a,b) => a+b, 0);
+      if (metaEl) metaEl.textContent = `${total} student${total !== 1 ? 's' : ''} voted`;
+
+      const fp = getVoterFingerprint();
+      const { data: myVote } = await sb.from('poll_votes').select('option_key').eq('poll_id', poll.id).eq('voter_fingerprint', fp).maybeSingle();
+      const alreadyVoted = !!myVote;
+      const myKey = myVote?.option_key;
+
+      optsEl.innerHTML = options.map(opt => {
         const pct = total > 0 ? Math.round((counts[opt.option_key] / total) * 100) : 0;
-        const fillEl = document.getElementById(`fill-${opt.option_key}`);
-        if (fillEl && (alreadyVoted || myKey)) fillEl.style.width = pct + '%';
-      });
-    }, 300);
+        const isVoted = alreadyVoted && myKey === opt.option_key;
+        const disabledClass = alreadyVoted ? 'disabled' : '';
+        const votedClass = isVoted ? 'voted' : '';
+        const clickHandler = alreadyVoted ? '' : `onclick="votePoll('${opt.option_key}')"`;
+        return `
+          <div class="poll-option ${disabledClass} ${votedClass}" data-key="${opt.option_key}" ${clickHandler}>
+            <div class="poll-option-fill" id="fill-${opt.option_key}" style="width:0%"></div>
+            <span class="poll-option-text">${sanitize(opt.option_label)}</span>
+            <span class="poll-option-pct" id="pct-${opt.option_key}">${alreadyVoted ? pct + '%' : '—'}</span>
+          </div>`;
+      }).join('');
 
-  } catch(e) {
-    console.error('Poll load error:', e);
-  }
-}
-
-window.votePoll = async function(key) {
-  if (!sb || !_activePoll) return;
-  const fp = getVoterFingerprint();
-
-  const { error } = await sb.from('poll_votes').insert({
-    poll_id: _activePoll.id,
-    option_key: key,
-    voter_fingerprint: fp
-  });
-
-  if (error) {
-    if (error.code === '23505') {
-      notify('You already voted on this poll!', 'info');
-    } else {
-      notify('Could not record your vote. Try again.', 'error');
-      console.error(error);
-    }
-    return;
+      setTimeout(() => {
+        options.forEach(opt => {
+          const pct = total > 0 ? Math.round((counts[opt.option_key] / total) * 100) : 0;
+          const fillEl = document.getElementById(`fill-${opt.option_key}`);
+          if (fillEl && (alreadyVoted || myKey)) fillEl.style.width = pct + '%';
+        });
+      }, 300);
+    } catch(e) { console.error('Poll load error:', e); }
   }
 
-  notify('Vote recorded! 🗳️', 'success');
-  await loadPoll(); // Reload to show real numbers
-};
-
-/* ══════════════════════════════════════════
-   STUDENT REQUESTS — Supabase
-══════════════════════════════════════════ */
-const REQ_ICONS = {
-  rentals:     { emoji:'🛏️', cls:'req-icon-rental' },
-  books:       { emoji:'📚', cls:'req-icon-books' },
-  electronics: { emoji:'💻', cls:'req-icon-electronics' },
-  beddings:    { emoji:'🛏️', cls:'req-icon-beddings' },
-  food:        { emoji:'🍱', cls:'req-icon-services' },
-  services:    { emoji:'💡', cls:'req-icon-services' },
-  clothes:     { emoji:'👗', cls:'req-icon-beddings' }
-};
-
-async function loadStudentRequests() {
-  const el      = document.getElementById('student-requests-list');
-  const section = document.getElementById('requests-section');
-  if (!el || !sb) return;
-  try {
-    const { data: rows, error } = await sb
-      .from('student_requests')
-      .select('*')
-      .neq('status','fulfilled')
-      .order('created_at', { ascending: false })
-      .limit(5);
-
-    if (error || !rows?.length) {
-      el.innerHTML = `<div class="requests-list"><div class="request-item"><div class="req-icon req-icon-other">📌</div><div class="req-body"><div class="req-title">No open requests right now</div><div class="req-meta">Be the first to post a request</div></div></div><div class="requests-footer"><a href="requests.html">+ Post a request →</a></div></div>`;
+  window.votePoll = async function(key) {
+    if (!sb || !_activePoll) return;
+    const fp = getVoterFingerprint();
+    const { error } = await sb.from('poll_votes').insert({ poll_id: _activePoll.id, option_key: key, voter_fingerprint: fp });
+    if (error) {
+      if (error.code === '23505') notify('You already voted on this poll!', 'info');
+      else { notify('Could not record your vote. Try again.', 'error'); console.error(error); }
       return;
     }
+    notify('Vote recorded! 🗳️', 'success');
+    await loadPoll();
+  };
 
-    const items = rows.map(r => {
-      const ico    = REQ_ICONS[r.category] || { emoji:'📌', cls:'req-icon-other' };
-      const stCls  = r.status === 'urgent' ? 'req-urgent' : r.status === 'fulfilled' ? 'req-fulfilled' : 'req-open';
-      const stLbl  = r.status === 'urgent' ? '🔴 Urgent' : r.status === 'fulfilled' ? 'Fulfilled' : 'Open';
-      return `
-        <div class="request-item">
-          <div class="req-icon ${ico.cls}">${ico.emoji}</div>
-          <div class="req-body">
-            <div class="req-title">${sanitize(r.title)}</div>
-            <div class="req-meta">By ${sanitize(r.posted_by || 'Student')} · ${timeAgo(r.created_at)}</div>
-          </div>
-          <span class="req-status ${stCls}">${stLbl}</span>
-        </div>`;
-    }).join('');
+  /* ══════════════════════════════════════════
+     STUDENT REQUESTS — Supabase
+  ══════════════════════════════════════════ */
+  const REQ_ICONS = {
+    rentals:     { svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>', cls:'req-icon-rental' },
+    books:       { svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>', cls:'req-icon-books' },
+    electronics: { svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>', cls:'req-icon-electronics' },
+    beddings:    { svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/></svg>', cls:'req-icon-beddings' },
+    food:        { svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11h18M3 11a2 2 0 0 0 2-2V7a2 2 0 0 1 4 0M3 11a2 2 0 0 0 2 2v2a2 2 0 0 1-4 0M9 11V7a2 2 0 0 1 4 0M9 11v2a2 2 0 0 0 4 0M15 11V7a2 2 0 0 1 4 0M15 11v2a2 2 0 0 0 4 0"/></svg>', cls:'req-icon-services' },
+    services:    { svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-7.3 7.3 3 3 7.3-7.3a4 4 0 0 0 5.4-5.4l-2.1 2.1-2.4-.6-.6-2.4z"/></svg>', cls:'req-icon-services' },
+    clothes:     { svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>', cls:'req-icon-beddings' }
+  };
 
-    el.innerHTML = `
-      <div class="requests-list">
-        ${items}
-        <div class="requests-footer"><a href="requests.html">+ Post a request or view all →</a></div>
-      </div>`;
-  } catch(e) {
-    if (section) section.style.display = 'none';
+  async function loadStudentRequests() {
+    const el      = document.getElementById('student-requests-list');
+    const section = document.getElementById('requests-section');
+    if (!el || !sb) return;
+    try {
+      const { data: rows, error } = await sb.from('student_requests').select('*').neq('status','fulfilled').order('created_at', { ascending: false }).limit(5);
+      if (error || !rows?.length) {
+        el.innerHTML = `<div class="requests-list"><div class="request-item"><div class="req-icon req-icon-other"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><div class="req-body"><div class="req-title">No open requests right now</div><div class="req-meta">Be the first to post a request</div></div></div><div class="requests-footer"><a href="requests.html">+ Post a request →</a></div></div>`;
+        return;
+      }
+      const items = rows.map(r => {
+        const ico = REQ_ICONS[r.category] || { svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>', cls:'req-icon-other' };
+        const stCls = r.status === 'urgent' ? 'req-urgent' : r.status === 'fulfilled' ? 'req-fulfilled' : 'req-open';
+        const stLbl = r.status === 'urgent' ? '🔴 Urgent' : r.status === 'fulfilled' ? 'Fulfilled' : 'Open';
+        return `
+          <div class="request-item">
+            <div class="req-icon ${ico.cls}">${ico.svg}</div>
+            <div class="req-body">
+              <div class="req-title">${sanitize(r.title)}</div>
+              <div class="req-meta">By ${sanitize(r.posted_by || 'Student')} · ${timeAgo(r.created_at)}</div>
+            </div>
+            <span class="req-status ${stCls}">${stLbl}</span>
+          </div>`;
+      }).join('');
+      el.innerHTML = `<div class="requests-list">${items}<div class="requests-footer"><a href="requests.html">+ Post a request or view all →</a></div></div>`;
+    } catch(e) { if (section) section.style.display = 'none'; }
   }
-}
 
-/* ══════════════════════════════════════════
-   OPPORTUNITIES — Supabase
-══════════════════════════════════════════ */
-const OPP_TYPE = {
-  internship: { cls:'opp-internship', label:'Internship', ico:'💼', bg:'#DBEAFE' },
-  parttime:   { cls:'opp-parttime',   label:'Part-time',  ico:'⏰', bg:'#D1FAE5' },
-  gig:        { cls:'opp-gig',        label:'Gig',        ico:'⚡', bg:'#FEF3C7' }
-};
+  /* ══════════════════════════════════════════
+     OPPORTUNITIES — Supabase
+  ══════════════════════════════════════════ */
+  const OPP_TYPE = {
+    internship: { cls:'opp-internship', label:'Internship', svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>', bg:'#DBEAFE' },
+    parttime:   { cls:'opp-parttime',   label:'Part-time', svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>', bg:'#D1FAE5' },
+    gig:        { cls:'opp-gig',        label:'Gig', svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>', bg:'#FEF3C7' }
+  };
 
-async function loadOpportunities() {
-  const el = document.getElementById('opp-list-container');
-  if (!el || !sb) return;
-  try {
-    const { data: rows, error } = await sb
-      .from('opportunities')
-      .select('*')
-      .eq('is_active', true)
-      .order('created_at', { ascending: false })
-      .limit(4);
-
-    if (error || !rows?.length) {
-      // Show just the post CTA
-      el.innerHTML = `
+  async function loadOpportunities() {
+    const el = document.getElementById('opp-list-container');
+    if (!el || !sb) return;
+    try {
+      const { data: rows, error } = await sb.from('opportunities').select('*').eq('is_active', true).order('created_at', { ascending: false }).limit(4);
+      if (error || !rows?.length) {
+        el.innerHTML = `
+          <div class="opp-post-cta" onclick="location.href='opportunities.html'">
+            <div class="opp-ico" style="background:#F0F4FF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+            <div class="opp-body">
+              <span>Post an Opportunity</span>
+              <small>Internships, gigs and part-time roles — first 3 posts free</small>
+            </div>
+          </div>`;
+        return;
+      }
+      const cards = rows.map(r => {
+        const t = OPP_TYPE[r.type] || OPP_TYPE.gig;
+        return `
+          <div class="opp-card" onclick="location.href='opportunities.html?id=${encodeURIComponent(r.id)}'">
+            <div class="opp-ico" style="background:${t.bg}">${t.svg}</div>
+            <div class="opp-body">
+              <div class="opp-title">${sanitize(r.title)}</div>
+              <div class="opp-meta">${sanitize(r.company || 'Campus Opportunity')} · ${sanitize(r.compensation || 'Flexible')}</div>
+            </div>
+            <span class="opp-type ${t.cls}">${t.label}</span>
+          </div>`;
+      }).join('');
+      el.innerHTML = cards + `
         <div class="opp-post-cta" onclick="location.href='opportunities.html'">
-          <div class="opp-ico" style="background:#F0F4FF">➕</div>
+          <div class="opp-ico" style="background:#F0F4FF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
           <div class="opp-body">
-            <span class="opp-post-cta"><span>Post an Opportunity</span><small>Internships, gigs and part-time roles — first 3 posts free</small></span>
+            <span>Post an Opportunity</span>
+            <small>First 3 posts free · Internships, gigs, part-time</small>
           </div>
         </div>`;
-      return;
-    }
-
-    const cards = rows.map(r => {
-      const t = OPP_TYPE[r.type] || OPP_TYPE.gig;
-      return `
-        <div class="opp-card" onclick="location.href='opportunities.html?id=${encodeURIComponent(r.id)}'">
-          <div class="opp-ico" style="background:${t.bg}">${t.ico}</div>
-          <div class="opp-body">
-            <div class="opp-title">${sanitize(r.title)}</div>
-            <div class="opp-meta">${sanitize(r.company || 'Campus Opportunity')} · ${sanitize(r.compensation || 'Flexible')}</div>
-          </div>
-          <span class="opp-type ${t.cls}">${t.label}</span>
-        </div>`;
-    }).join('');
-
-    // Append post CTA at the bottom
-    el.innerHTML = cards + `
-      <div class="opp-post-cta" onclick="location.href='opportunities.html'">
-        <div class="opp-ico" style="background:#F0F4FF">➕</div>
-        <div class="opp-body">
-          <span>Post an Opportunity</span>
-          <small>First 3 posts free · Internships, gigs, part-time</small>
-        </div>
-      </div>`;
-  } catch(e) { console.error('Opportunities load error:', e); }
-}
-
-/* ══════════════════════════════════════════
-   LIVE ACTIVITY FEED — from listings table
-══════════════════════════════════════════ */
-async function loadLiveFeed() {
-  const el = document.getElementById('live-feed');
-  if (!el || !sb) return;
-  try {
-    const { data: listings } = await sb
-      .from('listings')
-      .select('id, title, seller_name, created_at, category')
-      .eq('status','active')
-      .order('created_at', { ascending: false })
-      .limit(6);
-
-    if (!listings?.length) {
-      el.innerHTML = '<div style="text-align:center;padding:20px;color:#9CA3AF;font-size:.84rem">No recent activity yet.</div>';
-      return;
-    }
-
-    const ACTIONS = ['listed', 'posted', 'added'];
-    el.innerHTML = listings.map(l => {
-      const name     = l.seller_name || 'A student';
-      const initials = name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
-      const action   = ACTIONS[Math.floor(Math.random()*ACTIONS.length)];
-      return `
-        <div class="live-item">
-          <div class="live-avatar">${sanitize(initials)}</div>
-          <div class="live-text"><strong>${sanitize(name.split(' ')[0])}</strong> ${action} <em>${sanitize(l.title || 'an item')}</em></div>
-          <div class="live-time">${timeAgo(l.created_at)}</div>
-        </div>`;
-    }).join('');
-  } catch(e) {
-    el.innerHTML = '<div style="text-align:center;padding:20px;color:#9CA3AF;font-size:.84rem">Could not load activity.</div>';
+    } catch(e) { console.error('Opportunities load error:', e); }
   }
-}
-/* ══════════════════════════════════════════
-   LOST & FOUND — from listings table
-══════════════════════════════════════════ */
-async function loadLostAndFound() {
-  const el = document.getElementById('lf-cards');
-  if (!el || !sb) return;
-  try {
-    const { data: rows } = await sb
-      .from('listings')
-      .select('id, title, images, location_address, created_at, description, seller_phone, seller_name, price_type')
-      .eq('category', 'lost-found')
-      .eq('status', 'active')
-      .order('created_at', { ascending: false })
-      .limit(6);
 
-    const cards = (rows || []).map(r => {
-      const isFound = r.price_type === 'found' || r.title?.toLowerCase().startsWith('found');
-      const statusCls  = isFound ? 'lf-status-found' : 'lf-status-lost';
-      const statusText = isFound ? '✅ Found' : '🔴 Lost';
-      const img = r.images?.[0];
-
-      // WhatsApp message differs based on Lost vs Found
-      const phone = (r.seller_phone || '').replace(/\D/g,'');
-      const waPhone = phone.startsWith('0') ? '254'+phone.slice(1) : phone;
-      const waMsg = isFound
-        ? encodeURIComponent(`Hi! I saw you found "${r.title}" on MNUC Market. I think it might be mine. Can we talk?`)
-        : encodeURIComponent(`Hi! I saw you lost "${r.title}" on MNUC Market. I think I may have found it. Can we talk?`);
-      const waUrl = waPhone ? `https://wa.me/${waPhone}?text=${waMsg}` : `listing.html?id=${encodeURIComponent(r.id)}`;
-
-      return `
-        <a class="lf-card" href="listing.html?id=${encodeURIComponent(r.id)}">
-          ${img
-            ? `<img class="lf-img" src="${sanitize(img)}" alt="${sanitize(r.title)}" loading="lazy" style="object-fit:cover">`
-            : `<div class="lf-img" style="font-size:2rem;display:flex;align-items:center;justify-content:center">${isFound ? '✅' : '🔍'}</div>`}
-          <div class="lf-body">
-            <div class="lf-status ${statusCls}">${statusText}</div>
-            <div class="lf-title">${sanitize(r.title)}</div>
-            <div class="lf-location">📍 ${sanitize(r.location_address || 'MNUC Campus')}</div>
-          </div>
-        </a>`;
-    }).join('');
-
-    const cta = `
-      <div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0">
-        <a class="lf-card" href="post.html?cat=lost-found&type=lost" style="border-style:dashed;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px 12px;text-align:center;min-height:140px">
-          <div style="font-size:1.4rem">🔴</div>
-          <div style="font-size:.72rem;font-weight:800;color:#DC2626;line-height:1.3">I Lost<br>Something</div>
-        </a>
-        <a class="lf-card" href="post.html?cat=lost-found&type=found" style="border-style:dashed;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px 12px;text-align:center;min-height:140px">
-          <div style="font-size:1.4rem">✅</div>
-          <div style="font-size:.72rem;font-weight:800;color:#059669;line-height:1.3">I Found<br>Something</div>
-        </a>
-      </div>`;
-
-    el.innerHTML = (cards || '') + cta;
-  } catch(e) {
-    console.error('Lost & Found error:', e);
+  /* ══════════════════════════════════════════
+     LIVE ACTIVITY FEED
+  ══════════════════════════════════════════ */
+  async function loadLiveFeed() {
+    const el = document.getElementById('live-feed');
+    if (!el || !sb) return;
+    try {
+      const { data: listings } = await sb.from('listings').select('id, title, seller_name, created_at, category').eq('status','active').order('created_at', { ascending: false }).limit(6);
+      if (!listings?.length) {
+        el.innerHTML = '<div style="text-align:center;padding:20px;color:#9CA3AF;font-size:.84rem">No recent activity yet.</div>';
+        return;
+      }
+      const ACTIONS = ['listed', 'posted', 'added'];
+      el.innerHTML = listings.map(l => {
+        const name = l.seller_name || 'A student';
+        const initials = name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+        const action = ACTIONS[Math.floor(Math.random()*ACTIONS.length)];
+        return `
+          <div class="live-item">
+            <div class="live-avatar">${sanitize(initials)}</div>
+            <div class="live-text"><strong>${sanitize(name.split(' ')[0])}</strong> ${action} <em>${sanitize(l.title || 'an item')}</em></div>
+            <div class="live-time">${timeAgo(l.created_at)}</div>
+          </div>`;
+      }).join('');
+    } catch(e) {
+      el.innerHTML = '<div style="text-align:center;padding:20px;color:#9CA3AF;font-size:.84rem">Could not load activity.</div>';
+    }
   }
-}
 
-/* ── Search ── */
-window.heroSearch = function() {
-  const q   = document.getElementById('hero-search-input')?.value.trim() || '';
-  const cat = document.getElementById('hero-cat-select')?.value || '';
-  const url = new URL('/browse', location.href);
-  if (q)   url.searchParams.set('q', q);
-  if (cat) url.searchParams.set('cat', cat);
-  window.location.href = url.toString();
-};
-document.getElementById('hero-search-input')?.addEventListener('keydown', e => {
-  if (e.key === 'Enter') heroSearch();
-});
+  /* ══════════════════════════════════════════
+     LOST & FOUND
+  ══════════════════════════════════════════ */
+  async function loadLostAndFound() {
+    const el = document.getElementById('lf-cards');
+    if (!el || !sb) return;
+    try {
+      const { data: rows } = await sb.from('listings').select('id, title, images, location_address, created_at, description, seller_phone, seller_name, price_type').eq('category', 'lost-found').eq('status', 'active').order('created_at', { ascending: false }).limit(6);
+      const cards = (rows || []).map(r => {
+        const isFound = r.price_type === 'found' || r.title?.toLowerCase().startsWith('found');
+        const statusCls = isFound ? 'lf-status-found' : 'lf-status-lost';
+        const statusText = isFound ? '✅ Found' : '🔴 Lost';
+        const img = r.images?.[0];
+        const phone = (r.seller_phone || '').replace(/\D/g,'');
+        const waPhone = phone.startsWith('0') ? '254'+phone.slice(1) : phone;
+        const waMsg = isFound ? encodeURIComponent(`Hi! I saw you found "${r.title}" on MNUC Market. I think it might be mine. Can we talk?`) : encodeURIComponent(`Hi! I saw you lost "${r.title}" on MNUC Market. I think I may have found it. Can we talk?`);
+        const waUrl = waPhone ? `https://wa.me/${waPhone}?text=${waMsg}` : `listing.html?id=${encodeURIComponent(r.id)}`;
+        return `
+          <a class="lf-card" href="listing.html?id=${encodeURIComponent(r.id)}">
+            ${img ? `<img class="lf-img" src="${sanitize(img)}" alt="${sanitize(r.title)}" loading="lazy" style="object-fit:cover">` : `<div class="lf-img" style="font-size:2rem;display:flex;align-items:center;justify-content:center">${isFound ? '✅' : '🔍'}</div>`}
+            <div class="lf-body">
+              <div class="lf-status ${statusCls}">${statusText}</div>
+              <div class="lf-title">${sanitize(r.title)}</div>
+              <div class="lf-location">📍 ${sanitize(r.location_address || 'MNUC Campus')}</div>
+            </div>
+          </a>`;
+      }).join('');
+      const cta = `
+        <div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0">
+          <a class="lf-card" href="post.html?cat=lost-found&type=lost" style="border-style:dashed;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px 12px;text-align:center;min-height:140px">
+            <div style="font-size:1.4rem">🔴</div>
+            <div style="font-size:.72rem;font-weight:800;color:#DC2626;line-height:1.3">I Lost<br>Something</div>
+          </a>
+          <a class="lf-card" href="post.html?cat=lost-found&type=found" style="border-style:dashed;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px 12px;text-align:center;min-height:140px">
+            <div style="font-size:1.4rem">✅</div>
+            <div style="font-size:.72rem;font-weight:800;color:#059669;line-height:1.3">I Found<br>Something</div>
+          </a>
+        </div>`;
+      el.innerHTML = (cards || '') + cta;
+    } catch(e) { console.error('Lost & Found error:', e); }
+  }
 
-/* ══════════════════════════════════════════
-   BOOT — run everything
-══════════════════════════════════════════ */
-setupWhatsAppBanner();
-setupFresherBanner();
-renderHomepageCategoryPills();
-loadHomepageStats();
-loadHomepageRecentListings();
-loadHomepagePromotedListings();
-loadHomepageFresherEssentials();
-loadPoll();
-loadLiveFeed();
-loadStudentRequests();
-loadOpportunities();
-loadLostAndFound();
-</script>
+  /* ── Search ── */
+  window.heroSearch = function() {
+    const q = document.getElementById('hero-search-input')?.value.trim() || '';
+    const cat = document.getElementById('hero-cat-select')?.value || '';
+    const url = new URL('/browse', location.href);
+    if (q) url.searchParams.set('q', q);
+    if (cat) url.searchParams.set('cat', cat);
+    window.location.href = url.toString();
+  };
+  document.getElementById('hero-search-input')?.addEventListener('keydown', e => { if (e.key === 'Enter') heroSearch(); });
 
+  /* ══════════════════════════════════════════
+     BOOT
+  ══════════════════════════════════════════ */
+  setupWhatsAppBanner();
+  setupFresherBanner();
+  renderHomepageCategoryPills();
+  loadHomepageStats();
+  loadHomepageRecentListings();
+  loadHomepagePromotedListings();
+  loadHomepageFresherEssentials();
+  loadPoll();
+  loadLiveFeed();
+  loadStudentRequests();
+  loadOpportunities();
+  loadLostAndFound();
+  </script>
 </body>
 </html>
