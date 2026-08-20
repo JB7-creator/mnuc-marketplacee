@@ -480,7 +480,7 @@ function renderNavbar(user) {
       overlay.innerHTML = `
         <aside class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
           <button class="mobile-nav-close" id="mobile-nav-close" type="button" aria-label="Close menu">×</button>
-          <nav class="mobile-nav-links" aria-label="Mobile navigation">
+             <nav class="mobile-nav-links" aria-label="Mobile navigation">
             <a href="index.html">${iconHTML('home')} Home</a>
             <a href="browse.html">${iconHTML('search')} Browse</a>
             <a href="shop.html">${iconHTML('shop')} Shop</a>
@@ -488,6 +488,7 @@ function renderNavbar(user) {
             <a href="events.html">${iconHTML('calendar')} Events</a>
             <a href="deals.html">${iconHTML('tag')} Deals</a>
             <a href="requests.html">${iconHTML('clipboard')} Requests</a>
+            <a href="search-students.html">${iconHTML('user')} Find Students</a>
             <a href="post.html">${iconHTML('plus')} Post Listing</a>
             <div id="mobile-auth-slot"></div>
           </nav>
@@ -551,9 +552,14 @@ function updateNavAuthArea(user) {
 
     // Mobile auth slot
     if (mobileSlot) {
+      const profileUrl = user?.uid ? `profile.html?id=${escapeHTML(user.uid)}` : 'dashboard.html';
       mobileSlot.innerHTML = `
-        <a href="dashboard.html">${iconHTML('user')} My Dashboard</a>
+        <hr style="border:none;border-top:1px solid var(--border);margin:8px 0">
+        <a href="${profileUrl}">${iconHTML('user')} My Profile</a>
+        <a href="dashboard.html">${iconHTML('home')} My Dashboard</a>
+        <a href="dashboard.html?tab=listings">${iconHTML('package')} My Listings</a>
         <a href="dashboard.html?tab=saved">${iconHTML('heart')} Saved Items</a>
+               <hr style="border:none;border-top:1px solid var(--border);margin:8px 0">
         <a href="#" id="mobile-logout-btn" style="color:var(--red)">${iconHTML('user')} Logout</a>`;
       document.getElementById('mobile-logout-btn')?.addEventListener('click', (e) => {
         e.preventDefault();
@@ -682,11 +688,13 @@ function createMobileBottomNav() {
   const path   = window.location.pathname.split('/').pop() || 'index.html';
   const params = new URLSearchParams(window.location.search);
   const active =
-    path==='index.html'     ? 'home'    :
-    path==='browse.html'    ? 'browse'  :
-    path==='post.html'      ? 'sell'    :
-    path==='dashboard.html' && (params.get('tab')==='saved'||params.get('t')==='saved') ? 'saved' :
-    path==='dashboard.html' ? 'profile' : '';
+    path==='index.html'          ? 'home'    :
+    path==='browse.html'         ? 'browse'  :
+    path==='post.html'           ? 'sell'    :
+    (path==='dashboard.html' && (params.get('tab')==='saved'||params.get('t')==='saved')) ? 'saved' :
+    path==='profile.html'        ? 'profile' :
+    path==='dashboard.html'      ? 'profile' : '';
+
   const nav = document.createElement('nav');
   nav.id = 'mobile-bottom-nav';
   nav.className = 'mobile-bottom-nav';
@@ -723,7 +731,22 @@ function createMobileBottomNav() {
       ${iconHTML('user')}
       <span>Profile</span>
     </a>`;
+
   document.body.appendChild(nav);
+
+  // Once auth resolves, point Profile tab to real profile page
+  if (window._sb) {
+    window._sb.auth.getSession().then(({ data: { session } }) => {
+      const profileLink = document.getElementById('mobile-nav-profile');
+      if (!profileLink) return;
+      if (session?.user) {
+        profileLink.href = `profile.html?id=${session.user.id}`;
+      } else {
+        // Not logged in — go to login
+        profileLink.href = 'login.html';
+      }
+    });
+  }
 }
 // ── Floating WhatsApp button ──────────────────────────────────
 function createWhatsAppFloat() {

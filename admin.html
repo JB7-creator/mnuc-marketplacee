@@ -99,6 +99,9 @@
       </a>
       <a class="adm-nav-link" id="asl-payouts" onclick="showTab('payouts')">
         <span class="adm-nav-icon"></span> Payouts
+     <a class="adm-nav-link" id="asl-deals" onclick="showTab('deals')">
+  <span class="adm-nav-icon"></span> Deals
+</a>
       </a>
       <a class="adm-nav-link" id="asl-products" onclick="showTab('products')">
         <span class="adm-nav-icon"></span> My Products
@@ -121,7 +124,7 @@
   <div class="adm-main">
     <div class="adm-topbar">
       <div class="adm-topbar-left">
-        <button onclick="document.getElementById('adm-sidebar').classList.toggle('open')" class="adm-menu-toggle hidden">☰</button>
+      <button onclick="toggleAdminSidebar()" class="adm-menu-toggle">☰</button>
         <div class="adm-topbar-title" id="topbar-title">Overview</div>
       </div>
       <div class="adm-topbar-right">
@@ -528,7 +531,7 @@ document.querySelectorAll('.adm-nav-link').forEach(link => {
     'asl-lostfound':'search', 'asl-matches':'circle', 'asl-banners':'image',
     'asl-announcements':'megaphone', 'asl-users':'users', 'asl-verification':'check',
     'asl-reports':'flag', 'asl-support':'headphones', 'asl-payments':'card',
-    'asl-payouts':'dollar', 'asl-products':'tag'
+    'asl-payouts':'dollar','asl-deals':'tag', 'asl-products':'tag'
   };
   if (map[id]) {
     const span = link.querySelector('.adm-nav-icon');
@@ -625,7 +628,8 @@ function showTab(name) {
   if (name === 'requests')      loadRequests();
   if (name === 'opportunities') loadOpportunitiesAdmin();
   if (name === 'lostfound')     loadLostFoundAdmin();
-}
+
+if (name === 'deals')         loadAdminDeals();}
 window.showTab = showTab;
 
 // ── Auth init ─────────────────────────────────────────────────
@@ -1202,7 +1206,77 @@ window.deleteAnnouncement = deleteAnnouncement;
 // ── MISC ──────────────────────────────────────────────────────
 function exportPayoutsCSV() { notify('CSV export coming soon.','info'); }
 function openProductEditor() { notify('Product editor coming soon.','info'); }
-function adminAddDeal() { notify('Deal saved.','info'); }
+async function adminAddDeal() {
+  const business = document.getElementById('deal-business')?.value.trim();
+  const title = document.getElementById('deal-title')?.value.trim();
+  const category = document.getElementById('deal-category')?.value;
+  const price = Number(document.getElementById('deal-price')?.value) || 0;
+  const original = Number(document.getElementById('deal-original')?.value) || 0;
+  const desc = document.getElementById('deal-description')?.value.trim();
+  const whatsapp = document.getElementById('deal-whatsapp')?.value.trim();
+  const location = document.getElementById('deal-location')?.value.trim();
+  const image = document.getElementById('deal-image')?.value.trim();
+  const featured = document.getElementById('deal-featured')?.checked || false;
+  const duration = Number(document.getElementById('deal-duration')?.value) || 1;
+  if (!business || !title) { notify('Business name and deal title are required.','error'); return; }
+  const expires_at = new Date(Date.now() + duration * 24 * 60 * 60 * 1000).toISOString();
+  const { error } = await sb.from('deals').insert({
+    business_name: business, deal_title: title, category, deal_price: price,
+    original_price: original || null, description: desc || null,
+    whatsapp, distance_from_gate: location || null,
+    cover_image: image || null, is_featured: featured,
+    is_active: true, expires_at
+  });
+  if (error) { notify(error.message, 'error'); return; }
+  notify('Deal added and live!', 'success');
+  loadAdminDeals();
+}
+
+async function loadAdminDeals() {
+  const el = document.getElementById('admin-deals-table');
+  if (!el) return;
+  const rows = await dbSelect('deals', '*', q => q.order('created_at', { ascending: false }).limit(100));
+  if (!rows.length) { el.innerHTML = '<div class="adm-empty"><p>No deals yet.</p></div>'; return; }
+  el.innerHTML = tableWrap(
+    ['Business','Deal','Category','Price','Featured','Active','Actions'],
+    rows.map(d => {
+      const id = h(d.id);
+      const savings = d.original_price && d.original_price > d.deal_price
+        ? `<span class="adm-badge green">-${Math.round(((d.original_price-d.deal_price)/d.original_price)*100)}%</span>` : '';
+      return `<tr>
+        <td class="td-name">${h(d.business_name)}</td>
+        <td>${h(d.deal_title)} ${savings}</td>
+        <td>${h(d.category||'—')}</td>
+        <td style="font-weight:800">KES ${Number(d.deal_price||0).toLocaleString()}</td>
+        <td>${d.is_featured ? '<span class="adm-badge gold">Featured</span>' : '—'}</td>
+        <td>${d.is_active ? badge('active') : badge('inactive')}</td>
+        <td><div class="adm-action-btns">
+          <button class="btn btn-${d.is_active?'ghost':'success'} btn-sm" onclick="dealToggle('${id}',${!d.is_active})">${d.is_active?'Pause':'Activate'}</button>
+          <button class="btn btn-danger btn-sm" onclick="dealDelete('${id}')">${admSvg('trash')}</button>
+        </div></td>
+      </tr>`;
+    }),
+    'No deals yet.'
+  );
+}
+window.loadAdminDeals = loadAdminDeals;
+
+async function dealToggle(id, active) {
+  const { error } = await sb.from('deals').update({ is_active: active }).eq('id', id);
+  if (error) { notify(error.message, 'error'); return; }
+  notify(active ? 'Deal activated.' : 'Deal paused.', 'success');
+  loadAdminDeals();
+}
+window.dealToggle = dealToggle;
+
+async function dealDelete(id) {
+  if (!confirm('Permanently delete this deal?')) return;
+  const { error } = await sb.from('deals').delete().eq('id', id);
+  if (error) { notify(error.message, 'error'); return; }
+  notify('Deal deleted.', 'info');
+  loadAdminDeals();
+}
+window.dealDelete = dealDelete;
 function adminAddMatch() { notify('Match day saved.','info'); }
 function addBanner() { notify('Banner saved.','info'); }
 
@@ -1454,9 +1528,22 @@ async function lfDelete(id) {
 window.lfDelete = lfDelete;
 
 // Mobile menu toggle
-if (window.innerWidth < 768) {
-  document.getElementById('menu-toggle')?.classList.remove('hidden');
+const menuToggle = document.querySelector('.adm-menu-toggle');
+if (menuToggle) menuToggle.classList.remove('hidden');
+function toggleAdminSidebar() {
+  const sidebar = document.getElementById('adm-sidebar');
+  sidebar.classList.toggle('open');
+  let overlay = document.getElementById('adm-sidebar-overlay');
+  if (!overlay) {
+    overlay = document.createElement('div');
+    overlay.id = 'adm-sidebar-overlay';
+    overlay.className = 'adm-sidebar-overlay';
+    overlay.onclick = () => { sidebar.classList.remove('open'); overlay.classList.remove('open'); };
+    document.body.appendChild(overlay);
+  }
+  overlay.classList.toggle('open', sidebar.classList.contains('open'));
 }
+window.toggleAdminSidebar = toggleAdminSidebar;
 
 init();
 </script>
