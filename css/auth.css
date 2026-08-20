@@ -14,8 +14,7 @@
   display: flex;
   align-items: flex-end;
   padding: 48px;
-  background: linear-gradient(135deg, rgba(14, 32, 64, 0.9), rgba(0, 82, 255, 0.4)),
-              url('https://library.mnu.ac.ke/wp-content/uploads/2022/08/MNUC-Library-2-scaled.jpg') center/cover no-repeat;
+  background: url('/assets/mnuc-library.jpg') center/cover no-repeat;
   color: var(--white);
 }
 .auth-visual-content { position: relative; z-index: 2; max-width: 420px; }
@@ -120,12 +119,17 @@
 
 /* Visual Panel (Left) */
 .auth-visual-panel {
-  position: relative; background: var(--mnuc-navy);
-  background-image: url('https://images.unsplash.com/photo-1564982752979-3d1f1f1f1f1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80'); /* Replace with real campus image */
-  background-size: cover; background-position: center;
-  display: flex; align-items: flex-end; padding: 48px;
+  position: relative;
+  background: url('/assets/mnuc-library.jpg') center/cover no-repeat;
+  display: flex;
+  align-items: flex-end;
+  padding: 48px;
 }
-.auth-visual-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(14, 32, 64, 0.92) 0%, rgba(14, 32, 64, 0.75) 100%); }
+.auth-visual-overlay { 
+  position: absolute; 
+  inset: 0; 
+  background: linear-gradient(160deg, rgba(14, 32, 64, 0.35) 0%, rgba(14, 32, 64, 0.60) 100%); 
+}
 .auth-visual-content { position: relative; z-index: 1; color: var(--white); max-width: 500px; }
 .auth-visual-logo { width: 64px; height: 64px; border-radius: 16px; margin-bottom: 24px; display: none; } /* Hidden if no asset */
 .auth-visual-kicker { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--mnuc-gold); margin-bottom: 12px; }

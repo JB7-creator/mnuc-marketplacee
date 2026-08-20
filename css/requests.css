@@ -13,7 +13,7 @@
 /* Hero */
 .req-hero {
   position: relative;
-  background: linear-gradient(135deg, var(--mnuc-navy) 0%, #1a3060 60%, rgba(201,162,39,.12) 100%);
+  background: linear-gradient(135deg, #0E2040 0%, #001233 60%, #0a1628 100%);
   padding: 72px 0 56px;
   overflow: hidden;
   border-bottom-left-radius: 40px;
@@ -21,9 +21,9 @@
 }
 .req-hero-bg {
   position: absolute; inset: 0;
-  /* Using the realistic MNUC Campus Library image */
-  background: url('https://library.mnu.ac.ke/wp-content/uploads/2022/08/MNUC-Library-6-scaled.jpg') center/cover no-repeat;
-  opacity: 0.08;
+  background-image: radial-gradient(circle, rgba(201,162,39,0.15) 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 1;
 }
 .req-hero-inner { position: relative; z-index: 2; }
 .req-hero-badge {
@@ -91,16 +91,14 @@
 .req-card-tags { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
 /* Strict Brand Category Pills */
-.req-cat-pill { font-size: 0.72rem; font-weight: 800; padding: 4px 12px; border-radius: 99px; text-transform: capitalize; letter-spacing: 0.02em; }
-.req-cat-rentals    { background: rgba(14, 32, 64, 0.1); color: var(--mnuc-navy); }
-.req-cat-books      { background: rgba(0, 82, 255, 0.1); color: var(--mnuc-blue); }
-.req-cat-electronics{ background: rgba(201, 162, 39, 0.15); color: var(--mnuc-gold); }
-.req-cat-beddings   { background: rgba(14, 32, 64, 0.1); color: var(--mnuc-navy); }
-.req-cat-food       { background: rgba(0, 82, 255, 0.1); color: var(--mnuc-blue); }
-.req-cat-services   { background: rgba(201, 162, 39, 0.15); color: var(--mnuc-gold); }
-.req-cat-clothes    { background: rgba(14, 32, 64, 0.1); color: var(--mnuc-navy); }
-.req-cat-other      { background: rgba(107, 114, 128, 0.1); color: var(--text-muted); }
-
+.req-cat-rentals    { background: rgba(14,32,64,0.08);   color: #0E2040; }
+.req-cat-books      { background: rgba(0,82,255,0.08);   color: #0052FF; }
+.req-cat-electronics{ background: rgba(201,162,39,0.12); color: #9A7A1A; }
+.req-cat-beddings   { background: rgba(14,32,64,0.08);   color: #0E2040; }
+.req-cat-food       { background: rgba(0,82,255,0.08);   color: #0052FF; }
+.req-cat-services   { background: rgba(201,162,39,0.12); color: #9A7A1A; }
+.req-cat-clothes    { background: rgba(14,32,64,0.08);   color: #0E2040; }
+.req-cat-other      { background: rgba(14,32,64,0.05);   color: #6B7280; }
 /* Status Badges */
 .req-status-badge { font-size: 0.72rem; font-weight: 800; padding: 4px 12px; border-radius: 99px; display: flex; align-items: center; gap: 4px; }
 .req-status-open    { background: rgba(5, 150, 105, 0.1); color: #059669; }
@@ -182,4 +180,19 @@
 @media(max-width: 480px) {
   .form-row { grid-template-columns: 1fr; }
   .form-urgency { grid-template-columns: 1fr; }
+
+}
+#modal-backdrop {
+  position: fixed; inset: 0; z-index: 9999;
+  background: rgba(14,32,64,0.85); backdrop-filter: blur(4px);
+  display: flex; align-items: flex-end; justify-content: center;
+}
+#modal-backdrop.hidden { display: none !important; }
+
+.modal-sheet {
+  width: 100%; max-width: 640px;
+  max-height: 90vh; overflow-y: auto;
+  background: #fff; border-radius: 24px 24px 0 0;
+  padding-bottom: 40px;
+  -webkit-overflow-scrolling: touch;
 }

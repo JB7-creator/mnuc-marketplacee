@@ -129,7 +129,7 @@
   </section>
 </main>
 
-<div class="modal-overlay" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+<div class="modal-overlay hidden" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
   <div class="modal-sheet" id="modal-sheet">
     <div class="modal-drag"></div>
 
@@ -233,8 +233,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="js/config.js?v=20260601-mvp"></script>
-<script src="js/app.js?v=20260601-mvp" defer></script>
-<script type="module">
+<script src="js/app.js?v=20260601-mvp"></script>
+<script>
 const sb = window._sb;
 
 function sanitize(str) {
@@ -283,14 +283,14 @@ const CAT_SVGS = {
 };
 
 const CAT_CONFIG = {
-  rentals:     { bg: 'rgba(124, 58, 237, 0.1)', pillCls: 'req-cat-rentals', color: '#7C3AED' },
-  books:       { bg: 'rgba(5, 150, 105, 0.1)', pillCls: 'req-cat-books', color: '#059669' },
-  electronics: { bg: 'rgba(201, 162, 39, 0.1)', pillCls: 'req-cat-electronics', color: '#B45309' },
-  beddings:    { bg: 'rgba(219, 39, 119, 0.1)', pillCls: 'req-cat-beddings', color: '#BE185D' },
-  food:        { bg: 'rgba(220, 38, 38, 0.1)', pillCls: 'req-cat-food', color: '#DC2626' },
-  services:    { bg: 'rgba(0, 82, 255, 0.1)', pillCls: 'req-cat-services', color: '#0052FF' },
-  clothes:     { bg: 'rgba(5, 150, 105, 0.1)', pillCls: 'req-cat-clothes', color: '#15803D' },
-  other:       { bg: 'rgba(107, 114, 128, 0.1)', pillCls: 'req-cat-other', color: '#4B5563' }
+  rentals:     { bg: 'rgba(14, 32, 64, 0.08)', pillCls: 'req-cat-rentals', color: '#0E2040' },
+  books:       { bg: 'rgba(0, 82, 255, 0.08)', pillCls: 'req-cat-books', color: '#0052FF' },
+  electronics: { bg: 'rgba(201, 162, 39, 0.12)', pillCls: 'req-cat-electronics', color: '#C9A227' },
+  beddings:    { bg: 'rgba(14, 32, 64, 0.08)', pillCls: 'req-cat-beddings', color: '#0E2040' },
+  food:        { bg: 'rgba(0, 82, 255, 0.08)', pillCls: 'req-cat-food', color: '#0052FF' },
+  services:    { bg: 'rgba(201, 162, 39, 0.12)', pillCls: 'req-cat-services', color: '#C9A227' },
+  clothes:     { bg: 'rgba(14, 32, 64, 0.08)', pillCls: 'req-cat-clothes', color: '#0E2040' },
+  other:       { bg: 'rgba(14, 32, 64, 0.05)', pillCls: 'req-cat-other', color: '#6B7280' }
 };
 
 let activeFilter = '';

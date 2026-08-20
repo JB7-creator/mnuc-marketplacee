@@ -261,9 +261,57 @@
   .ev-stat { flex: 1 1 50%; border-bottom: 1px solid rgba(255,255,255,0.1); }
   .ev-filter-bar-inner { overflow-x: auto; }
   .ev-filters { flex-wrap: nowrap; }
-  .ev-grid { grid-template-columns: 1fr; gap: 16px; }
+   .ev-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .ev-post-cta { border-radius: 0; margin: 48px -20px 0; padding: 40px 20px; }
 }
+  .ev-card-body { padding: 10px; }
+  .ev-card-title { font-size: 0.82rem; margin-bottom: 4px; -webkit-line-clamp: 2; }
+  .ev-card-meta span { font-size: 0.68rem; }
+  .ev-card-footer { padding-top: 6px; }
+  .btn-rsvp { height: 28px; padding: 0 8px; font-size: 0.7rem; }
+  .ev-rsvp-count { font-size: 0.65rem; gap: 3px; }
+  .ev-card-img-wrap { height: 110px; }
+  .ev-detail-overlay {
+  position: fixed; inset: 0; z-index: 9999;
+  background: rgba(14,32,64,0.85); backdrop-filter: blur(4px);
+  display: flex; align-items: flex-end; justify-content: center;
+  padding: 0;
+}
+.ev-detail-sheet {
+  background: #fff; border-radius: 24px 24px 0 0;
+  width: 100%; max-width: 600px; max-height: 90vh;
+  overflow-y: auto; padding: 24px 20px 40px;
+}
+.ev-detail-img {
+  width: 100%; max-height: 260px; object-fit: cover;
+  object-position: top center; border-radius: 16px; margin-bottom: 16px;
+  display: block;
+}
+.ev-detail-icon {
+  width: 100%; height: 140px; border-radius: 16px; margin-bottom: 16px;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #0c2340, #0052FF); color: white;
+}
+.ev-detail-icon svg { width: 48px; height: 48px; }
+.ev-detail-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.ev-detail-title {
+  font-family: var(--ff-head); font-size: 1.4rem; font-weight: 800;
+  color: #0E2040; margin-bottom: 12px; line-height: 1.2;
+}
+.ev-detail-meta {
+  display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px;
+}
+.ev-detail-meta span {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.85rem; color: #6B7280;
+}
+.ev-detail-meta span svg { width: 16px; height: 16px; flex-shrink: 0; }
+.ev-detail-desc {
+  font-size: 0.9rem; color: #374151; line-height: 1.6;
+  margin-bottom: 20px; white-space: pre-wrap;
+}
+.ev-detail-actions { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+.ev-detail-close { margin-top: 4px; color: #6B7280; }
 </style>
 </head>
 <body class="events-page">
@@ -286,7 +334,7 @@
         <p class="ev-hero-sub">Verified events, parties, and meetups near MNUC.</p>
         <div class="ev-hero-actions">
           <button class="btn btn-primary btn-lg" onclick="openPostModal()">+ Post an event</button>
-          <a class="btn btn-ghost btn-lg" href="browse.html" style="color: #fff; border-color: rgba(255,255,255,0.3);">Browse listings</a>
+        <a class="btn ev-btn-outline btn-lg" href="browse.html">Browse listings →</a>
         </div>
         <div class="ev-trust">
           <span class="ev-trust-dot"></span>
@@ -622,11 +670,6 @@ function buildCard(ev) {
     announcement: 'linear-gradient(135deg, #0c2340 0%, #0369a1 100%)',
   };
   const fallbackBg = catGradients[ev.category] || catGradients.announcement;
-  
-  const imgHTML = ev.image_url
-    ? `<img src="${escHtml(ev.image_url)}" alt="${escHtml(ev.title)}" loading="lazy" class="ev-card-photo">`
-    : `<div class="ev-card-fallback" style="background:${fallbackBg}">${catIcon}<span>${catLabel}</span></div>`;
-
   // Replaced emojis with SVG strings
   const hotIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>';
   const trendIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>';
@@ -653,12 +696,15 @@ function buildCard(ev) {
 
   const rsvpNumClass = ev.rsvp_count > 5 ? 'ev-rsvp-num gold' : 'ev-rsvp-num';
 
-  return `
+return `
     <div class="ev-card ${ended?'ended':''} ${ev.is_promoted ? 'promoted' : ''}" onclick="openEventDetail('${ev.id}')">
-      <div class="ev-card-img-wrap">
-        ${imgHTML}
-        <div class="ev-card-badges">${badges}</div>
-      </div>
+  <div class="ev-card-img-wrap">
+  ${ev.image_url 
+    ? `<img src="${escHtml(ev.image_url)}" alt="${escHtml(ev.title)}" loading="lazy" class="ev-card-img-photo">`
+    : `<div class="ev-card-img-fallback" style="background:${fallbackBg}">${catIcon}<span>${catLabel}</span></div>`
+  }
+  <div class="ev-card-badges">${badges}</div>
+</div>
       <div class="ev-card-body">
         <div class="ev-card-title">${escHtml(ev.title)}</div>
         <div class="ev-card-meta">
@@ -859,7 +905,10 @@ window.submitEvent = async function() {
        const { data: pubData } = window._sb.storage.from('event-poster').getPublicUrl(upData.path);
         imageUrl = pubData?.publicUrl || null;
       }
-    } catch (e) {}
+  } catch (e) {
+  console.error('Image upload error:', e);
+  if (typeof toast === 'function') toast('Image upload failed — event will post without image.', 'warning');
+}
   }
 
   btn.textContent = 'Submitting...';

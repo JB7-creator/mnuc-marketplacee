@@ -123,6 +123,7 @@
   transform: translateY(-4px); box-shadow: 0 12px 36px rgba(14,32,64,0.12);
   border-left-color: #C9A227;
 }
+.ev-card:active { transform: scale(0.97); box-shadow: none; }
 .ev-card.promoted { border-top: 3px solid #C9A227; }
 .ev-card.promoted::before {
   content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
@@ -136,13 +137,21 @@
   position: relative; width: 100%; height: 180px;
   overflow: hidden; flex-shrink: 0; border-radius: 16px 16px 0 0;
 }
-.ev-card-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
-.ev-card-fallback {
+@media (max-width: 768px) {
+  .ev-card-img-wrap { height: 120px; border-radius: 12px 12px 0 0; }
+  .ev-card { border-radius: 12px; border-left-width: 2px; }
+}
+.ev-card-photo,
+.ev-card-img-photo { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; image-rendering: auto; }
+.ev-card-fallback,
+.ev-card-img-fallback {
   width: 100%; height: 100%; display: flex; flex-direction: column;
   align-items: center; justify-content: center; gap: 10px; color: white;
 }
-.ev-card-fallback svg { width: 44px; height: 44px; opacity: 0.9; }
-.ev-card-fallback span { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.85; }
+.ev-card-fallback svg,
+.ev-card-img-fallback svg { width: 44px; height: 44px; opacity: 0.9; }
+.ev-card-fallback span,
+.ev-card-img-fallback span {font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.85; }
 
 .ev-card-badges { position: absolute; top: 12px; left: 12px; display: flex; gap: 6px; flex-wrap: wrap; z-index: 2; }
 .ev-badge { padding: 4px 10px; border-radius: 99px; font-size: 0.65rem; font-weight: 800; letter-spacing: 0.02em; backdrop-filter: blur(8px); display: inline-flex; align-items: center; gap: 4px; }
@@ -242,6 +251,44 @@
   .ev-stat { flex: 1 1 50%; border-bottom: 1px solid rgba(255,255,255,0.1); }
   .ev-filter-bar-inner { overflow-x: auto; }
   .ev-filters { flex-wrap: nowrap; }
-  .ev-grid { grid-template-columns: 1fr; gap: 16px; }
+  .ev-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .ev-post-cta { border-radius: 0; margin: 48px -20px 0; padding: 40px 20px; }
+  .ev-card-body { padding: 10px; }
+  .ev-card-title { font-size: 0.85rem; margin-bottom: 6px; }
+  .ev-card-meta { gap: 3px; }
+  .ev-card-meta span { font-size: 0.68rem; }
+  .ev-card-footer { padding-top: 8px; }
+  .btn-rsvp { height: 30px; padding: 0 10px; font-size: 0.72rem; }
+  .ev-rsvp-count { font-size: 0.68rem; }
+}
+.ev-card-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.ev-card-img-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ev-card-img-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: white;
+}
+.ev-card-img-fallback svg { width: 40px; height: 40px; opacity: 0.9; }
+.ev-card-img-fallback span {
+  font-size: 0.78rem;
+  font-weight: 700;
+  opacity: 0.8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }

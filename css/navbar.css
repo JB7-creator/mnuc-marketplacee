@@ -98,19 +98,62 @@
   .mobile-nav-item.active { color: var(--mnuc-blue); }
   .mobile-nav-item .ui-icon { width: 22px; height: 22px; }
   
-  /* Fix Center Sell Button */
+  /* ── Center Sell Button — premium gold squircle, navy icon, gold label ── */
   .mobile-nav-sell { 
-    background: var(--mnuc-gold); 
-    color: var(--mnuc-navy) !important; 
-    width: 52px; height: 52px;
-    border-radius: 50%; 
-    display: grid; place-items: center;
-    margin-top: -24px; 
-    box-shadow: var(--shadow-md);
-    border: 3px solid var(--surface);
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    width: auto !important;
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0 !important;
+    overflow: visible !important;
   }
-  .mobile-nav-sell .ui-icon { width: 24px; height: 24px; color: var(--mnuc-navy); }
-  .mobile-nav-sell span { display: none; }
+  .mobile-nav-sell .ui-icon { 
+    display: block;
+    width: 52px; 
+    height: 52px;
+    background: var(--mnuc-gold);
+    /* Squircle — premium rounded-square, distinct from circles & pills */
+    border-radius: 14px;
+    margin-top: -24px;
+    /* Layered shadows: gold glow + depth + inset metallic highlight */
+    box-shadow: 
+      0 6px 16px rgba(201, 162, 39, 0.35),
+      0 2px 4px rgba(14, 32, 64, 0.1),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.3);
+    border: 3px solid var(--surface);
+    padding: 10px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+    transition: transform 120ms ease, box-shadow 200ms ease;
+  }
+  .mobile-nav-sell:active .ui-icon {
+    transform: scale(0.92);
+    box-shadow: 
+      0 2px 6px rgba(201, 162, 39, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+  .mobile-nav-sell .ui-icon,
+  .mobile-nav-sell .ui-icon * {
+    stroke: #0E2040 !important;
+    color: #0E2040 !important;
+  }
+  .mobile-nav-sell span { 
+    display: block !important;
+    color: var(--mnuc-gold) !important;
+    font-size: 0.6rem !important;
+    font-weight: 800 !important;
+    margin-top: 4px !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
 }
 /* ─── MOBILE DRAWER ─── */
 .mobile-nav-overlay {

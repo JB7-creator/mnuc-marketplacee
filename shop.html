@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>JBEE Store — Campus Essentials | MNUC Market</title>
 <meta name="description" content="Shop campus fashion, beauty, and home essentials. Delivered to MNUC Gate.">
 <meta name="theme-color" content="#0E2040">
@@ -11,81 +11,111 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20260601-mvp">
+<link rel="stylesheet" href="css/shop.css?v=20260602-shop">
 </head>
 <body class="shop-page">
 <nav class="navbar" id="navbar"></nav>
 
+<!-- ════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════ -->
 <header class="jbee-hero">
   <div class="jbee-hero-glow"></div>
   <div class="jbee-hero-content">
-    <span class="jbee-pill"><span class="dot"></span> JBEE Store</span>
-    <h1 class="jbee-h1">Campus Essentials.<br><span>Delivered to MNUC Gate.</span></h1>
-    
+    <p class="jbee-greeting" id="jbee-greeting"></p>
+    <h1 class="jbee-h1">What do you need today?</h1>
+
     <div class="jbee-search-bar">
-      <input type="text" id="jbee-search-input" placeholder="Search products…" autocomplete="off">
+      <svg class="jbee-search-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="jbee-search-input" placeholder="Search products…" autocomplete="off" aria-label="Search products">
       <button onclick="doProductSearch()" aria-label="Search">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
       </button>
     </div>
   </div>
 </header>
 
+<!-- ════════════════════════════════════════════
+     STICKY SEARCH (appears when hero scrolls away)
+════════════════════════════════════════════ -->
 <div class="jbee-sticky-search" id="jbee-sticky-search">
   <div class="jbee-sticky-bar">
-    <input type="text" id="jbee-sticky-input" placeholder="Search products..." autocomplete="off">
-    <button class="btn btn-primary btn-sm" onclick="doStickySearch()">Search</button>
+    <svg class="jbee-sticky-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" id="jbee-sticky-input" placeholder="Search products…" autocomplete="off" aria-label="Search products">
+    <button class="jbee-sticky-btn" onclick="doStickySearch()" type="button">Search</button>
   </div>
 </div>
 
+<!-- ════════════════════════════════════════════
+     SELLER BAR
+════════════════════════════════════════════ -->
 <div class="seller-bar">
   <div class="seller-inner">
     <div class="seller-avatar">J</div>
     <div class="seller-info">
       <div class="seller-name">JBEE Store</div>
       <div class="seller-meta">
-        <span class="seller-stat"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 1hr Replies</span>
-        <span class="seller-stat"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> MNUC Gate</span>
+        <span class="seller-stat">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          1hr Replies
+        </span>
+        <span class="seller-stat">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          MNUC Gate
+        </span>
         <span class="seller-stat" id="seller-count">Loading…</span>
       </div>
     </div>
-    <a href="https://wa.me/254716356483?text=Hi%20JBEE!" class="btn btn-wa btn-sm" target="_blank" rel="noopener">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+    <a href="https://wa.me/254716356483?text=Hi%20JBEE!" class="seller-wa-btn" target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
       Chat
     </a>
   </div>
 </div>
 
-<main class="jbee-shell" id="jbee-products">
-  <div class="tabs-row">
+<!-- ════════════════════════════════════════════
+     FILTER BAR (sticky)
+════════════════════════════════════════════ -->
+<div class="filter-bar">
+  <div class="filter-bar-inner">
     <div class="jbee-tabs" id="jbee-tabs">
-      <button class="jbee-tab active" data-cat="all">All</button>
-      <button class="jbee-tab" data-cat="Clothes">Clothes</button>
-      <button class="jbee-tab" data-cat="Jewellery">Jewellery</button>
-      <button class="jbee-tab" data-cat="Beauty & Perfumes">Beauty</button>
-      <button class="jbee-tab" data-cat="Household">Household</button>
-      <button class="jbee-tab" data-cat="Belts & Accessories">Belts</button>
+      <button class="jbee-tab active" data-cat="all" type="button">All</button>
+      <button class="jbee-tab" data-cat="Clothes" type="button">Clothes</button>
+      <button class="jbee-tab" data-cat="Jewellery" type="button">Jewellery</button>
+      <button class="jbee-tab" data-cat="Beauty & Perfumes" type="button">Beauty</button>
+      <button class="jbee-tab" data-cat="Household" type="button">Household</button>
+      <button class="jbee-tab" data-cat="Belts & Accessories" type="button">Belts</button>
     </div>
-    <select class="form-select jbee-sort" id="jbee-sort" onchange="filterAndRender()">
+    <select class="jbee-sort" id="jbee-sort" onchange="filterAndRender()" aria-label="Sort products">
       <option value="default">Default</option>
       <option value="price_asc">Price ↑</option>
       <option value="price_desc">Price ↓</option>
       <option value="newest">Newest</option>
     </select>
   </div>
+</div>
 
+<!-- ════════════════════════════════════════════
+     PRODUCT GRID
+════════════════════════════════════════════ -->
+<main class="jbee-shell" id="jbee-products">
   <div class="jbee-grid" id="jbee-grid">
-    <div class="jbee-skel"></div><div class="jbee-skel"></div><div class="jbee-skel"></div><div class="jbee-skel"></div>
-    <div class="jbee-skel"></div><div class="jbee-skel"></div><div class="jbee-skel"></div><div class="jbee-skel"></div>
+    <div class="jbee-skel"></div><div class="jbee-skel"></div>
+    <div class="jbee-skel"></div><div class="jbee-skel"></div>
+    <div class="jbee-skel"></div><div class="jbee-skel"></div>
+    <div class="jbee-skel"></div><div class="jbee-skel"></div>
   </div>
 </main>
 
-<!-- Order Modal -->
+<!-- ════════════════════════════════════════════
+     ORDER MODAL
+════════════════════════════════════════════ -->
 <div class="modal-overlay" id="order-overlay" onclick="closeOrderIfOutside(event)">
   <div class="modal order-modal">
     <div class="modal-header">
       <div class="modal-title">Place Order</div>
       <button class="modal-close" onclick="closeOrder()" aria-label="Close">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </div>
 
@@ -100,9 +130,9 @@
     <div class="qty-row">
       <div class="qty-label">Quantity</div>
       <div class="qty-btns">
-        <button class="qty-btn" onclick="changeQty(-1)">−</button>
+        <button class="qty-btn" onclick="changeQty(-1)" type="button" aria-label="Decrease">−</button>
         <span class="qty-val" id="qty-val">1</span>
-        <button class="qty-btn" onclick="changeQty(1)">+</button>
+        <button class="qty-btn" onclick="changeQty(1)" type="button" aria-label="Increase">+</button>
       </div>
     </div>
 
@@ -115,16 +145,20 @@
         <label class="form-label">Phone (M-Pesa / WhatsApp) *</label>
         <input class="form-input" id="order-phone" placeholder="07XX XXX XXX" type="tel" required>
       </div>
+      <div class="form-group">
+        <label class="form-label">Delivery Notes (optional)</label>
+        <input class="form-input" id="order-note" placeholder="e.g. Deliver after 5pm">
+      </div>
     </div>
 
     <div class="pay-methods-label">Choose Payment Method</div>
     <div class="pay-methods">
       <div class="pay-method active" id="pm-delivery" onclick="selectPay('on_delivery')">
-        <div class="pay-method-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg></div>
+        <div class="pay-method-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg></div>
         <div class="pay-method-label">Pay on Delivery</div>
       </div>
       <div class="pay-method" id="pm-mpesa" onclick="selectPay('mpesa')">
-        <div class="pay-method-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+        <div class="pay-method-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
         <div class="pay-method-label">M-Pesa Till</div>
       </div>
       <div class="pay-wa-method" id="pm-wa" onclick="selectPay('whatsapp')">
@@ -133,17 +167,16 @@
       </div>
     </div>
 
-    <!-- Frictionless Deep-Link M-Pesa Box -->
     <div class="mpesa-deeplink-box" id="mpesa-steps-box">
       <div class="mpesa-title">Pay KES <span id="mpesa-amount-inline">0</span> via M-Pesa</div>
       <p class="mpesa-sub">Till: <strong>4763113</strong> · Click below to pay instantly from your phone.</p>
       <div class="mpesa-deeplinks">
         <a class="btn-mpesa-app" id="mpesa-app-link" href="#" target="_blank" rel="noopener">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="17" r="1" fill="currentColor"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="17" r="1" fill="currentColor"/></svg>
           Open M-Pesa App
         </a>
         <a class="btn-mpesa-ussd" href="tel:*334%23" rel="noopener">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           Dial *334#
         </a>
       </div>
@@ -162,30 +195,34 @@
   </div>
 </div>
 
-<!-- Product Detail Modal -->
+<!-- ════════════════════════════════════════════
+     PRODUCT DETAIL MODAL
+════════════════════════════════════════════ -->
 <div class="modal-overlay" id="prod-overlay" onclick="closeProdIfOutside(event)">
   <div class="modal prod-modal">
     <button class="prod-close" onclick="closeProd()" aria-label="Close">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
     </button>
     <div class="prod-modal-grid">
-      <div>
+      <div class="prod-left">
         <img class="prod-main-img" id="pm-img" src="" alt="">
         <div class="prod-thumbs" id="pm-thumbs"></div>
-        <div class="reviews-section" id="reviews-section"></div>
       </div>
-      <div class="prod-copy">
-        <div class="prod-cat-label" id="pm-cat"></div>
-        <div id="pm-badge-slot"></div>
-        <div class="prod-name" id="pm-name"></div>
-        <div class="prod-price" id="pm-price"></div>
-        <p class="prod-desc" id="pm-desc"></p>
-        <div class="prod-delivery" id="pm-delivery">Delivered to MNUC Gate · 1-3 days</div>
-        <div class="prod-stock-label" id="pm-stock"></div>
-        <div class="prod-actions">
-          <a id="pm-wa-btn" href="#" class="btn btn-wa btn-block" target="_blank" rel="noopener">WhatsApp JBEE to Order</a>
-          <button class="btn btn-ghost btn-block" id="pm-order-btn" onclick="openOrderFromModal()">Order on Site Instead</button>
+      <div class="prod-right">
+        <div class="prod-copy">
+          <div class="prod-cat-label" id="pm-cat"></div>
+          <div id="pm-badge-slot"></div>
+          <div class="prod-name" id="pm-name"></div>
+          <div class="prod-price" id="pm-price"></div>
+          <p class="prod-desc" id="pm-desc"></p>
+          <div class="prod-delivery" id="pm-delivery">Delivered to MNUC Gate · 1-3 days</div>
+          <div class="prod-stock-label" id="pm-stock"></div>
+          <div class="prod-actions">
+            <a id="pm-wa-btn" href="#" class="btn btn-wa btn-block" target="_blank" rel="noopener">WhatsApp JBEE to Order</a>
+            <button class="btn btn-ghost btn-block" id="pm-order-btn" onclick="openOrderFromModal()">Order on Site Instead</button>
+          </div>
         </div>
+        <div class="reviews-section" id="reviews-section"></div>
       </div>
     </div>
   </div>
@@ -193,6 +230,8 @@
 
 <footer class="footer" id="footer"></footer>
 <div id="toast-container"></div>
+
+<!-- Scripts (no defer, no module) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="js/config.js?v=20260601-mvp"></script>
 <script src="js/app.js?v=20260601-mvp"></script>
@@ -523,6 +562,30 @@ window.doStickySearch = function(){
   filterAndRender();
   document.getElementById('jbee-products')?.scrollIntoView({behavior:'smooth'});
 };
+</script>
+
+<!-- Greeting script (separate, does not touch page JS) -->
+<script>
+(function(){
+  var greetEl = document.getElementById('jbee-greeting');
+  if(!greetEl || !window._sb || !window._sb.auth) return;
+  function gt(){
+    var h = new Date().getHours();
+    if(h>=5&&h<12) return 'Good morning';
+    if(h>=12&&h<17) return 'Good afternoon';
+    if(h>=17&&h<21) return 'Good evening';
+    return 'Still up';
+  }
+  function update(u){
+    if(!u){ greetEl.textContent=''; return; }
+    var n = (u.user_metadata&&u.user_metadata.full_name&&u.user_metadata.full_name.split(' ')[0]) ||
+             (u.user_metadata&&u.user_metadata.name&&u.user_metadata.name.split(' ')[0]) ||
+             (u.email?u.email.split('@')[0]:'Student');
+    greetEl.innerHTML = gt()+', <strong>'+n+'</strong>';
+  }
+  window._sb.auth.getSession().then(function(r){ update(r.data&&r.data.session?r.data.session.user:null); });
+  window._sb.auth.onAuthStateChange(function(_e,s){ update(s?s.user:null); });
+})();
 </script>
 </body>
 </html>
