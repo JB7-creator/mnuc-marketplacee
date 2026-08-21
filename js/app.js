@@ -280,13 +280,39 @@ function savedListingButtonHTML(listingId='') {
   const saved = isListingSaved(listingId);
   // SVG Heart Icon
   const heartIcon = `<svg viewBox="0 0 24 24"><path d="M12 20.3s-7.4-4.4-8.8-9.2C2.1 7.4 4.3 4.5 7.4 4.5c1.8 0 3.3.9 4.1 2.2.8-1.3 2.3-2.2 4.1-2.2 3.1 0 5.3 2.9 4.2 6.6-1.4 4.8-7.8 9.2-7.8 9.2Z"/></svg>`;
-  return `<button class="save-listing-btn ${saved?'saved':''}" type="button" data-save-listing="${id}" aria-pressed="${saved}" onclick="event.stopPropagation();toggleSaveListing('${id}')">${heartIcon}</button>`;
+   return `<button class="save-listing-btn ${saved?'saved':''}" type="button" data-save-listing="${id}" aria-pressed="${saved}" onclick="event.preventDefault();event.stopPropagation();toggleSaveListing('${id}')">${heartIcon}</button>`;
 }
-if (typeof window !== 'undefined' && !window.toggleSaveListing) {
-  window.toggleSaveListing = function() {
+async function toggleSaveListing(listingId) {
+  if (!listingId || !window._sb) return;
+  const { data: { session } } = await window._sb.auth.getSession();
+  const user = session?.user;
+  if (!user) {
     toast('Login to save listings to your dashboard.', 'info');
-    setTimeout(() => navigate('login.html'), 700);
-  };
+    setTimeout(() => navigate('login.html', { next: location.pathname + location.search }), 700);
+    return;
+  }
+  if (!rateLimit('save-listing-' + listingId, 1200)) return;
+
+  const currentlySaved = isListingSaved(listingId);
+  try {
+    if (currentlySaved) {
+      const { error } = await window._sb.from('saved_listings').delete().eq('user_id', user.id).eq('listing_id', listingId);
+      if (error) throw error;
+      setSavedListingIdsLocal(getSavedListingIdsLocal().filter(id => id !== listingId));
+      toast('Removed from saved.', 'success');
+    } else {
+      const { error } = await window._sb.from('saved_listings').insert({ user_id: user.id, listing_id: listingId });
+      if (error && error.code !== '23505') throw error;
+      setSavedListingIdsLocal([...getSavedListingIdsLocal(), listingId]);
+      toast('Listing saved.', 'success');
+    }
+    refreshSavedButtons();
+  } catch (err) {
+    toast(err.message || 'Could not update saved listing.', 'error');
+  }
+}
+if (typeof window !== 'undefined') {
+  window.toggleSaveListing = toggleSaveListing;
 }
 
 // ── WhatsApp helpers ──────────────────────────────────────────
@@ -406,7 +432,7 @@ function listingCardHTML(item) {
       <div class="listing-card-footer">
          <button class="listing-wa-btn"
            type="button"
-           onclick="event.stopPropagation();window.open('${waLink(waPhone, item.title)}','_blank')">
+                  onclick="event.preventDefault();event.stopPropagation();window.open('${waLink(waPhone, item.title)}','_blank')">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
             <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
             <path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.557 4.122 1.533 5.856L.057 24l6.304-1.653A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894a9.877 9.877 0 0 1-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374A9.861 9.861 0 0 1 2.106 12C2.106 6.53 6.53 2.106 12 2.106c5.471 0 9.894 4.424 9.894 9.894 0 5.471-4.423 9.894-9.894 9.894z"/>

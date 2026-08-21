@@ -664,7 +664,11 @@ async function handleImageFiles(files){
   const toUpload=[...files].slice(0,remaining);
   const statusEl=document.getElementById('upload-status');
   statusEl.innerHTML=`<div class="upload-progress">${getSvg('chart')} Uploading ${toUpload.length} image${toUpload.length>1?'s':''}…</div>`;
-  const results=await Promise.all(toUpload.map(f=>uploadToCloudinary(f)));
+   const results=await Promise.all(toUpload.map(async f=>{
+    const url = await window.uploadToCloudinary(f);
+    if(!url) showToast(`"${f.name}" failed to upload`,'error');
+    return url;
+  }));
   const urls=results.filter(Boolean);
   uploadedImages=[...uploadedImages,...urls];
   statusEl.innerHTML='';
@@ -674,20 +678,6 @@ async function handleImageFiles(files){
 }
 window.handleImageFiles=handleImageFiles;
 
-async function uploadToCloudinary(file){
-  try{
-    if(file.size>5242880){showToast('Image must be under 5MB','error');return null;}
-    const config=window.CLOUDINARY_CONFIG;
-    const fd=new FormData();
-    fd.append('file',file);
-    fd.append('upload_preset',config.uploadPreset);
-    fd.append('folder','mnuc-market/shop');
-    const res=await fetch(`https://api.cloudinary.com/v1_1/${config.cloudName}/image/upload`,{method:'POST',body:fd});
-    const data=await res.json();
-    if(!data.secure_url)throw new Error(data.error?.message||'Upload failed');
-    return data.secure_url;
-  }catch(e){showToast('Image upload failed: '+e.message,'error');return null;}
-}
 
 function renderImagePreviews(){
   const el=document.getElementById('img-previews');

@@ -18,6 +18,30 @@ const CLOUDINARY_CONFIG = {
   allowedFormats: ['jpg', 'jpeg', 'png', 'webp']
 };
 
+// ── Shared Cloudinary Upload ────────────────────────────────
+async function uploadToCloudinary(file) {
+  try {
+    if (file.size > CLOUDINARY_CONFIG.maxFileSize) {
+      console.warn('[MNUC] Image exceeds max size:', file.name);
+      return null;
+    }
+    const fd = new FormData();
+    fd.append('file', file);
+    fd.append('upload_preset', CLOUDINARY_CONFIG.uploadPreset);
+    fd.append('folder', 'mnuc-market/listings');
+    const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CONFIG.cloudName}/image/upload`, {
+      method: 'POST',
+      body: fd
+    });
+    const data = await res.json();
+    if (!data.secure_url) throw new Error(data.error?.message || 'Upload failed');
+    return data.secure_url;
+  } catch (e) {
+    console.error('[MNUC] Cloudinary upload failed:', e.message);
+    return null;
+  }
+}
+
 // ── M-Pesa Config ───────────────────────────────────────────
 const MPESA_CONFIG = {
   stkEndpoint: '/.netlify/functions/mpesa-stk-push',
@@ -129,13 +153,15 @@ function trackDailyVisit() {
   } catch (e) { /* silent */ }
 }
 
-// ── Global Exports ─────────────────────────────────────────
+/// ── Global Exports ─────────────────────────────────────────
 window.notifyAdminWA     = notifyAdminWA;
 window.keepSupabaseAlive = keepSupabaseAlive;
 window.sbUserToNavUser   = sbUserToNavUser;
-window.getCurrentUser   = getCurrentUser;
+window.getCurrentUser    = getCurrentUser;
 window.currentAuthToken  = currentAuthToken;
-
+window.CLOUDINARY_CONFIG = CLOUDINARY_CONFIG;
+window.CATEGORIES        = CATEGORIES;
+window.uploadToCloudinary = uploadToCloudinary;
 // ── Boot on every page load ────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
   keepSupabaseAlive();

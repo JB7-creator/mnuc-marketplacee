@@ -290,12 +290,6 @@
 }
 .filter-tag span { font-weight: 800; margin-left: 4px; }
 
-/* Listings Grid (Airbnb Style) */
-.listings-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 24px;
-}
 
 /* Defensive Listing Card Styling */
 .listing-card {

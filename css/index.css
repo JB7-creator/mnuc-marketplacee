@@ -142,9 +142,6 @@
 .category-pill { flex: 0 0 auto; padding: 12px 20px; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-pill); font-weight: 700; color: var(--mnuc-navy); transition: all var(--trans); display: inline-flex; align-items: center; gap: 8px; }
 .category-pill:hover { background: var(--mnuc-blue); color: var(--white); border-color: var(--mnuc-blue); }
 
-/* Listings Grid */
-.listings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px; }
-
 /* Premium Poll */
 .poll-activity-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
 .poll-card { 

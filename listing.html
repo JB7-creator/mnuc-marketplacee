@@ -27,11 +27,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://res.cloudinary.com">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%92%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230E2040'/%3E%3Ctext x='50' y='66' text-anchor='middle' font-size='52' font-family='Arial' font-weight='700' fill='%23C9A227'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="/assets/logo.png">
 <meta name="theme-color" content="#0E2040">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20260601-mvp">
+<link rel="stylesheet" href="css/listing.css?v=20260602-listing">
 </head>
 <body>
 <nav class="navbar" id="navbar"></nav>
@@ -103,7 +104,7 @@
 <div id="toast-container"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="js/config.js?v=20260601-mvp"></script>
-<script src="js/app.js?v=20260601-mvp" defer></script>
+<script src="js/app.js?v=20260601-mvp"></script>
 <script type="module">
 const sb = window._sb;
 const page = document.getElementById('listing-page');
@@ -281,7 +282,7 @@ async function loadListing() {
 async function loadSellerProfile(sellerId) {
   if (!sellerId) return null;
   const { data, error } = await sb
-    .from('public_public_profiles')
+    .from('public_profiles')
     .select('id,full_name,username,avatar_url,whatsapp_number,is_verified,created_at,role,bio')
     .eq('id', sellerId)
     .maybeSingle();
@@ -776,7 +777,7 @@ async function loadReviews() {
 
   const { data } = await sb
     .from('seller_ratings')
-    .select('rating, review, created_at, public_public_profiles!seller_ratings_buyer_id_fkey(full_name, username)')
+        .select('rating, review, created_at, public_profiles!seller_ratings_buyer_id_fkey(full_name, username)')
     .eq('seller_id', listing.sellerId)
     .not('review', 'is', null)
     .order('created_at', { ascending: false })
@@ -787,7 +788,7 @@ async function loadReviews() {
   el.innerHTML = `
     <div class="rating-label rating-label-muted">Recent Reviews</div>
     ${data.map(r => {
-      const name = r.public_public_profiles?.full_name || r.public_profiles?.username || 'Student';
+           const name = r.public_profiles?.full_name || r.public_profiles?.username || 'Student';
       return `
         <div class="review-card">
           <div class="review-head">
