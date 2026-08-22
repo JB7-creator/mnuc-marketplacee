@@ -151,7 +151,7 @@ function buildQuery(countOnly = false) {
     .eq('is_admin', false);
   if (currentSearch) {
     const term = san(currentSearch.trim());
-    query = query.or(`full_name.ilike.%${term}%,username.ilike.%${term}%,course.ilike.%${term}%`);
+      query = query.or(`full_name.ilike.%${term}%,course.ilike.%${term}%`);
   }
   if (currentCourse) query = query.eq('course', currentCourse);
   if (currentYear) query = query.eq('year_of_study', currentYear);
@@ -248,7 +248,7 @@ const followBtn = currentUser
           ${san(s.full_name || 'MNUC Student')}
           ${s.is_verified ? '<svg class="ss-tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
         </a>
-        <div class="ss-username">@${san(s.username || 'user')}</div>
+               <div class="ss-username">${s.username && s.username.length > 2 && !s.username.includes('@') ? '@' + san(s.username) : ''}</div>
       </div>
     </div>
     
@@ -277,6 +277,9 @@ const followBtn = currentUser
 
 window.toggleFollow = async function(studentId, btn) {
   if (!currentUser) return;
+  if (btn.disabled) return;
+  btn.disabled = true;
+  setTimeout(() => { btn.disabled = false; }, 1500);
   
   const isCurrentlyFollowing = followingSet.has(studentId);
   

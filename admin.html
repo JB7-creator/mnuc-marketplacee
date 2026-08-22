@@ -91,6 +91,10 @@
       <a class="adm-nav-link" id="asl-support" onclick="showTab('support')">
         <span class="adm-nav-icon"></span> Support
       </a>
+      <a class="adm-nav-link" id="asl-feedback" onclick="showTab('feedback')">
+  <span class="adm-nav-icon"></span> Beta Feedback
+  <span class="adm-nav-badge hidden" id="badge-feedback">0</span>
+</a>
 
       <span class="adm-nav-section-label">Money</span>
       <a class="adm-nav-link" id="asl-payments" onclick="showTab('payments')">
@@ -404,6 +408,27 @@
         </div>
         <div class="adm-card adm-card-flush"><div id="admin-vault-table"><div class="adm-empty"><div class="adm-empty-icon svg-amber"></div><p>Loading...</p></div></div></div>
       </div>
+      <!-- TAB: Beta Feedback -->
+<div class="adm-tab" id="atab-feedback">
+  <div class="adm-section-head">
+    <div>
+      <div class="adm-section-title">Beta Feedback</div>
+      <div class="adm-section-sub">What students are saying during the beta launch</div>
+    </div>
+    <button class="btn btn-ghost btn-sm" onclick="loadFeedback()">Refresh</button>
+  </div>
+  <div class="adm-stats">
+    <div class="adm-stat"><div class="adm-stat-accent bg-green"></div><div class="adm-stat-icon svg-green"></div><div class="adm-stat-val" id="fb-stat-total">—</div><div class="adm-stat-label">Total Responses</div></div>
+    <div class="adm-stat"><div class="adm-stat-accent bg-gold"></div><div class="adm-stat-icon svg-gold"></div><div class="adm-stat-val" id="fb-stat-amazing">—</div><div class="adm-stat-label">Amazing</div></div>
+    <div class="adm-stat"><div class="adm-stat-accent bg-blue"></div><div class="adm-stat-icon svg-blue"></div><div class="adm-stat-val" id="fb-stat-good">—</div><div class="adm-stat-label">Good</div></div>
+    <div class="adm-stat"><div class="adm-stat-accent bg-red"></div><div class="adm-stat-icon svg-red"></div><div class="adm-stat-val" id="fb-stat-recommend">—</div><div class="adm-stat-label">Would Recommend</div></div>
+  </div>
+  <div class="adm-card adm-card-flush">
+    <div id="admin-feedback-table">
+      <div class="adm-empty"><div class="adm-empty-icon svg-amber"></div><p>Loading...</p></div>
+    </div>
+  </div>
+</div>
 
       <!-- TAB: Student Requests -->
       <div class="adm-tab" id="atab-requests">
@@ -531,7 +556,7 @@ document.querySelectorAll('.adm-nav-link').forEach(link => {
     'asl-lostfound':'search', 'asl-matches':'circle', 'asl-banners':'image',
     'asl-announcements':'megaphone', 'asl-users':'users', 'asl-verification':'check',
     'asl-reports':'flag', 'asl-support':'headphones', 'asl-payments':'card',
-    'asl-payouts':'dollar','asl-deals':'tag', 'asl-products':'tag'
+    'asl-payouts':'dollar','asl-deals':'tag', 'asl-feedback':'megaphone','asl-products':'tag'
   };
   if (map[id]) {
     const span = link.querySelector('.adm-nav-icon');
@@ -630,6 +655,7 @@ function showTab(name) {
   if (name === 'lostfound')     loadLostFoundAdmin();
 
 if (name === 'deals')         loadAdminDeals();}
+if (name === 'feedback')      loadFeedback();
 window.showTab = showTab;
 
 // ── Auth init ─────────────────────────────────────────────────
@@ -672,7 +698,9 @@ async function loadPendingBadges() {
   const vaultBadge = document.getElementById('badge-vault');
   const payBadge = document.getElementById('badge-payments');
   const payPending = await dbCount('listing_payments', q => q.eq('status','pending'));
-  
+  const fbTotal = await dbCount('beta_feedback');
+const fbBadge = document.getElementById('badge-feedback');
+if (fbBadge) { fbBadge.textContent = fbTotal; fbBadge.classList.toggle('hidden', fbTotal === 0); }
   if (payBadge) { payBadge.textContent = payPending; payBadge.classList.toggle('hidden', payPending === 0); }
   if (evBadge) { evBadge.textContent = evPending; evBadge.classList.toggle('hidden', evPending === 0); }
   if (repBadge) { repBadge.textContent = repPending; repBadge.classList.toggle('hidden', repPending === 0); }
@@ -1517,7 +1545,48 @@ async function loadLostFoundAdmin() {
   );
 }
 window.loadLostFoundAdmin = loadLostFoundAdmin;
+// ── BETA FEEDBACK ─────────────────────────────────────────────
+async function loadFeedback() {
+  const el = document.getElementById('admin-feedback-table');
+  if (!el) return;
+  el.innerHTML = `<div class="adm-empty"><div class="adm-empty-icon svg-amber">${admSvg('clock')}</div><p>Loading...</p></div>`;
 
+  const rows = await dbSelect('beta_feedback', '*', q =>
+    q.order('created_at', { ascending: false }).limit(200)
+  );
+
+  const total = rows.length;
+  const amazing = rows.filter(r => r.experience === 'amazing').length;
+  const good = rows.filter(r => r.experience === 'good').length;
+  const recommend = rows.filter(r => r.would_recommend === 'definitely').length;
+
+  document.getElementById('fb-stat-total').textContent = total;
+  document.getElementById('fb-stat-amazing').textContent = amazing;
+  document.getElementById('fb-stat-good').textContent = good;
+  document.getElementById('fb-stat-recommend').textContent = recommend;
+
+  const badge = document.getElementById('badge-feedback');
+  if (badge) { badge.textContent = total; badge.classList.toggle('hidden', total === 0); }
+
+  const EMOJI = { bad:'😞', ok:'😐', good:'😊', amazing:'🤩' };
+  const REC = { definitely:'✅ Definitely', maybe:'🤔 Maybe', no:'❌ No' };
+  const FOUND = { yes:'✅ Yes', almost:'⚠️ Almost', no:'❌ No' };
+
+  el.innerHTML = tableWrap(
+    ['Experience', 'Found it?', 'Improve', 'Recommend', 'Other feedback', 'Page', 'Date'],
+    rows.map(r => `<tr>
+      <td style="font-size:1.2rem">${EMOJI[r.experience] || '—'} <span style="font-size:.75rem;color:#6B7280">${h(r.experience||'')}</span></td>
+      <td>${FOUND[r.found_what_looking_for] || '—'}</td>
+      <td>${r.improve ? `<span class="adm-badge adm-badge-blue">${h(r.improve)}</span>` : '—'}</td>
+      <td>${REC[r.would_recommend] || '—'}</td>
+      <td style="max-width:200px;font-size:.8rem;color:#374151">${h(r.other_feedback || '—')}</td>
+      <td class="td-muted" style="font-size:.72rem">${h(r.page_url || '—')}</td>
+      <td class="td-muted">${dateShort(r.created_at)}</td>
+    </tr>`),
+    'No feedback submitted yet. The widget appears after 3 page views or 60 seconds.'
+  );
+}
+window.loadFeedback = loadFeedback;
 async function lfDelete(id) {
   if (!confirm('Delete this Lost & Found item?')) return;
   const {error} = await sb.from('listings').update({status:'deleted'}).eq('id',id);

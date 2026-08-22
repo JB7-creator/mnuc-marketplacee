@@ -935,6 +935,307 @@ if (typeof document !== 'undefined') {
     }
   });
 }
+// ── Beta Feedback Widget ──────────────────────────────────────
+function createFeedbackWidget() {
+  if (document.getElementById('fb-widget')) return;
+  if (sessionStorage.getItem('fb_submitted') === '1') return;
+  if (sessionStorage.getItem('fb_dismissed') === '1') return;
+
+  const widget = document.createElement('div');
+  widget.id = 'fb-widget';
+  widget.innerHTML = `
+    <div id="fb-tab" onclick="toggleFeedbackWidget()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Feedback
+    </div>
+    <div id="fb-panel" class="fb-hidden">
+      <div id="fb-header">
+        <span>Quick feedback</span>
+        <button onclick="dismissFeedbackWidget()" aria-label="Close">×</button>
+      </div>
+      <div id="fb-body">
+        <div class="fb-step active" id="fb-step-1">
+          <div class="fb-q">How was your experience today?</div>
+          <div class="fb-emoji-row">
+            <button class="fb-emoji" data-val="bad" onclick="selectFb(this,'experience')">😞<span>Bad</span></button>
+            <button class="fb-emoji" data-val="ok" onclick="selectFb(this,'experience')">😐<span>OK</span></button>
+            <button class="fb-emoji" data-val="good" onclick="selectFb(this,'experience')">😊<span>Good</span></button>
+            <button class="fb-emoji" data-val="amazing" onclick="selectFb(this,'experience')">🤩<span>Amazing</span></button>
+          </div>
+        </div>
+        <div class="fb-step" id="fb-step-2">
+          <div class="fb-q">Did you find what you were looking for?</div>
+          <div class="fb-btn-row">
+            <button class="fb-opt" data-val="yes" onclick="selectFb(this,'found')">Yes</button>
+            <button class="fb-opt" data-val="almost" onclick="selectFb(this,'found')">Almost</button>
+            <button class="fb-opt" data-val="no" onclick="selectFb(this,'found')">No</button>
+          </div>
+        </div>
+        <div class="fb-step" id="fb-step-3">
+          <div class="fb-q">What should we improve?</div>
+          <div class="fb-btn-row fb-wrap">
+            <button class="fb-opt" data-val="Speed" onclick="selectFb(this,'improve')">Speed</button>
+            <button class="fb-opt" data-val="More listings" onclick="selectFb(this,'improve')">More listings</button>
+            <button class="fb-opt" data-val="Design" onclick="selectFb(this,'improve')">Design</button>
+            <button class="fb-opt" data-val="Search" onclick="selectFb(this,'improve')">Search</button>
+            <button class="fb-opt" data-val="Other" onclick="selectFb(this,'improve')">Other</button>
+          </div>
+        </div>
+        <div class="fb-step" id="fb-step-4">
+          <div class="fb-q">Would you recommend MNUC Market to a friend?</div>
+          <div class="fb-btn-row">
+            <button class="fb-opt" data-val="definitely" onclick="selectFb(this,'recommend')">Definitely</button>
+            <button class="fb-opt" data-val="maybe" onclick="selectFb(this,'recommend')">Maybe</button>
+            <button class="fb-opt" data-val="no" onclick="selectFb(this,'recommend')">No</button>
+          </div>
+        </div>
+        <div class="fb-step" id="fb-step-5">
+          <div class="fb-q">Any other feedback? <span style="opacity:0.5;font-size:.8em">(optional)</span></div>
+          <textarea id="fb-other" placeholder="Tell us anything..." rows="3"></textarea>
+          <button class="fb-submit-btn" onclick="submitFeedback()">Submit feedback →</button>
+        </div>
+        <div class="fb-step" id="fb-step-done">
+          <div style="text-align:center;padding:16px 0">
+            <div style="font-size:2rem;margin-bottom:8px">🙏</div>
+            <div style="font-weight:700;color:#0E2040;margin-bottom:4px">Thank you!</div>
+            <div style="font-size:.85rem;color:#6B7280">Your feedback helps us build a better MNUC Market.</div>
+          </div>
+        </div>
+      </div>
+      <div id="fb-progress">
+        <div id="fb-progress-fill"></div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(widget);
+  injectFeedbackStyles();
+}
+
+const _fbData = { experience: null, found: null, improve: null, recommend: null };
+let _fbStep = 1;
+
+window.toggleFeedbackWidget = function() {
+  document.getElementById('fb-panel').classList.toggle('fb-hidden');
+};
+window.dismissFeedbackWidget = function() {
+  sessionStorage.setItem('fb_dismissed', '1');
+  document.getElementById('fb-widget')?.remove();
+};
+
+window.selectFb = function(btn, field) {
+  const row = btn.parentElement;
+  row.querySelectorAll('.fb-emoji,.fb-opt').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  _fbData[field] = btn.dataset.val;
+  setTimeout(() => goFbStep(_fbStep + 1), 320);
+};
+
+function goFbStep(n) {
+  document.getElementById(`fb-step-${_fbStep}`)?.classList.remove('active');
+  _fbStep = n;
+  const next = document.getElementById(`fb-step-${n}`);
+  if (next) next.classList.add('active');
+  const pct = Math.min(((n - 1) / 5) * 100, 100);
+  document.getElementById('fb-progress-fill').style.width = pct + '%';
+}
+
+window.submitFeedback = async function() {
+  const other = document.getElementById('fb-other')?.value.trim() || null;
+  const btn = document.querySelector('.fb-submit-btn');
+  if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
+  try {
+    const sb = window._sb;
+    const { data: { session } } = await sb.auth.getSession();
+    await sb.from('beta_feedback').insert({
+      experience: _fbData.experience,
+      found_what_looking_for: _fbData.found,
+      improve: _fbData.improve,
+      would_recommend: _fbData.recommend,
+      other_feedback: other,
+      page_url: window.location.pathname,
+      user_id: session?.user?.id || null
+    });
+  } catch(e) { console.warn('Feedback submit error', e); }
+  sessionStorage.setItem('fb_submitted', '1');
+  goFbStep('done');
+  setTimeout(() => document.getElementById('fb-widget')?.remove(), 3000);
+};
+
+function injectFeedbackStyles() {
+  if (document.getElementById('fb-styles')) return;
+  const s = document.createElement('style');
+  s.id = 'fb-styles';
+  s.textContent = `
+    #fb-widget {
+      position: fixed;
+      right: 0;
+      bottom: 120px;
+      z-index: 8000;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    #fb-tab {
+      background: #0E2040;
+      color: #C9A227;
+      padding: 10px 14px;
+      border-radius: 8px 0 0 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      letter-spacing: 0.03em;
+      box-shadow: -2px 2px 12px rgba(0,0,0,0.15);
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      transform: rotate(180deg);
+    }
+    #fb-tab svg { transform: rotate(180deg); }
+    #fb-panel {
+      position: absolute;
+      right: 42px;
+      bottom: 0;
+      width: 300px;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 8px 40px rgba(14,32,64,0.18);
+      border: 1px solid #E5E7EB;
+      overflow: hidden;
+    }
+    #fb-panel.fb-hidden { display: none; }
+    #fb-header {
+      background: #0E2040;
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    #fb-header button {
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.7);
+      font-size: 1.2rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0 4px;
+    }
+    #fb-body { padding: 16px; min-height: 120px; }
+    .fb-step { display: none; }
+    .fb-step.active { display: block; }
+    .fb-q {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #0E2040;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+    .fb-emoji-row {
+      display: flex;
+      gap: 6px;
+      justify-content: space-between;
+    }
+    .fb-emoji {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 10px 4px;
+      border: 1.5px solid #E5E7EB;
+      border-radius: 10px;
+      background: #F9FAFB;
+      cursor: pointer;
+      font-size: 1.4rem;
+      transition: all 0.15s;
+    }
+    .fb-emoji span { font-size: 0.62rem; font-weight: 700; color: #6B7280; }
+    .fb-emoji:hover, .fb-emoji.selected {
+      border-color: #C9A227;
+      background: rgba(201,162,39,0.08);
+    }
+    .fb-btn-row {
+      display: flex;
+      gap: 8px;
+    }
+    .fb-wrap { flex-wrap: wrap; }
+    .fb-opt {
+      flex: 1;
+      padding: 9px 8px;
+      border: 1.5px solid #E5E7EB;
+      border-radius: 8px;
+      background: #F9FAFB;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #374151;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .fb-opt:hover, .fb-opt.selected {
+      border-color: #0E2040;
+      background: #0E2040;
+      color: #C9A227;
+    }
+    #fb-other {
+      width: 100%;
+      border: 1.5px solid #E5E7EB;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      font-family: inherit;
+      resize: none;
+      margin-bottom: 12px;
+      box-sizing: border-box;
+      color: #111827;
+    }
+    #fb-other:focus { outline: none; border-color: #0E2040; }
+    .fb-submit-btn {
+      width: 100%;
+      padding: 12px;
+      background: #C9A227;
+      color: #0E2040;
+      border: none;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s;
+    }
+    .fb-submit-btn:hover { background: #b8911f; }
+    #fb-progress {
+      height: 3px;
+      background: #F3F4F6;
+    }
+    #fb-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #C9A227, #0052FF);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    @media (max-width: 480px) {
+      #fb-panel { width: 260px; right: 38px; }
+    }
+  `;
+  document.head.appendChild(s);
+}
+
+// Show widget after 60 seconds or 3 page views
+(function() {
+  if (sessionStorage.getItem('fb_submitted') === '1') return;
+  if (sessionStorage.getItem('fb_dismissed') === '1') return;
+  let views = parseInt(sessionStorage.getItem('fb_views') || '0') + 1;
+  sessionStorage.setItem('fb_views', views);
+  if (views >= 3) {
+    setTimeout(createFeedbackWidget, 3000);
+  } else {
+    setTimeout(createFeedbackWidget, 60000);
+  }
+})();
 
 // ── Global exports ────────────────────────────────────────────
 if (typeof window !== 'undefined') {
@@ -981,6 +1282,7 @@ if (typeof window !== 'undefined') {
   window.TICKET_PRIORITIES      = TICKET_PRIORITIES;
   window.DEFAULT_LISTING_IMAGES = DEFAULT_LISTING_IMAGES;
   window.DEFAULT_LISTING_DESCRIPTIONS = DEFAULT_LISTING_DESCRIPTIONS;
+  window.createFeedbackWidget = createFeedbackWidget;
   window.iconHTML               = iconHTML;
   window.openAdminWA            = openAdminWA;
   window.sbUserToNavUser        = sbUserToNavUser;
