@@ -69,6 +69,7 @@
 @media (max-width: 1024px) {
   .nav-center-links { display: none; }
   .mobile-menu-toggle { display: block; }
+  .nav-post-btn { display: none; }
 }
 
 @media (max-width: 768px) {
