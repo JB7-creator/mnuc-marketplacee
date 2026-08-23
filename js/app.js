@@ -225,6 +225,14 @@ function getParam(key) {
 function loaderHTML(size='') {
   return `<div class="loading-screen"><div class="loader ${size}"></div><p>Loading...</p></div>`;
 }
+function offlineHTML() {
+  return `<div class="empty-state" style="padding:40px 20px;text-align:center">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:#C9A227;margin-bottom:16px"><path d="M1 1l22 22M16.72 11.06A10.94 10.94 0 0 1 19 12.55M5 12.55a10.94 10.94 0 0 1 5.17-2.39M10.71 5.05A16 16 0 0 1 22.56 9M1.42 9a15.91 15.91 0 0 1 4.7-2.88M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>
+    <h3 style="font-family:var(--ff-head);color:var(--mnuc-navy);margin-bottom:8px">You're offline</h3>
+    <p style="color:var(--text-muted);font-size:0.9rem">Check your connection and refresh the page.</p>
+  </div>`;
+}
+window.offlineHTML = offlineHTML;
 
 function emptyState(icon, title, sub, action='') {
   return `<div class="empty-state"><div class="empty-icon">${icon}</div><h3>${title}</h3><p>${sub}</p>${action}</div>`;
@@ -819,6 +827,8 @@ function createCookieConsentBar() {
 // ── WhatsApp channel banner ───────────────────────────────────
 function createWhatsAppChannelBanner() {
   if (sessionStorage.getItem('wa_banner_dismissed')==='1' || document.getElementById('channel-session-banner')) return;
+  const path = window.location.pathname.split('/').pop() || 'index.html';
+  if (path !== 'index.html' && path !== 'browse.html') return;
   const banner = document.createElement('div');
   banner.id = 'channel-session-banner'; banner.className = 'channel-session-banner wa-channel-banner';
   banner.innerHTML = `<span>📲 Join the MNUC Market WhatsApp Channel — daily deals & campus updates</span>
@@ -927,10 +937,19 @@ if (typeof document !== 'undefined') {
     registerServiceWorker();
 
     // Update navbar once Supabase auth resolves
-    if (window._sb) {
+       if (window._sb) {
       window._sb.auth.onAuthStateChange((_event, session) => {
-        const navUser = session?.user ? sbUserToNavUser(session.user) : null;
-        renderNavbar(navUser);
+        if (_event === 'TOKEN_REFRESHED' || _event === 'SIGNED_IN') {
+          const navUser = session?.user ? sbUserToNavUser(session.user) : null;
+          renderNavbar(navUser);
+        }
+        if (_event === 'SIGNED_OUT') {
+          renderNavbar(null);
+        }
+      });
+      // Clear stale sessions silently
+      window._sb.auth.getSession().catch(() => {
+        window._sb.auth.signOut();
       });
     }
   });
@@ -1282,7 +1301,8 @@ if (typeof window !== 'undefined') {
   window.TICKET_PRIORITIES      = TICKET_PRIORITIES;
   window.DEFAULT_LISTING_IMAGES = DEFAULT_LISTING_IMAGES;
   window.DEFAULT_LISTING_DESCRIPTIONS = DEFAULT_LISTING_DESCRIPTIONS;
-  window.createFeedbackWidget = createFeedbackWidget;
+   window.createFeedbackWidget = createFeedbackWidget;
+  window.offlineHTML = offlineHTML;
   window.iconHTML               = iconHTML;
   window.openAdminWA            = openAdminWA;
   window.sbUserToNavUser        = sbUserToNavUser;
@@ -1313,4 +1333,4 @@ window.addEventListener('load', function() {
 // Fallback in case 'load' takes too long due to a slow CDN
 setTimeout(function() {
   document.body.classList.add('loaded');
-}, 1000);
+}, 300);
