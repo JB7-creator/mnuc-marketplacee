@@ -936,21 +936,28 @@ if (typeof document !== 'undefined') {
     createWhatsAppChannelBanner();
     registerServiceWorker();
 
-    // Update navbar once Supabase auth resolves
-       if (window._sb) {
-      window._sb.auth.onAuthStateChange((_event, session) => {
-        if (_event === 'TOKEN_REFRESHED' || _event === 'SIGNED_IN') {
-          const navUser = session?.user ? sbUserToNavUser(session.user) : null;
-          renderNavbar(navUser);
-        }
-        if (_event === 'SIGNED_OUT') {
-          renderNavbar(null);
-        }
-      });
-      // Clear stale sessions silently
-      window._sb.auth.getSession().catch(() => {
+    if (window._sb) {
+      // ── Load session immediately on boot — kills the flash ──
+      window._sb.auth.getSession().then(({ data: { session } }) => {
+        const navUser = session?.user ? sbUserToNavUser(session.user) : null;
+        renderNavbar(navUser);
+        // Mark body as loaded as soon as auth resolves — no waiting for images
+        document.body.classList.add('loaded');
+      }).catch(() => {
         window._sb.auth.signOut();
+        document.body.classList.add('loaded');
       });
+
+      // ── Keep navbar in sync on auth state changes ──
+      window._sb.auth.onAuthStateChange((_event, session) => {
+        const navUser = session?.user ? sbUserToNavUser(session.user) : null;
+        renderNavbar(navUser);
+        if (_event === 'SIGNED_IN' || _event === 'SIGNED_OUT') {
+          document.body.classList.add('loaded');
+        }
+      });
+    } else {
+      document.body.classList.add('loaded');
     }
   });
 }
@@ -1326,11 +1333,8 @@ if (typeof module !== 'undefined' && module.exports) {
     listingActionHTML
   };
 }
-// Prevent Flash of Unstyled Content (FOUC)
-window.addEventListener('load', function() {
-  document.body.classList.add('loaded');
-});
-// Fallback in case 'load' takes too long due to a slow CDN
+// Body visible immediately — auth fix above handles loaded class
+// Fallback: ensure body is never invisible longer than 800ms
 setTimeout(function() {
   document.body.classList.add('loaded');
-}, 300);
+}, 800);

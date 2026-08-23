@@ -841,7 +841,7 @@ async function p9LoadOverview(){
     p9LoadPricingListings();
     p9LoadActivityFeed();
     p9LoadWhoActive();
-  } catch(e){ if(recent) recent.innerHTML=`<p class="text-muted">Could not load: ${p9Safe(e.message)}</p>`; }
+    } catch(e){ if(recent) recent.innerHTML = navigator.onLine ? `<p class="text-muted">Could not load: ${p9Safe(e.message)}</p>` : (typeof offlineHTML==='function'?offlineHTML():'<p class="text-muted">You\'re offline</p>'); }
 }
 
 function p9SetStat(id,val){ const el=document.getElementById(id); if(el) el.textContent=Number(val||0).toLocaleString('en-KE'); }
@@ -865,7 +865,7 @@ async function p9LoadMyListings(){
   if(!el) return;
   el.innerHTML='<div class="skeleton-card"></div>'.repeat(4);
   try{ await p9FetchListings(); p9RenderMyListings(); }
-  catch(e){ el.innerHTML=`<p class="text-muted">Could not load listings: ${p9Safe(e.message)}</p>`; }
+   catch(e){ el.innerHTML = navigator.onLine ? `<p class="text-muted">Could not load listings: ${p9Safe(e.message)}</p>` : (typeof offlineHTML==='function'?offlineHTML():'<p class="text-muted">You\'re offline</p>'); }
 }
 
 function p9RenderMyListings(){
@@ -924,7 +924,7 @@ async function p9LoadSavedListings(){
         </div>
       </div>`;
     }).join('') : `<div class="empty-state"><h3>No saved items</h3><p>Browse listings and save items to revisit.</p><a href="browse.html" class="btn btn-primary">Browse Listings</a></div>`;
-  } catch(e){ el.innerHTML=`<p class="text-muted">${p9Safe(e.message)}</p>`; }
+   } catch(e){ el.innerHTML = navigator.onLine ? `<p class="text-muted">${p9Safe(e.message)}</p>` : (typeof offlineHTML==='function'?offlineHTML():'<p class="text-muted">You\'re offline</p>'); }
 }
 
 /* ── Reviews ── */

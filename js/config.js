@@ -8,7 +8,15 @@ const SUPABASE_URL  = 'https://cyocqtxfmkdlrxtxdvyf.supabase.co';
 const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN5b2NxdHhmbWtkbHJ4dHhkdnlmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5ODc5ODEsImV4cCI6MjA5NTU2Mzk4MX0.qbv9PmV4uOXG6Gyxbz_rQkjXDEYxbIhoOWO_nDpLQmU';
 
 // Initialize Supabase client
-window._sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+window._sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON, {
+  auth: {
+    persistSession: true,
+    storageKey: 'mnuc-market-auth',
+    storage: window.localStorage,
+    autoRefreshToken: true,
+    detectSessionInUrl: true
+  }
+});
 
 // ── Cloudinary Config ───────────────────────────────────────
 const CLOUDINARY_CONFIG = {

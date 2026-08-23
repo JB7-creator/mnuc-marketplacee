@@ -6,9 +6,14 @@
   position: sticky; top: 0; z-index: 1000;
   height: 68px;
   display: flex; align-items: center;
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(20px) saturate(180%);
+  background: rgba(255, 255, 255, 0.97);
   border-bottom: 1px solid var(--border);
+}
+@supports (backdrop-filter: blur(8px)) {
+  .navbar {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(8px);
+  }
 }
 
 .navbar-inner {

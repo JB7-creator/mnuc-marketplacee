@@ -120,7 +120,7 @@ ul, ol { list-style: none; }
 /* Hide body initially to prevent FOUC (Flash of Unstyled Content) */
 body { 
   opacity: 0; 
-  transition: opacity 0.2s ease; 
+  transition: opacity 0.15s ease; 
 }
 body.loaded { 
   opacity: 1; 
