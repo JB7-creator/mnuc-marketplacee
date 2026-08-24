@@ -170,7 +170,7 @@
         <a href="login.html?next=vault.html" class="btn btn-primary">Login to Upload</a>
       </div>
 
-      <div id="upload-form-wrap">
+      <div id="upload-form-wrap" class="hidden">
         <div class="upload-drop-zone" id="upload-drop-zone" onclick="document.getElementById('pdf-file-input').click()" ondragover="handleDropZoneDrag(event)" ondragleave="this.classList.remove('drag-over')" ondrop="handleDropZoneDrop(event)">
           <div class="upload-drop-icon">
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
@@ -565,7 +565,16 @@ function openDetailModal(paper) {
       <div class="paper-detail-item"><label>Paper Type</label><span>${semesterLabel(paper.semester)}</span></div>
       <div class="paper-detail-item"><label>Uploaded by</label><span>${escapeHTMLSafe(paper.uploader_name || 'Admin')}</span></div>
     </div>
-    ${hasRealFile ? `<div class="pdf-preview-wrap"><iframe class="pdf-preview-frame" src="${paper.file_url}#toolbar=0" title="PDF Preview"></iframe></div>` : `<div class="pdf-preview-placeholder"><div class="empty-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><p>PDF preview not available for this paper yet. Download to view.</p></div>`}
+    ${hasRealFile ? `
+  <div class="pdf-preview-wrap">
+    <div class="pdf-preview-actions" style="display:flex;gap:10px;margin-bottom:12px">
+      <a href="${paper.file_url}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="flex:1;text-align:center">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        Open PDF in new tab
+      </a>
+    </div>
+    <iframe class="pdf-preview-frame" src="${paper.file_url}" title="PDF Preview" referrerpolicy="no-referrer"></iframe>
+  </div>` : `<div class="pdf-preview-placeholder"><div class="empty-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><p>PDF preview not available for this paper yet. Download to view.</p></div>`}
     <div class="detail-modal-actions">
       <button class="btn btn-primary btn-block" onclick="downloadPaper(JSON.stringify(vaultState.activePaper).replace(/'/g,'&#39;'))">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -603,10 +612,18 @@ function openWaShare() { const btn = document.getElementById('wa-share-btn'); wi
 function copyShareLink() { const btn = document.getElementById('wa-share-btn'); navigator.clipboard.writeText(btn.dataset.url).then(() => { if (typeof toast === 'function') toast('Link copied!', 'success'); }).catch(() => { if (typeof toast === 'function') toast('Copy failed — share the URL manually.', 'error'); }); }
 
 function openUploadModal() {
-  document.getElementById('upload-modal').classList.remove('hidden');
+  const modal = document.getElementById('upload-modal');
+  const authGate = document.getElementById('upload-auth-gate');
+  const formWrap = document.getElementById('upload-form-wrap');
+  modal.classList.remove('hidden');
   document.body.style.overflow = 'hidden';
-  if (!vaultState.currentUser) { document.getElementById('upload-auth-gate').classList.remove('hidden'); document.getElementById('upload-form-wrap').classList.add('hidden'); }
-  else { document.getElementById('upload-auth-gate').classList.add('hidden'); document.getElementById('upload-form-wrap').classList.remove('hidden'); }
+  if (!vaultState.currentUser) {
+    authGate.classList.remove('hidden');
+    formWrap.classList.add('hidden');
+  } else {
+    authGate.classList.add('hidden');
+    formWrap.classList.remove('hidden');
+  }
 }
 function closeUploadModal() { document.getElementById('upload-modal').classList.add('hidden'); document.body.style.overflow = ''; clearPdfSelection(); }
 function handleDropZoneDrag(e) { e.preventDefault(); document.getElementById('upload-drop-zone').classList.add('drag-over'); }
@@ -644,11 +661,21 @@ async function submitPaperUpload() {
   try {
     const fileName = `${user.id}/${Date.now()}_${vaultState.selectedPdf.name.replace(/[^a-z0-9._-]/gi, '_')}`;
     progressFill.style.width = '40%';
-    const { data: storageData, error: storageError } = await window._sb.storage.from('exam-papers').upload(fileName, vaultState.selectedPdf, { contentType: 'application/pdf', upsert: false });
-    if (storageError) throw storageError;
-    progressFill.style.width = '70%';
-    const { data: urlData } = window._sb.storage.from('exam-papers').getPublicUrl(fileName);
-    const fileUrl = urlData?.publicUrl || '';
+   const { data: storageData, error: storageError } = await window._sb.storage
+  .from('exam-papers')
+  .upload(fileName, vaultState.selectedPdf, { contentType: 'application/pdf', upsert: false });
+if (storageError) {
+  if (storageError.message?.includes('Bucket not found')) {
+    throw new Error('Storage bucket not set up. Contact admin to create the exam-papers bucket in Supabase.');
+  }
+  throw storageError;
+}
+progressFill.style.width = '70%';
+const { data: urlData, error: urlError } = window._sb.storage
+  .from('exam-papers')
+  .getPublicUrl(storageData.path);
+const fileUrl = urlData?.publicUrl || '';
+if (!fileUrl) throw new Error('Could not get public URL for uploaded file.');
     progressFill.style.width = '85%';
     
     // Fixed table name to profiles

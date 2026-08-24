@@ -554,34 +554,34 @@ function updateNavAuthArea(user) {
     const profileLabel    = escapeHTML(user.displayName || user.email || 'Profile');
     const profileInitials = escapeHTML(initials(user.displayName || user.email || 'U'));
 
-    area.innerHTML = `
-      <a href="dashboard.html?tab=saved" class="nav-icon-link" title="Wishlist" aria-label="Wishlist">${iconHTML('heart')}</a>
-      <button class="nav-avatar" id="nav-avatar-btn" title="${profileLabel}" aria-label="My Profile" type="button">${profileInitials}</button>
-      <div class="nav-dropdown hidden" id="nav-dropdown">
-        <a onclick="navigate('dashboard.html')">My Dashboard</a>
-        <a href="profile.html?id=${escapeHTML(user.uid || '')}">My Profile</a>
-        <a onclick="navigate('dashboard.html',{tab:'listings'})">My Listings</a>
-        <a onclick="navigate('dashboard.html',{tab:'saved'})">Saved Items</a>
-        <span id="admin-nav-slot"></span>
-        <hr>
-        <a onclick="doLogout()" style="color:var(--red)">Logout</a>
-      </div>`;
+    if (!document.getElementById('nav-avatar-btn')) {
+      area.innerHTML = `
+        <a href="dashboard.html?tab=saved" class="nav-icon-link" title="Wishlist" aria-label="Wishlist">${iconHTML('heart')}</a>
+        <button class="nav-avatar" id="nav-avatar-btn" title="${profileLabel}" aria-label="My Profile" type="button">${profileInitials}</button>
+        <div class="nav-dropdown hidden" id="nav-dropdown">
+          <a onclick="navigate('dashboard.html')">My Dashboard</a>
+          <a href="profile.html?id=${escapeHTML(user.uid || '')}">My Profile</a>
+          <a onclick="navigate('dashboard.html',{tab:'listings'})">My Listings</a>
+          <a onclick="navigate('dashboard.html',{tab:'saved'})">Saved Items</a>
+          <span id="admin-nav-slot"></span>
+          <hr>
+          <a onclick="doLogout()" style="color:var(--red)">Logout</a>
+        </div>`;
 
-    // Dropdown toggle
-    const avatarBtn = document.getElementById('nav-avatar-btn');
-    const dropdown  = document.getElementById('nav-dropdown');
-    if (avatarBtn && dropdown) {
-      avatarBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        dropdown.classList.toggle('hidden');
-      });
-      document.addEventListener('click', function closeDropdown(e) {
-        if (!dropdown.contains(e.target) && e.target !== avatarBtn) {
-          dropdown.classList.add('hidden');
-          // Self-removing listener — no stale handlers
-          document.removeEventListener('click', closeDropdown);
-        }
-      });
+      const avatarBtn = document.getElementById('nav-avatar-btn');
+      const dropdown  = document.getElementById('nav-dropdown');
+      if (avatarBtn && dropdown) {
+        avatarBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          dropdown.classList.toggle('hidden');
+        });
+        document.addEventListener('click', function closeDropdown(e) {
+          if (!dropdown.contains(e.target) && e.target !== avatarBtn) {
+            dropdown.classList.add('hidden');
+            document.removeEventListener('click', closeDropdown);
+          }
+        });
+      }
     }
 
     // Mobile auth slot
@@ -603,6 +603,202 @@ function updateNavAuthArea(user) {
 
     // Check admin role — non-blocking
     addAdminNavLinkIfNeeded(user);
+    
+    // ── Notification Bell ──────────────────────────────────
+    if (user?.uid && !document.getElementById('notif-wrap')) {
+      const notifHTML = `
+        <div class="notif-wrap" id="notif-wrap">
+          <div class="notif-backdrop" id="notif-backdrop" onclick="document.getElementById('notif-dropdown').classList.remove('open');document.getElementById('notif-backdrop').classList.remove('open')"></div>
+          <button class="notif-btn" id="notif-bell-btn" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="notif-badge hidden" id="notif-badge">0</span>
+          </button>
+          <div class="notif-dropdown" id="notif-dropdown">
+            <div class="notif-head">
+              <h4>Notifications</h4>
+              <button class="notif-mark-all" id="notif-mark-all">Mark all read</button>
+              <button class="notif-close-btn" id="notif-close-btn" aria-label="Close notifications">×</button>
+            </div>
+            <div class="notif-list" id="notif-list">
+              <div class="notif-empty">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path></svg>
+                <p>No notifications yet</p>
+              </div>
+            </div>
+          </div>
+        </div>`;
+      document.getElementById('nav-auth-area').insertAdjacentHTML('afterbegin', notifHTML);
+
+      const notifBtn      = document.getElementById('notif-bell-btn');
+      const notifDropdown = document.getElementById('notif-dropdown');
+      const notifBadge    = document.getElementById('notif-badge');
+      const notifList     = document.getElementById('notif-list');
+      const markAllBtn    = document.getElementById('notif-mark-all');
+
+      // Toggle dropdown
+      const notifBackdrop = document.getElementById('notif-backdrop');
+      let _notifTimer = null;
+      const closeNotif = () => {
+        notifDropdown.classList.remove('open');
+        if (notifBackdrop) notifBackdrop.classList.remove('open');
+        clearTimeout(_notifTimer);
+      };
+      notifBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = notifDropdown.classList.toggle('open');
+        if (notifBackdrop) notifBackdrop.classList.toggle('open', isOpen);
+        clearTimeout(_notifTimer);
+        if (isOpen) _notifTimer = setTimeout(closeNotif, 8000);
+      });
+      document.getElementById('notif-close-btn')?.addEventListener('click', () => {
+        notifDropdown.classList.remove('open');
+        if (notifBackdrop) notifBackdrop.classList.remove('open');
+      });
+      document.addEventListener('click', (e) => {
+        if (!document.getElementById('notif-wrap')?.contains(e.target)) {
+          notifDropdown.classList.remove('open');
+          if (notifBackdrop) notifBackdrop.classList.remove('open');
+        }
+      });
+
+      // Time ago helper
+      function _notifTimeAgo(dateString) {
+        const diff = Math.floor((Date.now() - new Date(dateString).getTime()) / 1000);
+        if (diff < 60) return 'Just now';
+        if (diff < 3600) return `${Math.floor(diff/60)}m ago`;
+        if (diff < 86400) return `${Math.floor(diff/3600)}h ago`;
+        if (diff < 604800) return `${Math.floor(diff/86400)}d ago`;
+        return new Date(dateString).toLocaleDateString('en-KE', { day:'numeric', month:'short' });
+      }
+
+      // Icon by type
+      function _notifIcon(type) {
+        const icons = {
+          new_listing:      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>',
+          paper_approved:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',
+          new_opportunity:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+          new_event:        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+          new_deal:         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>',
+          listing_saved:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+          new_announcement: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>',
+          new_request:      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+        };
+        return icons[type] || icons.new_listing;
+      }
+
+      function _notifIconClass(type) {
+        if (['new_listing','new_opportunity','new_event','new_request'].includes(type)) return 'type-listing';
+        if (['paper_approved','new_deal','new_announcement'].includes(type)) return 'type-paper';
+        if (type === 'listing_saved') return 'type-saved';
+        return '';
+      }
+
+      // Render list
+      function _renderNotifs(notifs) {
+        if (!notifs || !notifs.length) {
+          notifList.innerHTML = `<div class="notif-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path></svg><p>No notifications yet</p></div>`;
+          return;
+        }
+        notifList.innerHTML = notifs.map(n => `
+          <a href="${n.link || '#'}" class="notif-item ${!n.is_read ? 'unread' : ''}" data-id="${n.id}">
+            <div class="notif-icon ${_notifIconClass(n.type)}">${_notifIcon(n.type)}</div>
+            <div class="notif-body">
+              <div class="notif-title">${escapeHTML(n.title)}</div>
+              <div class="notif-desc">${escapeHTML(n.body || '')}</div>
+              <div class="notif-time">${_notifTimeAgo(n.created_at)}</div>
+            </div>
+          </a>`).join('');
+
+        notifList.querySelectorAll('.notif-item').forEach(item => {
+          item.addEventListener('click', async (e) => {
+            e.preventDefault();
+            const id = item.dataset.id;
+            const link = item.getAttribute('href');
+            item.classList.remove('unread');
+            if (window._sb) await window._sb.from('notifications').update({ is_read: true }).eq('id', id);
+            if (link && link !== '#') window.location.href = link;
+          });
+        });
+      }
+
+      // Update badge
+      function _updateBadge(count) {
+        if (count > 0) {
+          notifBadge.textContent = count > 9 ? '9+' : count;
+          notifBadge.classList.remove('hidden');
+        } else {
+          notifBadge.classList.add('hidden');
+        }
+      }
+
+      // Fetch from DB
+      async function _fetchNotifs() {
+        if (!window._sb || !user?.uid) return;
+        const ago30 = new Date(Date.now() - 30*24*60*60*1000).toISOString();
+        const { count } = await window._sb.from('notifications')
+          .select('id', { count: 'exact', head: true })
+          .eq('user_id', user.uid).eq('is_read', false);
+        _updateBadge(count || 0);
+
+        const { data } = await window._sb.from('notifications')
+          .select('*').eq('user_id', user.uid)
+          .gt('created_at', ago30)
+          .order('created_at', { ascending: false }).limit(10);
+        _renderNotifs(data || []);
+      }
+
+      // Mark all read
+      markAllBtn.addEventListener('click', async () => {
+        if (!window._sb) return;
+        await window._sb.from('notifications')
+          .update({ is_read: true })
+          .eq('user_id', user.uid).eq('is_read', false);
+        _updateBadge(0);
+        notifList.querySelectorAll('.notif-item.unread').forEach(i => i.classList.remove('unread'));
+      });
+
+      // Realtime — only subscribe once per session
+      if (window._sb && !window._notifChannelActive) {
+        window._notifChannelActive = true;
+        window._sb.channel(`notif-${user.uid}`)
+          .on('postgres_changes', {
+            event: 'INSERT', schema: 'public',
+            table: 'notifications',
+            filter: `user_id=eq.${user.uid}`
+          }, payload => {
+            const n = payload.new;
+            const emptyState = notifList.querySelector('.notif-empty');
+            if (emptyState) emptyState.remove();
+            const items = notifList.querySelectorAll('.notif-item');
+            if (items.length >= 10) items[items.length - 1].remove();
+            const div = document.createElement('div');
+            div.innerHTML = `<a href="${n.link || '#'}" class="notif-item unread" data-id="${n.id}">
+              <div class="notif-icon ${_notifIconClass(n.type)}">${_notifIcon(n.type)}</div>
+              <div class="notif-body">
+                <div class="notif-title">${escapeHTML(n.title)}</div>
+                <div class="notif-desc">${escapeHTML(n.body || '')}</div>
+                <div class="notif-time">Just now</div>
+              </div>
+            </a>`;
+            const newItem = div.firstElementChild;
+            notifList.prepend(newItem);
+            newItem.addEventListener('click', async (e) => {
+              e.preventDefault();
+              newItem.classList.remove('unread');
+              if (window._sb) await window._sb.from('notifications').update({ is_read: true }).eq('id', n.id);
+              if (n.link && n.link !== '#') window.location.href = n.link;
+            });
+            const cur = parseInt(notifBadge.textContent) || 0;
+            _updateBadge(cur + 1);
+          })
+          .subscribe();
+      }
+
+      _fetchNotifs();
+    }
 
   } else {
     // Logged out state
@@ -941,10 +1137,10 @@ if (typeof document !== 'undefined') {
       window._sb.auth.getSession().then(({ data: { session } }) => {
         const navUser = session?.user ? sbUserToNavUser(session.user) : null;
         renderNavbar(navUser);
-        // Mark body as loaded as soon as auth resolves — no waiting for images
         document.body.classList.add('loaded');
       }).catch(() => {
-        window._sb.auth.signOut();
+        // Never sign out on error — just show logged-out navbar silently
+        renderNavbar(null);
         document.body.classList.add('loaded');
       });
 
@@ -952,9 +1148,7 @@ if (typeof document !== 'undefined') {
       window._sb.auth.onAuthStateChange((_event, session) => {
         const navUser = session?.user ? sbUserToNavUser(session.user) : null;
         renderNavbar(navUser);
-        if (_event === 'SIGNED_IN' || _event === 'SIGNED_OUT') {
-          document.body.classList.add('loaded');
-        }
+        document.body.classList.add('loaded');
       });
     } else {
       document.body.classList.add('loaded');

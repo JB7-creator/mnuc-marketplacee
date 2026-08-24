@@ -29,8 +29,8 @@
 <link rel="stylesheet" href="css/style.css?v=mvp-clean-architecture-1">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=mvp-clean-architecture-1"></script>
-<script src="js/app.js?v=mvp-clean-architecture-1"></script>
+<script src="js/config.js?v=20260802-fix"></script>
+<script src="js/app.js?v=20260802-fix"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"MNUC Market","url":"https://mnucmarketplace.me/","potentialAction":{"@type":"SearchAction","target":"https://mnucmarketplace.me/browse.html?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
 </head>
 <body class="home-page">
@@ -423,12 +423,25 @@
   }
 
   /* ── Auth / Greeting ── */
-  if (sb?.auth) {
-    sb.auth.onAuthStateChange((_event, session) => {
+   if (sb?.auth) {
+    // Read session immediately — no waiting
+    sb.auth.getSession().then(({ data: { session } }) => {
       const navUser = session?.user ? sbUserToNavUser(session.user) : null;
       renderNavbar(navUser);
       renderFooter();
       if (session?.user) updateHeroGreeting(session.user);
+    }).catch(() => {
+      renderNavbar(null);
+      renderFooter();
+    });
+
+    // Keep in sync on future changes
+    sb.auth.onAuthStateChange((_event, session) => {
+      if (_event === 'SIGNED_IN' || _event === 'SIGNED_OUT' || _event === 'TOKEN_REFRESHED') {
+        const navUser = session?.user ? sbUserToNavUser(session.user) : null;
+        renderNavbar(navUser);
+        if (session?.user) updateHeroGreeting(session.user);
+      }
     });
   }
   function getTimeGreeting() {
