@@ -5,6 +5,7 @@
   "description": "Netlify Functions for MNUC Market — M-Pesa Daraja + Stripe",
   "dependencies": {
     "node-fetch": "^2.7.0",
-    "stripe": "^17.7.0"
+    "stripe": "^17.7.0",
+    "web-push": "^3.6.7"
   }
 }

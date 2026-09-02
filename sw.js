@@ -81,3 +81,31 @@ self.addEventListener('fetch', (event) => {
       .catch(() => caches.match('/index.html'))
   );
 });
+self.addEventListener('push', event => {
+  let data = { title: 'MNUC Market', body: 'You have a new notification', link: '/' };
+  try { data = event.data ? JSON.parse(event.data.text()) : data; } catch (_) {}
+
+  event.waitUntil(
+    self.registration.showNotification(data.title, {
+      body: data.body,
+      icon: '/assets/logo.png',
+      badge: '/assets/logo.png',
+      data: { link: data.link || '/' },
+      vibrate: [200, 100, 200],
+      tag: 'mnuc-notif',
+      renotify: true
+    })
+  );
+});
+
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  const link = event.notification.data?.link || '/';
+  event.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+      const existing = list.find(c => c.url.includes('mnucmarketplace.me') && 'focus' in c);
+      if (existing) return existing.focus().then(c => c.navigate(link));
+      return clients.openWindow(link);
+    })
+  );
+});

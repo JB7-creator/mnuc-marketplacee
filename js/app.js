@@ -1041,9 +1041,184 @@ function createWhatsAppChannelBanner() {
 }
 
 // ── Service worker ────────────────────────────────────────────
-function registerServiceWorker() {
-  if (!('serviceWorker' in navigator)) return;
-  navigator.serviceWorker.register('/sw.js').catch(()=>{});
+const VAPID_PUBLIC_KEY = 'BCtjqBioKpW27SfO-DqHIMGWTVIh2Qf94Qo62QsRHmZ9C6h5eWbkSB-CTMKfaQjoRE_2yPZy6MOPDylD5Mz4Ja4';
+
+function urlBase64ToUint8Array(base64String) {
+  const padding = '='.repeat((4 - base64String.length % 4) % 4);
+  const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+  const rawData = atob(base64);
+  return Uint8Array.from([...rawData].map(c => c.charCodeAt(0)));
+}
+
+async function registerServiceWorker() {
+  if (!('serviceWorker' in navigator) || !('PushManager' in window)) return;
+
+  const reg = await navigator.serviceWorker.register('/sw.js').catch(() => null);
+  if (!reg) return;
+
+  // Only run on index.html
+  const page = window.location.pathname.split('/').pop() || 'index.html';
+  if (page !== 'index.html' && page !== '') return;
+
+  // Wait for user session
+  const { data: { session } } = await window._sb.auth.getSession();
+  if (!session?.user) return;
+
+  // Check if already subscribed
+  const existing = await reg.pushManager.getSubscription();
+  if (existing) {
+    await _savePushSub(existing, session.user.id);
+    return;
+  }
+
+  // Ask permission — custom prompt first, then browser
+  const alreadyAsked = localStorage.getItem('mnuc_push_asked');
+  if (alreadyAsked === 'denied') return;
+
+  if (!alreadyAsked) {
+    _showPushPrompt(reg, session.user.id);
+  }
+}
+
+function _showPushPrompt(reg, userId) {
+  if (document.getElementById('push-prompt')) return;
+
+  const prompt = document.createElement('div');
+  prompt.id = 'push-prompt';
+  prompt.innerHTML = `
+    <div id="push-prompt-inner">
+      <div id="push-prompt-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+      </div>
+      <div id="push-prompt-text">
+        <strong>Stay in the loop</strong>
+        <span>Get notified when someone follows you, new listings drop, or campus updates hit — just like WhatsApp.</span>
+      </div>
+      <div id="push-prompt-actions">
+        <button id="push-allow-btn">Allow</button>
+        <button id="push-deny-btn">Not now</button>
+      </div>
+    </div>`;
+
+  const style = document.createElement('style');
+  style.textContent = `
+    #push-prompt {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      width: min(420px, calc(100vw - 32px));
+      animation: push-slide-up 0.35s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    @keyframes push-slide-up {
+      from { opacity: 0; transform: translateX(-50%) translateY(24px); }
+      to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+    }
+    #push-prompt-inner {
+      background: #0E2040;
+      border: 1px solid rgba(201,162,39,0.3);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 8px 40px rgba(14,32,64,0.35);
+    }
+    #push-prompt-icon {
+      background: rgba(201,162,39,0.15);
+      border-radius: 12px;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #C9A227;
+    }
+    #push-prompt-text {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    #push-prompt-text strong {
+      color: #fff;
+      font-size: 0.9rem;
+      font-family: var(--ff-head);
+    }
+    #push-prompt-text span {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.75rem;
+      line-height: 1.4;
+    }
+    #push-prompt-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    #push-allow-btn {
+      background: #C9A227;
+      color: #0E2040;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 18px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    #push-deny-btn {
+      background: transparent;
+      color: rgba(255,255,255,0.45);
+      border: none;
+      font-size: 0.75rem;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: center;
+    }
+    #push-deny-btn:hover { color: rgba(255,255,255,0.7); }
+  `;
+  document.head.appendChild(style);
+  document.body.appendChild(prompt);
+
+  document.getElementById('push-allow-btn').addEventListener('click', async () => {
+    prompt.remove();
+    localStorage.setItem('mnuc_push_asked', 'granted');
+    const permission = await Notification.requestPermission();
+    if (permission !== 'granted') {
+      localStorage.setItem('mnuc_push_asked', 'denied');
+      return;
+    }
+    const sub = await reg.pushManager.subscribe({
+      userVisibleOnly: true,
+      applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+    }).catch(() => null);
+    if (sub) await _savePushSub(sub, userId);
+  });
+
+  document.getElementById('push-deny-btn').addEventListener('click', () => {
+    prompt.remove();
+    localStorage.setItem('mnuc_push_asked', 'dismissed');
+  });
+
+  // Auto-dismiss after 12s
+  setTimeout(() => prompt?.remove(), 12000);
+}
+
+async function _savePushSub(sub, userId) {
+  const key = sub.toJSON();
+  await window._sb.from('push_subscriptions').upsert({
+    user_id: userId,
+    endpoint: key.endpoint,
+    p256dh: key.keys.p256dh,
+    auth: key.keys.auth
+  }, { onConflict: 'user_id,endpoint' }).catch(() => null);
 }
 
 // ── Cloudinary upload ─────────────────────────────────────────
