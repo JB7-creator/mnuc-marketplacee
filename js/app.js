@@ -1080,7 +1080,7 @@ async function registerServiceWorker() {
   }
 }
 
-function _showPushPrompt(reg, userId) {
+window._showPushPrompt = function _showPushPrompt(reg, userId) {
   if (document.getElementById('push-prompt')) return;
 
   const prompt = document.createElement('div');
@@ -1209,7 +1209,7 @@ function _showPushPrompt(reg, userId) {
 
   // Auto-dismiss after 12s
   setTimeout(() => prompt?.remove(), 12000);
-}
+};;;
 
 async function _savePushSub(sub, userId) {
   const key = sub.toJSON();
@@ -1220,6 +1220,9 @@ async function _savePushSub(sub, userId) {
     auth: key.keys.auth
   }, { onConflict: 'user_id,endpoint' }).catch(() => null);
 }
+window._showPushPrompt = window._showPushPrompt || _showPushPrompt;
+window.registerServiceWorker = registerServiceWorker;
+
 
 // ── Cloudinary upload ─────────────────────────────────────────
 async function uploadToCloudinary(file) {
