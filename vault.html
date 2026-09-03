@@ -666,10 +666,10 @@ const cloudinaryFd = new FormData();
 cloudinaryFd.append('file', vaultState.selectedPdf);
 cloudinaryFd.append('upload_preset', CLOUDINARY_CONFIG.uploadPreset);
 cloudinaryFd.append('folder', 'mnuc-market/vault');
-cloudinaryFd.append('resource_type', 'raw'); // raw = PDF
+cloudinaryFd.append('resource_type', 'image'); // raw = PDF
 
 const cloudRes = await fetch(
-  `https://api.cloudinary.com/v1_1/${CLOUDINARY_CONFIG.cloudName}/raw/upload`,
+  `https://api.cloudinary.com/v1_1/${CLOUDINARY_CONFIG.cloudName}/image/upload`,
   { method: 'POST', body: cloudinaryFd }
 );
 const cloudData = await cloudRes.json();
