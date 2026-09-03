@@ -1304,16 +1304,16 @@ if (typeof document !== 'undefined') {
     createWhatsAppFloat();
     createMobileBottomNav();
     createCookieConsentBar();
-    createWhatsAppChannelBanner();
-    registerServiceWorker();
+    createWhatsAppChannelBanner()
 
     if (window._sb) {
       // ── Load session immediately on boot — kills the flash ──
-      window._sb.auth.getSession().then(({ data: { session } }) => {
-        const navUser = session?.user ? sbUserToNavUser(session.user) : null;
-        renderNavbar(navUser);
-        document.body.classList.add('loaded');
-      }).catch(() => {
+    window._sb.auth.getSession().then(({ data: { session } }) => {
+  const navUser = session?.user ? sbUserToNavUser(session.user) : null;
+  renderNavbar(navUser);
+  document.body.classList.add('loaded');
+  if (session?.user) registerServiceWorker();
+}).catch(() => {
         // Never sign out on error — just show logged-out navbar silently
         renderNavbar(null);
         document.body.classList.add('loaded');
