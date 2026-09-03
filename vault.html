@@ -661,21 +661,21 @@ async function submitPaperUpload() {
   try {
     const fileName = `${user.id}/${Date.now()}_${vaultState.selectedPdf.name.replace(/[^a-z0-9._-]/gi, '_')}`;
     progressFill.style.width = '40%';
-   const { data: storageData, error: storageError } = await window._sb.storage
-  .from('exam-papers')
-  .upload(fileName, vaultState.selectedPdf, { contentType: 'application/pdf', upsert: false });
-if (storageError) {
-  if (storageError.message?.includes('Bucket not found')) {
-    throw new Error('Storage bucket not set up. Contact admin to create the exam-papers bucket in Supabase.');
-  }
-  throw storageError;
-}
+   // Upload to Cloudinary instead of Supabase Storage
+const cloudinaryFd = new FormData();
+cloudinaryFd.append('file', vaultState.selectedPdf);
+cloudinaryFd.append('upload_preset', CLOUDINARY_CONFIG.uploadPreset);
+cloudinaryFd.append('folder', 'mnuc-market/vault');
+cloudinaryFd.append('resource_type', 'raw'); // raw = PDF
+
+const cloudRes = await fetch(
+  `https://api.cloudinary.com/v1_1/${CLOUDINARY_CONFIG.cloudName}/raw/upload`,
+  { method: 'POST', body: cloudinaryFd }
+);
+const cloudData = await cloudRes.json();
+if (!cloudData.secure_url) throw new Error(cloudData.error?.message || 'PDF upload failed');
+const fileUrl = cloudData.secure_url;
 progressFill.style.width = '70%';
-const { data: urlData, error: urlError } = window._sb.storage
-  .from('exam-papers')
-  .getPublicUrl(storageData.path);
-const fileUrl = urlData?.publicUrl || '';
-if (!fileUrl) throw new Error('Could not get public URL for uploaded file.');
     progressFill.style.width = '85%';
     
     // Fixed table name to profiles

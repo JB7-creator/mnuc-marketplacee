@@ -770,7 +770,9 @@ function updateNavAuthArea(user) {
       // Realtime — only subscribe once per session
       if (window._sb && !window._notifChannelActive) {
         window._notifChannelActive = true;
-        window._sb.channel(`notif-${user.uid}`)
+        window._sb.channel(`notif-${user.uid}`, {
+          config: { broadcast: { self: false } }
+        })
           .on('postgres_changes', {
             event: 'INSERT', schema: 'public',
             table: 'notifications',
@@ -802,6 +804,14 @@ function updateNavAuthArea(user) {
             _updateBadge(cur + 1);
           })
           .subscribe();
+
+        // Release connection if tab is hidden for 5 minutes — saves Realtime slots
+        setTimeout(() => {
+          if (document.hidden) {
+            window._sb.removeAllChannels();
+            window._notifChannelActive = false;
+          }
+        }, 5 * 60 * 1000);
       }
 
       _fetchNotifs();
