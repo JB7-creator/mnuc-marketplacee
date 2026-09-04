@@ -8,16 +8,16 @@
   node_bundler          = "esbuild"
   external_node_modules = ["stripe", "node-fetch", "web-push", "node-cron", "@supabase/supabase-js"]
 
-[functions.agent-vault]
-  schedule = "0 3 * * *"
+[functions.agent-scan]
+  schedule     = "0 0 * * *"
   node_bundler = "zisi"
 
-[functions.agent-scan]
-  schedule = "0 0 * * *"
+[functions.agent-vault]
+  schedule     = "0 3 * * *"
   node_bundler = "zisi"
 
 [functions.agent-daily]
-  schedule = "0 4 * * *"
+  schedule     = "0 4 * * *"
   node_bundler = "zisi"
 
 [functions.agent-confirm]
@@ -26,16 +26,7 @@
 [functions.agent-weekly]
   node_bundler = "zisi"
 
-[functions.agent-scan]
-  schedule = "0 0 * * *"
-
-[functions.agent-vault]
-  schedule = "0 3 * * *"
-
-[functions.agent-daily]
-  schedule = "0 4 * * *"
-
-# ─── Pretty URLs ──────────────────────────────────────────────────────────────
+# ─── Pretty URLs ───────────────────────────────────────────────
 [[redirects]]
   from   = "/index.html"
   to     = "/"
@@ -86,7 +77,7 @@
   to     = "/404.html"
   status = 404
 
-# ─── Security Headers ─────────────────────────────────────────────────────────
+# ─── Security Headers ──────────────────────────────────────────
 [[headers]]
   for = "/*"
   [headers.values]
