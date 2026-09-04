@@ -157,7 +157,7 @@ async function callGroq(systemPrompt, userContent) {
       'Content-Type': 'application/json'
     },
     body: JSON.stringify({
-      model: 'llama-3.1-70b-versatile',
+      model: 'groq/compound',
       messages: [
         { role: 'system', content: systemPrompt },
         { role: 'user', content: userContent }
@@ -172,7 +172,7 @@ async function callGroq(systemPrompt, userContent) {
 
 // Calls the Gemini API (gemini-1.5-flash) and returns the string response.
 async function callGemini(systemPrompt, userContent) {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${process.env.GEMINI_API_KEY}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=${process.env.GEMINI_API_KEY}`;
   const response = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -186,31 +186,6 @@ async function callGemini(systemPrompt, userContent) {
   return data.candidates[0].content.parts[0].text;
 }
 
-// Calls the NVIDIA NIM API and returns the string response.
-async function callNvidia(systemPrompt, userContent) {
-  const response = await fetch('https://api.openai.com/v1/chat/completions', {
-    method: 'POST',
-    headers: {
-      'Authorization': `Bearer ${process.env.OPENAI_API_KEY}`,
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({
-      model: 'gpt-4o',
-      messages: [
-        { role: 'system', content: systemPrompt },
-        { role: 'user', content: userContent }
-      ],
-      max_tokens: 1000
-    })
-  });
-  
-  if (!response.ok) {
-    throw new Error(`OpenAI API failed with status ${response.status}`);
-  }
-  
-  const data = await response.json();
-  return data.choices[0].message.content;
-}
 
 // Calls the NVIDIA NIM API and returns the string response.
 async function callNvidia(systemPrompt, userContent) {
@@ -221,7 +196,7 @@ async function callNvidia(systemPrompt, userContent) {
       'Content-Type': 'application/json'
     },
     body: JSON.stringify({
-      model: 'meta/llama-3.1-70b-instruct',
+      model: 'ibm/granite-3.0-8b-instruct',
       messages: [
         { role: 'system', content: systemPrompt },
         { role: 'user', content: userContent }
@@ -229,6 +204,7 @@ async function callNvidia(systemPrompt, userContent) {
       max_tokens: 1000
     })
   });
+
   
   if (!response.ok) {
     throw new Error(`NVIDIA API failed with status ${response.status}`);
