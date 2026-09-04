@@ -6,7 +6,7 @@
 
 [functions]
   node_bundler          = "esbuild"
-  external_node_modules = ["stripe", "node-fetch", "web-push", "node-cron"]
+  external_node_modules = ["stripe", "node-fetch", "web-push", "node-cron", "@supabase/supabase-js"]
 
 [functions.agent-scan]
   schedule = "0 0 * * *"
