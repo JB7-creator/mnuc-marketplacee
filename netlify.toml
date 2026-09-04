@@ -6,65 +6,63 @@
 
 [functions]
   node_bundler          = "esbuild"
-  external_node_modules = ["stripe", "node-fetch", "web-push"]
+  external_node_modules = ["stripe", "node-fetch", "web-push", "node-cron"]
+
+[functions.agent-scan]
+  schedule = "0 0 * * *"
+
+[functions.agent-vault]
+  schedule = "0 3 * * *"
+
+[functions.agent-daily]
+  schedule = "0 4 * * *"
+
 # ─── Pretty URLs ──────────────────────────────────────────────────────────────
 [[redirects]]
   from   = "/index.html"
   to     = "/"
   status = 301
   force  = true
-
 [[redirects]]
   from   = "/events"
   to     = "/events.html"
   status = 200
-
 [[redirects]]
   from   = "/deals"
   to     = "/deals.html"
   status = 200
-
 [[redirects]]
   from   = "/browse"
   to     = "/browse.html"
   status = 200
-
 [[redirects]]
   from   = "/listing"
   to     = "/listing.html"
   status = 200
-
 [[redirects]]
   from   = "/post"
   to     = "/post.html"
   status = 200
-
 [[redirects]]
   from   = "/login"
   to     = "/login.html"
   status = 200
-
 [[redirects]]
   from   = "/signup"
   to     = "/signup.html"
   status = 200
-
 [[redirects]]
   from   = "/dashboard"
   to     = "/dashboard.html"
   status = 200
-
 [[redirects]]
   from   = "/admin"
   to     = "/admin.html"
   status = 200
-
 [[redirects]]
   from   = "/directory"
   to     = "/directory.html"
   status = 200
-
-# 404 catch-all — must be last
 [[redirects]]
   from   = "/*"
   to     = "/404.html"
