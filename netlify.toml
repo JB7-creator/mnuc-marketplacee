@@ -6,25 +6,30 @@
 
 [functions]
   node_bundler          = "esbuild"
-  external_node_modules = ["stripe", "node-fetch", "web-push", "node-cron", "@supabase/supabase-js"]
+  external_node_modules = ["stripe", "node-fetch", "web-push", "node-cron"]
 
 [functions.agent-scan]
   schedule     = "0 0 * * *"
   node_bundler = "zisi"
+  included_files = ["netlify/functions/agent-utils.js"]
 
 [functions.agent-vault]
   schedule     = "0 3 * * *"
   node_bundler = "zisi"
+  included_files = ["netlify/functions/agent-utils.js"]
 
 [functions.agent-daily]
   schedule     = "0 4 * * *"
   node_bundler = "zisi"
+  included_files = ["netlify/functions/agent-utils.js"]
 
 [functions.agent-confirm]
-  node_bundler = "zisi"
+  node_bundler  = "zisi"
+  included_files = ["netlify/functions/agent-utils.js"]
 
 [functions.agent-weekly]
-  node_bundler = "zisi"
+  node_bundler  = "zisi"
+  included_files = ["netlify/functions/agent-utils.js"]
 
 # ─── Pretty URLs ───────────────────────────────────────────────
 [[redirects]]
