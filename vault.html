@@ -669,7 +669,7 @@ cloudinaryFd.append('resource_type', 'raw');
 cloudinaryFd.append('access_mode', 'public');
 
 const cloudRes = await fetch(
-  `https://api.cloudinary.com/v1_1/${CLOUDINARY_CONFIG.cloudName}/image/upload`,
+  `https://api.cloudinary.com/v1_1/${CLOUDINARY_CONFIG.cloudName}/raw/upload`,
   { method: 'POST', body: cloudinaryFd }
 );
 const cloudData = await cloudRes.json();
