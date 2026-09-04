@@ -23,7 +23,8 @@ const CLOUDINARY_CONFIG = {
   cloudName:      'dw9nbiwlf',
   uploadPreset:   'mnuc_market_preset',
   maxFileSize:    5242880, // 5MB
-  allowedFormats: ['jpg', 'jpeg', 'png', 'webp']
+  allowedFormats: ['jpg', 'jpeg', 'png', 'webp'],
+  pdfUploadPreset: 'mnuc_vault_pdfs'
 };
 
 // ── Shared Cloudinary Upload ────────────────────────────────

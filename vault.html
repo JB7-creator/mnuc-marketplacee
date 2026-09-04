@@ -664,9 +664,9 @@ async function submitPaperUpload() {
    // Upload to Cloudinary instead of Supabase Storage
 const cloudinaryFd = new FormData();
 cloudinaryFd.append('file', vaultState.selectedPdf);
-cloudinaryFd.append('upload_preset', CLOUDINARY_CONFIG.uploadPreset);
-cloudinaryFd.append('folder', 'mnuc-market/vault');
-cloudinaryFd.append('resource_type', 'image'); // raw = PDF
+cloudinaryFd.append('upload_preset', CLOUDINARY_CONFIG.pdfUploadPreset);
+cloudinaryFd.append('resource_type', 'raw');
+cloudinaryFd.append('access_mode', 'public');
 
 const cloudRes = await fetch(
   `https://api.cloudinary.com/v1_1/${CLOUDINARY_CONFIG.cloudName}/image/upload`,
