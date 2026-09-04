@@ -18,8 +18,10 @@
     "lint":          "node scripts/lint.js",
     "test":          "node tests/run-tests.js"
   },
-  "dependencies": {
-    "web-push":         "^3.6.7"
+   "dependencies": {
+    "web-push": "^3.6.7",
+    "node-fetch": "^2.7.0",
+    "@supabase/supabase-js": "^2.39.0"
   },
   "devDependencies": {
     "dotenv":           "^16.6.1",

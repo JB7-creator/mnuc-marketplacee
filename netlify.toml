@@ -8,6 +8,24 @@
   node_bundler          = "esbuild"
   external_node_modules = ["stripe", "node-fetch", "web-push", "node-cron", "@supabase/supabase-js"]
 
+[functions.agent-vault]
+  schedule = "0 3 * * *"
+  node_bundler = "zisi"
+
+[functions.agent-scan]
+  schedule = "0 0 * * *"
+  node_bundler = "zisi"
+
+[functions.agent-daily]
+  schedule = "0 4 * * *"
+  node_bundler = "zisi"
+
+[functions.agent-confirm]
+  node_bundler = "zisi"
+
+[functions.agent-weekly]
+  node_bundler = "zisi"
+
 [functions.agent-scan]
   schedule = "0 0 * * *"
 
