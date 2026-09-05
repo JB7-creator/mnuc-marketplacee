@@ -10,8 +10,8 @@ const {
 } = require('./agent-utils');
 
 
-const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
-const ALLOWED_CHAT_ID = parseInt(process.env.TELEGRAM_CHAT_ID, 10);
+const BOT_TOKEN = envValue('TELEGRAM_BOT_TOKEN');
+const ALLOWED_CHAT_ID = parseInt(envValue('TELEGRAM_CHAT_ID'), 10);
 
 /*
  * MNUC Agent glyph system.
@@ -52,7 +52,7 @@ async function sendTelegram(text) {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      chat_id: parseInt(process.env.TELEGRAM_CHAT_ID, 10),
+      chat_id: parseInt(envValue('TELEGRAM_CHAT_ID'), 10),
       text: text,
       parse_mode: 'Markdown'
     })
