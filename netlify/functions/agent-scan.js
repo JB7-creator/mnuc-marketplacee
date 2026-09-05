@@ -1,5 +1,4 @@
-// netlify/functions/agent-scan.js
-const fetch = require('node-fetch');
+// netlify/functions/agent-scan.j
 const {
   createSupabaseClient,
   generateRunId,

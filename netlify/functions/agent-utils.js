@@ -1,14 +1,14 @@
 // netlify/functions/agent-utils.js
 // Shared utilities module for the MNUC Market autonomous agent.
-
+const { envValue } = require('./env-utils');
 const { createClient } = require('@supabase/supabase-js');
-const fetch = require('node-fetch');
+const fetch = globalThis.fetch || require('node-fetch');
 
 // Initializes a Supabase client configured to bypass Row Level Security.
 function createSupabaseClient() {
   return createClient(
-    process.env.SUPABASE_URL,
-    process.env.SUPABASE_SERVICE_ROLE_KEY,
+    envValue('SUPABASE_URL'),
+    envValue('SUPABASE_SERVICE_ROLE_KEY'),
     { auth: { persistSession: false } }
   );
 }

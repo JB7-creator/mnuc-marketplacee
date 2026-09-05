@@ -1,5 +1,4 @@
 // netlify/functions/agent-daily.js
-const fetch = require('node-fetch');
 const {
   createSupabaseClient,
   generateRunId,

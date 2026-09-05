@@ -1,6 +1,6 @@
 // netlify/functions/agent-telegram.js
 // Two-way Telegram bot for MNUC Market agent control.
-
+const { envValue } = require('./env-utils');
 const {
   createSupabaseClient,
   generateRunId,
@@ -9,7 +9,6 @@ const {
   formatEATTime
 } = require('./agent-utils');
 
-const fetch = require('node-fetch');
 
 const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 const ALLOWED_CHAT_ID = parseInt(process.env.TELEGRAM_CHAT_ID, 10);
@@ -49,15 +48,18 @@ const ICONS = Object.freeze({
 // Sends a Telegram message back to the admin
 async function sendTelegram(text) {
   const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
-  await fetch(url, {
+  const res = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      chat_id: ALLOWED_CHAT_ID,
+      chat_id: parseInt(process.env.TELEGRAM_CHAT_ID, 10),
       text: text,
       parse_mode: 'Markdown'
     })
   });
+  const data = await res.json();
+  console.log('sendTelegram result:', JSON.stringify(data));
+  return data;
 }
 
 // /status — live platform summary
