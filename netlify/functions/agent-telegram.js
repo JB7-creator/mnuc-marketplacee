@@ -251,12 +251,11 @@ exports.handler = async (event) => {
 
     if (!message) return { statusCode: 200, body: 'OK' };
 
-    // Security — only respond to your chat ID
-    if (message.chat?.id !== ALLOWED_CHAT_ID) {
-      console.warn('Unauthorized Telegram access attempt from chat:', message.chat?.id);
-      return { statusCode: 200, body: 'OK' };
-    }
-
+// Security — only respond to your chat ID
+if (String(message.chat?.id) !== String(process.env.TELEGRAM_CHAT_ID)) {
+  console.warn('Unauthorized attempt from:', message.chat?.id, 'expected:', process.env.TELEGRAM_CHAT_ID);
+  return { statusCode: 200, body: 'OK' };
+}
     const text = (message.text || '').trim();
     const parts = text.split(' ');
     const command = parts[0].toLowerCase().split('@')[0];
