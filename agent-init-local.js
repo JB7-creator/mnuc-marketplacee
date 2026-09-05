@@ -5,7 +5,7 @@ const {
   logAction,
   sendWhatsApp,
   isScamPhrase
-} = require('./agent-utils');
+} = require('./netlify/functions/agent-utils');
 
 async function runInit() {
   try {

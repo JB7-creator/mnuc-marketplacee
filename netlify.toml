@@ -17,6 +17,9 @@
 [functions.agent-daily]
   schedule = "0 4 * * *"
 
+  [functions.agent-telegram]
+  included_files = ["netlify/functions/agent-utils.js"]
+
 # ─── Pretty URLs ───────────────────────────────────────────────
 [[redirects]]
   from   = "/index.html"
@@ -67,6 +70,7 @@
   from   = "/*"
   to     = "/404.html"
   status = 404
+  
 
 # ─── Security Headers ──────────────────────────────────────────
 [[headers]]
