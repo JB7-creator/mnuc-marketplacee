@@ -254,7 +254,7 @@ exports.handler = async (event) => {
     if (!message) return { statusCode: 200, body: 'OK' };
 
 // Security — only respond to your chat ID
-if (String(message.chat?.id) !== String(process.env.TELEGRAM_CHAT_ID)) {
+if (String(message.chat?.id) !== String(envValue('TELEGRAM_CHAT_ID'))) {
   console.warn('Unauthorized attempt from:', message.chat?.id, 'expected:', process.env.TELEGRAM_CHAT_ID);
   return { statusCode: 200, body: 'OK' };
 }
