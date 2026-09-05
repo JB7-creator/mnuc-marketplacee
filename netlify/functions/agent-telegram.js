@@ -259,7 +259,7 @@ exports.handler = async (event) => {
 
     const text = (message.text || '').trim();
     const parts = text.split(' ');
-    const command = parts[0].toLowerCase();
+    const command = parts[0].toLowerCase().split('@')[0];
     const arg = parts[1] || null;
 
     const supabase = createSupabaseClient();
