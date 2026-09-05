@@ -232,7 +232,9 @@ function offlineHTML() {
     <p style="color:var(--text-muted);font-size:0.9rem">Check your connection and refresh the page.</p>
   </div>`;
 }
-window.offlineHTML = offlineHTML;
+if (typeof window !== 'undefined') {
+  window.offlineHTML = offlineHTML;
+}
 
 function emptyState(icon, title, sub, action='') {
   return `<div class="empty-state"><div class="empty-icon">${icon}</div><h3>${title}</h3><p>${sub}</p>${action}</div>`;
@@ -1097,7 +1099,7 @@ async function registerServiceWorker() {
   }
 }
 
-window._showPushPrompt = function _showPushPrompt(reg, userId) {
+function _showPushPrompt(reg, userId) {
   if (document.getElementById('push-prompt')) return;
 
   const prompt = document.createElement('div');
@@ -1238,8 +1240,7 @@ async function _savePushSub(sub, userId) {
   }, { onConflict: 'user_id,endpoint' });
   if (error) console.error('Push sub save error:', error);
 }
-window._showPushPrompt = window._showPushPrompt || _showPushPrompt;
-window.registerServiceWorker = registerServiceWorker;
+
 
 
 // ── Cloudinary upload ─────────────────────────────────────────
@@ -1430,21 +1431,21 @@ function createFeedbackWidget() {
 const _fbData = { experience: null, found: null, improve: null, recommend: null };
 let _fbStep = 1;
 
-window.toggleFeedbackWidget = function() {
+function toggleFeedbackWidget() {
   document.getElementById('fb-panel').classList.toggle('fb-hidden');
-};
-window.dismissFeedbackWidget = function() {
+}
+function dismissFeedbackWidget() {
   sessionStorage.setItem('fb_dismissed', '1');
   document.getElementById('fb-widget')?.remove();
-};
+}
 
-window.selectFb = function(btn, field) {
+function selectFb(btn, field) {
   const row = btn.parentElement;
   row.querySelectorAll('.fb-emoji,.fb-opt').forEach(b => b.classList.remove('selected'));
   btn.classList.add('selected');
   _fbData[field] = btn.dataset.val;
   setTimeout(() => goFbStep(_fbStep + 1), 320);
-};
+}
 
 function goFbStep(n) {
   document.getElementById(`fb-step-${_fbStep}`)?.classList.remove('active');
@@ -1455,7 +1456,7 @@ function goFbStep(n) {
   document.getElementById('fb-progress-fill').style.width = pct + '%';
 }
 
-window.submitFeedback = async function() {
+async function submitFeedback() {
   const other = document.getElementById('fb-other')?.value.trim() || null;
   const btn = document.querySelector('.fb-submit-btn');
   if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
@@ -1475,10 +1476,10 @@ window.submitFeedback = async function() {
   sessionStorage.setItem('fb_submitted', '1');
   goFbStep('done');
   setTimeout(() => document.getElementById('fb-widget')?.remove(), 3000);
-};
+}
 
 function injectFeedbackStyles() {
-  if (document.getElementById('fb-styles')) return;
+  if (typeof document === 'undefined' || document.getElementById('fb-styles')) return;
   const s = document.createElement('style');
   s.id = 'fb-styles';
   s.textContent = `
@@ -1642,6 +1643,7 @@ function injectFeedbackStyles() {
 
 // Show widget after 60 seconds or 3 page views
 (function() {
+  if (typeof sessionStorage === 'undefined') return;
   if (sessionStorage.getItem('fb_submitted') === '1') return;
   if (sessionStorage.getItem('fb_dismissed') === '1') return;
   let views = parseInt(sessionStorage.getItem('fb_views') || '0') + 1;
@@ -1703,7 +1705,12 @@ if (typeof window !== 'undefined') {
   window.iconHTML               = iconHTML;
   window.openAdminWA            = openAdminWA;
   window.sbUserToNavUser        = sbUserToNavUser;
-window.doLogout               = doLogout;
+  window.doLogout               = doLogout;
+  window._showPushPrompt        = _showPushPrompt;
+  window.toggleFeedbackWidget   = toggleFeedbackWidget;
+  window.dismissFeedbackWidget  = dismissFeedbackWidget;
+  window.selectFb               = selectFb;
+  window.submitFeedback         = submitFeedback;
 }
 
 // ── Rate Limiter (Fix for missing function) ─────────────────
@@ -1725,6 +1732,8 @@ if (typeof module !== 'undefined' && module.exports) {
 }
 // Body visible immediately — auth fix above handles loaded class
 // Fallback: ensure body is never invisible longer than 800ms
-setTimeout(function() {
-  document.body.classList.add('loaded');
-}, 800);
+if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+  setTimeout(function() {
+    if (document.body) document.body.classList.add('loaded');
+  }, 800);
+}

@@ -47,17 +47,35 @@ const ICONS = Object.freeze({
 
 // Sends a Telegram message back to the admin
 async function sendTelegram(text) {
-  const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
-  const res = await fetch(url, {
+  const token = envValue('TELEGRAM_BOT_TOKEN');
+  const chatId = envValue('TELEGRAM_CHAT_ID');
+  if (!token || !chatId) {
+    console.error('sendTelegram error: TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID missing.');
+    return { ok: false, error: 'Missing configuration' };
+  }
+  const url = `https://api.telegram.org/bot${token}/sendMessage`;
+  let res = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      chat_id: parseInt(envValue('TELEGRAM_CHAT_ID'), 10),
+      chat_id: parseInt(chatId, 10),
       text: text,
       parse_mode: 'Markdown'
     })
   });
-  const data = await res.json();
+  let data = await res.json();
+  if (!data.ok) {
+    console.warn('sendTelegram Markdown failed:', data.description, '- retrying plain text');
+    res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: parseInt(chatId, 10),
+        text: text
+      })
+    });
+    data = await res.json();
+  }
   console.log('sendTelegram result:', JSON.stringify(data));
   return data;
 }
@@ -232,10 +250,10 @@ function handleHelp() {
     `${ICONS.status}    /status — Platform summary\n` +
     `${ICONS.flagged}    /flagged — List flagged listings\n` +
     `${ICONS.reports}    /reports — Open reports\n` +
-    `${ICONS.agent}    /describe <id> — AI analysis of a listing\n` +
-    `${ICONS.approve}    /approve <id> — Approve a listing\n` +
-    `${ICONS.suspend}    /suspend <id> — Suspend a listing\n` +
-    `${ICONS.ban}    /ban <user_id> — Ban a user\n` +
+    `${ICONS.agent}    /describe [id] — AI analysis of a listing\n` +
+    `${ICONS.approve}    /approve [id] — Approve a listing\n` +
+    `${ICONS.suspend}    /suspend [id] — Suspend a listing\n` +
+    `${ICONS.ban}    /ban [user_id] — Ban a user\n` +
     `${ICONS.logs}    /logs — Recent agent activity\n` +
     `${ICONS.help}    /help — Show this menu`;
 }
@@ -249,35 +267,62 @@ exports.handler = async (event) => {
     }
 
     const body = JSON.parse(event.body || '{}');
-    const message = body?.message;
+    const message = body?.message || body?.edited_message;
 
     if (!message) return { statusCode: 200, body: 'OK' };
 
-// Security — only respond to your chat ID
-if (String(message.chat?.id) !== String(envValue('TELEGRAM_CHAT_ID'))) {
-  console.warn('Unauthorized attempt from:', message.chat?.id, 'expected:', process.env.TELEGRAM_CHAT_ID);
-  return { statusCode: 200, body: 'OK' };
-}
+    // Security — only respond to your chat ID
+    const expectedChatId = envValue('TELEGRAM_CHAT_ID');
+    const incomingChatId = String(message.chat?.id || '');
+    if (!expectedChatId || incomingChatId !== expectedChatId) {
+      console.warn('Unauthorized attempt from:', incomingChatId, 'expected:', expectedChatId);
+      return { statusCode: 200, body: 'OK' };
+    }
+
     const text = (message.text || '').trim();
-    const parts = text.split(' ');
-    const command = parts[0].toLowerCase().split('@')[0];
+    if (!text) return { statusCode: 200, body: 'OK' };
+
+    const parts = text.split(/\s+/);
+    let command = parts[0].toLowerCase().split('@')[0];
+    if (!command.startsWith('/')) {
+      command = '/' + command;
+    }
     const arg = parts[1] || null;
 
     const supabase = createSupabaseClient();
     let reply = '';
 
     switch (command) {
-      case '/status':   reply = await handleStatus(supabase); break;
-      case '/describe': reply = await handleDescribe(supabase, arg); break;
-      case '/suspend':  reply = await handleSuspend(supabase, arg); break;
-      case '/approve':  reply = await handleApprove(supabase, arg); break;
-      case '/ban':      reply = await handleBan(supabase, arg); break;
-      case '/reports':  reply = await handleReports(supabase); break;
-      case '/flagged':  reply = await handleFlagged(supabase); break;
-      case '/logs':     reply = await handleLogs(supabase); break;
-      case '/help':     reply = handleHelp(); break;
+      case '/start':
+      case '/help':
+        reply = handleHelp();
+        break;
+      case '/status':
+        reply = await handleStatus(supabase);
+        break;
+      case '/describe':
+        reply = await handleDescribe(supabase, arg);
+        break;
+      case '/suspend':
+        reply = await handleSuspend(supabase, arg);
+        break;
+      case '/approve':
+        reply = await handleApprove(supabase, arg);
+        break;
+      case '/ban':
+        reply = await handleBan(supabase, arg);
+        break;
+      case '/reports':
+        reply = await handleReports(supabase);
+        break;
+      case '/flagged':
+        reply = await handleFlagged(supabase);
+        break;
+      case '/logs':
+        reply = await handleLogs(supabase);
+        break;
       default:
-        reply = `${ICONS.unknown} Unknown command. Type /help to see all commands.`;
+        reply = `${ICONS.unknown} Unknown command: ${command}. Type /help to see all commands.`;
     }
 
     await sendTelegram(reply);

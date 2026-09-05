@@ -148,12 +148,13 @@ async function sendOnce(supabase, eventType, targetId, notificationPayload) {
   return true;
 }
 
-// Calls the Groq API (Llama 3.1 70b) and returns the string response.
+// Calls the Groq API and returns the string response.
 async function callGroq(systemPrompt, userContent) {
+  const apiKey = envValue('GROQ_API_KEY');
   const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
     method: 'POST',
     headers: {
-      'Authorization': `Bearer ${process.env.GROQ_API_KEY}`,
+      'Authorization': `Bearer ${apiKey}`,
       'Content-Type': 'application/json'
     },
     body: JSON.stringify({
@@ -170,9 +171,10 @@ async function callGroq(systemPrompt, userContent) {
   return data.choices[0].message.content;
 }
 
-// Calls the Gemini API (gemini-1.5-flash) and returns the string response.
+// Calls the Gemini API and returns the string response.
 async function callGemini(systemPrompt, userContent) {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=${process.env.GEMINI_API_KEY}`;
+  const apiKey = envValue('GEMINI_API_KEY');
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=${apiKey}`;
   const response = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
