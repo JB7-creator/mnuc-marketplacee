@@ -1041,22 +1041,7 @@ function createCookieConsentBar() {
 
 // ── WhatsApp channel banner ───────────────────────────────────
 function createWhatsAppChannelBanner() {
-  if (sessionStorage.getItem('wa_banner_dismissed')==='1' || document.getElementById('channel-session-banner')) return;
-  const path = window.location.pathname.split('/').pop() || 'index.html';
-  if (path !== 'index.html' && path !== 'browse.html') return;
-  const banner = document.createElement('div');
-  banner.id = 'channel-session-banner'; banner.className = 'channel-session-banner wa-channel-banner';
-  banner.innerHTML = `<span>📲 Join the MNUC Market WhatsApp Channel — daily deals & campus updates</span>
-    <a class="btn btn-wa btn-sm" href="https://whatsapp.com/channel/0029VbCZJsl3AzNNgRpd7u31" target="_blank" rel="noreferrer">Join →</a>
-    <button class="btn btn-ghost btn-sm" type="button" aria-label="Dismiss">×</button>`;
-  banner.querySelector('button').addEventListener('click', () => {
-    sessionStorage.setItem('wa_banner_dismissed','1');
-    banner.classList.add('is-hiding');
-    setTimeout(()=>banner.remove(),220);
-  });
-  const nav = document.getElementById('navbar');
-  if (nav?.nextSibling) nav.parentNode.insertBefore(banner, nav.nextSibling);
-  else document.body.appendChild(banner);
+  return; // Top WhatsApp channel banner disabled per user request
 }
 
 // ── Service worker ────────────────────────────────────────────

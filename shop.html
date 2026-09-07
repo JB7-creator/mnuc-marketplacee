@@ -110,7 +110,7 @@
 <!-- ════════════════════════════════════════════
      ORDER MODAL
 ════════════════════════════════════════════ -->
-<div class="modal-overlay" id="order-overlay" onclick="closeOrderIfOutside(event)">
+<div class="modal-overlay hidden" id="order-overlay" onclick="closeOrderIfOutside(event)">
   <div class="modal order-modal">
     <div class="modal-header">
       <div class="modal-title">Place Order</div>
@@ -198,7 +198,7 @@
 <!-- ════════════════════════════════════════════
      PRODUCT DETAIL MODAL
 ════════════════════════════════════════════ -->
-<div class="modal-overlay" id="prod-overlay" onclick="closeProdIfOutside(event)">
+<div class="modal-overlay hidden" id="prod-overlay" onclick="closeProdIfOutside(event)">
   <div class="modal prod-modal">
     <button class="prod-close" onclick="closeProd()" aria-label="Close">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -215,7 +215,7 @@
           <div class="prod-name" id="pm-name"></div>
           <div class="prod-price" id="pm-price"></div>
           <p class="prod-desc" id="pm-desc"></p>
-          <div class="prod-delivery" id="pm-delivery">Delivered to MNUC Gate · 1-3 days</div>
+          <div class="prod-delivery" id="pm-del-info">Delivered to MNUC Gate · 1-3 days</div>
           <div class="prod-stock-label" id="pm-stock"></div>
           <div class="prod-actions">
             <a id="pm-wa-btn" href="#" class="btn btn-wa btn-block" target="_blank" rel="noopener">WhatsApp JBEE to Order</a>
@@ -247,7 +247,8 @@ function showToast(msg, type='info'){ const c = document.getElementById('toast-c
 
 // Enforce 1:1 square aspect ratio for perfect Airbnb-style grids
 function cldUrl(url, { w = 600, h = 600, crop = 'fill', gravity = 'auto', q = 'auto:best' } = {}) {
-  if (!url || !url.includes('res.cloudinary.com')) return url;
+  if (!url) return '';
+  if (!url.includes('res.cloudinary.com')) return url;
   const marker = '/upload/';
   const idx = url.indexOf(marker);
   if (idx === -1) return url;
@@ -351,15 +352,15 @@ function openProd(id){
   const p = allProducts.find(x=>x.id===id);
   if(!p) return;
   currentProduct = p;
-  const img = p.images?.[0]||'';
-  document.getElementById('pm-img').src = cldUrl(img,{w:800,h:800});
-  document.getElementById('pm-img').alt = p.title;
+const img = Array.isArray(p.images) && p.images[0] ? p.images[0] : '';
+document.getElementById('pm-img').src = img ? cldUrl(img,{w:800,h:800}) : '';
+document.getElementById('pm-img').alt = p.title;
   document.getElementById('pm-cat').textContent = p.category;
   document.getElementById('pm-badge-slot').innerHTML = p.badge ? `<span class="card-badge badge-${badgeClass(p.badge)}" style="position:static;display:inline-flex;margin-bottom:4px">${esc(p.badge)}</span>` : '';
   document.getElementById('pm-name').textContent = p.title;
   document.getElementById('pm-price').textContent = `KES ${Number(p.price).toLocaleString()}`;
   document.getElementById('pm-desc').textContent = p.description || 'Quality campus product. Contact JBEE for more details.';
-  document.getElementById('pm-delivery').textContent = p.delivery_info || 'Delivered to MNUC Gate · 1–3 days';
+  document.getElementById('pm-del-info').textContent = p.delivery_info || 'Delivered to MNUC Gate · 1–3 days';
   const se = document.getElementById('pm-stock');
   se.className = 'prod-stock-label ' + (p.stock===0?'stock-out':p.stock<=5?'stock-low':'stock-ok');
   se.textContent = p.stock===0 ? 'Out of stock' : p.stock<=5 ? `Only ${p.stock} left` : `${p.stock} in stock`;
@@ -369,10 +370,12 @@ function openProd(id){
   if(p.stock===0){ ob.disabled=true; ob.textContent='Out of stock'; } else { ob.disabled=false; ob.textContent='Order on Site Instead'; }
   document.getElementById('pm-wa-btn').href = `https://wa.me/${JBEE_WA}?text=${waMsg(p)}`;
   loadReviews(p.id);
+  document.getElementById('prod-overlay').querySelector('.prod-right').scrollTop = 0;
+  document.getElementById('prod-overlay').classList.remove('hidden');
   document.getElementById('prod-overlay').classList.add('open');
   document.body.style.overflow='hidden';
 }
-function closeProd(){ document.getElementById('prod-overlay').classList.remove('open'); document.body.style.overflow=''; }
+function closeProd(){ document.getElementById('prod-overlay').classList.remove('open'); document.getElementById('prod-overlay').classList.add('hidden'); document.body.style.overflow=''; }
 function closeProdIfOutside(e){ if(e.target===document.getElementById('prod-overlay')) closeProd(); }
 function switchThumb(el,url){ document.querySelectorAll('.prod-thumb').forEach(t=>t.classList.remove('active')); el.classList.add('active'); document.getElementById('pm-img').src=url; }
 function openOrderFromModal(){ closeProd(); if(currentProduct) openOrder(currentProduct.id); }
@@ -465,10 +468,11 @@ async function openOrder(id){
   document.getElementById('qty-val').textContent = 1;
   updateOrderTotal();
   selectPay('on_delivery');
+  document.getElementById('order-overlay').classList.remove('hidden');
   document.getElementById('order-overlay').classList.add('open');
   document.body.style.overflow='hidden';
 }
-function closeOrder(){ document.getElementById('order-overlay').classList.remove('open'); document.body.style.overflow=''; }
+function closeOrder(){ document.getElementById('order-overlay').classList.remove('open'); document.getElementById('order-overlay').classList.add('hidden'); document.body.style.overflow=''; }
 function closeOrderIfOutside(e){ if(e.target===document.getElementById('order-overlay')) closeOrder(); }
 
 function changeQty(delta){

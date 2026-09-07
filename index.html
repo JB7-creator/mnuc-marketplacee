@@ -35,12 +35,6 @@
 </head>
 <body class="home-page">
 
-<!-- WhatsApp Channel Banner -->
-<div id="channel-session-banner" class="channel-session-banner wa-channel-banner" style="display:none">
-  <span>Join the MNUC Market WhatsApp Channel for daily deals, events and campus updates</span>
-  <a class="btn btn-wa btn-sm" href="https://whatsapp.com/channel/0029VbCZJsl3AzNNgRpd7u31" target="_blank" rel="noreferrer">Join</a>
-  <button class="btn btn-ghost btn-sm" type="button" id="channel-banner-dismiss" aria-label="Dismiss">×</button>
-</div>
 <div id="fresher-countdown-banner" class="fresher-countdown-banner" style="display:none"></div>
 <nav class="navbar" id="navbar"></nav>
 
@@ -462,13 +456,7 @@
 
   /* ── Banners ── */
   function setupWhatsAppBanner() {
-    const banner = document.getElementById('channel-session-banner');
-    if (!banner) return;
-    if (sessionStorage.getItem('wa_banner_dismissed') === '1') { banner.remove(); return; }
-    banner.style.display = 'flex';
-    document.getElementById('channel-banner-dismiss')?.addEventListener('click', () => {
-      sessionStorage.setItem('wa_banner_dismissed', '1'); banner.remove();
-    });
+    return; // Top WhatsApp channel banner disabled per user request
   }
   function setupFresherBanner() {
     const banner = document.getElementById('fresher-countdown-banner');
@@ -497,7 +485,7 @@
     try {
       const [lr, ur] = await Promise.allSettled([
         sb.from('listings').select('*', { count: 'exact', head: true }).eq('status', 'active'),
-        sb.from('public_profiles').select('*', { count: 'exact', head: true })
+        sb.from('profiles').select('*', { count: 'exact', head: true })
       ]);
       animateCounter(sl, lr.status === 'fulfilled' && !lr.value.error ? lr.value.count : 0);
       animateCounter(ss, ur.status === 'fulfilled' && !ur.value.error ? ur.value.count : 0);

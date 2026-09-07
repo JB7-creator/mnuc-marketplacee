@@ -278,11 +278,11 @@ function applyBaseFilters(query, mode) {
     query = query.gte('created_at', start.toISOString());
   }
   if (activeQuick === 'budget') query = query.gt('price', 0).lte('price', 500);
+  const fresherParam = new URLSearchParams(location.search).get('fresher');
+  if (fresherParam === '1') {
+    query = query.in('category', ['beddings', 'rentals', 'books', 'electronics']);
+  }
   return query;
-}
-const fresherParam = new URLSearchParams(location.search).get('fresher');
-if (fresherParam === '1') {
-  query = query.in('category', ['beddings', 'rentals', 'books', 'electronics']);
 }
 
 function applySort(query) {

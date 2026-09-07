@@ -51,11 +51,12 @@
     </div>
     <div class="filter-sep"></div>
     <div class="filter-pill-group" role="group" aria-label="Year filter">
-     <button class="filter-pill" data-filter="year" data-val="2027" onclick="setFilter('year','2027',this)">2027</button>
-<button class="filter-pill" data-filter="year" data-val="2026" onclick="setFilter('year','2026',this)">2026</button>
-<button class="filter-pill" data-filter="year" data-val="2025" onclick="setFilter('year','2025',this)">2025</button>
-<button class="filter-pill" data-filter="year" data-val="2024" onclick="setFilter('year','2024',this)">2024</button>
-<button class="filter-pill" data-filter="year" data-val="2023" onclick="setFilter('year','2023',this)">2023</button>
+      <button class="filter-pill active" data-filter="year" data-val="" onclick="setFilter('year','',this)">All Years</button>
+      <button class="filter-pill" data-filter="year" data-val="2027" onclick="setFilter('year','2027',this)">2027</button>
+      <button class="filter-pill" data-filter="year" data-val="2026" onclick="setFilter('year','2026',this)">2026</button>
+      <button class="filter-pill" data-filter="year" data-val="2025" onclick="setFilter('year','2025',this)">2025</button>
+      <button class="filter-pill" data-filter="year" data-val="2024" onclick="setFilter('year','2024',this)">2024</button>
+      <button class="filter-pill" data-filter="year" data-val="2023" onclick="setFilter('year','2023',this)">2023</button>
     </div>
     <div class="filter-sep"></div>
     <div class="filter-pill-group" role="group" aria-label="Paper type filter">
@@ -325,6 +326,8 @@ document.addEventListener('DOMContentLoaded', async function () {
   const p = new URLSearchParams(window.location.search);
   if (p.get('q')) { vaultState.query = p.get('q'); document.getElementById('vault-search-input').value = p.get('q'); }
   if (p.get('institution')) { vaultState.institution = p.get('institution'); activateFilterPill('institution', p.get('institution')); }
+  if (p.get('year')) { vaultState.year = p.get('year'); activateFilterPill('year', p.get('year')); }
+  if (p.get('semester')) { vaultState.semester = p.get('semester'); activateFilterPill('semester', p.get('semester')); }
   if (p.get('course')) { vaultState.query = p.get('course'); document.getElementById('vault-search-input').value = p.get('course'); }
 
   await Promise.all([ loadPapers(false), loadStats(), loadLeaderboard(), loadPopularCourses() ]);
