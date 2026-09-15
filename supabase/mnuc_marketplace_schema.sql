@@ -208,6 +208,12 @@ create table public.exam_papers (
   title text not null,
   course_code text not null,
   course_name text,
+  unit_code text,
+  unit_name text,
+  programme_code text default 'GENERAL',
+  material_type text default 'exam_paper' check (material_type in ('exam_paper', 'cat', 'marking_scheme', 'lecture_notes', 'revision_kit')),
+  assessment_type text default 'main' check (assessment_type in ('main', 'cat_1', 'cat_2', 'supp', 'special')),
+  has_solution boolean default false,
   institution text default 'MNUC' check (institution in ('MNUC','KU','Other')),
   year integer not null check (year between 2000 and 2030),
   semester public.paper_semester not null,
@@ -527,16 +533,26 @@ create trigger listings_search_update
 create or replace function public.update_papers_search_vector()
 returns trigger as $$
 begin
+  if new.unit_code is null or new.unit_code = '' then
+    new.unit_code := upper(trim(new.course_code));
+  end if;
+  if new.unit_name is null or new.unit_name = '' then
+    new.unit_name := new.course_name;
+  end if;
+
   new.search_vector :=
-    setweight(to_tsvector('english', coalesce(new.course_code, '')), 'A') ||
-    setweight(to_tsvector('english', coalesce(new.title, '')), 'A') ||
-    setweight(to_tsvector('english', coalesce(new.course_name, '')), 'B');
+    setweight(to_tsvector('english', coalesce(new.unit_code, '')), 'A') ||
+    setweight(to_tsvector('english', coalesce(new.unit_name, '')), 'A') ||
+    setweight(to_tsvector('english', coalesce(new.title, '')), 'B') ||
+    setweight(to_tsvector('english', coalesce(new.material_type, '')), 'C') ||
+    setweight(to_tsvector('english', coalesce(new.programme_code, '')), 'C') ||
+    setweight(to_tsvector('english', coalesce(new.institution, '')), 'C');
   return new;
 end;
 $$ language plpgsql;
 
 create trigger papers_search_update
-  before insert or update of title, course_code, course_name
+  before insert or update of title, course_code, course_name, unit_code, unit_name, material_type
   on public.exam_papers
   for each row execute function public.update_papers_search_vector();
 

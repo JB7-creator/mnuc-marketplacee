@@ -3,162 +3,210 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Academic Vault — Past Papers & Study Notes | MNUC Market</title>
-<meta name="description" content="Searchable past exam papers, CATs, and study notes for MNUC, KU and more. Free downloads for MNUC students.">
+<title>Academic Vault — Past Papers, CATs & Study Notes | MNUC Market</title>
+<meta name="description" content="Browse past exam papers, CATs and study notes by course and unit code for MNUC, KU and more. Free downloads.">
 <link rel="canonical" href="https://mnuc-marketplace.netlify.app/vault.html">
 <meta name="theme-color" content="#0E2040">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230E2040'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-size='46' font-family='Arial' font-weight='700' fill='%23C9A227'%3EV%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20260601-mvp">
+<link rel="stylesheet" href="css/style.css?v=20260604-v4">
+<link rel="stylesheet" href="css/vault.css?v=20260604-v4">
 </head>
 <body class="vault-page">
+
 <nav class="navbar" id="navbar" aria-label="Main navigation"></nav>
 
-<section class="vault-hero">
-  <div class="vault-hero-inner">
-    <div class="vault-eyebrow">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-      Academic Vault
+<!-- ═══════════ ZONE 2 · STICKY SEARCH ═══════════ -->
+<div class="vault-sticky-search">
+  <div class="vault-search-outer">
+    <div class="vault-search-container">
+      <form class="vault-search-bar" id="vault-search-form" onsubmit="doVaultSearch(); return false;" role="search">
+        <span class="vs-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></span>
+        <input type="text" id="vault-search-input" placeholder="Search by unit code e.g. SCO 102, unit name, or course…" autocomplete="off" aria-label="Search past papers by unit code, unit name or course">
+        <button type="button" class="vs-clear hidden" id="vault-search-clear" onclick="clearSearchInput()" aria-label="Clear search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <span class="search-kbd-badge" title="Press / to search">/</span>
+        <button type="submit" class="vs-go">Search</button>
+      </form>
+      <!-- Autocomplete: Courses (client-side) + Units (server) + search-all -->
+      <div class="vault-autocomplete-results" id="vault-autocomplete-results"></div>
     </div>
-    <h1>Never Hunt for<br><span>Past Papers Again.</span></h1>
-    <p>Every past exam, CAT, and study note for MNUC, KU and more — searchable, organized, and free for students.</p>
-
-    <form class="vault-search-wrap" id="vault-search-form" onsubmit="return false;">
-      <input type="text" id="vault-search-input" placeholder="Search by course code, name e.g. ICT 101..." autocomplete="off" aria-label="Search exam papers">
-      <button class="vault-search-btn" type="submit" onclick="doVaultSearch()" aria-label="Search">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
-      </button>
-    </form>
-
-    <div class="vault-stats-row" id="vault-stats">
-      <div class="vault-stat"><strong id="stat-papers">—</strong><span>Papers Available</span></div>
-      <div class="vault-stat"><strong id="stat-downloads">—</strong><span>Total Downloads</span></div>
-      <div class="vault-stat"><strong id="stat-courses">—</strong><span>Courses Covered</span></div>
-      <div class="vault-stat"><strong>Free</strong><span>For Students</span></div>
-    </div>
-  </div>
-</section>
-
-<div class="vault-filter-bar" id="filter-bar">
-  <div class="vault-filter-inner">
-    <div class="filter-pill-group" role="group" aria-label="Institution filter">
-      <button class="filter-pill active" data-filter="institution" data-val="" onclick="setFilter('institution','',this)">All</button>
-      <button class="filter-pill" data-filter="institution" data-val="MNUC" onclick="setFilter('institution','MNUC',this)">MNUC</button>
-      <button class="filter-pill" data-filter="institution" data-val="KU" onclick="setFilter('institution','KU',this)">KU</button>
-      <button class="filter-pill" data-filter="institution" data-val="Other" onclick="setFilter('institution','Other',this)">Other</button>
-    </div>
-    <div class="filter-sep"></div>
-    <div class="filter-pill-group" role="group" aria-label="Year filter">
-      <button class="filter-pill active" data-filter="year" data-val="" onclick="setFilter('year','',this)">All Years</button>
-      <button class="filter-pill" data-filter="year" data-val="2027" onclick="setFilter('year','2027',this)">2027</button>
-      <button class="filter-pill" data-filter="year" data-val="2026" onclick="setFilter('year','2026',this)">2026</button>
-      <button class="filter-pill" data-filter="year" data-val="2025" onclick="setFilter('year','2025',this)">2025</button>
-      <button class="filter-pill" data-filter="year" data-val="2024" onclick="setFilter('year','2024',this)">2024</button>
-      <button class="filter-pill" data-filter="year" data-val="2023" onclick="setFilter('year','2023',this)">2023</button>
-    </div>
-    <div class="filter-sep"></div>
-    <div class="filter-pill-group" role="group" aria-label="Paper type filter">
-      <button class="filter-pill active" data-filter="semester" data-val="" onclick="setFilter('semester','',this)">All Types</button>
-      <button class="filter-pill" data-filter="semester" data-val="1" onclick="setFilter('semester','1',this)">Sem 1</button>
-      <button class="filter-pill" data-filter="semester" data-val="2" onclick="setFilter('semester','2',this)">Sem 2</button>
-      <button class="filter-pill" data-filter="semester" data-val="CAT1" onclick="setFilter('semester','CAT1',this)">CAT 1</button>
-      <button class="filter-pill" data-filter="semester" data-val="CAT2" onclick="setFilter('semester','CAT2',this)">CAT 2</button>
-      <button class="filter-pill" data-filter="semester" data-val="supp" onclick="setFilter('semester','supp',this)">Supp</button>
-      <button class="filter-pill" data-filter="semester" data-val="Notes" onclick="setFilter('semester','Notes',this)">Notes</button>
-    </div>
-    <select class="form-select vault-sort-select" id="vault-sort" onchange="loadPapers(false)" aria-label="Sort papers">
-      <option value="download_count_desc">Most Downloaded</option>
-      <option value="created_at_desc">Newest First</option>
-      <option value="year_desc">Latest Year</option>
-      <option value="course_code_asc">Course Code A-Z</option>
-    </select>
   </div>
 </div>
 
-<div class="vault-layout">
-  <div>
-    <div class="upload-cta-banner" id="upload-cta-banner">
-      <div class="upload-cta-icon">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+<!-- ═══════════ ZONE 3 · COMPACT FILTER ROW ═══════════ -->
+<div class="vault-filter-row" id="vault-filter-row">
+  <div class="vault-filter-inner">
+    <div class="inst-chips" id="inst-chips" role="group" aria-label="Filter by institution">
+      <button type="button" class="inst-chip" data-inst="">All</button>
+      <button type="button" class="inst-chip" data-inst="MNUC">MNUC</button>
+      <button type="button" class="inst-chip" data-inst="KU">KU</button>
+      <button type="button" class="inst-chip" data-inst="Other">Other</button>
+    </div>
+
+    <div class="vault-filter-right">
+      <button type="button" class="clear-filters-link hidden" id="clear-filters-link" onclick="clearAllFilters()">Clear</button>
+      <button type="button" class="filters-btn" id="filters-btn" onclick="toggleFilterPanel()" aria-haspopup="dialog" aria-expanded="false">
+        Filters <span class="fb-count hidden" id="filters-count">0</span><span class="fb-caret">▾</span>
+      </button>
+      <select class="filter-select" id="vault-sort" onchange="onSortChange(this.value)" aria-label="Sort papers">
+        <option value="download_count_desc">Most Downloaded</option>
+        <option value="created_at_desc">Newest</option>
+        <option value="year_desc">Latest Year</option>
+        <option value="course_code_asc">Code A–Z</option>
+      </select>
+
+      <!-- One panel = desktop popover + mobile bottom sheet -->
+      <div class="filter-sheet-overlay hidden" id="filter-sheet-overlay" onclick="closeFilterPanel()"></div>
+      <div class="filter-panel hidden" id="filter-panel" role="dialog" aria-label="Filter papers by year and type">
+        <div class="fp-grabber"></div>
+        <div class="fp-head">
+          <span class="fp-title">Filters</span>
+          <button type="button" class="modal-close" onclick="closeFilterPanel()" aria-label="Close filters">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="fp-section">
+          <div class="fp-label">Year</div>
+          <div class="fp-pills" id="year-pills">
+            <button type="button" class="fp-pill" data-year="">All</button>
+            <button type="button" class="fp-pill" data-year="2027">2027</button>
+            <button type="button" class="fp-pill" data-year="2026">2026</button>
+            <button type="button" class="fp-pill" data-year="2025">2025</button>
+            <button type="button" class="fp-pill" data-year="2024">2024</button>
+            <button type="button" class="fp-pill" data-year="2023">2023</button>
+          </div>
+        </div>
+        <div class="fp-section">
+          <div class="fp-label">Paper Type</div>
+          <div class="fp-pills" id="type-pills">
+            <button type="button" class="fp-pill" data-sem="">All Types</button>
+            <button type="button" class="fp-pill" data-sem="1">Sem 1</button>
+            <button type="button" class="fp-pill" data-sem="2">Sem 2</button>
+            <button type="button" class="fp-pill" data-sem="CAT1">CAT 1</button>
+            <button type="button" class="fp-pill" data-sem="CAT2">CAT 2</button>
+            <button type="button" class="fp-pill" data-sem="supp">Supp</button>
+            <button type="button" class="fp-pill" data-sem="Notes">Notes</button>
+          </div>
+        </div>
+        <div class="fp-foot">
+          <button type="button" class="btn btn-primary btn-block" onclick="closeFilterPanel()">Apply Filters</button>
+        </div>
       </div>
-      <div class="upload-cta-text">
-        <h3>Share a past paper — earn reputation points</h3>
-        <p>Upload a paper you have and help hundreds of comrades. Every approved upload earns you points on the leaderboard.</p>
-      </div>
-      <button class="btn btn-gold upload-cta-btn" id="upload-cta-btn" onclick="openUploadModal()">Upload Paper</button>
-    </div>
-
-    <div class="results-header">
-      <div class="results-count-text" id="results-count-text">Loading papers…</div>
-      <div id="active-search-tags"></div>
-    </div>
-
-    <div class="papers-grid" id="papers-grid">
-      <div class="paper-skeleton"><div class="skel-line w-40"></div><div class="skel-line h-big w-60"></div><div class="skel-line w-80"></div><div class="skel-line w-100"></div></div>
-      <div class="paper-skeleton"><div class="skel-line w-40"></div><div class="skel-line h-big w-60"></div><div class="skel-line w-80"></div><div class="skel-line w-100"></div></div>
-      <div class="paper-skeleton"><div class="skel-line w-40"></div><div class="skel-line h-big w-60"></div><div class="skel-line w-80"></div><div class="skel-line w-100"></div></div>
-      <div class="paper-skeleton"><div class="skel-line w-40"></div><div class="skel-line h-big w-60"></div><div class="skel-line w-80"></div><div class="skel-line w-100"></div></div>
-      <div class="paper-skeleton"><div class="skel-line w-40"></div><div class="skel-line h-big w-60"></div><div class="skel-line w-80"></div><div class="skel-line w-100"></div></div>
-      <div class="paper-skeleton"><div class="skel-line w-40"></div><div class="skel-line h-big w-60"></div><div class="skel-line w-80"></div><div class="skel-line w-100"></div></div>
-    </div>
-
-    <div class="load-more-wrap">
-      <button class="btn btn-secondary hidden" id="load-more-btn" onclick="loadPapers(true)">Load More Papers</button>
     </div>
   </div>
+</div>
 
-  <aside class="vault-sidebar">
-    <div class="sidebar-card">
-      <div class="sidebar-card-title">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-        Top Contributors
-      </div>
-      <div id="leaderboard-list">
-        <div class="skel-line w-80"></div>
-        <div class="skel-line w-60"></div>
-        <div class="skel-line w-70"></div>
-      </div>
-    </div>
+<!-- ═══════════ ZONE 4 · SLIM UPLOAD CTA STRIP ═══════════ -->
+<div class="upload-cta-strip" id="upload-cta-strip">
+  <div class="strip-inner">
+    <span class="strip-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
+    <span class="strip-text">Got a past paper or CAT? <strong>Share it</strong> — earn +10 points on approval.</span>
+    <button type="button" class="strip-btn" id="upload-cta-btn" onclick="openUploadModal()">Upload</button>
+    <!-- dismiss removed — strip is always visible -->
+  </div>
+</div>
 
-    <div class="sidebar-card">
-      <div class="sidebar-card-title">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-        Browse by Course
-      </div>
-      <div class="quick-course-list" id="quick-courses">
-        <div class="skel-line w-100"></div>
-        <div class="skel-line w-80"></div>
-        <div class="skel-line w-90"></div>
-      </div>
-    </div>
+<!-- ═══════════ ZONE 5 · COURSE STRIP — hierarchy level 1 ═══════════ -->
+<div class="course-strip" id="course-strip">
+  <div class="strip-head">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+    <span class="strip-label">Browse by Course</span>
+  </div>
+  <div class="chips-scroll" id="course-scroll">
+    <div class="course-chip course-chip-skel"><div class="skel-shimmer w-60"></div><div class="skel-shimmer w-90"></div></div>
+    <div class="course-chip course-chip-skel"><div class="skel-shimmer w-60"></div><div class="skel-shimmer w-90"></div></div>
+    <div class="course-chip course-chip-skel"><div class="skel-shimmer w-60"></div><div class="skel-shimmer w-90"></div></div>
+    <div class="course-chip course-chip-skel"><div class="skel-shimmer w-60"></div><div class="skel-shimmer w-90"></div></div>
+  </div>
+</div>
 
-    <div class="sidebar-card sidebar-card-dark">
-      <div class="sidebar-card-title">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
-        Study Tips
-      </div>
-      <ul class="tips-list">
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Practice with past CATs 2 weeks before exams</li>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Download 3+ years of papers per course</li>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Share papers you have to earn points</li>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Use course code search for exact matches</li>
-      </ul>
-    </div>
-  </aside>
+<!-- ═══════════ ZONE 5b · UNIT STRIP — hierarchy level 2 ═══════════ -->
+<div class="unit-strip hidden" id="unit-strip">
+  <div class="strip-head">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    <span class="strip-label" id="unit-strip-label">Units</span>
+  </div>
+  <div class="chips-scroll" id="unit-scroll"></div>
+</div>
+
+<!-- ═══════════ ZONES 6–8 · RESULTS HEADER + GRID + LOAD MORE ═══════════ -->
+<main class="vault-main">
+  <h1 class="sr-only">Academic Vault — Past Papers, CATs & Study Notes</h1>
+
+  <div class="results-header">
+    <div class="results-count-text" id="results-count-text" aria-live="polite">Loading papers…</div>
+    <select class="filter-select sort-select-m" id="vault-sort-m" onchange="onSortChange(this.value)" aria-label="Sort papers">
+      <option value="download_count_desc">Most Downloaded</option>
+      <option value="created_at_desc">Newest</option>
+      <option value="year_desc">Latest Year</option>
+      <option value="course_code_asc">Code A–Z</option>
+    </select>
+  </div>
+
+  <div class="papers-grid" id="papers-grid">
+    <div class="paper-skeleton"><div class="skel-shimmer w-40"></div><div class="skel-shimmer w-90"></div><div class="skel-shimmer w-60"></div></div>
+    <div class="paper-skeleton"><div class="skel-shimmer w-40"></div><div class="skel-shimmer w-90"></div><div class="skel-shimmer w-60"></div></div>
+    <div class="paper-skeleton"><div class="skel-shimmer w-40"></div><div class="skel-shimmer w-90"></div><div class="skel-shimmer w-60"></div></div>
+    <div class="paper-skeleton"><div class="skel-shimmer w-40"></div><div class="skel-shimmer w-90"></div><div class="skel-shimmer w-60"></div></div>
+    <div class="paper-skeleton"><div class="skel-shimmer w-40"></div><div class="skel-shimmer w-90"></div><div class="skel-shimmer w-60"></div></div>
+    <div class="paper-skeleton"><div class="skel-shimmer w-40"></div><div class="skel-shimmer w-90"></div><div class="skel-shimmer w-60"></div></div>
+  </div>
+
+  <div class="load-more-wrap">
+    <button type="button" class="btn btn-secondary hidden" id="load-more-btn" onclick="loadPapers(true)">Load More Papers</button>
+  </div>
+</main>
+
+<!-- ═══════════ ZONE 9 · FOOTER ZONE: STATS + LEADERBOARD ═══════════ -->
+<div class="vault-footer-zone">
+  <div class="vf-stats" id="vault-stats">
+    <div class="vf-stat"><strong id="stat-papers">—</strong><span>Papers Available</span></div>
+    <div class="vf-stat"><strong id="stat-downloads">—</strong><span>Total Downloads</span></div>
+    <div class="vf-stat"><strong id="stat-units">—</strong><span>Units Covered</span></div>
+  </div>
+  <div class="vf-leaderboard">
+    <button type="button" class="lb-toggle" id="lb-toggle" onclick="toggleLeaderboard()" aria-expanded="false">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+      <span>Top Contributors</span>
+      <svg class="lb-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="lb-row hidden" id="leaderboard-list"></div>
+  </div>
 </div>
 
 <footer class="footer" id="footer"></footer>
 <div id="toast-container"></div>
 
-<!-- Upload Modal -->
+<!-- ═══════════ UNIT PACK MODAL — hierarchy level 3 ═══════════ -->
+<div class="modal-overlay hidden" id="unit-pack-modal" role="dialog" aria-modal="true" aria-label="Unit pack">
+  <div class="modal vault-modal vault-modal-lg">
+    <div class="unit-pack-header">
+      <div class="unit-pack-head-row">
+        <div class="unit-pack-code" id="unit-pack-code">—</div>
+        <button type="button" class="modal-close unit-pack-close" onclick="closeUnitPackModal()" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="unit-pack-name" id="unit-pack-name">Loading…</div>
+      <div class="unit-pack-count" id="unit-pack-count"></div>
+    </div>
+    <div class="vault-modal-body">
+      <div class="unit-pack-list" id="unit-pack-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ UPLOAD MODAL — Course → Unit → details ═══════════ -->
 <div class="modal-overlay hidden" id="upload-modal" role="dialog" aria-modal="true" aria-labelledby="upload-modal-title">
   <div class="modal vault-modal">
     <div class="modal-header">
-      <div class="modal-title" id="upload-modal-title">Upload a Past Paper</div>
-      <button class="modal-close" onclick="closeUploadModal()" aria-label="Close">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      <div class="modal-title" id="upload-modal-title">Upload Past Paper</div>
+      <button type="button" class="modal-close" onclick="closeUploadModal()" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </div>
     <div class="vault-modal-body">
@@ -167,19 +215,20 @@
           <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
         </div>
         <h3>Login Required</h3>
-        <p>You must be logged in to upload papers and earn points.</p>
+        <p>Log in to upload papers and earn reputation points.</p>
         <a href="login.html?next=vault.html" class="btn btn-primary">Login to Upload</a>
       </div>
 
       <div id="upload-form-wrap" class="hidden">
+        <!-- 1. PDF -->
         <div class="upload-drop-zone" id="upload-drop-zone" onclick="document.getElementById('pdf-file-input').click()" ondragover="handleDropZoneDrag(event)" ondragleave="this.classList.remove('drag-over')" ondrop="handleDropZoneDrop(event)">
           <div class="upload-drop-icon">
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
           </div>
-          <p>Click to browse or drag & drop your PDF here</p>
-          <span>PDF only · Max 10MB</span>
+          <p>Tap to choose a PDF — or drag &amp; drop it here</p>
+          <span>PDF files only · Max 10MB</span>
         </div>
-        <input type="file" id="pdf-file-input" accept="application/pdf" class="hidden-file-input" onchange="handlePdfSelect(event)">
+        <input type="file" id="pdf-file-input" accept="application/pdf,.pdf" class="hidden-file-input" onchange="handlePdfSelect(event)">
 
         <div id="upload-file-info" class="hidden">
           <div class="upload-file-selected">
@@ -188,8 +237,8 @@
             </div>
             <div class="upload-file-name" id="upload-file-name">filename.pdf</div>
             <div class="upload-file-size" id="upload-file-size">0 KB</div>
-            <button onclick="clearPdfSelection()" class="modal-close" aria-label="Remove file">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            <button type="button" onclick="clearPdfSelection()" class="modal-close" aria-label="Remove file">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
           </div>
           <div class="upload-progress-bar hidden" id="upload-progress-bar">
@@ -197,109 +246,118 @@
           </div>
         </div>
 
-        <div class="upload-form-grid">
-          <div class="form-group">
-            <label class="form-label">Course Code *</label>
-            <input type="text" class="form-input" id="up-course-code" placeholder="e.g. ICT 101" maxlength="20">
+        <div class="upload-form-grid-flex">
+          <!-- 2. Course (fixed list — grouped by MNUC school, built from the COURSES array in JS) -->
+          <div class="form-group-flex form-group-flex-full">
+            <label for="up-course">Course *</label>
+            <select class="form-select" id="up-course" onchange="syncUploadCodeHints()">
+              <option value="">Select your course…</option>
+            </select>
           </div>
-          <div class="form-group">
-            <label class="form-label">Course Name *</label>
-            <input type="text" class="form-input" id="up-course-name" placeholder="e.g. Introduction to Computing" maxlength="100">
+
+          <!-- 3. Unit code + smart hints -->
+          <div class="form-group-flex">
+            <label for="up-unit-code">Unit Code *</label>
+            <input type="text" class="form-input" id="up-unit-code" placeholder="e.g. SCO 102" maxlength="20" oninput="syncUploadCodeHints()">
+            <div class="up-code-hint hidden" id="up-code-hint"></div>
           </div>
-          <div class="form-group">
-            <label class="form-label">Institution *</label>
+          <div class="form-group-flex">
+            <label for="up-unit-name">Unit Name *</label>
+            <input type="text" class="form-input" id="up-unit-name" placeholder="e.g. Introduction to Computing" maxlength="120">
+          </div>
+
+          <!-- 4. Details -->
+          <div class="form-group-flex">
+            <label for="up-institution">Institution *</label>
             <select class="form-select" id="up-institution">
               <option value="MNUC">MNUC</option>
               <option value="KU">Kenyatta University (KU)</option>
               <option value="Other">Other</option>
             </select>
           </div>
-          <div class="form-group">
-            <label class="form-label">Year *</label>
+          <div class="form-group-flex">
+            <label for="up-year">Year *</label>
             <select class="form-select" id="up-year">
-            <option value="2027">2027</option>
-            <option value="2026">2026</option>
-            <option value="2025">2025</option>
-            <option value="2024">2024</option>
-            <option value="2023">2023</option>
-            <option value="2022">2022</option>
-            <option value="2021">2021</option>
+              <option value="2027">2027</option>
+              <option value="2026">2026</option>
+              <option value="2025" selected>2025</option>
+              <option value="2024">2024</option>
+              <option value="2023">2023</option>
+              <option value="2022">2022</option>
+              <option value="2021">2021</option>
             </select>
           </div>
-          <div class="form-group">
-            <label class="form-label">Paper Type *</label>
-            <select class="form-select" id="up-semester">
-              <option value="1">Semester 1 Exam</option>
-              <option value="2">Semester 2 Exam</option>
+          <div class="form-group-flex form-group-flex-full">
+            <label for="up-sem">Paper Type *</label>
+            <select class="form-select" id="up-sem">
+              <option value="1">Sem 1 Exam</option>
+              <option value="2">Sem 2 Exam</option>
               <option value="CAT1">CAT 1</option>
               <option value="CAT2">CAT 2</option>
               <option value="supp">Supplementary</option>
               <option value="Notes">Study Notes</option>
             </select>
           </div>
-          <div class="form-group">
-            <label class="form-label">Paper Title *</label>
-            <input type="text" class="form-input" id="up-title" placeholder="e.g. Intro to Computing Final 2023" maxlength="120">
-          </div>
         </div>
 
         <div class="upload-points-note">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          You'll earn <strong>+10 reputation points</strong> when this paper is approved by admin.
+          Earn <strong>+10 reputation points</strong> on admin approval.
         </div>
 
         <div class="upload-form-actions">
-          <button class="btn btn-primary btn-block" id="upload-submit-btn" onclick="submitPaperUpload()">Submit Paper for Review</button>
-          <button class="btn btn-secondary" onclick="closeUploadModal()">Cancel</button>
+          <button type="button" class="btn btn-primary btn-block" id="upload-submit-btn" onclick="submitPaperUpload()">Submit for Review</button>
+          <button type="button" class="btn btn-secondary" onclick="closeUploadModal()">Cancel</button>
         </div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- Detail Modal -->
+<!-- ═══════════ DETAIL / PREVIEW MODAL ═══════════ -->
 <div class="modal-overlay hidden" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
   <div class="modal vault-modal vault-modal-lg">
     <div class="modal-header">
       <div class="modal-title" id="detail-modal-title">Paper Details</div>
-      <button class="modal-close" onclick="closeDetailModal()" aria-label="Close">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      <button type="button" class="modal-close" onclick="closeDetailModal()" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </div>
     <div class="preview-meta-row" id="detail-meta-row"></div>
     <div class="vault-modal-body" id="detail-modal-body"></div>
+    <div class="detail-actions">
+      <button type="button" class="btn btn-primary" onclick="downloadActivePaper()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download PDF
+      </button>
+      <button type="button" class="btn btn-secondary btn-share-green" onclick="shareActivePaper()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        Share
+      </button>
+    </div>
     <div class="helpful-row">
       <span class="helpful-label">Was this paper helpful?</span>
-      <button class="btn btn-ghost btn-sm" id="helpful-yes-btn" onclick="voteHelpful(true)">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>
-        Yes
-      </button>
-      <button class="btn btn-ghost btn-sm" id="helpful-no-btn" onclick="voteHelpful(false)">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg>
-        No
-      </button>
+      <button type="button" class="btn btn-ghost btn-sm" id="helpful-yes-btn" onclick="voteHelpful(true)">Yes</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="helpful-no-btn" onclick="voteHelpful(false)">No</button>
     </div>
   </div>
 </div>
 
-<!-- Share Modal -->
-<div class="modal-overlay hidden" id="share-modal" role="dialog" aria-modal="true">
+<!-- ═══════════ SHARE MODAL ═══════════ -->
+<div class="modal-overlay hidden" id="share-modal" role="dialog" aria-modal="true" aria-label="Share resource">
   <div class="modal vault-modal">
     <div class="modal-header">
-      <div class="modal-title">Share this Paper</div>
-      <button class="modal-close" onclick="closeShareModal()" aria-label="Close">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      <div class="modal-title">Share Resource</div>
+      <button type="button" class="modal-close" onclick="closeShareModal()" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </div>
     <div class="vault-modal-body">
       <p class="share-modal-sub">Share with your study group or WhatsApp class group:</p>
       <div class="wa-share-preview" id="share-preview-text"></div>
       <div class="share-modal-actions">
-        <button class="btn btn-wa btn-block" id="wa-share-btn" onclick="openWaShare()">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.557 4.122 1.533 5.856L.057 24l6.304-1.653A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
-          Share on WhatsApp
-        </button>
-        <button class="btn btn-secondary" onclick="copyShareLink()">Copy Link</button>
+        <button type="button" class="btn btn-wa btn-block" id="wa-share-btn" onclick="openWaShare()">Share on WhatsApp</button>
+        <button type="button" class="btn btn-secondary" onclick="copyShareLink()">Copy Link</button>
       </div>
     </div>
   </div>
@@ -309,418 +367,1387 @@
 <script src="js/config.js?v=20260601-mvp"></script>
 <script src="js/app.js?v=20260601-mvp"></script>
 <script>
+/* ═══════════════════════════════════════════════════════════════
+   MNUC MARKET · VAULT — Course → Unit → Paper hierarchy, MVP v4
+   Supabase table exam_papers REAL columns only:
+   id, uploader_id, uploader_name, title, course_code, course_name,
+   institution, year, semester, file_url, file_size_kb, is_free,
+   price, is_approved, download_count, points_awarded, created_at
+
+   COURSE STORAGE STRATEGY (no schema change needed):
+   The selected course is encoded into the real `title` column as a
+   suffix:  "SCO 102 — Sem 1 Exam 2025 · Computer Science"
+   courseOfPaper() parses that suffix (validated against the official
+   COURSES list) and falls back to the unit-code prefix dictionary
+   for legacy rows. If you later add a real `programme` column,
+   courseOfPaper() already prefers it — one data migration and done.
+   ═══════════════════════════════════════════════════════════════ */
+
 const VAULT_PAGE_SIZE = 12;
-let vaultState = {
-  query: '', institution: '', year: '', semester: '', sort: 'download_count_desc', offset: 0, total: 0, loading: false, currentUser: null, activePaper: null, selectedPdf: null,
+
+/* Downloads needed before a card gets the "trending" gold treatment. */
+const POPULAR_THRESHOLD = 15;
+
+const SEMESTER_LABELS = {
+  '1': 'Sem 1 Exam', '2': 'Sem 2 Exam',
+  'CAT1': 'CAT 1', 'CAT2': 'CAT 2',
+  'supp': 'Supplementary', 'Notes': 'Study Notes'
+};
+const SEMESTER_SHORT = {
+  '1': 'Sem 1', '2': 'Sem 2',
+  'CAT1': 'CAT 1', 'CAT2': 'CAT 2',
+  'supp': 'Supp', 'Notes': 'Notes'
 };
 
+/* ═══════════════════════════════════════════════════════════════
+   ★ OFFICIAL COURSE LIST — EDIT HERE ONLY ★
+   This ONE array drives: the upload dropdown (grouped by school),
+   course grouping/parsing, and the course strip. Add/remove/rename
+   courses here and the whole page stays in sync automatically.
+   (Based on MNUC's three schools + the courses you named.)
+   ═══════════════════════════════════════════════════════════════ */
+const VAULT_COURSES = [
+  /* School of Business, Economics & Humanities */
+  { name: 'Bachelor of Commerce',      school: 'Business, Economics & Humanities' },
+  { name: 'Economics & Finance',       school: 'Business, Economics & Humanities' },
+  { name: 'Public Administration',     school: 'Business, Economics & Humanities' },
+  { name: 'Education',                 school: 'Business, Economics & Humanities' },
+  { name: 'Law',                       school: 'Business, Economics & Humanities' },
+  { name: 'Hospitality Management',    school: 'Business, Economics & Humanities' },
+  { name: 'Psychology',                school: 'Business, Economics & Humanities' },
+  /* School of Pure & Applied Science */
+  { name: 'Computer Science',          school: 'Pure & Applied Science' },
+  { name: 'Information Technology',    school: 'Pure & Applied Science' },
+  { name: 'Programming',               school: 'Pure & Applied Science' },
+  { name: 'Statistics',                school: 'Pure & Applied Science' },
+  { name: 'Mathematics',               school: 'Pure & Applied Science' },
+  { name: 'Environmental Science',     school: 'Pure & Applied Science' },
+  /* School of Health Sciences */
+  { name: 'Nursing',                   school: 'Health Sciences' },
+  { name: 'Population Health',         school: 'Health Sciences' },
+  { name: 'Health Records Management', school: 'Health Sciences' }
+];
+const COURSE_NAME_SET = new Set(VAULT_COURSES.map(function (c) { return c.name; }));
+
+/* ═══════════════════════════════════════════════════════════════
+   ★ PREFIX DICTIONARY — fallback for legacy rows whose title has
+   no course suffix. Letters at the start of a unit code:
+   "SCO 102" → "SCO" → Computer Science.
+   Several prefixes can map to one course. Unknown prefixes simply
+   become their own group named after the prefix (nothing is lost).
+   ═══════════════════════════════════════════════════════════════ */
+const PREFIX_COURSES = {
+  'SCO': 'Computer Science',   'SCT': 'Computer Science',   'CS': 'Computer Science',
+  'ICT': 'Information Technology', 'BIT': 'Information Technology', 'IT': 'Information Technology',
+  'PRG': 'Programming',        'SWE': 'Programming',       'SE': 'Programming',
+  'SMA': 'Mathematics',        'MAT': 'Mathematics',
+  'STA': 'Statistics',
+  'BCM': 'Bachelor of Commerce', 'BCOM': 'Bachelor of Commerce', 'BBA': 'Bachelor of Commerce', 'ACC': 'Bachelor of Commerce',
+  'ECO': 'Economics & Finance', 'FIN': 'Economics & Finance', 'BEF': 'Economics & Finance',
+  'EDU': 'Education',          'SED': 'Education',
+  'LAW': 'Law',                'LLB': 'Law',
+  'PUB': 'Public Administration', 'PAD': 'Public Administration',
+  'NUR': 'Nursing',
+  'SPH': 'Population Health',  'PH': 'Population Health',
+  'HRM': 'Health Records Management', 'HSC': 'Health Records Management',
+  'ENV': 'Environmental Science',
+  'HTM': 'Hospitality Management', 'HOS': 'Hospitality Management',
+  'PSY': 'Psychology'
+};
+
+let vaultState = {
+  query: '',
+  course: '',
+  institution: '',
+  year: '',
+  semester: '',
+  sort: 'download_count_desc',
+  offset: 0,
+  total: 0,
+  loading: false,
+  currentUser: null,
+  activePaper: null,
+  selectedPdf: null,
+  rawPapers: [],
+  filtersOpen: false
+};
+
+/* Runtime extras kept OUTSIDE vaultState */
+let courseGroups = [];
+let unitPackPapers = [];
+let vaultUploaderName = 'Student';
+let sheetDirty = false;
+let sheetLockedScroll = false;
+let acItems = [];
+let acHighlight = -1;
+
+/* ─────────────── HELPERS ─────────────── */
+
+function escapeHTMLSafe(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+
+function initials2(name) {
+  const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return '??';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
+function formatFileSize(kb) {
+  kb = Number(kb) || 0;
+  if (kb >= 1024) return (kb / 1024).toFixed(1) + ' MB';
+  return Math.max(1, Math.round(kb)) + ' KB';
+}
+
+function sanitizeTerm(t) {
+  return String(t || '').replace(/[,()%'"\\]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function plural(n, word) { return Number(n) === 1 ? word : word + 's'; }
+
+function vaultToast(msg, type) {
+  if (typeof toast === 'function') toast(msg, type || 'info');
+}
+
+function isMobileView() {
+  return window.matchMedia('(max-width: 767px)').matches;
+}
+
+function instBadgeClass(inst) {
+  if (inst === 'MNUC') return 'badge-inst-mnuc';
+  if (inst === 'KU') return 'badge-inst-ku';
+  return 'badge-inst-other';
+}
+
+/* Letters at the start of a unit code, uppercased: "SCO 102" → "SCO" */
+function unitPrefix(code) {
+  const m = String(code || '').trim().match(/^[A-Za-z]+/);
+  return m ? m[0].toUpperCase() : '';
+}
+
+/* Course of a paper. Priority:
+   1. future real `programme` column (if you ever add it),
+   2. the " · CourseName" suffix written into the title at upload,
+   3. the unit-code prefix dictionary,
+   4. "Other Units". */
+function courseOfPaper(p) {
+  if (p && p.programme) return String(p.programme).trim();
+  if (p && p.title) {
+    const m = String(p.title).match(/\s·\s(.+)$/);
+    if (m) {
+      const c = m[1].trim();
+      if (COURSE_NAME_SET.has(c)) return c;
+    }
+  }
+  const pre = unitPrefix(p && p.course_code);
+  if (!pre) return 'Other Units';
+  return PREFIX_COURSES[pre] || pre;
+}
+
+/* Title with the course suffix stripped — for clean display. */
+function displayTitle(p) {
+  let t = String((p && p.title) || '');
+  const m = t.match(/\s·\s(.+)$/);
+  if (m && COURSE_NAME_SET.has(m[1].trim())) {
+    t = t.replace(/\s·\s[^·]+$/, '');
+  }
+  return t.trim();
+}
+
+/* Likely unit-code prefixes for a course (inverted dictionary) */
+function prefixesForCourse(course) {
+  return Object.keys(PREFIX_COURSES).filter(function (p) {
+    return PREFIX_COURSES[p] === course;
+  }).slice(0, 4);
+}
+
+function findCourseGroup(name) {
+  return courseGroups.find(function (g) { return g.name === name; }) || null;
+}
+
+/* ─────────────── INIT ─────────────── */
+
 document.addEventListener('DOMContentLoaded', async function () {
-  const { data: { session } } = await window._sb.auth.getSession();
-  vaultState.currentUser = session?.user || null;
+  /* 1. Build the course select from the single COURSES array */
+  buildCourseSelect();
 
-  if (typeof renderNavbar === 'function') renderNavbar(vaultState.currentUser ? window.sbUserToNavUser(vaultState.currentUser) : null);
+  /* 2. Auth */
+  if (!window._sb) {
+    console.error('VAULT: window._sb is not defined — check js/config.js loaded correctly');
+    document.getElementById('papers-grid').innerHTML =
+      '<div class="vault-empty-flex"><div class="empty-icon-flex"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><h3>Could not connect</h3><p>Supabase client failed to load. Check your console.</p></div>';
+    document.getElementById('results-count-text').textContent = '';
+    return;
+  }
+  try {
+    const { data: { session } } = await window._sb.auth.getSession();
+    vaultState.currentUser = (session && session.user) || null;
+  } catch (e) { vaultState.currentUser = null; }
+
+  /* 3. Uploader display name for insert rows */
+  if (vaultState.currentUser && window._sb) {
+    try {
+      const { data: prof } = await window._sb.from('profiles')
+        .select('full_name, username')
+        .eq('id', vaultState.currentUser.id).single();
+      vaultUploaderName = (prof && (prof.full_name || prof.username)) ||
+        (vaultState.currentUser.user_metadata && vaultState.currentUser.user_metadata.full_name) || 'Student';
+    } catch (e) { /* keep fallback */ }
+  }
+
+  /* 4. Chrome */
+  let navUser = null;
+  if (vaultState.currentUser) {
+    navUser = (typeof window.sbUserToNavUser === 'function')
+      ? window.sbUserToNavUser(vaultState.currentUser)
+      : vaultState.currentUser;
+  }
+  if (typeof renderNavbar === 'function') renderNavbar(navUser);
   if (typeof renderFooter === 'function') renderFooter();
+  document.querySelectorAll('.nav-link, .mobile-nav-item').forEach(function (l) {
+    if (l.href && l.href.indexOf('vault.html') !== -1) l.classList.add('active');
+  });
 
-  document.querySelectorAll('.nav-link').forEach(l => { if (l.href && l.href.includes('vault.html')) l.classList.add('active'); });
-
+  /* 5. Restore URL params: ?q= ?course= ?institution= ?year= ?semester= */
   const p = new URLSearchParams(window.location.search);
-  if (p.get('q')) { vaultState.query = p.get('q'); document.getElementById('vault-search-input').value = p.get('q'); }
-  if (p.get('institution')) { vaultState.institution = p.get('institution'); activateFilterPill('institution', p.get('institution')); }
-  if (p.get('year')) { vaultState.year = p.get('year'); activateFilterPill('year', p.get('year')); }
-  if (p.get('semester')) { vaultState.semester = p.get('semester'); activateFilterPill('semester', p.get('semester')); }
-  if (p.get('course')) { vaultState.query = p.get('course'); document.getElementById('vault-search-input').value = p.get('course'); }
+  vaultState.query = (p.get('q') || '').trim();
+  vaultState.course = p.get('course') || '';
+  vaultState.institution = p.get('institution') || '';
+  vaultState.year = p.get('year') || '';
+  vaultState.semester = p.get('semester') || '';
+  document.getElementById('vault-search-input').value = vaultState.query;
+  syncFilterUI();
 
-  await Promise.all([ loadPapers(false), loadStats(), loadLeaderboard(), loadPopularCourses() ]);
+  /* 6. Upload CTA strip */
+  // upload strip always visible — never auto-hidden
+  if (!vaultState.currentUser) {
+    const b = document.getElementById('upload-cta-btn');
+    if (b) b.textContent = 'Login to Upload';
+  }
 
-  const uploadBtn = document.getElementById('upload-cta-btn');
-  if (!vaultState.currentUser) uploadBtn.textContent = 'Login to Upload';
+  /* 7. Leaderboard default: open on desktop, collapsed on mobile */
+  if (window.innerWidth >= 768) {
+    document.getElementById('leaderboard-list').classList.remove('hidden');
+    document.getElementById('lb-toggle').classList.add('open');
+    document.getElementById('lb-toggle').setAttribute('aria-expanded', 'true');
+  }
+
+  /* 8. Wiring */
+  setupAutocomplete();
+  setupKeyboardShortcuts();
+  setupDelegations();
+
+  /* 9. Data — course groups must exist before papers load so a
+        restored ?course= URL can resolve its unit codes. */
+  await loadVaultMeta();
+  await Promise.all([loadPapers(false), loadLeaderboard()]);
 });
+
+/* ─────────────── COURSE SELECT (upload modal) ─────────────── */
+
+/* Generates the optgroup dropdown from the COURSES array — the
+   select and the grouping logic can never drift apart. */
+function buildCourseSelect() {
+  const sel = document.getElementById('up-course');
+  const bySchool = {};
+  VAULT_COURSES.forEach(function (c) {
+    if (!bySchool[c.school]) bySchool[c.school] = [];
+    bySchool[c.school].push(c.name);
+  });
+  let html = '<option value="">Select your course…</option>';
+  Object.keys(bySchool).forEach(function (school) {
+    html += '<optgroup label="' + escapeHTMLSafe(school) + '">';
+    bySchool[school].forEach(function (n) {
+      html += '<option value="' + escapeHTMLSafe(n) + '">' + escapeHTMLSafe(n) + '</option>';
+    });
+    html += '</optgroup>';
+  });
+  html += '<optgroup label="Other"><option value="Other">Other / Not Listed</option></optgroup>';
+  sel.innerHTML = html;
+}
+
+/* Live hint under the Unit Code input:
+   • suggests typical prefixes for the selected course
+   • warns if the typed prefix usually belongs to a different course */
+function syncUploadCodeHints() {
+  const el = document.getElementById('up-code-hint');
+  if (!el) return;
+  const course = document.getElementById('up-course').value;
+  const code = document.getElementById('up-unit-code').value.trim();
+  const pre = unitPrefix(code);
+  let html = '';
+
+  if (course && course !== 'Other') {
+    const hints = prefixesForCourse(course);
+    if (hints.length) {
+      html += 'Codes for ' + escapeHTMLSafe(course) + ' usually start with <strong>' +
+        hints.map(escapeHTMLSafe).join(', ') + '</strong>.';
+    }
+  }
+  if (pre && PREFIX_COURSES[pre] && course && course !== 'Other' && PREFIX_COURSES[pre] !== course) {
+    html += (html ? ' ' : '') + '<span class="hint-warn">Heads up: ' + escapeHTMLSafe(pre) +
+      ' codes usually belong to ' + escapeHTMLSafe(PREFIX_COURSES[pre]) + ' — double-check.</span>';
+  }
+
+  el.innerHTML = html;
+  el.classList.toggle('hidden', !html);
+}
+
+/* ─────────────── SEARCH + AUTOCOMPLETE ─────────────── */
+
+function setupAutocomplete() {
+  const input = document.getElementById('vault-search-input');
+  const box = document.getElementById('vault-autocomplete-results');
+  let acTimer = null;
+
+  input.addEventListener('input', function () {
+    clearTimeout(acTimer);
+    syncSearchClear();
+    const val = this.value.trim();
+    if (val.length < 2) { hideAutocomplete(); return; }
+    acTimer = setTimeout(function () { runAutocomplete(val); }, 200);
+  });
+
+  input.addEventListener('keydown', function (e) {
+    const open = box.classList.contains('active');
+    if (open && acItems.length) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); acHighlight = (acHighlight + 1) % acItems.length; paintACHighlight(); return; }
+      if (e.key === 'ArrowUp') { e.preventDefault(); acHighlight = (acHighlight - 1 + acItems.length) % acItems.length; paintACHighlight(); return; }
+      if (e.key === 'Enter' && acHighlight >= 0) { e.preventDefault(); selectAcItem(acItems[acHighlight]); return; }
+    }
+    if (e.key === 'Escape') hideAutocomplete();
+  });
+
+  box.addEventListener('click', function (e) {
+    const item = e.target.closest('.ac-item');
+    if (!item) return;
+    const idx = parseInt(item.getAttribute('data-idx'), 10);
+    if (!isNaN(idx) && acItems[idx]) selectAcItem(acItems[idx]);
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.vault-search-container')) hideAutocomplete();
+  });
+}
+
+async function runAutocomplete(term) {
+  const box = document.getElementById('vault-autocomplete-results');
+  const clean = sanitizeTerm(term);
+  if (!clean) { hideAutocomplete(); return; }
+  const t = clean.toLowerCase();
+
+  /* Course matches — client-side from groups (no query) */
+  const items = [];
+  courseGroups.forEach(function (g) {
+    if (g.name.toLowerCase().indexOf(t) !== -1 && items.length < 3) {
+      items.push({ type: 'course', name: g.name, meta: g.unitCount + ' ' + plural(g.unitCount, 'unit') + ' · ' + g.paperCount + ' ' + plural(g.paperCount, 'paper') });
+    }
+  });
+
+  /* Unit matches — server (real columns only) */
+  try {
+    const { data, error } = await window._sb.from('exam_papers')
+      .select('course_code, course_name, title')
+      .eq('is_approved', true)
+      .or('course_code.ilike.%' + clean + '%,course_name.ilike.%' + clean + '%,title.ilike.%' + clean + '%')
+      .limit(10);
+    if (!error && data) {
+      const seen = {};
+      let added = 0;
+      for (let i = 0; i < data.length && added < 6; i++) {
+        const code = (data[i].course_code || '').trim();
+        if (!code) continue;
+        const key = code.toUpperCase();
+        if (seen[key]) continue;
+        seen[key] = true;
+        items.push({ type: 'unit', code: code, name: (data[i].course_name || displayTitle(data[i]) || '').trim(), meta: '' });
+        added++;
+      }
+    }
+  } catch (e) { /* units just won't appear; courses still show */ }
+
+  items.push({ type: 'search', term: clean });
+  acItems = items;
+  acHighlight = -1;
+
+  const hasCourses = items.some(function (i) { return i.type === 'course'; });
+  const hasUnits = items.some(function (i) { return i.type === 'unit'; });
+
+  if (!hasCourses && !hasUnits) {
+    box.innerHTML = '<div class="ac-none">No courses or units match "<strong>' + escapeHTMLSafe(term) +
+      '</strong>" — press Enter to search paper titles anyway.</div>';
+  } else {
+    let html = '';
+    if (hasCourses) html += '<div class="ac-section-label">Courses</div>';
+    items.forEach(function (it, i) {
+      if (it.type === 'course') {
+        html += '<div class="ac-item" data-idx="' + i + '" role="option">' +
+          '<div class="ac-icon ac-icon-course"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>' +
+          '<div><div class="ac-title">' + escapeHTMLSafe(it.name) + '</div>' +
+          '<div class="ac-sub">' + escapeHTMLSafe(it.meta) + '</div></div>' +
+          '<span class="ac-tag">Course</span></div>';
+      }
+    });
+    if (hasUnits) html += '<div class="ac-section-label">Units</div>';
+    items.forEach(function (it, i) {
+      if (it.type === 'unit') {
+        html += '<div class="ac-item" data-idx="' + i + '" role="option">' +
+          '<div class="ac-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>' +
+          '<div><div class="ac-title">' + escapeHTMLSafe(it.code) + '</div>' +
+          '<div class="ac-sub">' + escapeHTMLSafe(it.name || 'Past papers & notes') + '</div></div></div>';
+      }
+    });
+    html += '<div class="ac-item ac-item-search" data-idx="' + (items.length - 1) + '" role="option">' +
+      '<div class="ac-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div>' +
+      '<div><div class="ac-title">Search all papers for "' + escapeHTMLSafe(clean) + '"</div></div></div>';
+    box.innerHTML = html;
+  }
+  box.classList.add('active');
+}
+
+function paintACHighlight() {
+  const nodes = document.querySelectorAll('#vault-autocomplete-results .ac-item');
+  nodes.forEach(function (el, i) { el.classList.toggle('highlighted', i === acHighlight); });
+  if (acHighlight >= 0 && nodes[acHighlight]) nodes[acHighlight].scrollIntoView({ block: 'nearest' });
+}
+
+function hideAutocomplete() {
+  const box = document.getElementById('vault-autocomplete-results');
+  box.classList.remove('active');
+  box.innerHTML = '';
+  acItems = [];
+  acHighlight = -1;
+}
+
+function selectAcItem(item) {
+  if (!item) return;
+  if (item.type === 'course') { hideAutocomplete(); selectCourse(item.name); return; }
+  if (item.type === 'unit') { selectAutocompleteUnit(item.code); return; }
+  doVaultSearch();
+}
+
+function selectAutocompleteUnit(code) {
+  const input = document.getElementById('vault-search-input');
+  input.value = code;
+  vaultState.query = code;
+  hideAutocomplete();
+  syncSearchClear();
+  renderStrips();
+  updateURL();
+  loadPapers(false);
+  input.blur();
+}
+
+function doVaultSearch() {
+  vaultState.query = document.getElementById('vault-search-input').value.trim();
+  hideAutocomplete();
+  syncSearchClear();
+  renderStrips();
+  updateURL();
+  loadPapers(false);
+}
+
+function clearSearchInput() {
+  const input = document.getElementById('vault-search-input');
+  input.value = '';
+  vaultState.query = '';
+  hideAutocomplete();
+  syncSearchClear();
+  renderStrips();
+  updateURL();
+  loadPapers(false);
+  input.focus();
+}
+
+function searchByUnit(code) {
+  if (!code) return;
+  const input = document.getElementById('vault-search-input');
+  input.value = code;
+  vaultState.query = code;
+  hideAutocomplete();
+  syncSearchClear();
+  renderStrips();
+  updateURL();
+  loadPapers(false);
+  const rh = document.querySelector('.results-header');
+  if (rh) rh.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function syncSearchClear() {
+  const v = document.getElementById('vault-search-input').value;
+  document.getElementById('vault-search-clear').classList.toggle('hidden', !v);
+}
+
+/* ─────────────── COURSE SELECTION ─────────────── */
+
+function selectCourse(name) {
+  const next = String(name || '').trim();
+  vaultState.course = next;
+  if (next) {
+    /* Browse mode — clear the text query so the course isn't
+       double-filtered by a stale search term. */
+    vaultState.query = '';
+    document.getElementById('vault-search-input').value = '';
+    hideAutocomplete();
+    syncSearchClear();
+  }
+  renderStrips();
+  updateURL();
+  loadPapers(false);
+  if (next) {
+    const rh = document.querySelector('.results-header');
+    if (rh) rh.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+/* ─────────────── KEYBOARD SHORTCUTS ─────────────── */
+
+function setupKeyboardShortcuts() {
+  document.addEventListener('keydown', function (e) {
+    const tag = (document.activeElement && document.activeElement.tagName) || '';
+    const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+
+    if (e.key === '/' && !typing) {
+      e.preventDefault();
+      document.getElementById('vault-search-input').focus();
+      return;
+    }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      document.getElementById('vault-search-input').focus();
+      return;
+    }
+    if (e.key === 'Escape') {
+      hideAutocomplete();
+      closeFilterPanel();
+      closeDetailModal();
+      closeUploadModal();
+      closeShareModal();
+      closeUnitPackModal();
+    }
+  });
+}
+
+/* ─────────────── EVENT DELEGATION ─────────────── */
+
+function setupDelegations() {
+  document.getElementById('course-scroll').addEventListener('click', function (e) {
+    const chip = e.target.closest('.course-chip');
+    if (chip) selectCourse(chip.dataset.course || '');
+  });
+
+  document.getElementById('unit-scroll').addEventListener('click', function (e) {
+    const chip = e.target.closest('.unit-chip');
+    if (chip) searchByUnit(chip.dataset.code || '');
+  });
+
+  document.getElementById('inst-chips').addEventListener('click', function (e) {
+    const chip = e.target.closest('.inst-chip');
+    if (!chip) return;
+    vaultState.institution = chip.dataset.inst || '';
+    syncFilterUI();
+    updateURL();
+    loadPapers(false);
+  });
+
+  document.getElementById('filter-panel').addEventListener('click', function (e) {
+    const pill = e.target.closest('.fp-pill');
+    if (!pill) return;
+    if (pill.dataset.year !== undefined) vaultState.year = pill.dataset.year || '';
+    else if (pill.dataset.sem !== undefined) vaultState.semester = pill.dataset.sem || '';
+    syncFilterUI();
+    updateURL();
+    if (isMobileView()) sheetDirty = true;
+    else loadPapers(false);
+  });
+
+  document.getElementById('unit-pack-list').addEventListener('click', function (e) {
+    const btn = e.target.closest('[data-dl-id]');
+    if (!btn) return;
+    const paper = unitPackPapers.find(function (x) { return String(x.id) === String(btn.dataset.dlId); });
+    if (paper) downloadPaper(paper);
+  });
+
+  document.addEventListener('click', function (e) {
+    const panel = document.getElementById('filter-panel');
+    if (panel.classList.contains('hidden')) return;
+    if (!e.target.closest('.filter-panel') && !e.target.closest('#filters-btn')) closeFilterPanel();
+  });
+}
+
+/* ─────────────── FILTERS ─────────────── */
+
+function toggleFilterPanel() {
+  const panel = document.getElementById('filter-panel');
+  if (panel.classList.contains('hidden')) openFilterPanel();
+  else closeFilterPanel();
+}
+
+function openFilterPanel() {
+  syncFilterUI();
+  document.getElementById('filter-panel').classList.remove('hidden');
+  document.getElementById('filter-sheet-overlay').classList.remove('hidden');
+  vaultState.filtersOpen = true;
+  document.getElementById('filters-btn').setAttribute('aria-expanded', 'true');
+  if (isMobileView()) {
+    document.body.style.overflow = 'hidden';
+    sheetLockedScroll = true;
+  }
+}
+
+function closeFilterPanel() {
+  if (!vaultState.filtersOpen) return;
+  document.getElementById('filter-panel').classList.add('hidden');
+  document.getElementById('filter-sheet-overlay').classList.add('hidden');
+  vaultState.filtersOpen = false;
+  document.getElementById('filters-btn').setAttribute('aria-expanded', 'false');
+  if (sheetLockedScroll) {
+    document.body.style.overflow = '';
+    sheetLockedScroll = false;
+  }
+  if (sheetDirty) {
+    sheetDirty = false;
+    loadPapers(false);
+  }
+}
+
+function onSortChange(val) {
+  vaultState.sort = val || 'download_count_desc';
+  document.getElementById('vault-sort').value = vaultState.sort;
+  document.getElementById('vault-sort-m').value = vaultState.sort;
+  loadPapers(false);
+}
+
+function syncFilterUI() {
+  document.querySelectorAll('#inst-chips .inst-chip').forEach(function (c) {
+    c.classList.toggle('active', (c.dataset.inst || '') === vaultState.institution);
+  });
+  document.querySelectorAll('#year-pills .fp-pill').forEach(function (c) {
+    c.classList.toggle('active', (c.dataset.year || '') === vaultState.year);
+  });
+  document.querySelectorAll('#type-pills .fp-pill').forEach(function (c) {
+    c.classList.toggle('active', (c.dataset.sem || '') === vaultState.semester);
+  });
+  document.getElementById('vault-sort').value = vaultState.sort;
+  document.getElementById('vault-sort-m').value = vaultState.sort;
+  updateFiltersButton();
+  updateClearLink();
+  syncSearchClear();
+}
+
+function updateFiltersButton() {
+  const n = (vaultState.year ? 1 : 0) + (vaultState.semester ? 1 : 0);
+  const cnt = document.getElementById('filters-count');
+  cnt.textContent = n;
+  cnt.classList.toggle('hidden', n === 0);
+  document.getElementById('filters-btn').classList.toggle('has-active', n > 0);
+}
+
+function updateClearLink() {
+  const any = !!(vaultState.institution || vaultState.year || vaultState.semester || vaultState.course);
+  document.getElementById('clear-filters-link').classList.toggle('hidden', !any);
+}
+
+function clearAllFilters() {
+  vaultState.institution = '';
+  vaultState.year = '';
+  vaultState.semester = '';
+  vaultState.course = '';
+  syncFilterUI();
+  renderStrips();
+  updateURL();
+  loadPapers(false);
+}
+
+function clearSearchAndFilters() {
+  vaultState.query = '';
+  vaultState.course = '';
+  vaultState.institution = '';
+  vaultState.year = '';
+  vaultState.semester = '';
+  document.getElementById('vault-search-input').value = '';
+  syncFilterUI();
+  renderStrips();
+  updateURL();
+  loadPapers(false);
+}
+
+function updateURL() {
+  try {
+    const params = new URLSearchParams();
+    if (vaultState.query) params.set('q', vaultState.query);
+    if (vaultState.course) params.set('course', vaultState.course);
+    if (vaultState.institution) params.set('institution', vaultState.institution);
+    if (vaultState.year) params.set('year', vaultState.year);
+    if (vaultState.semester) params.set('semester', vaultState.semester);
+    const qs = params.toString();
+    history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : ''));
+  } catch (e) { /* file:// or security context */ }
+}
+
+/* ─────────────── LOAD + RENDER PAPERS ─────────────── */
 
 async function loadPapers(append) {
   if (vaultState.loading) return;
+  if (!window._sb) { console.error('loadPapers: _sb missing'); return; }
   vaultState.loading = true;
   if (!append) { vaultState.offset = 0; showSkeletons(); }
 
-  const sortMap = {
-    'download_count_desc': { col: 'download_count', asc: false },
-    'created_at_desc': { col: 'created_at', asc: false },
-    'year_desc': { col: 'year', asc: false },
-    'course_code_asc': { col: 'course_code', asc: true },
-  };
-  const sortVal = document.getElementById('vault-sort').value;
-  const { col, asc } = sortMap[sortVal] || sortMap['download_count_desc'];
-
   try {
-    let q = window._sb.from('exam_papers').select('*', { count: 'exact' }).eq('is_approved', true).order(col, { ascending: asc }).range(vaultState.offset, vaultState.offset + VAULT_PAGE_SIZE - 1);
-    if (vaultState.institution) q = q.eq('institution', vaultState.institution);
-    if (vaultState.year) q = q.eq('year', parseInt(vaultState.year));
-    if (vaultState.semester) q = q.eq('semester', vaultState.semester);
-    if (vaultState.query.trim()) {
-      const term = vaultState.query.trim();
-      q = q.or(`course_code.ilike.%${term}%,title.ilike.%${term}%,course_name.ilike.%${term}%`);
+    const sortMap = {
+      'download_count_desc': [['download_count', false], ['created_at', false]],
+      'created_at_desc': [['created_at', false], ['download_count', false]],
+      'year_desc': [['year', false], ['download_count', false]],
+      'course_code_asc': [['course_code', true], ['year', false]]
+    };
+    const pairs = sortMap[vaultState.sort] || sortMap['download_count_desc'];
+
+    let q = window._sb.from('exam_papers').select('*', { count: 'exact' }).eq('is_approved', true);
+
+    /* Course filter — exact unit-code list from the client-side groups */
+    if (vaultState.course) {
+      const g = findCourseGroup(vaultState.course);
+      if (g && g.units.length) {
+        q = q.in('course_code', g.units.map(function (u) { return u.code; }));
+      }
     }
+
+    if (vaultState.institution) q = q.eq('institution', vaultState.institution);
+    if (vaultState.year) q = q.eq('year', parseInt(vaultState.year, 10));
+    if (vaultState.semester) q = q.eq('semester', vaultState.semester);
+
+    const term = sanitizeTerm(vaultState.query);
+    if (term) {
+      q = q.or('course_code.ilike.%' + term + '%,course_name.ilike.%' + term + '%,title.ilike.%' + term + '%');
+    }
+
+    pairs.forEach(function (pair) { q = q.order(pair[0], { ascending: pair[1] }); });
+    q = q.range(vaultState.offset, vaultState.offset + VAULT_PAGE_SIZE - 1);
 
     const { data: papers, error, count } = await q;
     if (error) throw error;
 
     vaultState.total = count || 0;
     vaultState.offset += (papers || []).length;
-    renderPapers(papers || [], append);
+    vaultState.rawPapers = append ? vaultState.rawPapers.concat(papers || []) : (papers || []);
+
+    renderCards(papers || [], append);
     updateResultsHeader();
     document.getElementById('load-more-btn').classList.toggle('hidden', vaultState.offset >= vaultState.total);
   } catch (err) {
-    document.getElementById('papers-grid').innerHTML = `<div class="vault-empty"><div class="empty-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><h3>Could not load papers</h3><p>${escapeHTMLSafe(err.message)}</p><button class="btn btn-primary" onclick="loadPapers(false)">Try Again</button></div>`;
+    console.error('loadPapers error:', err.message, err.code, err.details, err);
+    document.getElementById('papers-grid').innerHTML =
+      '<div class="vault-empty-flex"><div class="empty-icon-flex">' +
+      '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>' +
+      '<h3>Could not load papers</h3><p>' + escapeHTMLSafe(err.message || 'Check your connection.') + '</p>' +
+      '<div class="empty-actions-flex"><button type="button" class="btn btn-primary" onclick="loadPapers(false)">Try Again</button></div></div>';
+    document.getElementById('load-more-btn').classList.add('hidden');
+  } finally {
+    vaultState.loading = false;
   }
-  vaultState.loading = false;
 }
 
 function showSkeletons() {
-  document.getElementById('papers-grid').innerHTML = Array(6).fill('<div class="paper-skeleton"><div class="skel-line w-40"></div><div class="skel-line h-big w-60"></div><div class="skel-line w-80"></div><div class="skel-line w-100"></div></div>').join('');
+  document.getElementById('papers-grid').innerHTML = Array(8).fill(
+    '<div class="paper-skeleton"><div class="skel-shimmer w-40"></div><div class="skel-shimmer w-90"></div><div class="skel-shimmer w-60"></div></div>'
+  ).join('');
 }
 
-function renderPapers(papers, append) {
-  const grid = document.getElementById('papers-grid');
-  if (!append) grid.innerHTML = '';
+function renderCards(papers, append) {
+  const container = document.getElementById('papers-grid');
+  if (!append) container.innerHTML = '';
+
   if (!papers.length && !append) {
-    grid.innerHTML = `<div class="vault-empty"><div class="empty-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div><h3>No papers found</h3><p>${vaultState.query ? 'No results for "<strong>'+escapeHTMLSafe(vaultState.query)+'</strong>"' : 'No papers match your current filters.'}</p><div class="empty-actions"><button class="btn btn-secondary" onclick="clearAllFilters()">Clear Filters</button><button class="btn btn-primary" onclick="openUploadModal()">Upload One</button></div></div>`;
+    container.innerHTML =
+      '<div class="vault-empty-flex"><div class="empty-icon-flex">' +
+      '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>' +
+      '<h3>No papers found</h3><p>' +
+      (vaultState.query
+        ? 'Nothing for "<strong>' + escapeHTMLSafe(vaultState.query) + '</strong>" yet.'
+        : 'No papers match these filters.') + '</p>' +
+      '<div class="empty-actions-flex">' +
+      '<button type="button" class="btn btn-secondary" onclick="clearSearchAndFilters()">Clear Search &amp; Filters</button>' +
+      '<button type="button" class="btn btn-primary" onclick="openUploadModal()">Upload a Paper</button>' +
+      '</div></div>';
     return;
   }
-  papers.forEach(p => {
+
+  const frag = document.createDocumentFragment();
+  papers.forEach(function (p) {
     const el = document.createElement('div');
-    el.className = 'paper-card';
+    const hot = (p.download_count || 0) >= POPULAR_THRESHOLD;
+    el.className = 'paper-card' + (hot ? ' hot' : '');
     el.innerHTML = paperCardHTML(p);
-    // Store paper data on the element — no JSON in onclick
-    el.dataset.paperId = p.id;
-    el._paperData = p;
-    el.querySelector('.paper-btn-preview')?.addEventListener('click', () => openDetailModal(p));
-    el.querySelector('.paper-btn-download')?.addEventListener('click', () => downloadPaper(p));
-    el.querySelector('.paper-btn-share')?.addEventListener('click', () => openShareModal(p));
-    grid.appendChild(el);
+    el.querySelector('.paper-code').addEventListener('click', function () { openUnitPackModal(p.course_code); });
+    el.querySelector('.btn-dl').addEventListener('click', function () { downloadPaper(p); });
+    el.querySelector('.btn-pv').addEventListener('click', function () { openDetailModal(p); });
+    frag.appendChild(el);
   });
+  container.appendChild(frag);
 }
 
 function paperCardHTML(p) {
-  const instClass = p.institution === 'MNUC' ? 'badge-mnuc' : p.institution === 'KU' ? 'badge-ku' : 'badge-other';
-  const semLabel = semesterLabel(p.semester);
-  const isPending = !p.is_approved;
-  const isMine = vaultState.currentUser && vaultState.currentUser.id === p.uploader_id;
+  const code = escapeHTMLSafe(p.course_code || 'UNIT');
+  const unitName = escapeHTMLSafe(p.unit_name || displayTitle(p) || 'Past paper');
+  const name = escapeHTMLSafe(p.course_name || p.programme || '');
+  const inst = p.institution || 'MNUC';
+  const sem = SEMESTER_SHORT[p.semester] || p.semester || '';
+  const dls = p.download_count || 0;
+  const hot = dls >= POPULAR_THRESHOLD;
 
-  return `
-  <div class="paper-card-top">
-    <div class="paper-head-row">
-      <span class="paper-institution-badge ${instClass}">${p.institution}</span>
-      ${isPending && isMine ? `<span class="paper-meta-badge pending-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Pending</span>` : ''}
-      ${p.is_free ? `<span class="paper-meta-badge free-badge">FREE</span>` : `<span class="paper-meta-badge paid-badge">KES ${p.price}</span>`}
-    </div>
-    <div class="paper-course-code">${escapeHTMLSafe(p.course_code)}</div>
-    <div class="paper-course-name">${escapeHTMLSafe(p.course_name || p.title)}</div>
-    <div class="paper-meta-row">
-      <span class="paper-meta-badge year-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> ${p.year}</span>
-      <span class="paper-meta-badge sem-badge">${semLabel}</span>
-    </div>
-  </div>
-  <div class="paper-card-footer">
-    <div class="paper-uploader">
-      <div class="paper-uploader-avatar">${initials2(p.uploader_name || 'A')}</div>
-      <span>${escapeHTMLSafe((p.uploader_name || 'Admin').split(' ')[0])}</span>
-    </div>
-    <div class="paper-download-count">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      ${p.download_count || 0}
-    </div>
-  </div>
-  <div class="paper-actions">
-    <button class="paper-btn paper-btn-preview" type="button">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-      Preview
-    </button>
-       <button class="paper-btn paper-btn-download" type="button">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      Download
-    </button>
-      <button class="paper-btn paper-btn-share" type="button" title="Share on WhatsApp">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-    </button>
-  </div>`;
+  const dlIcon = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+  const flameIcon = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>';
+
+  return '' +
+  '<div class="paper-card-left">' +
+    '<button type="button" class="paper-code" title="View all ' + code + ' papers">' + code + '</button>' +
+    '<div class="paper-unit-name" title="' + unitName + '">' + unitName + '</div>' +
+    '<div class="paper-name" title="' + name + '">' + name + '</div>' +
+    '<div class="paper-badges">' +
+      '<span class="badge-inst ' + instBadgeClass(inst) + '">' + escapeHTMLSafe(inst) + '</span>' +
+      '<span class="badge-year">' + escapeHTMLSafe(p.year || '') + '</span>' +
+      (sem ? '<span class="badge-sem">' + escapeHTMLSafe(sem) + '</span>' : '') +
+    '</div>' +
+  '</div>' +
+  '<div class="paper-card-actions">' +
+    '<span class="card-dl-count' + (hot ? ' hot' : '') + '" title="' + dls + ' download' + plural(dls, '') + (hot ? ' — trending' : '') + '">' +
+      (hot ? flameIcon : dlIcon) + dls + '</span>' +
+    '<button type="button" class="btn-dl">' + dlIcon + 'Download</button>' +
+    '<button type="button" class="btn-pv">Preview</button>' +
+  '</div>';
 }
 
-async function loadStats() {
-  try {
-    const { data, error } = await window._sb.from('exam_papers').select('download_count, course_code').eq('is_approved', true);
-    if (error) throw error;
-    document.getElementById('stat-papers').textContent = data.length.toLocaleString();
-    document.getElementById('stat-downloads').textContent = data.reduce((s, p) => s + (p.download_count || 0), 0).toLocaleString();
-    document.getElementById('stat-courses').textContent = new Set(data.map(p => p.course_code)).size.toLocaleString();
-  } catch (e) {}
-}
-
-async function loadLeaderboard() {
-  try {
-    // Fixed table name from public_public_profiles to profiles
-    const { data, error } = await window._sb.from('profiles').select('username, full_name, reputation_points').order('reputation_points', { ascending: false }).limit(8);
-    if (error) throw error;
-    const el = document.getElementById('leaderboard-list');
-    if (!data || !data.length) { el.innerHTML = '<p class="sidebar-empty">No contributors yet — be the first!</p>'; return; }
-    el.innerHTML = data.map((u, i) => `
-      <div class="leaderboard-item">
-        <div class="lb-rank ${i < 3 ? 'top' : ''}">${i + 1}</div>
-        <div class="lb-avatar">${initials2(u.full_name || u.username || 'U')}</div>
-        <div class="lb-name">${escapeHTMLSafe(u.full_name || u.username)}</div>
-        <div class="lb-count">${u.reputation_points || 0} pts</div>
-      </div>`).join('');
-  } catch (e) {
-    document.getElementById('leaderboard-list').innerHTML = '<p class="sidebar-empty">Could not load leaderboard.</p>';
-  }
-}
-
-async function loadPopularCourses() {
-  try {
-    const { data, error } = await window._sb.from('exam_papers').select('course_code, course_name').eq('is_approved', true);
-    if (error) throw error;
-    const counts = {};
-    (data || []).forEach(p => { if (!counts[p.course_code]) counts[p.course_code] = { name: p.course_name, count: 0 }; counts[p.course_code].count++; });
-    const top = Object.entries(counts).sort((a, b) => b[1].count - a[1].count).slice(0, 8);
-    const el = document.getElementById('quick-courses');
-    if (!top.length) { el.innerHTML = '<p class="sidebar-empty">No papers yet.</p>'; return; }
-    el.innerHTML = top.map(([code, info]) => `<button class="quick-course-btn" onclick="searchByCourse('${escapeHTMLSafe(code)}')"><span>${escapeHTMLSafe(code)}</span><span class="quick-course-count">${info.count} paper${info.count !== 1 ? 's' : ''}</span></button>`).join('');
-  } catch (e) {
-    document.getElementById('quick-courses').innerHTML = '<p class="sidebar-empty">Could not load courses.</p>';
-  }
-}
-
-function setFilter(type, val, btn) {
-  vaultState[type] = val;
-  document.querySelectorAll(`[data-filter="${type}"]`).forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  updateURL(); loadPapers(false);
-}
-
-function doVaultSearch() { vaultState.query = document.getElementById('vault-search-input').value.trim(); updateURL(); updateActiveSearchTags(); loadPapers(false); }
-function searchByCourse(code) { vaultState.query = code; document.getElementById('vault-search-input').value = code; updateURL(); updateActiveSearchTags(); loadPapers(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-function clearAllFilters() {
-  vaultState.query = ''; vaultState.institution = ''; vaultState.year = ''; vaultState.semester = '';
-  document.getElementById('vault-search-input').value = '';
-  document.querySelectorAll('.filter-pill').forEach(b => { b.classList.remove('active'); if (b.dataset.val === '') b.classList.add('active'); });
-  document.getElementById('active-search-tags').innerHTML = '';
-  updateURL(); loadPapers(false);
-}
-function updateActiveSearchTags() {
-  const el = document.getElementById('active-search-tags');
-  if (vaultState.query) el.innerHTML = `<span class="active-search-tag" onclick="clearSearchQuery()"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg> "${escapeHTMLSafe(vaultState.query)}" <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>`;
-  else el.innerHTML = '';
-}
-function clearSearchQuery() { vaultState.query = ''; document.getElementById('vault-search-input').value = ''; document.getElementById('active-search-tags').innerHTML = ''; updateURL(); loadPapers(false); }
-function activateFilterPill(type, val) { document.querySelectorAll(`[data-filter="${type}"]`).forEach(b => b.classList.toggle('active', b.dataset.val === val)); }
-function updateURL() {
-  const params = new URLSearchParams();
-  if (vaultState.query) params.set('q', vaultState.query);
-  if (vaultState.institution) params.set('institution', vaultState.institution);
-  if (vaultState.year) params.set('year', vaultState.year);
-  if (vaultState.semester) params.set('semester', vaultState.semester);
-  history.replaceState(null, '', window.location.pathname + (params.toString() ? '?' + params.toString() : ''));
-}
 function updateResultsHeader() {
   const showing = Math.min(vaultState.offset, vaultState.total);
-  document.getElementById('results-count-text').innerHTML = `Showing <strong>${showing}</strong> of <strong>${vaultState.total}</strong> paper${vaultState.total !== 1 ? 's' : ''}`;
+  const ctx = vaultState.course ? escapeHTMLSafe(vaultState.course) + ' — ' : '';
+  document.getElementById('results-count-text').innerHTML =
+    ctx + 'Showing <strong>' + showing.toLocaleString() + '</strong> of <strong>' +
+    vaultState.total.toLocaleString() + '</strong> ' + plural(vaultState.total, 'paper');
 }
 
+/* ─────────────── DOWNLOAD (login-gated) ─────────────── */
+
 async function downloadPaper(paper) {
-  if (typeof paper === 'string') {
-    try {
-      paper = JSON.parse(paper.replace(/&quot;/g, '"').replace(/&#39;/g, "'"));
-    } catch(e) {
-      if (typeof toast === 'function') toast('Could not read paper data. Try refreshing.', 'error');
-      return;
-    }
+  if (!vaultState.currentUser) {
+    vaultToast('Login to download papers.', 'info');
+    setTimeout(function () { window.location.href = 'login.html?next=vault.html'; }, 900);
+    return;
   }
-  if (!vaultState.currentUser) { if (typeof toast === 'function') toast('Login to download papers.', 'info'); setTimeout(() => window.location.href = 'login.html?next=vault.html', 1000); return; }
-  if (!paper.file_url || paper.file_url === 'https://placeholder.pdf') { if (typeof toast === 'function') toast('This paper is not yet available for download.', 'info'); return; }
-  try { await window._sb.from('exam_papers').update({ download_count: (paper.download_count || 0) + 1 }).eq('id', paper.id); } catch (e) {}
+  if (!paper || !paper.file_url || paper.file_url === 'https://placeholder.pdf') {
+    vaultToast('This paper isn\'t available yet.', 'info');
+    return;
+  }
+  try {
+    await window._sb.from('exam_papers')
+      .update({ download_count: (paper.download_count || 0) + 1 })
+      .eq('id', paper.id);
+  } catch (e) { /* count increment is best-effort */ }
   window.open(paper.file_url, '_blank', 'noopener');
-  if (typeof toast === 'function') toast(`Downloading ${escapeHTMLSafe(paper.course_code)} — ${semesterLabel(paper.semester)} ${paper.year}`, 'success');
+  vaultToast('Downloading ' + (paper.course_code || 'paper') + '…', 'success');
+}
+
+function downloadActivePaper() { downloadPaper(vaultState.activePaper); }
+function shareActivePaper() { openShareModal(vaultState.activePaper); }
+
+/* ─────────────── DETAIL MODAL ─────────────── */
+
+function detailItem(label, val) {
+  return '<div class="paper-detail-item-flex"><label>' + label + '</label><span>' +
+    escapeHTMLSafe(val || '—') + '</span></div>';
 }
 
 function openDetailModal(paper) {
-  if (typeof paper === 'string') {
-    try {
-      paper = JSON.parse(paper.replace(/&quot;/g, '"').replace(/&#39;/g, "'"));
-    } catch(e) {
-      if (typeof toast === 'function') toast('Could not open paper details. Try refreshing.', 'error');
-      return;
-    }
-  }
+  if (!paper) return;
   vaultState.activePaper = paper;
-  const instClass = paper.institution === 'MNUC' ? 'badge-mnuc' : paper.institution === 'KU' ? 'badge-ku' : 'badge-other';
-  document.getElementById('detail-modal-title').textContent = `${paper.course_code} — ${semesterLabel(paper.semester)} ${paper.year}`;
-  document.getElementById('detail-meta-row').innerHTML = `
-    <span class="paper-institution-badge ${instClass}">${paper.institution}</span>
-    <span class="paper-meta-badge year-badge">${paper.year}</span>
-    <span class="paper-meta-badge sem-badge">${semesterLabel(paper.semester)}</span>
-    ${paper.is_free ? `<span class="paper-meta-badge free-badge">FREE</span>` : `<span class="paper-meta-badge paid-badge">KES ${paper.price}</span>`}
-    <span class="paper-download-count" style="margin-left:auto"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> ${paper.download_count || 0} downloads</span>`;
-  const hasRealFile = paper.file_url && paper.file_url !== 'https://placeholder.pdf';
-  document.getElementById('detail-modal-body').innerHTML = `
-    <div class="paper-detail-grid">
-      <div class="paper-detail-item"><label>Course Code</label><span>${escapeHTMLSafe(paper.course_code)}</span></div>
-      <div class="paper-detail-item"><label>Course Name</label><span>${escapeHTMLSafe(paper.course_name || '—')}</span></div>
-      <div class="paper-detail-item"><label>Institution</label><span>${escapeHTMLSafe(paper.institution)}</span></div>
-      <div class="paper-detail-item"><label>Year</label><span>${paper.year}</span></div>
-      <div class="paper-detail-item"><label>Paper Type</label><span>${semesterLabel(paper.semester)}</span></div>
-      <div class="paper-detail-item"><label>Uploaded by</label><span>${escapeHTMLSafe(paper.uploader_name || 'Admin')}</span></div>
-    </div>
-    ${hasRealFile ? `
-  <div class="pdf-preview-wrap">
-    <div class="pdf-preview-actions" style="display:flex;gap:10px;margin-bottom:12px">
-      <a href="${paper.file_url}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="flex:1;text-align:center">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-        Open PDF in new tab
-      </a>
-    </div>
-    <div class="pdf-preview-placeholder">
-      <div class="empty-icon">
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-      </div>
-      <p>PDF preview not available in browser — click below to open or download.</p>
-    </div>
-  </div>` : `<div class="pdf-preview-placeholder"><div class="empty-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><p>PDF preview not available for this paper yet. Download to view.</p></div>`}
-    <div class="detail-modal-actions">
-      <button class="btn btn-primary btn-block" id="detail-download-btn">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        Download Paper
-      </button>
-      <button class="btn btn-wa" id="detail-share-btn">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-        Share
-      </button>
-    </div>`;
+
+  const title = [paper.course_code, paper.course_name || displayTitle(paper)].filter(Boolean).join(' — ');
+  document.getElementById('detail-modal-title').textContent = title || 'Paper Details';
+
+  const inst = paper.institution || 'MNUC';
+  const sem = SEMESTER_LABELS[paper.semester] || paper.semester || '';
+  const dls = paper.download_count || 0;
+  const hot = dls >= POPULAR_THRESHOLD;
+  document.getElementById('detail-meta-row').innerHTML =
+    '<span class="badge-inst ' + instBadgeClass(inst) + '">' + escapeHTMLSafe(inst) + '</span>' +
+    '<span class="badge-year">' + escapeHTMLSafe(paper.year || '') + '</span>' +
+    (sem ? '<span class="badge-sem">' + escapeHTMLSafe(sem) + '</span>' : '') +
+    (hot ? '<span class="badge-hot">Trending</span>' : '') +
+    '<span class="meta-dl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> ' +
+    dls + ' downloads</span>';
+
+  document.getElementById('detail-modal-body').innerHTML =
+    '<div class="paper-detail-grid-flex">' +
+    detailItem('Unit Code', paper.course_code) +
+    detailItem('Unit Name', paper.unit_name || paper.course_name || displayTitle(paper)) +
+    detailItem('Course', courseOfPaper(paper)) +
+    detailItem('Academic Year', paper.year) +
+    detailItem('Paper Type', sem) +
+    detailItem('File Size', paper.file_size_kb ? formatFileSize(paper.file_size_kb) : '') +
+    detailItem('Uploaded By', paper.uploader_name) +
+    '</div>';
+
+  document.getElementById('helpful-yes-btn').disabled = false;
+  document.getElementById('helpful-no-btn').disabled = false;
   document.getElementById('detail-modal').classList.remove('hidden');
   document.body.style.overflow = 'hidden';
-  document.getElementById('detail-download-btn').onclick = () => downloadPaper(vaultState.activePaper);
-  document.getElementById('detail-share-btn').onclick = () => openShareModal(vaultState.activePaper);
 }
 
-function closeDetailModal() { document.getElementById('detail-modal').classList.add('hidden'); document.body.style.overflow = ''; }
-function voteHelpful(yes) {
-  document.getElementById('helpful-yes-btn').classList.toggle('btn-primary', yes);
-  document.getElementById('helpful-no-btn').classList.toggle('btn-primary', !yes);
-  if (typeof toast === 'function') toast(yes ? 'Thanks for the feedback!' : 'Thanks — we\'ll work on getting better papers.', 'success');
+function closeDetailModal() {
+  document.getElementById('detail-modal').classList.add('hidden');
+  document.body.style.overflow = '';
 }
 
-function openShareModal(paper) {
-  if (typeof paper === 'string') paper = JSON.parse(paper.replace(/&quot;/g, '"').replace(/&#39;/g, "'"));
-  vaultState.activePaper = paper;
-  const paperUrl = `${window.location.origin}/vault.html?q=${encodeURIComponent(paper.course_code)}`;
-  const msg = `Found this past paper on MNUC Market!\n\n${paper.course_code} — ${paper.course_name || paper.title}\n${paper.year} | ${semesterLabel(paper.semester)}\n${paper.institution}\nDownloaded ${paper.download_count || 0} times\n\nGet it here:\n${paperUrl}`;
-  document.getElementById('share-preview-text').textContent = msg;
-  document.getElementById('wa-share-btn').dataset.msg = encodeURIComponent(msg);
-  document.getElementById('wa-share-btn').dataset.url = paperUrl;
-  document.getElementById('share-modal').classList.remove('hidden');
+function voteHelpful(v) {
+  vaultToast(v ? 'Awesome — glad it helped!' : 'Thanks for the feedback.', 'info');
+  document.getElementById('helpful-yes-btn').disabled = true;
+  document.getElementById('helpful-no-btn').disabled = true;
+}
+
+/* ─────────────── UNIT PACK MODAL ─────────────── */
+
+async function openUnitPackModal(unitCode) {
+  if (!unitCode) return;
+  document.getElementById('unit-pack-code').textContent = unitCode;
+  document.getElementById('unit-pack-name').textContent = 'Loading…';
+  document.getElementById('unit-pack-count').textContent = courseOfPaper({ course_code: unitCode });
+  document.getElementById('unit-pack-list').innerHTML = Array(3).fill(
+    '<div class="unit-pack-card"><div class="pack-skel"><div class="skel-shimmer w-30"></div><div class="skel-shimmer w-60"></div></div></div>'
+  ).join('');
+  document.getElementById('unit-pack-modal').classList.remove('hidden');
   document.body.style.overflow = 'hidden';
-}
-function closeShareModal() { document.getElementById('share-modal').classList.add('hidden'); document.body.style.overflow = ''; }
-function openWaShare() { const btn = document.getElementById('wa-share-btn'); window.open(`https://wa.me/?text=${btn.dataset.msg}`, '_blank', 'noopener'); }
-function copyShareLink() { const btn = document.getElementById('wa-share-btn'); navigator.clipboard.writeText(btn.dataset.url).then(() => { if (typeof toast === 'function') toast('Link copied!', 'success'); }).catch(() => { if (typeof toast === 'function') toast('Copy failed — share the URL manually.', 'error'); }); }
-
-function openUploadModal() {
-  const modal = document.getElementById('upload-modal');
-  const authGate = document.getElementById('upload-auth-gate');
-  const formWrap = document.getElementById('upload-form-wrap');
-  modal.classList.remove('hidden');
-  document.body.style.overflow = 'hidden';
-  if (!vaultState.currentUser) {
-    authGate.classList.remove('hidden');
-    formWrap.classList.add('hidden');
-  } else {
-    authGate.classList.add('hidden');
-    formWrap.classList.remove('hidden');
-  }
-}
-function closeUploadModal() { document.getElementById('upload-modal').classList.add('hidden'); document.body.style.overflow = ''; clearPdfSelection(); }
-function handleDropZoneDrag(e) { e.preventDefault(); document.getElementById('upload-drop-zone').classList.add('drag-over'); }
-function handleDropZoneDrop(e) { e.preventDefault(); document.getElementById('upload-drop-zone').classList.remove('drag-over'); const file = e.dataTransfer.files[0]; if (file) processPdfFile(file); }
-function handlePdfSelect(e) { const file = e.target.files[0]; if (file) processPdfFile(file); }
-function processPdfFile(file) {
-  if (file.type !== 'application/pdf') { if (typeof toast === 'function') toast('Please upload a PDF file only.', 'error'); return; }
-  if (file.size > 10 * 1024 * 1024) { if (typeof toast === 'function') toast('File too large — max 10MB.', 'error'); return; }
-  vaultState.selectedPdf = file;
-  document.getElementById('upload-file-name').textContent = file.name;
-  document.getElementById('upload-file-size').textContent = formatFileSize(file.size);
-  document.getElementById('upload-file-info').classList.remove('hidden');
-  document.getElementById('upload-drop-zone').classList.add('hidden');
-}
-function clearPdfSelection() { vaultState.selectedPdf = null; document.getElementById('pdf-file-input').value = ''; document.getElementById('upload-file-info').classList.add('hidden'); document.getElementById('upload-drop-zone').classList.remove('hidden'); }
-
-async function submitPaperUpload() {
-  const user = vaultState.currentUser; if (!user) return;
-  const courseCode = document.getElementById('up-course-code').value.trim().toUpperCase();
-  const courseName = document.getElementById('up-course-name').value.trim();
-  const institution = document.getElementById('up-institution').value;
-  const year = parseInt(document.getElementById('up-year').value);
-  const semester = document.getElementById('up-semester').value;
-  const title = document.getElementById('up-title').value.trim() || `${courseCode} ${semesterLabel(semester)} ${year}`;
-
-  if (!courseCode || !courseName || !year || !semester) { if (typeof toast === 'function') toast('Please fill in all required fields.', 'error'); return; }
-  if (!vaultState.selectedPdf) { if (typeof toast === 'function') toast('Please select a PDF file to upload.', 'error'); return; }
-
-  const btn = document.getElementById('upload-submit-btn');
-  btn.disabled = true; btn.textContent = 'Uploading PDF…';
-  const progressBar = document.getElementById('upload-progress-bar');
-  const progressFill = document.getElementById('upload-progress-fill');
-  progressBar.classList.remove('hidden'); progressFill.style.width = '10%';
 
   try {
-    const fileName = `${user.id}/${Date.now()}_${vaultState.selectedPdf.name.replace(/[^a-z0-9._-]/gi, '_')}`;
-    progressFill.style.width = '40%';
-   // Upload to Cloudinary instead of Supabase Storage
-const cloudinaryFd = new FormData();
-cloudinaryFd.append('file', vaultState.selectedPdf);
-cloudinaryFd.append('upload_preset', CLOUDINARY_CONFIG.pdfUploadPreset);
+    const { data: papers, error } = await window._sb.from('exam_papers')
+      .select('*')
+      .eq('is_approved', true)
+      .eq('course_code', unitCode)
+      .order('year', { ascending: false })
+      .order('download_count', { ascending: false });
+    if (error) throw error;
 
+    unitPackPapers = papers || [];
+    const first = unitPackPapers[0];
+    document.getElementById('unit-pack-name').textContent =
+      first ? (first.course_name || displayTitle(first) || 'Unit papers') : 'Unit papers';
+    document.getElementById('unit-pack-count').textContent =
+      courseOfPaper({ course_code: unitCode }) + ' · ' +
+      unitPackPapers.length + ' ' + plural(unitPackPapers.length, 'paper') + ' available';
 
-const cloudRes = await fetch(
-  `https://api.cloudinary.com/v1_1/${CLOUDINARY_CONFIG.cloudName}/raw/upload`,
-  { method: 'POST', body: cloudinaryFd }
-);
-const cloudData = await cloudRes.json();
-if (!cloudData.secure_url) throw new Error(cloudData.error?.message || 'PDF upload failed');
-const fileUrl = cloudData.secure_url;
-progressFill.style.width = '70%';
-    progressFill.style.width = '85%';
-    
-    // Fixed table name to profiles
-    const { data: profile } = await window._sb.from('profiles').select('full_name, username').eq('id', user.id).single();
-    const uploaderName = profile?.full_name || profile?.username || user.email;
-    
-    const { error: insertError } = await window._sb.from('exam_papers').insert({ uploader_id: user.id, uploader_name: uploaderName, title, course_code: courseCode, course_name: courseName, institution, year, semester, file_url: fileUrl || `uploaded:${fileName}`, file_size_kb: Math.round(vaultState.selectedPdf.size / 1024), is_free: true, price: 0, is_approved: false, download_count: 0, points_awarded: 0 });
-    if (insertError) throw insertError;
+    if (!unitPackPapers.length) {
+      document.getElementById('unit-pack-list').innerHTML =
+        '<p class="lb-empty">No approved papers for this unit yet — be the first to upload one.</p>';
+      return;
+    }
 
-    progressFill.style.width = '100%';
-    if (typeof toast === 'function') toast('Paper submitted! Admin will review and approve it shortly. You\'ll earn 10 points on approval.', 'success', 5000);
-    setTimeout(() => { closeUploadModal(); document.getElementById('up-course-code').value = ''; document.getElementById('up-course-name').value = ''; document.getElementById('up-title').value = ''; clearPdfSelection(); progressBar.classList.add('hidden'); progressFill.style.width = '0%'; }, 1500);
-  } catch (err) {
-    if (typeof toast === 'function') toast('Upload failed: ' + (err.message || 'Unknown error'), 'error');
-    progressBar.classList.add('hidden');
+    document.getElementById('unit-pack-list').innerHTML = unitPackPapers.map(function (p) {
+      const inst = p.institution || 'MNUC';
+      const sem = SEMESTER_LABELS[p.semester] || p.semester || '';
+      const dls = p.download_count || 0;
+      const hot = dls >= POPULAR_THRESHOLD;
+      return '<div class="unit-pack-card">' +
+        '<div class="upc-meta">' +
+          '<span class="badge-year">' + escapeHTMLSafe(p.year || '') + '</span>' +
+          '<span class="upc-sem">' + escapeHTMLSafe(sem) + '</span>' +
+          '<span class="badge-inst ' + instBadgeClass(inst) + '">' + escapeHTMLSafe(inst) + '</span>' +
+          (hot ? '<span class="badge-hot">' + dls + '</span>' : '<span class="upc-dls">' + dls + ' dl</span>') +
+        '</div>' +
+        '<button type="button" class="btn btn-primary btn-sm" data-dl-id="' + escapeHTMLSafe(p.id) + '" title="' +
+          escapeHTMLSafe(p.title || '') + '">Download</button>' +
+      '</div>';
+    }).join('');
+  } catch (e) {
+    document.getElementById('unit-pack-list').innerHTML =
+      '<p class="lb-empty">Couldn\'t load papers — check your connection.</p>';
   }
-  btn.disabled = false; btn.textContent = 'Submit Paper for Review';
 }
 
-function semesterLabel(sem) { return { '1':'Sem 1 Exam', '2':'Sem 2 Exam', 'supp':'Supplementary', 'CAT1':'CAT 1', 'CAT2':'CAT 2', 'Notes':'Study Notes' }[sem] || sem; }
-function initials2(name) { return (name || '').split(' ').map(w => w[0]).join('').toUpperCase().slice(0,2) || '?'; }
-function escapeHTMLSafe(str) { if (typeof str !== 'string') return ''; return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
-function formatFileSize(bytes) { if (bytes < 1024) return bytes + ' B'; if (bytes < 1048576) return Math.round(bytes/1024) + ' KB'; return (bytes/1048576).toFixed(1) + ' MB'; }
+function closeUnitPackModal() {
+  document.getElementById('unit-pack-modal').classList.add('hidden');
+  document.body.style.overflow = '';
+}
 
-document.addEventListener('keydown', function(e) {
-  if (e.key === 'Enter' && document.activeElement.id === 'vault-search-input') doVaultSearch();
-  if (e.key === 'Escape') { closeDetailModal(); closeUploadModal(); closeShareModal(); }
-});
-['upload-modal','detail-modal','share-modal'].forEach(id => {
-  document.getElementById(id)?.addEventListener('click', function(e) { if (e.target === this) { this.classList.add('hidden'); document.body.style.overflow = ''; } });
-});
-let searchDebounce;
-document.getElementById('vault-search-input').addEventListener('input', function() {
-  clearTimeout(searchDebounce);
-  searchDebounce = setTimeout(() => { vaultState.query = this.value.trim(); updateActiveSearchTags(); updateURL(); loadPapers(false); }, 380);
-});
+/* ─────────────── UPLOAD: CLOUDINARY → SUPABASE ─────────────── */
+
+function openUploadModal() {
+  const gate = document.getElementById('upload-auth-gate');
+  const form = document.getElementById('upload-form-wrap');
+  if (vaultState.currentUser) {
+    gate.classList.add('hidden');
+    form.classList.remove('hidden');
+    syncUploadCodeHints();
+  } else {
+    gate.classList.remove('hidden');
+    form.classList.add('hidden');
+  }
+  document.getElementById('upload-modal').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeUploadModal() {
+  document.getElementById('upload-modal').classList.add('hidden');
+  document.body.style.overflow = '';
+}
+
+function handleDropZoneDrag(e) {
+  e.preventDefault();
+  e.currentTarget.classList.add('drag-over');
+}
+
+function handleDropZoneDrop(e) {
+  e.preventDefault();
+  e.currentTarget.classList.remove('drag-over');
+  const f = e.dataTransfer.files && e.dataTransfer.files[0];
+  if (f) setSelectedPdf(f);
+}
+
+function handlePdfSelect(e) {
+  const f = e.target.files && e.target.files[0];
+  setSelectedPdf(f);
+  e.target.value = '';
+}
+
+function setSelectedPdf(file) {
+  if (!file) return;
+  if (file.type !== 'application/pdf' && !/\.pdf$/i.test(file.name)) {
+    vaultToast('PDF files only.', 'info');
+    return;
+  }
+  if (file.size > 10 * 1024 * 1024) {
+    vaultToast('File too large — maximum is 10MB.', 'info');
+    return;
+  }
+  vaultState.selectedPdf = file;
+  document.getElementById('upload-file-name').textContent = file.name;
+  document.getElementById('upload-file-size').textContent = formatFileSize(Math.round(file.size / 1024));
+  document.getElementById('upload-file-info').classList.remove('hidden');
+}
+
+function clearPdfSelection() {
+  vaultState.selectedPdf = null;
+  const fi = document.getElementById('pdf-file-input');
+  if (fi) fi.value = '';
+  document.getElementById('upload-file-info').classList.add('hidden');
+  document.getElementById('upload-progress-bar').classList.add('hidden');
+  document.getElementById('upload-progress-fill').style.width = '0%';
+}
+
+function uploadToCloudinary(file, onProgress) {
+  return new Promise(function (resolve, reject) {
+    if (typeof CLOUDINARY_CONFIG === 'undefined' || !CLOUDINARY_CONFIG.cloudName || !CLOUDINARY_CONFIG.pdfUploadPreset) {
+      reject(new Error('Upload not configured. Check js/config.js.'));
+      return;
+    }
+    const url = 'https://api.cloudinary.com/v1_1/' + CLOUDINARY_CONFIG.cloudName + '/upload';
+    const fd = new FormData();
+    fd.append('file', file);
+    fd.append('upload_preset', CLOUDINARY_CONFIG.pdfUploadPreset);
+
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', url);
+    xhr.upload.onprogress = function (e) {
+      if (e.lengthComputable && onProgress) onProgress(Math.round((e.loaded / e.total) * 100));
+    };
+    xhr.onload = function () {
+      try {
+        const res = JSON.parse(xhr.responseText);
+        if (xhr.status >= 200 && xhr.status < 300 && res.secure_url) resolve(res);
+        else reject(new Error((res.error && res.error.message) || 'Upload failed.'));
+      } catch (err) { reject(new Error('Upload failed.')); }
+    };
+    xhr.onerror = function () { reject(new Error('Network error during upload.')); };
+    xhr.send(fd);
+  });
+}
+
+function submitPaperUpload() {
+  if (!vaultState.currentUser) { openUploadModal(); return; }
+
+  const btn = document.getElementById('upload-submit-btn');
+  const course = document.getElementById('up-course').value;
+  const code = document.getElementById('up-unit-code').value.trim();
+  const name = document.getElementById('up-unit-name').value.trim();
+  const inst = document.getElementById('up-institution').value;
+  const year = parseInt(document.getElementById('up-year').value, 10);
+  const sem = document.getElementById('up-sem').value;
+
+  if (!vaultState.selectedPdf) { vaultToast('Choose a PDF first.', 'info'); return; }
+  if (!course) { vaultToast('Select your course first.', 'info'); document.getElementById('up-course').focus(); return; }
+  if (!code) { vaultToast('Enter the unit code, e.g. SCO 102.', 'info'); document.getElementById('up-unit-code').focus(); return; }
+  if (!name) { vaultToast('Enter the unit name.', 'info'); document.getElementById('up-unit-name').focus(); return; }
+
+  btn.disabled = true;
+  const bar = document.getElementById('upload-progress-bar');
+  const fill = document.getElementById('upload-progress-fill');
+  bar.classList.remove('hidden');
+  fill.style.width = '3%';
+
+  uploadToCloudinary(vaultState.selectedPdf, function (pct) {
+    fill.style.width = Math.max(pct, 5) + '%';
+    btn.textContent = 'Uploading… ' + pct + '%';
+  }).then(async function (res) {
+    btn.textContent = 'Saving…';
+    const typeLabel = SEMESTER_LABELS[sem] || sem;
+
+    /* Course is encoded into the real `title` column as a suffix —
+       see the storage strategy note at the top of this file. */
+    let titleStr = code + ' — ' + typeLabel + ' ' + year;
+    if (course !== 'Other') titleStr += ' · ' + course;
+
+    /* REAL columns only */
+    const { error } = await window._sb.from('exam_papers').insert({
+      title: titleStr,
+      course_code: code,
+      course_name: name,
+      institution: inst,
+      year: year,
+      semester: sem,
+      file_url: res.secure_url,
+      file_size_kb: Math.round(vaultState.selectedPdf.size / 1024),
+      uploader_id: vaultState.currentUser.id,
+      uploader_name: vaultUploaderName,
+      is_free: true,
+      price: 0,
+      is_approved: false,
+      download_count: 0,
+      points_awarded: 10
+    });
+    if (error) throw error;
+    vaultToast('Submitted for review! +10 points once approved.', 'success');
+    closeUploadModal();
+    resetUploadForm();
+  }).catch(function (err) {
+    vaultToast(err.message || 'Upload failed — try again.', 'error');
+  }).finally(function () {
+    btn.disabled = false;
+    btn.textContent = 'Submit for Review';
+  });
+}
+
+function resetUploadForm() {
+  clearPdfSelection();
+  document.getElementById('up-course').value = '';
+  document.getElementById('up-unit-code').value = '';
+  document.getElementById('up-unit-name').value = '';
+  document.getElementById('up-institution').value = 'MNUC';
+  document.getElementById('up-year').value = '2025';
+  document.getElementById('up-sem').value = '1';
+  syncUploadCodeHints();
+}
+
+/* ─────────────── META: STATS + COURSE GROUPS (one query) ─────────────── */
+
+async function loadVaultMeta() {
+  try {
+    const { data, error } = await window._sb.from('exam_papers')
+      .select('course_code, course_name, title, download_count, programme')
+      .eq('is_approved', true);
+    if (error) {
+      console.error('loadVaultMeta error:', error.message, error.code, error.details);
+      throw error;
+    }
+
+    const papers = data || [];
+
+    document.getElementById('stat-papers').textContent = papers.length.toLocaleString();
+    const dls = papers.reduce(function (s, p) { return s + (p.download_count || 0); }, 0);
+    document.getElementById('stat-downloads').textContent = dls.toLocaleString();
+
+    buildCourseGroups(papers);
+    document.getElementById('stat-units').textContent =
+      courseGroups.reduce(function (s, g) { return s + g.unitCount; }, 0).toLocaleString();
+
+    /* Drop a restored ?course= that no longer exists */
+    if (vaultState.course && !findCourseGroup(vaultState.course)) vaultState.course = '';
+
+    renderStrips();
+  } catch (e) {
+    document.getElementById('course-strip').classList.add('hidden');
+    document.getElementById('unit-strip').classList.add('hidden');
+  }
+}
+
+function buildCourseGroups(papers) {
+  const map = {};
+  papers.forEach(function (p) {
+    const raw = String(p.course_code || '').trim();
+    if (!raw) return;
+    const key = raw.toUpperCase();
+    const course = courseOfPaper(p);
+    if (!map[course]) map[course] = { prefixes: {}, units: {}, paperCount: 0 };
+    const pre = unitPrefix(raw);
+    if (pre) map[course].prefixes[pre] = true;
+    if (!map[course].units[key]) map[course].units[key] = { code: raw, name: '', count: 0 };
+    map[course].units[key].count++;
+    if (!map[course].units[key].name && p.course_name) map[course].units[key].name = String(p.course_name).trim();
+    map[course].paperCount++;
+  });
+
+  courseGroups = Object.keys(map).map(function (name) {
+    const g = map[name];
+    return {
+      name: name,
+      prefixes: Object.keys(g.prefixes),
+      units: Object.keys(g.units).map(function (k) { return g.units[k]; })
+        .sort(function (a, b) { return b.count - a.count; }),
+      unitCount: Object.keys(g.units).length,
+      paperCount: g.paperCount
+    };
+  }).sort(function (a, b) { return b.paperCount - a.paperCount; });
+}
+
+/* ─────────────── STRIPS: COURSES (L1) + UNITS (L2) ─────────────── */
+
+function renderStrips() {
+  renderCourseStrip();
+  renderUnitStrip();
+}
+
+function renderCourseStrip() {
+  const strip = document.getElementById('course-strip');
+  const scroll = document.getElementById('course-scroll');
+  if (!courseGroups.length) { strip.classList.add('hidden'); return; }
+  strip.classList.remove('hidden');
+
+  let html = '<button type="button" class="course-chip' + (vaultState.course ? '' : ' active') + '" data-course="">' +
+    '<span class="course-chip-name">All Courses</span>' +
+    '<span class="course-chip-meta">' + courseGroups.length + ' courses</span></button>';
+
+  courseGroups.slice(0, 14).forEach(function (g) {
+    html += '<button type="button" class="course-chip' + (g.name === vaultState.course ? ' active' : '') +
+      '" data-course="' + escapeHTMLSafe(g.name) + '">' +
+      '<span class="course-chip-name">' + escapeHTMLSafe(g.name) + '</span>' +
+      '<span class="course-chip-meta">' + g.unitCount + ' ' + plural(g.unitCount, 'unit') + ' · ' +
+      g.paperCount + ' ' + plural(g.paperCount, 'paper') + '</span></button>';
+  });
+  scroll.innerHTML = html;
+}
+
+function renderUnitStrip() {
+  const strip = document.getElementById('unit-strip');
+  const scroll = document.getElementById('unit-scroll');
+  if (!vaultState.course) { strip.classList.add('hidden'); return; }
+  const g = findCourseGroup(vaultState.course);
+  if (!g || !g.units.length) { strip.classList.add('hidden'); return; }
+
+  strip.classList.remove('hidden');
+  document.getElementById('unit-strip-label').textContent = 'Units in ' + vaultState.course;
+
+  const q = vaultState.query.toUpperCase();
+  scroll.innerHTML = g.units.slice(0, 24).map(function (u) {
+    const active = q && q === u.code.toUpperCase();
+    return '<button type="button" class="unit-chip' + (active ? ' active' : '') +
+      '" data-code="' + escapeHTMLSafe(u.code) + '" title="' + escapeHTMLSafe(u.name) + '">' +
+      '<span class="unit-chip-code">' + escapeHTMLSafe(u.code) + '</span>' +
+      '<span class="unit-chip-name">' + escapeHTMLSafe(u.name || 'Unit') + '</span>' +
+      '<span class="unit-chip-count">' + u.count + ' ' + plural(u.count, 'paper') + '</span>' +
+    '</button>';
+  }).join('');
+}
+
+/* ─────────────── LEADERBOARD ─────────────── */
+
+async function loadLeaderboard() {
+  const el = document.getElementById('leaderboard-list');
+  try {
+    const { data, error } = await window._sb.from('profiles')
+      .select('username, full_name, reputation_points')
+      .order('reputation_points', { ascending: false })
+      .limit(5);
+    if (error) throw error;
+    if (!data || !data.length) {
+      el.innerHTML = '<p class="lb-empty">No contributors yet — upload a paper and be the first!</p>';
+      return;
+    }
+    el.innerHTML = data.map(function (u, i) {
+      return '<div class="lb-item">' +
+        '<span class="lb-rank ' + (i < 3 ? 'top' : '') + '">' + (i + 1) + '</span>' +
+        '<span class="lb-avatar">' + initials2(u.full_name || u.username || 'U') + '</span>' +
+        '<span class="lb-name">' + escapeHTMLSafe(u.full_name || u.username || 'Student') + '</span>' +
+        '<span class="lb-pts">' + (u.reputation_points || 0).toLocaleString() + ' pts</span>' +
+      '</div>';
+    }).join('');
+  } catch (e) {
+    el.innerHTML = '<p class="lb-empty">Could not load leaderboard.</p>';
+  }
+}
+
+function toggleLeaderboard() {
+  const row = document.getElementById('leaderboard-list');
+  const btn = document.getElementById('lb-toggle');
+  const open = !row.classList.toggle('hidden');
+  btn.classList.toggle('open', open);
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+
+/* ─────────────── UPLOAD CTA STRIP ─────────────── */
+
+function dismissUploadStrip() {
+  const s = document.getElementById('upload-cta-strip');
+  if (s) s.classList.add('hidden');
+  try { localStorage.setItem('vault_cta_dismissed', '1'); } catch (e) { /* private mode */ }
+}
+
+/* ─────────────── SHARE ─────────────── */
+
+function openShareModal(paper) {
+  if (!paper) return;
+  vaultState.activePaper = paper;
+  const label = SEMESTER_LABELS[paper.semester] || paper.semester || '';
+  const text = paper.course_code + ' — ' + (paper.course_name || displayTitle(paper) || '') + '\n' +
+    (paper.institution || 'MNUC') + ' · ' + (paper.year || '') + ' · ' + label + '\n' +
+    'Download it free on MNUC Market:';
+  document.getElementById('share-preview-text').textContent = text;
+  document.getElementById('share-modal').classList.remove('hidden');
+}
+
+function closeShareModal() {
+  document.getElementById('share-modal').classList.add('hidden');
+}
+
+function shareUrl() {
+  const p = vaultState.activePaper;
+  const base = location.origin + location.pathname;
+  return (p && p.course_code) ? base + '?q=' + encodeURIComponent(p.course_code) : base;
+}
+
+function openWaShare() {
+  const p = vaultState.activePaper;
+  if (!p) return;
+  const label = SEMESTER_LABELS[p.semester] || p.semester || '';
+  const msg = p.course_code + ' — ' + (p.course_name || displayTitle(p) || '') +
+    ' (' + (p.institution || 'MNUC') + ', ' + (p.year || '') + ', ' + label + ')\n' +
+    'Download it free on MNUC Market:\n' + shareUrl();
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+}
+
+function copyShareLink() {
+  const url = shareUrl();
+  const done = function () { vaultToast('Link copied! Paste it in your class group.', 'success'); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(done).catch(function () { fallbackCopy(url, done); });
+  } else {
+    fallbackCopy(url, done);
+  }
+}
+
+function fallbackCopy(text, done) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    done();
+  } catch (e) {
+    vaultToast('Couldn\'t copy — long-press the link instead.', 'info');
+  }
+}
 </script>
 </body>
 </html>
