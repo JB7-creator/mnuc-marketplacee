@@ -1316,10 +1316,17 @@ if (typeof document !== 'undefined') {
     if (window._sb) {
       // ── Load session immediately on boot — kills the flash ──
     window._sb.auth.getSession().then(({ data: { session } }) => {
-  const navUser = session?.user ? sbUserToNavUser(session.user) : null;
+  const user = session?.user;
+  if (user && !user.email_confirmed_at) {
+    window._sb.auth.signOut();
+    renderNavbar(null);
+    document.body.classList.add('loaded');
+    return;
+  }
+  const navUser = user ? sbUserToNavUser(user) : null;
   renderNavbar(navUser);
   document.body.classList.add('loaded');
-  if (session?.user) registerServiceWorker();
+  if (user) registerServiceWorker();
 }).catch(() => {
         // Never sign out on error — just show logged-out navbar silently
         renderNavbar(null);

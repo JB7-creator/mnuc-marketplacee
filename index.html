@@ -197,40 +197,18 @@
 
   <hr class="hp-divider">
 
-  <!-- ════════════════ POLL + LIVE ACTIVITY ════════════════ -->
+  <!-- ════════════════ LIVE ACTIVITY ════════════════ -->
   <section class="section-sm" id="poll-section">
     <div class="container">
-      <div class="poll-activity-grid">
+      <div class="hp-section-head">
         <div>
-          <div class="hp-section-head">
-            <div>
-              <span class="hp-kicker">Daily Poll</span>
-              <h2>Today's Question</h2>
-            </div>
-          </div>
-          <div class="poll-card" id="poll-card">
-            <div class="poll-question" id="poll-question">Loading poll…</div>
-            <div class="poll-options" id="poll-options">
-              <div style="text-align:center;padding:20px;color:#9CA3AF;font-size:.84rem">Loading options…</div>
-            </div>
-            <div class="poll-meta">
-              <div class="live-dot"></div>
-              <span id="poll-votes">—</span>
-            </div>
-          </div>
+          <span class="hp-kicker">Live</span>
+          <h2>Campus Activity</h2>
         </div>
-        <div>
-          <div class="hp-section-head">
-            <div>
-              <span class="hp-kicker">Live</span>
-              <h2>Campus Activity</h2>
-            </div>
-          </div>
-          <div class="card" style="padding:16px 18px">
-            <div class="live-feed" id="live-feed">
-              <div style="text-align:center;padding:20px;color:#9CA3AF;font-size:.84rem">Loading activity…</div>
-            </div>
-          </div>
+      </div>
+      <div class="card" style="padding:16px 18px">
+        <div class="live-feed" id="live-feed">
+          <div style="text-align:center;padding:20px;color:#9CA3AF;font-size:.84rem">Loading activity…</div>
         </div>
       </div>
     </div>
@@ -893,7 +871,6 @@
   loadHomepageRecentListings();
   loadHomepagePromotedListings();
   loadHomepageFresherEssentials();
-  loadPoll();
   loadLiveFeed();
   loadStudentRequests();
   loadOpportunities();

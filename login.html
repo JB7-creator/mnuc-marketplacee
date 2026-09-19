@@ -99,7 +99,12 @@
 
   // ── If already logged in, skip login page ──────────────────
   window._sb.auth.getSession().then(function(res) {
-    if (res.data && res.data.session) window.location.href = 'index.html';
+    var session = res.data && res.data.session;
+    if (session && session.user && !session.user.email_confirmed_at) {
+      window._sb.auth.signOut();
+      return;
+    }
+    if (session) window.location.href = 'index.html';
   });
 
   // ── Auth status helper ─────────────────────────────────────
@@ -135,6 +140,14 @@
     try {
       var result = await window._sb.auth.signInWithPassword({ email: email, password: pass });
       if (result.error) throw result.error;
+      var user = result.data && result.data.user;
+      if (user && !user.email_confirmed_at) {
+        await window._sb.auth.signOut();
+        setAuthStatus('Please verify your email first. Check your inbox for the confirmation link.', 'error');
+        window.toast('Check your email and click the verification link before logging in.', 'error', 7000);
+        btn.disabled = false; btn.textContent = 'Sign In';
+        return;
+      }
       setAuthStatus('Login successful! Taking you to MNUC Market...', 'success');
       window.location.href = 'index.html';
     } catch(e) {

@@ -98,7 +98,17 @@
         </div>
         <div class="form-group">
           <label class="form-label" for="whatsapp_number">WhatsApp Number *</label>
-          <input type="tel" class="form-input" id="whatsapp_number" placeholder="07XX XXX XXX" autocomplete="tel">
+          <div style="display:flex;align-items:center;border:1.5px solid #E5E7EB;border-radius:10px;overflow:hidden;background:#fff;transition:border-color 0.2s" id="phone-wrap">
+            <div style="display:flex;align-items:center;gap:6px;padding:0 12px;border-right:1.5px solid #E5E7EB;height:48px;background:#F9FAFB;flex-shrink:0;font-size:0.9rem;font-weight:600;color:#374151;white-space:nowrap">
+              <span style="font-size:1.2rem;line-height:1">🇰🇪</span>
+              <span>+254</span>
+            </div>
+            <input type="tel" id="whatsapp_number" placeholder="7XX XXX XXX" autocomplete="tel"
+              style="border:none;outline:none;padding:0 14px;height:48px;font-size:0.95rem;font-family:inherit;width:100%;background:transparent;color:#111827"
+              oninput="this.value=this.value.replace(/[^0-9]/g,'')"
+              maxlength="9">
+          </div>
+          <div class="form-hint" style="margin-top:5px">Enter your number starting with 7 or 1 — e.g. 712 345 678</div>
         </div>
         
       <div class="form-group">
@@ -365,13 +375,15 @@ document.querySelectorAll('.ref-card').forEach(card => {
 document.getElementById('btn-next-1').addEventListener('click', async () => {
   const fullName = document.getElementById('full_name').value.trim();
   const email = document.getElementById('email').value.trim();
-  const phone = document.getElementById('whatsapp_number').value.trim();
+  const rawPhone = document.getElementById('whatsapp_number').value.trim();
+  const phone = '254' + rawPhone;
   const pass = document.getElementById('password').value;
   const confirm = document.getElementById('confirm_password').value;
 
   if (!fullName) return toast('Enter your full name.', 'error');
   if (!email || !email.includes('@')) return toast('Enter a valid email address.', 'error');
-  if (!phone) return toast('Enter your WhatsApp number.', 'error');
+  if (!rawPhone) return toast('Enter your WhatsApp number.', 'error');
+  if (!/^[71]\d{8}$/.test(rawPhone)) return toast('Enter a valid Kenyan number starting with 7 or 1 (9 digits).', 'error');
   if (pass.length < 6) return toast('Password must be at least 6 characters.', 'error');
   if (pass !== confirm) return toast('Passwords do not match.', 'error');
 
@@ -412,7 +424,7 @@ document.getElementById('btn-back-2').addEventListener('click', () => showStep(2
 document.getElementById('btn-create').addEventListener('click', async () => {
   const fullName = document.getElementById('full_name').value.trim();
   const email = document.getElementById('email').value.trim().toLowerCase();
-  const phone = document.getElementById('whatsapp_number').value.trim();
+  const phone = '254' + document.getElementById('whatsapp_number').value.trim();
   const pass = document.getElementById('password').value;
   const userType = document.querySelector('input[name="user_type"]:checked')?.value || 'student';
   const role = document.querySelector('input[name="role"]:checked')?.value || 'buyer';
