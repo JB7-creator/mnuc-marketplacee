@@ -151,8 +151,8 @@
 @keyframes shimmer-gold { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
 .ev-card-img-wrap {
-  position: relative; width: 100%; height: 180px;
-  overflow: hidden; flex-shrink: 0; border-radius: 16px 16px 0 0;
+  position: relative; width: 100%; height: 200px;
+  overflow: hidden; flex-shrink: 0; border-radius: 16px 16px 0 0; background: #0E2040;
 }
 .ev-card-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
 .ev-card-fallback {
@@ -244,7 +244,10 @@
 .ev-post-cta-title { color: var(--mnuc-gold); font-family: var(--ff-head); font-size: 1.6rem; font-weight: 800; margin-bottom: 8px; }
 .ev-post-cta-sub { color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-bottom: 24px; }
 
-.modal-overlay { background: rgba(14,32,64,0.8); backdrop-filter: blur(4px); }
+.modal-overlay { display: flex; align-items: center; justify-content: center; position: fixed; inset: 0; z-index: 9998; background: rgba(14,32,64,0.8); backdrop-filter: blur(4px); }
+.ev-modal-actions { display: flex; gap: 10px; margin-top: 20px; }
+.ev-modal-actions .btn { flex: 1; }
+.ev-modal-sub { color: var(--mnuc-muted); font-size: 0.88rem; margin-bottom: 20px; }
 .ev-modal { border-radius: 20px; max-width: 560px; }
 .modal-title { color: var(--mnuc-navy); border-left: 3px solid var(--mnuc-gold); padding-left: 12px; }
 #submit-ev-btn { background: var(--mnuc-gold); color: var(--mnuc-navy); font-weight: 800; width: 100%; }
@@ -283,9 +286,9 @@
   overflow-y: auto; padding: 24px 20px 40px;
 }
 .ev-detail-img {
-  width: 100%; max-height: 260px; object-fit: cover;
-  object-position: top center; border-radius: 16px; margin-bottom: 16px;
-  display: block;
+  width: 100%; max-height: 360px; object-fit: contain;
+  object-position: center center; border-radius: 16px; margin-bottom: 16px;
+  display: block; background: #0E2040;
 }
 .ev-detail-icon {
   width: 100%; height: 140px; border-radius: 16px; margin-bottom: 16px;
@@ -658,17 +661,17 @@ function buildCard(ev) {
   const catLabel = CAT_LABELS[ev.category] || ev.category;
   const scopeLbl = SCOPE_LABELS[ev.location_scope] || ev.location_scope;
 
-  const catGradients = {
-    party:        'linear-gradient(135deg, #1a0533 0%, #6b21a8 100%)',
-    sports:       'linear-gradient(135deg, #052e16 0%, #16a34a 100%)',
-    food:         'linear-gradient(135deg, #431407 0%, #ea580c 100%)',
-    academic:     'linear-gradient(135deg, #0c1a4b 0%, #1d4ed8 100%)',
-    job:          'linear-gradient(135deg, #0f172a 0%, #0052FF 100%)',
-    music:        'linear-gradient(135deg, #1a0533 0%, #db2777 100%)',
-    lost_found:   'linear-gradient(135deg, #1c1917 0%, #78716c 100%)',
-    nairobi:      'linear-gradient(135deg, #0c2340 0%, #C9A227 100%)',
-    announcement: 'linear-gradient(135deg, #0c2340 0%, #0369a1 100%)',
-  };
+const catGradients = {
+  party:        'linear-gradient(145deg, #1e0038 0%, #7c3aed 60%, #a855f7 100%)',
+  sports:       'linear-gradient(145deg, #022c14 0%, #15803d 60%, #22c55e 100%)',
+  food:         'linear-gradient(145deg, #3b0a00 0%, #c2410c 60%, #f97316 100%)',
+  academic:     'linear-gradient(145deg, #030e2e 0%, #1e40af 60%, #3b82f6 100%)',
+  job:          'linear-gradient(145deg, #020617 0%, #0052FF 60%, #60a5fa 100%)',
+  music:        'linear-gradient(145deg, #2d0030 0%, #be185d 60%, #ec4899 100%)',
+  lost_found:   'linear-gradient(145deg, #1c1917 0%, #57534e 60%, #a8a29e 100%)',
+  nairobi:      'linear-gradient(145deg, #0c1c38 0%, #0E2040 50%, #C9A227 100%)',
+  announcement: 'linear-gradient(145deg, #0c1a3e 0%, #0369a1 60%, #38bdf8 100%)',
+};
   const fallbackBg = catGradients[ev.category] || catGradients.announcement;
   // Replaced emojis with SVG strings
   const hotIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>';
@@ -701,7 +704,13 @@ return `
   <div class="ev-card-img-wrap">
   ${ev.image_url 
     ? `<img src="${escHtml(ev.image_url)}" alt="${escHtml(ev.title)}" loading="lazy" class="ev-card-img-photo">`
-    : `<div class="ev-card-img-fallback" style="background:${fallbackBg}">${catIcon}<span>${catLabel}</span></div>`
+   : `<div class="ev-card-img-fallback" style="background:${fallbackBg}">
+    <div class="ev-fallback-art">
+      <div class="ev-fallback-icon">${catIcon}</div>
+      <div class="ev-fallback-label">${catLabel}</div>
+    </div>
+    <div class="ev-fallback-watermark">${catIcon}</div>
+  </div>`
   }
   <div class="ev-card-badges">${badges}</div>
 </div>
@@ -878,7 +887,11 @@ window.previewImage = function(input) {
 };
 
 window.submitEvent = async function() {
-  if (!currentUser) { if (typeof toast === 'function') toast('Log in first to post an event.', 'error'); return; }
+  if (!currentUser) {
+    document.getElementById('auth-warning').classList.remove('hidden');
+    return;
+  }
+
   const title = document.getElementById('ev-title').value.trim();
   const category = document.getElementById('ev-category').value;
   const scope = document.getElementById('ev-scope').value;
@@ -888,43 +901,72 @@ window.submitEvent = async function() {
   const desc = document.getElementById('ev-description').value.trim();
   const whatsapp = document.getElementById('ev-whatsapp').value.trim();
 
-  if (!title || !category || !location || !date || !desc) { if (typeof toast === 'function') toast('Please fill all required fields.', 'error'); return; }
+  if (!title || !category || !location || !date || !desc) {
+    if (typeof toast === 'function') toast('Please fill all required fields.', 'error');
+    return;
+  }
+
   const today = new Date().toISOString().split('T')[0];
-  if (date < today) { if (typeof toast === 'function') toast('Event date cannot be in the past.', 'error'); return; }
+  if (date < today) {
+    if (typeof toast === 'function') toast('Event date cannot be in the past.', 'error');
+    return;
+  }
 
   const btn = document.getElementById('submit-ev-btn');
-  btn.disabled = true; btn.textContent = 'Uploading...';
-  let imageUrl = null;
+  btn.disabled = true;
+  btn.textContent = 'Submitting...';
 
-  if (imageFile) {
-    try {
+  try {
+    let imageUrl = null;
+
+    if (imageFile) {
+      btn.textContent = 'Uploading image...';
       const ext = imageFile.name.split('.').pop();
       const path = `${currentUser.id}/${Date.now()}.${ext}`;
-      const { data: upData, error: upErr } = await window._sb.storage.from('event-poster').upload(path, imageFile, { upsert: true, contentType: imageFile.type });
-      if (!upErr && upData) {
-       const { data: pubData } = window._sb.storage.from('event-poster').getPublicUrl(upData.path);
-        imageUrl = pubData?.publicUrl || null;
+      const { data: upData, error: upErr } = await window._sb.storage
+        .from('event-poster')
+        .upload(path, imageFile, { upsert: true, contentType: imageFile.type });
+
+      if (upErr) {
+        console.error('Upload error:', upErr);
+        if (typeof toast === 'function') toast('Image upload failed: ' + upErr.message, 'error');
+        return;
       }
-  } catch (e) {
-  console.error('Image upload error:', e);
-  if (typeof toast === 'function') toast('Image upload failed — event will post without image.', 'warning');
-}
+
+      const { data: pubData } = window._sb.storage.from('event-poster').getPublicUrl(upData.path);
+      imageUrl = pubData?.publicUrl || null;
+    }
+
+    btn.textContent = 'Submitting...';
+
+    const { error } = await window._sb.from('events').insert({
+      poster_id: currentUser.id,
+      title,
+      description: desc || null,
+      category,
+      location_name: location,
+      location_scope: scope,
+      event_date: date,
+      event_time: time || null,
+      image_url: imageUrl,
+      whatsapp_contact: whatsapp || null,
+      status: 'pending',
+    });
+
+    if (error) {
+      console.error('Insert error:', error);
+      if (typeof toast === 'function') toast('Could not submit: ' + error.message, 'error');
+      return;
+    }
+
+    imageFile = null;
+    document.getElementById('modal-form-state').classList.add('hidden');
+    document.getElementById('modal-success-state').classList.remove('hidden');
+
+  } finally {
+    btn.disabled = false;
+    if (btn.textContent !== 'Submit for review') btn.textContent = 'Submit for review';
   }
-
-  btn.textContent = 'Submitting...';
-  const { error } = await window._sb.from('events').insert({
-    poster_id: currentUser.id, title, description: desc || null, category, location_name: location, location_scope: scope,
-    event_date: date, event_time: time || null, image_url: imageUrl, whatsapp_contact: whatsapp || null, status: 'pending',
-  });
-
-  if (error) {
-    if (typeof toast === 'function') toast('Could not submit event. Try again.', 'error');
-    btn.disabled = false; btn.textContent = 'Submit for review'; return;
-  }
-
-  document.getElementById('modal-form-state').classList.add('hidden');
-  document.getElementById('modal-success-state').classList.remove('hidden');
-  imageFile = null;
 };
 
 function formatDate(dateStr, timeStr) {

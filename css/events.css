@@ -292,3 +292,55 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
+/* Rich poster-style fallback art */
+.ev-card-img-fallback {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Large watermark icon behind everything */
+.ev-fallback-watermark {
+  position: absolute;
+  bottom: -12px;
+  right: -12px;
+  opacity: 0.12;
+  transform: rotate(-12deg);
+}
+.ev-fallback-watermark svg {
+  width: 90px;
+  height: 90px;
+  stroke: #fff;
+  stroke-width: 1;
+}
+
+/* Centered content */
+.ev-fallback-art {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+}
+.ev-fallback-icon svg {
+  width: 40px;
+  height: 40px;
+  stroke: rgba(255,255,255,0.95);
+  stroke-width: 1.5;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3));
+}
+.ev-fallback-label {
+  font-family: var(--ff-head);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.9);
+  text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+}
+
+/* Better gradients per category — richer, more saturated */
+/* Override in your buildCard JS: */
