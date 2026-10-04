@@ -48,11 +48,6 @@ if (typeof window !== 'undefined') {
 }
 
 const CONDITION_OPTIONS = ['Brand New', 'Like New', 'Good', 'Fair', 'For Parts'];
-const YEAR_OPTIONS      = ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Postgraduate', 'Staff'];
-const COURSES = [
-  'Computer Science','Business Administration','Accounting','Economics',
-  'Nursing','Education','Law','Engineering','Journalism','Other'
-];
 
 const DEFAULT_LISTING_IMAGES = {
   beddings:      ['https://images.pexels.com/photos/3847560/pexels-photo-3847560.jpeg?auto=compress&cs=tinysrgb&w=960'],
@@ -833,6 +828,70 @@ function updateNavAuthArea(user) {
     }
   }
 }
+// ── Profile completion gate ───────────────────────────────────
+const PROFILE_GATE_EXEMPT = ['complete-profile', 'profile', 'privacy', 'terms', 'support', 'login', 'signup', 'admin', 'admin-shop'];
+
+async function enforceProfileCompletion(user) {
+  try {
+    if (!user || !user.id || !window._sb) return;
+    const page = (window.location.pathname.split('/').pop() || 'index').replace(/\.html$/, '');
+    if (PROFILE_GATE_EXEMPT.includes(page)) return;
+    if (window._profileGateChecked === user.id) return;
+    window._profileGateChecked = user.id;
+
+    const { data: profile, error } = await window._sb.from('profiles').select('*').eq('id', user.id).maybeSingle();
+    if (error || !profile) return;
+    
+    const needsCompletion = typeof window.profileNeedsCompletion === 'function'
+      ? window.profileNeedsCompletion(profile)
+      : (!profile.whatsapp_number || ((profile.user_type || 'student') === 'student' && (!profile.course || !profile.year_of_study)));
+
+    if (!needsCompletion) return;
+
+    // First-time users or users landing on Home with incomplete profile:
+    // Seamlessly direct them to profile.html to complete their campus profile
+    const welcomedKey = 'mnuc_welcomed_' + user.id;
+    if (page === 'index' && !localStorage.getItem(welcomedKey)) {
+      localStorage.setItem(welcomedKey, '1');
+      window.location.replace('profile.html?id=' + encodeURIComponent(user.id) + '&complete=1');
+      return;
+    }
+
+    // For other pages, show a polite, non-blocking notification banner instead of an intrusive popup modal
+    showProfileNudgeBanner(user, profile);
+  } catch (e) {
+    console.warn('Profile gate error', e);
+  }
+}
+
+function showProfileNudgeBanner(user, profile) {
+  if (document.getElementById('profile-nudge-banner')) return;
+  const dismissedKey = 'mnuc_nudge_dismissed_' + user.id;
+  const dismissedUntil = Number(localStorage.getItem(dismissedKey) || 0);
+  if (Date.now() < dismissedUntil) return;
+
+  const banner = document.createElement('div');
+  banner.id = 'profile-nudge-banner';
+  banner.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:9999;width:min(calc(100% - 32px),600px);background:#0E2040;color:#fff;border-radius:14px;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 10px 30px rgba(14,32,64,.35);font-size:.88rem;animation:slideUp .3s ease';
+
+  banner.innerHTML = `
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="font-size:1.25rem;line-height:1">👋</span>
+      <span>Add your WhatsApp number so students can contact you for listings and requests.</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+      <a href="profile.html?id=${encodeURIComponent(user.id)}&complete=1" style="background:#C9A227;color:#0E2040;padding:6px 12px;border-radius:8px;font-weight:700;text-decoration:none;font-size:.82rem;white-space:nowrap">Complete Profile</a>
+      <button type="button" id="close-nudge-btn" aria-label="Dismiss" style="background:none;border:none;color:#94A3B8;font-size:1.2rem;cursor:pointer;padding:4px;line-height:1">&times;</button>
+    </div>
+  `;
+  document.body.appendChild(banner);
+
+  document.getElementById('close-nudge-btn')?.addEventListener('click', () => {
+    localStorage.setItem(dismissedKey, String(Date.now() + 86400000)); // snooze 24h
+    banner.remove();
+  });
+}
+
 
 // ── Mobile drawer — wired ONCE, never re-wired ───────────────
 function setupMobileNavDrawer() {
@@ -1241,7 +1300,7 @@ async function uploadToCloudinary(file) {
   const res  = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CONFIG.cloudName}/image/upload`, {method:'POST',body:fd});
   const data = await res.json();
   if (!data.secure_url) throw new Error(data.error?.message || 'Upload failed');
-  return buildCloudinaryUrl(data.public_id, data.cloud_name || CLOUDINARY_CONFIG.cloudName);
+  return data.secure_url || buildCloudinaryUrl(data.public_id, data.cloud_name || CLOUDINARY_CONFIG.cloudName);
 }
 
 function compressImage(file, maxWidth=1600, quality=0.82) {
@@ -1326,7 +1385,7 @@ if (typeof document !== 'undefined') {
   const navUser = user ? sbUserToNavUser(user) : null;
   renderNavbar(navUser);
   document.body.classList.add('loaded');
-  if (user) registerServiceWorker();
+  if (user) { registerServiceWorker(); enforceProfileCompletion(user); }
 }).catch(() => {
         // Never sign out on error — just show logged-out navbar silently
         renderNavbar(null);
@@ -1344,6 +1403,7 @@ if (typeof document !== 'undefined') {
     }
   });
 }
+
 // ── Beta Feedback Widget ──────────────────────────────────────
 function createFeedbackWidget() {
   if (document.getElementById('fb-widget')) return;
@@ -1633,6 +1693,7 @@ function injectFeedbackStyles() {
   document.head.appendChild(s);
 }
 
+
 // Show widget after 60 seconds or 3 page views
 (function() {
   if (typeof sessionStorage === 'undefined') return;
@@ -1728,4 +1789,37 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
   setTimeout(function() {
     if (document.body) document.body.classList.add('loaded');
   }, 800);
+}
+// ── Show/hide password toggle ─────────────────────────────────
+function enhancePasswordFields() {
+  document.querySelectorAll('input[type="password"]').forEach(input => {
+    if (input.dataset.pwEnhanced) return;
+    input.dataset.pwEnhanced = '1';
+
+    const wrap = document.createElement('div');
+    wrap.className = 'password-wrap';
+    input.parentNode.insertBefore(wrap, input);
+    wrap.appendChild(input);
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'pw-toggle';
+    btn.setAttribute('aria-label', 'Show password');
+    btn.setAttribute('aria-pressed', 'false');
+    btn.innerHTML = `
+      <svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`;
+    wrap.appendChild(btn);
+
+    btn.addEventListener('click', () => {
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      btn.classList.toggle('is-showing', show);
+      btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+      btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    });
+  });
+}
+if (typeof document !== 'undefined') {
+  document.addEventListener('DOMContentLoaded', enhancePasswordFields);
 }

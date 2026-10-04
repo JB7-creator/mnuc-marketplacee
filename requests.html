@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Student Requests — MNUC Market</title>
 <meta name="description" content="Post what you need and find what others are looking for on campus. The MNUC Market demand board.">
-<meta name="robots" content="noindex">
+<meta name="robots" content="index, follow">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230E2040'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-size='46' font-family='Arial' font-weight='700' fill='%23C9A227'%3EM%3C/text%3E%3C/svg%3E">
 <meta name="theme-color" content="#0E2040">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20260601-mvp">
-<link rel="stylesheet" href="css/requests.css?v=20260601-mvp">
+<meta name="robots" content="index, follow">
 </head>
 <body class="requests-page">
 
@@ -30,13 +30,27 @@
       <div class="req-hero-stat"><strong id="stat-open">—</strong><span>Open Requests</span></div>
       <div class="req-hero-stat"><strong id="stat-urgent">—</strong><span>Urgent</span></div>
       <div class="req-hero-stat"><strong id="stat-total">—</strong><span>Total Posted</span></div>
+      <button type="button" class="req-hero-stat req-hero-stat-btn" onclick="switchBoard('jobs')"><strong id="stat-opps">—</strong><span>Opportunities →</span></button>
     </div>
   </div>
 </section>
 
+<div class="board-tabs">
+  <div class="container board-tabs-inner">
+    <button class="board-tab active" id="tab-requests" type="button">Requests</button>
+    <button class="board-tab" id="tab-jobs" type="button">Opportunities</button>
+  </div>
+</div>
+
 <div class="req-toolbar">
   <div class="container req-toolbar-inner">
-    <div class="req-filter-pills" id="filter-pills">
+    <div class="req-filter-pills" id="opp-filter-pills" style="display:none">
+  <button class="req-pill active" data-type="">All</button>
+  <button class="req-pill" data-type="internship">Internships</button>
+  <button class="req-pill" data-type="parttime">Part-time</button>
+  <button class="req-pill" data-type="gig">Gigs</button>
+</div>
+<div class="req-filter-pills" id="filter-pills">
       <button class="req-pill active" data-cat="">All</button>
       <button class="req-pill" data-cat="rentals">Rooms</button>
       <button class="req-pill" data-cat="books">Notes & Books</button>
@@ -47,6 +61,7 @@
       <button class="req-pill" data-cat="clothes">Clothes</button>
       <button class="req-pill" data-cat="other">Other</button>
     </div>
+    <button class="btn btn-gold btn-post-req" id="open-opp-btn" type="button" style="display:none">+ Post an Opportunity</button>
     <button class="btn btn-gold btn-post-req" id="open-modal-btn">
       <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
       Post a Request
@@ -59,12 +74,20 @@
     <div class="container">
       <div class="req-layout">
         <div>
+          <div id="opp-strip" class="opp-strip" style="display:none">
+            <div class="opp-strip-head">
+              <div><strong>Opportunities on campus</strong><span>Fresh from the board</span></div>
+              <button type="button" class="opp-strip-all" onclick="switchBoard('jobs')">See all →</button>
+            </div>
+            <div class="opp-strip-row" id="opp-strip-row"></div>
+          </div>
           <div id="req-list" class="req-list">
             <div class="req-skeleton"><div class="sk-line w80"></div><div class="sk-line w60"></div><div class="sk-line w40"></div></div>
             <div class="req-skeleton"><div class="sk-line w80"></div><div class="sk-line w60"></div><div class="sk-line w40"></div></div>
             <div class="req-skeleton"><div class="sk-line w80"></div><div class="sk-line w60"></div><div class="sk-line w40"></div></div>
             <div class="req-skeleton"><div class="sk-line w80"></div><div class="sk-line w60"></div><div class="sk-line w40"></div></div>
           </div>
+          <div id="opp-list" class="req-list" style="display:none"></div>
           <div class="load-more-wrap">
             <button class="btn btn-secondary btn-block hidden" id="load-more-btn">Load more requests</button>
           </div>
@@ -177,7 +200,7 @@
           <div class="form-group">
             <label class="form-label" for="req-contact">Your contact (WhatsApp or phone) <span class="label-muted">(optional)</span></label>
             <input type="text" id="req-contact" class="form-input" placeholder="07XXXXXXXX">
-            <div class="form-hint">Only shared with interested sellers, not shown publicly</div>
+            <div class="form-hint">Shown on your request as a WhatsApp button, so anyone can message you</div>
           </div>
 
           <div class="form-group">
@@ -226,6 +249,53 @@
           <button onclick="postAnotherRequest()" class="btn btn-primary">Post another</button>
         </div>
       </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="opp-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="opp-modal-title">
+  <div class="modal-sheet">
+    <div class="modal-drag"></div>
+    <div class="modal-header">
+      <div class="modal-title" id="opp-modal-title">Post an Opportunity</div>
+      <p class="modal-sub">Free to post · Students contact you directly on WhatsApp</p>
+    </div>
+    <div class="modal-body">
+      <form id="opp-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="opp-title">
+             class="req-mark">*</span></label>
+          <input type="text" id="opp-title" class="form-input" placeholder="e.g. Campus brand rep, ICT attachment, volunteer drive" maxlength="120" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="opp-type">Type <span class="req-mark">*</span></label>
+            <select id="opp-type" class="form-select">
+              <option value="gig">Gig</option>
+              <option value="parttime">Part-time</option>
+              <option value="internship">Internship</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="opp-comp">Pay / reward (optional)</label>
+            <input type="text" id="opp-comp" class="form-input" placeholder="e.g. KES 500/day" maxlength="60">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="opp-company">Business / organisation</label>
+          <input type="text" id="opp-company" class="form-input" placeholder="Who is hiring?" maxlength="80">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="opp-desc">Details <span class="req-mark">*</span></label>
+          <textarea id="opp-desc" class="form-input" rows="4" placeholder="What the work involves, hours, location, requirements..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="opp-contact">WhatsApp number <span class="req-mark">*</span></label>
+          <input type="text" id="opp-contact" class="form-input" placeholder="07XXXXXXXX">
+          <div class="form-hint">Shown as a "Contact on WhatsApp" button, so anyone can message this number</div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block btn-lg" id="opp-submit-btn">Post — It's Free</button>
+      </form>
     </div>
   </div>
 </div>
@@ -354,7 +424,7 @@ function renderRequestCard(r) {
   const urgLbl = isUrg ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Urgent' : '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Open';
   
   const contactBtn = r.contact ? `
-    <button class="btn btn-wa btn-sm" onclick="contactSeller('${sanitize(r.contact)}','${sanitize(r.title)}')">
+    <button class="btn btn-wa btn-sm" data-contact="${sanitize(r.contact)}" data-title="${sanitize(r.title)}" onclick="contactSeller(this.dataset.contact,this.dataset.title)">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.557 4.122 1.533 5.856L.057 24l6.304-1.653A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
       WhatsApp
     </button>` : '';
@@ -429,6 +499,8 @@ window.contactSeller = function(contact, title) {
 
 window.openModal = function() {
   document.getElementById('modal-backdrop').classList.remove('hidden');
+  document.getElementById('modal-form-state').classList.remove('hidden');
+  document.getElementById('modal-success-state').classList.add('hidden');
   document.body.style.overflow = 'hidden';
   document.getElementById('req-title')?.focus();
 };
@@ -444,6 +516,199 @@ window.postAnotherRequest = function() {
 };
 
 document.getElementById('open-modal-btn')?.addEventListener('click', openModal);
+
+/* ── JOBS & GIGS (merged into this page) ── */
+let boardTab = 'requests';
+let oppFilter = '';
+let allOpps = [];
+
+const OPP_TYPE = {
+  internship: { label: 'Internship', bg: 'rgba(0, 82, 255, 0.08)', color: '#0052FF' },
+  parttime:   { label: 'Part-time',  bg: 'rgba(5, 150, 105, 0.10)', color: '#059669' },
+  gig:        { label: 'Gig',        bg: 'rgba(201, 162, 39, 0.12)', color: '#C9A227' }
+};
+const OPP_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>';
+
+function switchBoard(tab) {
+  boardTab = tab;
+  const jobs = tab === 'jobs';
+  document.getElementById('tab-requests').classList.toggle('active', !jobs);
+  document.getElementById('tab-jobs').classList.toggle('active', jobs);
+  document.getElementById('filter-pills').style.display = jobs ? 'none' : '';
+  document.getElementById('opp-filter-pills').style.display = jobs ? '' : 'none';
+  document.getElementById('open-modal-btn').style.display = jobs ? 'none' : '';
+  document.getElementById('open-opp-btn').style.display = jobs ? '' : 'none';
+  document.getElementById('req-list').style.display = jobs ? 'none' : '';
+  document.querySelector('.load-more-wrap').style.display = jobs ? 'none' : '';
+  document.getElementById('opp-list').style.display = jobs ? '' : 'none';
+  document.querySelectorAll('#opp-filter-pills .req-pill').forEach(p => p.classList.toggle('active', p.dataset.type === oppFilter));
+  history.replaceState(null, '', jobs ? '#opportunities' : location.pathname);
+  if (jobs) { document.getElementById('opp-strip').style.display = 'none'; loadOpps(); } else { paintOppStrip(); }
+}
+
+async function loadOpps() {
+  const el = document.getElementById('opp-list');
+  if (!el || !sb) return;
+  el.innerHTML = [1,2,3].map(() => `<div class="req-skeleton"><div class="sk-line w80"></div><div class="sk-line w60"></div><div class="sk-line w40"></div></div>`).join('');
+  try {
+    const { data, error } = await sb.from('opportunities').select('*').eq('is_active', true).order('created_at', { ascending: false });
+    if (error) throw error;
+    allOpps = data || [];
+    paintOppStrip();
+    renderOpps();
+  } catch (e) {
+    console.error(e);
+    el.innerHTML = `<div class="req-empty"><h3>Could not load opportunities</h3><p>${sanitize(e.message || 'Check your connection and try again.')}</p></div>`;
+  }
+}
+
+function renderOpps() {
+  const el = document.getElementById('opp-list');
+  const rows = oppFilter ? allOpps.filter(r => r.type === oppFilter) : allOpps;
+  if (!rows.length) {
+    el.innerHTML = `
+      <div class="req-empty">
+        <h3>${oppFilter ? 'Nothing in this category yet' : 'No opportunities yet'}</h3>
+        <p>Got a job, gig, internship or any other opportunity for students? Post it here for free.</p>
+        <button class="btn btn-primary" onclick="openOppModal()">+ Post an Opportunity</button>
+      </div>`;
+    return;
+  }
+  el.innerHTML = rows.map(renderOppCard).join('');
+}
+
+function renderOppCard(r) {
+  const t = OPP_TYPE[r.type] || { label: 'Opportunity', bg: 'rgba(14, 32, 64, 0.08)', color: '#0E2040' };
+  const hasContact = String(r.contact || '').replace(/\D/g, '').length >= 9;
+  const applyBtn = hasContact
+    ? `<button class="btn btn-wa btn-sm" data-id="${sanitize(r.id)}" onclick="applyToOpp(this.dataset.id)">Contact on WhatsApp</button>`
+    : '';
+  return `
+    <div class="req-card">
+      <div class="req-card-top">
+        <div class="req-cat-icon" style="background:${t.bg}; color:${t.color}">${OPP_ICON}</div>
+        <div class="req-card-meta">
+          <div class="req-card-title">${sanitize(r.title)}</div>
+          <div class="req-card-byline">
+            <span>${sanitize(r.company || 'Campus opportunity')}</span>
+            <span>${sanitize(r.compensation || 'Pay: flexible')}</span>
+            <span>${timeAgo(r.created_at)}</span>
+          </div>
+        </div>
+      </div>
+      ${r.description ? `<div class="req-card-desc">${sanitize(r.description)}</div>` : ''}
+      <div class="req-card-bottom">
+        <div class="req-card-tags"><span class="req-cat-pill req-opp-${OPP_TYPE[r.type] ? sanitize(r.type) : 'other'}">${t.label}</span></div>
+        ${applyBtn}
+      </div>
+    </div>`;
+}
+
+function paintOppStrip() {
+  const n = allOpps.length;
+  const tab = document.getElementById('tab-jobs');
+  if (tab) tab.textContent = n ? `Opportunities (${n})` : 'Opportunities';
+  const statEl = document.getElementById('stat-opps');
+  if (statEl) statEl.textContent = n;
+  const strip = document.getElementById('opp-strip');
+  const row = document.getElementById('opp-strip-row');
+  if (!strip || !row) return;
+  if (!n || boardTab !== 'requests') { strip.style.display = 'none'; return; }
+  row.innerHTML = allOpps.slice(0, 4).map(r => {
+    const known = !!OPP_TYPE[r.type];
+    const label = known ? OPP_TYPE[r.type].label : 'Opportunity';
+    return `<button type="button" class="opp-mini" onclick="switchBoard('jobs')">
+      <span class="req-cat-pill req-opp-${known ? sanitize(r.type) : 'other'}">${label}</span>
+      <strong>${sanitize(r.title)}</strong>
+      <small>${sanitize(r.company || 'Campus opportunity')} · ${sanitize(r.compensation || 'Flexible')}</small>
+    </button>`;
+  }).join('');
+  strip.style.display = '';
+}
+
+async function loadOppPreview() {
+  if (!sb) return;
+  try {
+    const { data, error } = await sb.from('opportunities').select('*').eq('is_active', true).order('created_at', { ascending: false });
+    if (error) throw error;
+    allOpps = data || [];
+    paintOppStrip();
+  } catch (e) { console.error(e); }
+}
+loadOppPreview();
+
+window.applyToOpp = function(id) {
+  const r = allOpps.find(x => x.id === id);
+  if (!r) return;
+  const clean = String(r.contact || '').replace(/\D/g, '');
+  const msg = encodeURIComponent(`Hi! I saw "${r.title}" on MNUC Market and I'm interested. Can you share more details?`);
+  window.open(`https://wa.me/254${clean.slice(-9)}?text=${msg}`, '_blank');
+};
+
+window.openOppModal = function() {
+  document.getElementById('opp-modal-backdrop').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('opp-title')?.focus();
+};
+window.closeOppModal = function() {
+  document.getElementById('opp-modal-backdrop').classList.add('hidden');
+  document.body.style.overflow = '';
+};
+
+document.getElementById('tab-requests')?.addEventListener('click', () => switchBoard('requests'));
+document.getElementById('tab-jobs')?.addEventListener('click', () => switchBoard('jobs'));
+document.getElementById('open-opp-btn')?.addEventListener('click', openOppModal);
+document.getElementById('opp-modal-backdrop')?.addEventListener('click', e => {
+  if (e.target === e.currentTarget) closeOppModal();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeOppModal(); });
+document.getElementById('opp-filter-pills')?.addEventListener('click', e => {
+  const pill = e.target.closest('.req-pill');
+  if (!pill) return;
+  oppFilter = pill.dataset.type;
+  document.querySelectorAll('#opp-filter-pills .req-pill').forEach(p => p.classList.toggle('active', p === pill));
+  renderOpps();
+});
+window.addEventListener('hashchange', () => switchBoard(location.hash.startsWith('#opportunities') ? 'jobs' : 'requests'));
+
+document.getElementById('opp-form')?.addEventListener('submit', async function(e) {
+  e.preventDefault();
+  if (!sb) { notify('Not connected. Try refreshing.', 'error'); return; }
+
+  const title   = document.getElementById('opp-title').value.trim();
+  const type    = document.getElementById('opp-type').value;
+  const comp    = document.getElementById('opp-comp').value.trim();
+  const company = document.getElementById('opp-company').value.trim();
+  const desc    = document.getElementById('opp-desc').value.trim();
+  const contact = document.getElementById('opp-contact').value.trim();
+
+  if (!title) { notify('Please enter a title.', 'error'); return; }
+  if (!desc)  { notify('Please add the details.', 'error'); return; }
+  if (contact.replace(/\D/g, '').length < 9) { notify('Add a WhatsApp number so students can apply.', 'error'); return; }
+
+  const btn = document.getElementById('opp-submit-btn');
+  btn.disabled = true;
+  btn.textContent = 'Posting…';
+
+  try {
+    const { error } = await sb.from('opportunities').insert({
+      title, type, compensation: comp || null, company: company || null,
+      description: desc, contact, is_active: true
+    });
+    if (error) throw error;
+    this.reset();
+    closeOppModal();
+    notify('Posted! It is live on the board.', 'success');
+    loadOpps();
+  } catch (err) {
+    console.error(err);
+    notify('Could not post: ' + (err.message || 'try again'), 'error');
+  }
+  btn.disabled = false;
+  btn.textContent = "Post — It's Free";
+});
+
+if (location.hash.startsWith('#opportunities')) switchBoard('jobs');
 document.getElementById('modal-backdrop')?.addEventListener('click', e => {
   if (e.target === document.getElementById('modal-backdrop')) closeModal();
 });
@@ -480,6 +745,10 @@ document.getElementById('request-form')?.addEventListener('submit', async functi
     const { error } = await sb.from('student_requests').insert(payload);
     if (error) throw error;
 
+    btn.disabled = false;
+    btn.textContent = "Post Request — It's Free";
+    document.getElementById('request-form').reset();
+    document.getElementById('title-count').textContent = '0 / 120 characters';
     document.getElementById('modal-form-state').classList.add('hidden');
     document.getElementById('modal-success-state').classList.remove('hidden');
     document.body.style.overflow = '';
@@ -488,7 +757,7 @@ document.getElementById('request-form')?.addEventListener('submit', async functi
     loadStats();
   } catch(err) {
     console.error(err);
-    notify('Could not post request. Try again.', 'error');
+    notify('Could not post request: ' + (err.message || 'try again'), 'error');
     btn.disabled = false;
     btn.innerHTML = '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Post Request — It\'s Free';
   }

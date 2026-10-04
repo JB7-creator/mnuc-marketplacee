@@ -136,7 +136,7 @@
         <div class="qa-icon" style="background:#F3E8FF; color:#9333EA;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
         <span class="qa-label">Academic Vault</span>
       </a>
-      <a class="qa-item" href="opportunities.html">
+      <a class="qa-item" href="requests.html#opportunities">
         <div class="qa-icon" style="background:#FEF3C7; color:#D97706;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
         <span class="qa-label">Opportunities</span>
       </a>
@@ -248,7 +248,7 @@
           <span class="hp-kicker">Career</span>
           <h2>Opportunities</h2>
         </div>
-        <a class="hp-see-all" href="opportunities.html">View all</a>
+        <a class="hp-see-all" href="requests.html#opportunities">View all</a>
       </div>
       <div class="opp-list" id="opp-list-container">
         <div class="skeleton-card" style="height:64px;border-radius:14px"></div>
@@ -703,7 +703,8 @@
       const { data: rows, error } = await sb.from('opportunities').select('*').eq('is_active', true).order('created_at', { ascending: false }).limit(4);
       if (error || !rows?.length) {
         el.innerHTML = `
-          <div class="opp-post-cta" onclick="location.href='opportunities.html'">
+          <div class="opp-post-cta" onclick="location.href='requests.html#opportunities'"
+          '">
             <div class="opp-ico" style="background:#F0F4FF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
             <div class="opp-body">
               <span>Post an Opportunity</span>
@@ -715,7 +716,7 @@
       const cards = rows.map(r => {
         const t = OPP_TYPE[r.type] || OPP_TYPE.gig;
         return `
-          <div class="opp-card" onclick="location.href='opportunities.html?id=${encodeURIComponent(r.id)}'">
+          <div class="opp-card" onclick="location.href='requests.html#opportunities'">
             <div class="opp-ico" style="background:${t.bg}">${t.svg}</div>
             <div class="opp-body">
               <div class="opp-title">${sanitize(r.title)}</div>
@@ -725,7 +726,7 @@
           </div>`;
       }).join('');
       el.innerHTML = cards + `
-        <div class="opp-post-cta" onclick="location.href='opportunities.html'">
+        <div class="opp-post-cta" onclick="location.href='requests.html#opportunities'">
           <div class="opp-ico" style="background:#F0F4FF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
           <div class="opp-body">
             <span>Post an Opportunity</span>
@@ -810,7 +811,7 @@
   window.heroSearch = function() {
     const q = document.getElementById('hero-search-input')?.value.trim() || '';
     const cat = document.getElementById('hero-cat-select')?.value || '';
-    const url = new URL('/browse', location.href);
+    const url = new URL('browse.html', location.href);
     if (q) url.searchParams.set('q', q);
     if (cat) url.searchParams.set('cat', cat);
     window.location.href = url.toString();
@@ -821,7 +822,7 @@
   window.heroSearchMobile = function() {
     const q = document.getElementById('hero-search-input-mobile')?.value.trim() || '';
     const cat = document.getElementById('hero-cat-select-mobile')?.value || '';
-    const url = new URL('/browse', location.href);
+    const url = new URL('browse.html', location.href);
     if (q) url.searchParams.set('q', q);
     if (cat) url.searchParams.set('cat', cat);
     window.location.href = url.toString();

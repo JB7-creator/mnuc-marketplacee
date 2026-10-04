@@ -97,14 +97,32 @@
 (function waitForSb() {
   if (!window._sb) { setTimeout(waitForSb, 50); return; }
 
-  // ── If already logged in, skip login page ──────────────────
-  window._sb.auth.getSession().then(function(res) {
+  // ── Smart post-login redirection helper ───────────────────
+  async function redirectAfterAuth(user) {
+    if (!user) { window.location.href = 'index.html'; return; }
+    var nextParam = new URLSearchParams(window.location.search).get('next');
+    try {
+      var { data: profile } = await window._sb.from('profiles').select('*').eq('id', user.id).maybeSingle();
+      if (typeof window.profileNeedsCompletion === 'function' && window.profileNeedsCompletion(profile)) {
+        window.location.href = 'profile.html?id=' + encodeURIComponent(user.id) + '&complete=1';
+        return;
+      }
+    } catch (err) {
+      console.warn('Profile check error:', err);
+    }
+    window.location.href = nextParam ? decodeURIComponent(nextParam) : 'index.html';
+  }
+
+  // ── If already logged in, check profile completion ────────
+  window._sb.auth.getSession().then(async function(res) {
     var session = res.data && res.data.session;
     if (session && session.user && !session.user.email_confirmed_at) {
       window._sb.auth.signOut();
       return;
     }
-    if (session) window.location.href = 'index.html';
+    if (session && session.user) {
+      await redirectAfterAuth(session.user);
+    }
   });
 
   // ── Auth status helper ─────────────────────────────────────
@@ -149,7 +167,7 @@
         return;
       }
       setAuthStatus('Login successful! Taking you to MNUC Market...', 'success');
-      window.location.href = 'index.html';
+      await redirectAfterAuth(user);
     } catch(e) {
       var message = authErrorMessage(e);
       setAuthStatus(message, 'error');
@@ -161,10 +179,12 @@
   // ── Google OAuth ───────────────────────────────────────────
   document.getElementById('google-btn').onclick = async function() {
     setAuthStatus('Opening Google sign-in...', 'info');
+    var nextParam = new URLSearchParams(window.location.search).get('next');
+    var redirectTarget = window.location.origin + '/index.html' + (nextParam ? '?next=' + encodeURIComponent(nextParam) : '');
     var result = await window._sb.auth.signInWithOAuth({
       provider: 'google',
       options: {
-        redirectTo: 'https://mnucmarketplace.me/index.html'
+        redirectTo: redirectTarget
       }
     });
     if (result.error) {
@@ -181,7 +201,7 @@
     if (!email) { window.toast('Enter your email first.', 'info'); return; }
     try {
       var result = await window._sb.auth.resetPasswordForEmail(email, {
-        redirectTo: 'https://mnucmarketplace.me/login.html'
+        redirectTo: window.location.origin + '/login.html'
       });
       if (result.error) throw result.error;
       setAuthStatus('Reset email sent. Check your inbox or spam folder.', 'success');

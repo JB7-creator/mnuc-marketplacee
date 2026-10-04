@@ -222,3 +222,16 @@
   .referral-grid { grid-template-columns: 1fr; }
   .form-grid { grid-template-columns: 1fr !important; }
 }
+.password-wrap { position: relative; width: 100%; }
+.password-wrap .form-input { padding-right: 46px; }
+.pw-toggle {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  width: 36px; height: 36px; display: grid; place-items: center;
+  background: none; border: none; cursor: pointer;
+  color: var(--text-muted); border-radius: 8px;
+}
+.pw-toggle:hover { color: var(--mnuc-navy); background: var(--bg); }
+.pw-toggle svg { width: 20px; height: 20px; }
+.pw-toggle .eye-off { display: none; }
+.pw-toggle.is-showing .eye-on { display: none; }
+.pw-toggle.is-showing .eye-off { display: block; }

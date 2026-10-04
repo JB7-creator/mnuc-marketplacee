@@ -59,9 +59,9 @@
       </a>
 
       <div class="sidebar-section-label">Account</div>
-      <a class="sidebar-link" id="sl-profile" href="#">
+      <a class="sidebar-link" id="sl-profile" href="#" onclick="event.preventDefault();showTab('profile')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-        My Profile
+        Edit Profile
       </a>
       <a class="sidebar-link" onclick="showTab('broadcasts')" id="sl-broadcasts">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
@@ -323,27 +323,26 @@
                 </div>
                 <div class="form-group">
                   <label class="form-label">Year of Study</label>
-                  <select class="form-select" id="p-year" name="year_of_study">
+                   <select class="form-select" id="p-year" name="year_of_study">
                     <option value="">Select year...</option>
-                    <option value="1">Year 1</option>
-                    <option value="2">Year 2</option>
-                    <option value="3">Year 3</option>
-                    <option value="4">Year 4</option>
-                    <option value="5">Year 5</option>
+                    <option value="Year 1">Year 1</option>
+                    <option value="Year 2">Year 2</option>
+                    <option value="Year 3">Year 3</option>
+                    <option value="Year 4">Year 4</option>
                     <option value="Postgraduate">Postgraduate</option>
                     <option value="Staff">Staff</option>
                   </select>
                 </div>
               </div>
 
-              <div class="form-grid">
+              <div class="form-grid" style="opacity:.55;pointer-events:none" title="These fields are not yet saved — coming soon">
                 <div class="form-group">
-                  <label class="form-label">Admission Number</label>
-                  <input type="text" class="form-input" id="p-studentid" placeholder="P01/2145/2025">
+                  <label class="form-label">Admission Number <span style="font-size:.75rem;color:#9CA3AF">(coming soon)</span></label>
+                  <input type="text" class="form-input" id="p-studentid" placeholder="P01/2145/2025" disabled>
                 </div>
                 <div class="form-group">
-                  <label class="form-label">Hostel / Location</label>
-                  <input type="text" class="form-input" id="p-hostel" placeholder="e.g. Hostel A, Off-campus">
+                  <label class="form-label">Hostel / Location <span style="font-size:.75rem;color:#9CA3AF">(coming soon)</span></label>
+                  <input type="text" class="form-input" id="p-hostel" placeholder="e.g. Hostel A, Off-campus" disabled>
                 </div>
               </div>
 
@@ -962,62 +961,111 @@ async function p9LoadMyReviews(){
 /* ── Profile form ── */
 function p9LoadProfileForm(){
   if(!phase9Profile) return;
-  const fields = { full_name:phase9Profile.full_name, whatsapp_number:phase9Profile.whatsapp_number, course:phase9Profile.course, year_of_study:phase9Profile.year_of_study, bio:phase9Profile.bio };
-const usernameEl = document.getElementById('p-username');
-if (usernameEl) usernameEl.value = phase9Profile.username || '';
-  Object.entries(fields).forEach(([name,val])=>{ const el=document.querySelector(`[name="${name}"]`); if(el) el.value=val||''; });
+
+  // Username
+  const usernameEl = document.getElementById('p-username');
+  if(usernameEl) usernameEl.value = phase9Profile.username || '';
+
+  // Display WhatsApp in local format (strip leading 254 for display in the input)
+  let displayPhone = phase9Profile.whatsapp_number || '';
+  if(displayPhone.startsWith('254')) displayPhone = '0' + displayPhone.slice(3);
+  const phoneEl = document.querySelector('[name=whatsapp_number]');
+  if(phoneEl) phoneEl.value = displayPhone;
+
+  // Other text/select fields
+  const fields = {
+    full_name: phase9Profile.full_name,
+    course: phase9Profile.course,
+    year_of_study: phase9Profile.year_of_study,
+    bio: phase9Profile.bio,
+  };
+  Object.entries(fields).forEach(([name, val]) => {
+    const el = document.querySelector(`[name="${name}"]`);
+    if(el) el.value = val || '';
+  });
+
+  // Avatar preview
   const preview = document.getElementById('p-avatar-preview');
   if(preview){
-    const name = phase9Profile.full_name||phase9User.email||'Student';
+    const name = phase9Profile.full_name || phase9User.email || 'Student';
     if(phase9Profile.avatar_url){
-      preview.style.background='none';
-      preview.innerHTML=`<img src="${p9Safe(p9Img(phase9Profile.avatar_url,160))}" alt="Avatar">`;
+      preview.style.background = 'none';
+      preview.innerHTML = `<img src="${p9Safe(p9Img(phase9Profile.avatar_url,160))}" alt="Avatar">`;
     } else {
-      preview.style.background='linear-gradient(135deg, #0E2040, #0052FF)';
-      preview.innerHTML=`<span class="initials-prev">${p9Init2(name)}</span>`;
+      preview.style.background = 'linear-gradient(135deg, #0E2040, #0052FF)';
+      preview.innerHTML = `<span class="initials-prev">${p9Init2(name)}</span>`;
     }
   }
+
   const linkWrap = document.getElementById('public-profile-link-wrap');
   const linkEl   = document.getElementById('public-profile-link');
-  if(linkWrap&&linkEl){ linkWrap.classList.remove('hidden'); linkEl.href=`profile.html?id=${phase9User.id}`; }
+  if(linkWrap && linkEl){ linkWrap.classList.remove('hidden'); linkEl.href = `profile.html?id=${phase9User.id}`; }
   buildAvatarPicker();
   p9UpdateChrome();
 }
 
+
 window.saveProfile = async function(){
-const newUsername = document.getElementById('p-username')?.value.trim().toLowerCase() || '';
-if (newUsername && !/^[a-z0-9_]+$/.test(newUsername)) {
-  p9Toast('Username can only contain letters, numbers and underscores.', 'error');
-  return;
-}
-if (newUsername && newUsername.length < 3) {
-  p9Toast('Username must be at least 3 characters.', 'error');
-  return;
-}
-const payload = {
-  full_name: document.querySelector('[name=full_name]')?.value.trim()||'',
-  whatsapp_number: document.querySelector('[name=whatsapp_number]')?.value.trim()||'',
-  course: document.querySelector('[name=course]')?.value||'',
-  year_of_study: document.querySelector('[name=year_of_study]')?.value||'',
-  bio: document.querySelector('[name=bio]')?.value.trim()||'',
-  ...(newUsername ? { username: newUsername } : {}),
-};
+  const newUsername = document.getElementById('p-username')?.value.trim().toLowerCase() || '';
+  if(newUsername && !/^[a-z0-9_]+$/.test(newUsername)){
+    p9Toast('Username can only contain letters, numbers and underscores.', 'error'); return;
+  }
+  if(newUsername && newUsername.length < 3){
+    p9Toast('Username must be at least 3 characters.', 'error'); return;
+  }
+  // Keep existing username if field is left blank (avoid null constraint crash)
+  const resolvedUsername = newUsername || phase9Profile?.username || '';
+  if(!resolvedUsername){
+    p9Toast('Username is required. Enter a username to continue.', 'error'); return;
+  }
+
+  // Normalize WhatsApp: strip non-digits then ensure 254... prefix
+  let rawPhone = (document.querySelector('[name=whatsapp_number]')?.value || '').trim().replace(/\D/g,'');
+  if(rawPhone.startsWith('0')) rawPhone = '254' + rawPhone.slice(1);
+  else if(!rawPhone.startsWith('254') && rawPhone.length === 9) rawPhone = '254' + rawPhone;
+
+  const payload = {
+    username: resolvedUsername,
+    full_name: document.querySelector('[name=full_name]')?.value.trim() || '',
+    whatsapp_number: rawPhone || '',
+    course: document.querySelector('[name=course]')?.value || '',
+    year_of_study: document.querySelector('[name=year_of_study]')?.value || '',
+    bio: document.querySelector('[name=bio]')?.value.trim() || '',
+  };
+
+  // Mark onboarding complete if all key fields are now filled
+  const userType = phase9Profile?.user_type || 'student';
+  const isStudent = userType === 'student';
+  const isComplete = payload.whatsapp_number &&
+    (!isStudent || (payload.course && payload.year_of_study));
+  if(isComplete) payload.onboarding_done = true;
+
   const file = document.getElementById('p-avatar')?.files?.[0];
   const selectedAvatar = document.getElementById('p-avatar-url-selected')?.value;
   const btn = document.getElementById('save-profile-btn');
   if(btn){ btn.disabled=true; btn.textContent='Saving...'; }
   try{
-    if(file) payload.avatar_url = await p9UploadProfilePhoto(file);
-    else if(selectedAvatar) payload.avatar_url = selectedAvatar;
-       const username = phase9Profile?.username || null;
-    const { error } = await sb9.from('profiles').upsert({ id:phase9User.id, email:phase9User.email, username, ...payload },{ onConflict:'id' });
+    if(file){
+      const uploadedUrl = await p9UploadProfilePhoto(file);
+      if(!uploadedUrl) throw new Error('Photo upload failed. Check your connection or try a smaller image.');
+      payload.avatar_url = uploadedUrl;
+    } else if(selectedAvatar){
+      payload.avatar_url = selectedAvatar;
+    }
+    // Use UPDATE not UPSERT — avoids null username constraint crash
+    const { error } = await sb9.from('profiles').update(payload).eq('id', phase9User.id);
     if(error) throw error;
     phase9Profile = { ...phase9Profile, ...payload };
     p9UpdateChrome();
-    p9Toast('Profile saved!','success');
-  } catch(e){ p9Toast(e.message,'error'); }
+    p9Toast('Profile saved! ✓', 'success');
+    // Clear the avatar file selector so re-save doesn't re-upload
+    const fileInput = document.getElementById('p-avatar');
+    if(fileInput) fileInput.value = '';
+    document.getElementById('p-avatar-url-selected').value = '';
+  } catch(e){ p9Toast(e.message, 'error'); }
   finally{ if(btn){ btn.disabled=false; btn.textContent='Save Profile'; } }
 };
+
 
 async function p9UploadProfilePhoto(file){
   if(typeof uploadToCloudinary==='function') return uploadToCloudinary(file);
@@ -1128,20 +1176,8 @@ window.mobileSwitchTab = function(tab) {
   if (activeBtn) activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
 };
 
-// Fix profile sidebar link to go to real profile page
-const origP9Init = p9Init;
-async function p9InitWrapped(){
-  await origP9Init();
-  // After user loads, update profile sidebar link
-  if(phase9User?.id){
-    const profileLink = document.getElementById('sidebar-profile-link') || document.getElementById('sl-profile');
-    if(profileLink){
-      profileLink.href = `profile.html?id=${phase9User.id}`;
-      profileLink.removeAttribute('onclick');
-    }
-  }
-}
-p9InitWrapped();
+p9Init();
+
 </script>
 </body>
 </html>

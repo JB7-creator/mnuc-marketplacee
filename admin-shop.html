@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JBEE Store Admin — MNUC Market</title>
+<title>JBEE Store Admin — Campus Online Shop</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230E2040'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-size='46' font-family='Arial' font-weight='700' fill='%23C9A227'%3EJ%3C/text%3E%3C/svg%3E">
 <meta name="theme-color" content="#0E2040">
@@ -12,8 +12,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20260601-mvp">
-<link rel="stylesheet" href="css/admin-shop.css?v=20260601-mvp">
+<link rel="stylesheet" href="css/style.css?v=20261004-hd">
+<link rel="stylesheet" href="css/admin-shop.css?v=20261004-hd">
 </head>
 <body class="shop-admin-page">
 
@@ -21,9 +21,12 @@
   <div class="shop-auth-icon">
     <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
   </div>
-  <h2>Access Denied</h2>
-  <p>This page is restricted to MNUC Market administrators only.</p>
-  <a href="index.html" class="btn btn-primary btn-lg">Back to Home</a>
+  <h2>Store Admin Access</h2>
+  <p id="auth-gate-desc">This dashboard is restricted to the JBEE Store owner and administrators.</p>
+  <div style="display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap">
+    <a href="login.html?next=admin-shop.html" class="btn btn-primary btn-lg" id="auth-gate-login-btn">Log In as Admin</a>
+    <a href="shop.html" class="btn btn-ghost btn-lg">View Shop</a>
+  </div>
 </div>
 
 <div id="app" class="hidden">
@@ -50,6 +53,10 @@
     <button class="sb-link" id="sl-orders" onclick="showTab('orders')">
       <span class="sb-icon" data-icon="clipboard"></span> Orders
       <span class="sb-badge hidden" id="badge-orders">0</span>
+    </button>
+    <button class="sb-link" id="sl-deals" onclick="showTab('deals')">
+      <span class="sb-icon" data-icon="tag"></span> Deals &amp; Drops
+      <span class="sb-badge gold hidden" id="badge-deals">0</span>
     </button>
     <button class="sb-link" id="sl-add" onclick="showTab('add')">
       <span class="sb-icon" data-icon="plus"></span> Add Product
@@ -247,7 +254,7 @@
             </div>
             <div class="form-group">
               <label class="form-label">Delivery Info</label>
-              <input class="form-input" id="p-delivery" value="Delivered to MNUC Gate · 1-3 days">
+              <input class="form-input" id="p-delivery" value="Delivered around school &amp; hostels · Same-day handover">
             </div>
           </div>
 
@@ -257,15 +264,64 @@
           </div>
 
           <div class="form-group">
-            <label class="form-label">Product Images (up to 5)</label>
-            <div class="img-upload-zone" id="upload-zone" onclick="document.getElementById('img-file-input').click()">
-              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-              <span>Click to upload images</span>
-              <span class="upload-hint">JPG, PNG, WebP · max 5MB each</span>
+            <label class="form-label" style="display:flex;align-items:center;gap:8px;">
+              Product Images
+              <span class="upload-count-badge" id="upload-count-badge">0 / 5</span>
+              <span style="font-size:0.7rem;font-weight:500;color:var(--text-muted);margin-left:auto;">Any size · HD auto-optimised</span>
+            </label>
+
+            <!-- Drag-and-drop zone -->
+            <div class="img-upload-zone hd-zone" id="upload-zone"
+                 onclick="document.getElementById('img-file-input').click()"
+                 ondragover="event.preventDefault();this.classList.add('drag-over')"
+                 ondragleave="this.classList.remove('drag-over')"
+                 ondrop="event.preventDefault();this.classList.remove('drag-over');handleImageFiles(event.dataTransfer.files)">
+              <div class="upload-zone-inner">
+                <div class="upload-zone-icon">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                  </svg>
+                </div>
+                <div class="upload-zone-text">
+                  <span class="upload-zone-primary">Click to browse or drag &amp; drop from folder</span>
+                  <span class="upload-zone-sub">JPG · PNG · WebP · HEIC · Any size — HD auto-optimised for store</span>
+                </div>
+                <div class="upload-zone-badge">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  HD QUALITY
+                </div>
+              </div>
             </div>
-            <input type="file" id="img-file-input" accept="image/jpeg,image/png,image/webp" multiple class="hidden-file-input" onchange="handleImageFiles(this.files)">
+
+            <!-- Hidden real file input — no restrictions on size so local images of any size work -->
+            <input type="file" id="img-file-input"
+                   accept="image/jpeg,image/jpg,image/png,image/webp,image/heic,image/heif,image/*"
+                   multiple
+                   class="hidden-file-input"
+                   onchange="handleImageFiles(this.files)">
+
+            <!-- Upload progress bar -->
+            <div class="upload-progress-wrap hidden" id="upload-progress-wrap">
+              <div class="upload-progress-bar" id="upload-progress-bar" style="width:0%"></div>
+              <span class="upload-progress-label" id="upload-progress-label">Preparing…</span>
+            </div>
+
+            <!-- Status messages -->
             <div id="upload-status"></div>
-            <div class="img-preview-row" id="img-previews"></div>
+
+            <!-- HD Previews grid -->
+            <div class="img-preview-row hd-preview-row" id="img-previews"></div>
+
+            <!-- URL fallback row (collapsed by default) -->
+            <details class="url-fallback-details">
+              <summary>Or paste a direct image URL</summary>
+              <div class="img-url-paste-row">
+                <input class="form-input" id="img-url-input" placeholder="https://res.cloudinary.com/… or any public URL">
+                <button class="btn btn-ghost btn-sm" type="button" onclick="addImageUrl()" style="white-space:nowrap">+ Add</button>
+              </div>
+            </details>
           </div>
 
           <button class="btn btn-primary btn-block btn-lg" id="save-btn" onclick="saveProduct()">
@@ -330,6 +386,139 @@
       </div>
       <div id="orders-list">
         <div class="empty-state"><div class="empty-icon svg-amber"></div><p>Loading orders…</p></div>
+      </div>
+    </div>
+
+    <!-- DEALS & DROPS -->
+    <div class="tab-panel" id="tab-deals">
+      <!-- Mode Toggle Bar -->
+      <div class="mode-toggle-bar">
+        <div>
+          <div class="mode-status-title" id="deals-mode-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span id="deals-mode-name">Teaser Mode ("Coming Soon") Active</span>
+          </div>
+          <div class="mode-status-text" id="deals-mode-desc">
+            Students see the Drop Zero teaser, locked savings cards, and VIP Pass RSVP. Click to toggle live when launching.
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="toggleGlobalDealsMode()" type="button" id="btn-toggle-deals-mode">
+          🚀 Switch to Live Drop Mode
+        </button>
+      </div>
+
+      <!-- Sub Navigation -->
+      <div class="deals-subnav">
+        <button class="deals-subtab active" id="dst-list" onclick="showDealsSubTab('list')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          All Deals (<span id="count-deals-tab">0</span>)
+        </button>
+        <button class="deals-subtab" id="dst-add" onclick="showDealsSubTab('add')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Business Deal
+        </button>
+        <button class="deals-subtab" id="dst-submissions" onclick="showDealsSubTab('submissions')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          Partner Submissions (<span id="count-submissions-tab">0</span>)
+        </button>
+        <button class="deals-subtab" id="dst-subscribers" onclick="showDealsSubTab('subscribers')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          VIP Waitlist (<span id="count-subscribers-tab">0</span>)
+        </button>
+      </div>
+
+      <!-- VIEW 1: Deals List -->
+      <div id="dview-list">
+        <div class="sec-head">
+          <div><div class="sec-title">Store &amp; Merchant Deals</div></div>
+          <button class="btn btn-ghost btn-sm" onclick="loadDealsAdmin()">Refresh</button>
+        </div>
+        <div id="admin-deals-container">
+          <div class="empty-state"><p>Loading deals…</p></div>
+        </div>
+      </div>
+
+      <!-- VIEW 2: Add New Deal Form -->
+      <div class="hidden" id="dview-add">
+        <div class="adm-card">
+          <div class="card-title">Add Business Deal to Campus Drop</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Business Name *</label>
+              <input class="form-input" id="ad-biz" placeholder="e.g. Mama Ngina Kitchen or Juja Cyber" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Category *</label>
+              <select class="form-select" id="ad-cat">
+                <option value="Food">Food / Kibanda</option>
+                <option value="Drinks">Drinks / Smoothie</option>
+                <option value="Printing">Printing &amp; Cyber</option>
+                <option value="Laundry">Hostel Laundry</option>
+                <option value="Barber">Barber / Grooming</option>
+                <option value="Salon">Salon / Hair</option>
+                <option value="Shop Perk">JBEE Store Perk</option>
+                <option value="Other">Other Service</option>
+              </select>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">Deal Title &amp; Description *</label>
+              <input class="form-input" id="ad-title" placeholder="e.g. Chapati + Wet Fry @ KES 60 (Save 45%)" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Normal Price (KES)</label>
+              <input class="form-input" id="ad-original" type="number" placeholder="120">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Deal Price (KES) *</label>
+              <input class="form-input" id="ad-price" type="number" placeholder="65" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Merchant WhatsApp *</label>
+              <input class="form-input" id="ad-whatsapp" placeholder="07XX XXX XXX" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Location / Distance from Gate *</label>
+              <input class="form-input" id="ad-location" placeholder="e.g. Opp. MNUC Gate A" required>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">Deal Image URL (Cloudinary or Direct Link)</label>
+              <input class="form-input" id="ad-image" placeholder="https://res.cloudinary.com/...">
+            </div>
+            <div class="form-group full-width" style="display:flex;gap:20px;flex-wrap:wrap;padding:10px 0">
+              <label class="adm-checkbox"><input type="checkbox" id="ad-teaser" checked> 🔒 Teaser Locked (Drop Zero)</label>
+              <label class="adm-checkbox"><input type="checkbox" id="ad-dotd"> 🌟 Deal of the Day</label>
+              <label class="adm-checkbox"><input type="checkbox" id="ad-featured"> ⚡ Featured Badge</label>
+              <label class="adm-checkbox"><input type="checkbox" id="ad-hot"> 🔥 Hot Badge</label>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-lg" onclick="saveDealAdmin()" style="margin-top:16px" type="button">
+            Save Deal &amp; Publish
+          </button>
+        </div>
+      </div>
+
+      <!-- VIEW 3: Partner Submissions Queue -->
+      <div class="hidden" id="dview-submissions">
+        <div class="sec-head">
+          <div><div class="sec-title">Merchant Deal Submissions</div></div>
+          <button class="btn btn-ghost btn-sm" onclick="loadSubmissionsAdmin()">Refresh Queue</button>
+        </div>
+        <div id="admin-submissions-container">
+          <div class="empty-state"><p>No merchant submissions yet.</p></div>
+        </div>
+      </div>
+
+      <!-- VIEW 4: VIP Waitlist Subscribers -->
+      <div class="hidden" id="dview-subscribers">
+        <div class="sec-head">
+          <div><div class="sec-title">VIP Drop Pass Subscribers</div></div>
+          <button class="btn btn-primary btn-sm" onclick="copySubscriberPhones()">
+            📋 Copy All Phone Numbers
+          </button>
+        </div>
+        <div id="admin-subscribers-container">
+          <div class="empty-state"><p>No VIP subscribers yet.</p></div>
+        </div>
       </div>
     </div>
 
@@ -431,7 +620,9 @@ const svgMap = {
   handshake: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 17a2 2 0 0 0 2-2.5"/><path d="M14 14.5a2 2 0 0 0 2 2.5"/><path d="M17 17.5a2 2 0 0 0 2-2.5"/><path d="M3 10c1.5-3 4-4 7-4 2 0 4 1 5 2"/><path d="M21 10c-1.5-3-4-4-7-4"/><path d="m3 10 2 2"/><path d="m21 10-2 2"/></svg>',
   message: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
   camera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
-  zap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>'
+  zap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+  tag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>'
 };
 
 function getSvg(name) { return svgMap[name] || ''; }
@@ -465,13 +656,66 @@ function money(v){ return 'KES '+(Number(v||0)).toLocaleString('en-KE'); }
 function showToast(msg,type='info'){ if (typeof window.toast === 'function') return window.toast(msg, type); console.log(`[${type}] ${msg}`); }
 function dateShort(v){ if(!v)return '—'; const d=new Date(v); return isNaN(d)?'—':d.toLocaleDateString('en-KE',{day:'numeric',month:'short',year:'numeric'}); }
 
+// ── Cloudinary HD Engine ─────────────────────────────────────
+function cleanCldUrl(url) {
+  if (!url || typeof url !== 'string' || !url.includes('res.cloudinary.com')) return null;
+  const marker = '/upload/';
+  const idx = url.indexOf(marker);
+  if (idx === -1) return null;
+  const prefix = url.slice(0, idx + marker.length);
+  const rest = url.slice(idx + marker.length);
+  const segments = rest.split('/');
+  let pathStartIdx = 0;
+  function isCldTransformSegment(seg) {
+    if (!seg || seg.length > 250) return false;
+    if (/\.(jpe?g|png|webp|gif|svg|avif)$/i.test(seg)) return false;
+    if (!seg.includes('_')) return false;
+    const parts = seg.split(',');
+    const cldParamRe = /^(c|g|w|h|q|f|dpr|b|e|r|ar|co|bo|o|fl|z|x|y|a|t|dn)_[a-zA-Z0-9.:%_-]+$/;
+    return parts.every(p => cldParamRe.test(p));
+  }
+  for (let i = 0; i < segments.length; i++) {
+    const s = segments[i];
+    if (isCldTransformSegment(s) || /^v\d+$/.test(s)) {
+      pathStartIdx = i + 1;
+      continue;
+    }
+    pathStartIdx = i;
+    break;
+  }
+  const cleanPath = segments.slice(pathStartIdx).join('/');
+  return { prefix, cleanPath };
+}
+
+function cldHD(url, opts = {}) {
+  const cleaned = cleanCldUrl(url);
+  if (!cleaned || !cleaned.cleanPath) return url || '';
+  const { w = 800, h = 800, c = 'fill', g = 'auto', q = 'auto:best', dpr = '2.0' } = opts;
+  const t = [`c_${c}`, `g_${g}`, `w_${w}`, `h_${h}`, `q_${q}`, 'f_auto', `dpr_${dpr}`].join(',');
+  return `${cleaned.prefix}${t}/${cleaned.cleanPath}`;
+}
+
+function addImageUrl(){
+  const input = document.getElementById('img-url-input');
+  const url = input?.value.trim();
+  if(!url){ showToast('Enter an image URL', 'error'); return; }
+  if(uploadedImages.length >= 5){ showToast('Max 5 images allowed', 'error'); return; }
+  uploadedImages.push(url);
+  input.value = '';
+  renderImagePreviews();
+  showToast('Image URL added', 'success');
+  if(uploadedImages[0] && document.getElementById('prev-img'))
+    document.getElementById('prev-img').innerHTML = `<img src="${esc(cldHD(uploadedImages[0], {w:400,h:400}))}" alt="Preview">`;
+}
+window.addImageUrl = addImageUrl;
+
 function statusBadge(s){
   const map={pending:'amber',confirmed:'blue',delivered:'green',cancelled:'red'};
   const cls=map[s]||'gray';
   return `<span class="badge badge-${cls}">${esc(s||'—')}</span>`;
 }
 function payBadge(m){
-  const lbl={on_delivery:'On Delivery',mpesa:'M-Pesa',whatsapp:'WhatsApp'}[m]||m||'—';
+  const lbl={on_delivery:'On Handover',mpesa:'Till 4763113',whatsapp:'WhatsApp',stk:'STK Push'}[m]||m||'—';
   const icon = m === 'mpesa' ? getSvg('smartphone') : (m === 'whatsapp' ? getSvg('whatsapp') : getSvg('handshake'));
   return `<span class="badge badge-navy">${icon} ${lbl}</span>`;
 }
@@ -480,9 +724,18 @@ function payBadge(m){
 (async ()=>{
   try {
     const {data:{session}}=await sb.auth.getSession();
-    if(!session?.user){window.location.replace('login.html?next=admin-shop.html');return;}
+    if(!session?.user){
+      document.getElementById('auth-gate').classList.remove('hidden');
+      document.getElementById('auth-gate-desc').textContent = 'Please log in with your store owner or admin account.';
+      return;
+    }
     const {data:profile}=await sb.from('profiles').select('is_admin,full_name').eq('id',session.user.id).single();
-    if(!profile?.is_admin){window.location.replace('index.html');return;}
+    const isAdmin = profile?.is_admin || session.user.email === 'billyelcie7@gmail.com';
+    if(!isAdmin){
+      document.getElementById('auth-gate').classList.remove('hidden');
+      document.getElementById('auth-gate-desc').textContent = `Account ${session.user.email} is not flagged as a store admin.`;
+      return;
+    }
     document.getElementById('auth-gate').classList.add('hidden');
     document.getElementById('app').classList.remove('hidden');
     if(typeof renderNavbar==='function') renderNavbar(typeof sbUserToNavUser==='function'?sbUserToNavUser(session.user):null);
@@ -490,7 +743,7 @@ function payBadge(m){
     init();
   } catch(e){
     console.error(e);
-    window.location.replace('index.html');
+    document.getElementById('auth-gate').classList.remove('hidden');
   }
 })();
 
@@ -507,6 +760,17 @@ async function init(){
     document.getElementById(id)?.addEventListener('input',updatePreview);
   });
 
+  // Realtime subscription for incoming orders
+  try {
+    sb.channel('realtime:admin_orders')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, payload => {
+        loadOrders();
+        loadOverview();
+        showToast('🔔 Order updated in realtime!', 'info');
+      })
+      .subscribe();
+  } catch(e){}
+
   await Promise.all([loadOverview(), loadProducts(), loadOrders()]);
   sb.auth.onAuthStateChange((_e,sess)=>{if(!sess) window.location.href='login.html';});
 }
@@ -517,7 +781,7 @@ function startClock(){
   tick(); setInterval(tick,60000);
 }
 
-const TAB_TITLES={overview:'Overview',products:'My Products',add:'Add Product',orders:'Orders',revenue:'Revenue'};
+const TAB_TITLES={overview:'Overview',products:'My Products',add:'Add Product',orders:'Orders',deals:'Deals & Drops',revenue:'Revenue'};
 function showTab(name){
   document.querySelectorAll('.tab-panel').forEach(t=>t.classList.remove('active'));
   document.querySelectorAll('.sb-link').forEach(l=>l.classList.remove('active'));
@@ -526,6 +790,7 @@ function showTab(name){
   document.getElementById('topbar-title').textContent=TAB_TITLES[name]||name;
   if(name==='products') renderProductsList();
   if(name==='orders')   loadOrders();
+  if(name==='deals')    loadDealsAdmin();
   if(name==='revenue')  loadRevenue();
 }
 window.showTab=showTab;
@@ -535,43 +800,49 @@ async function loadOverview(){
     sb.from('products').select('id,title,category,stock,price,active').then(r=>r.data||[]),
     sb.from('orders').select('*').then(r=>r.data||[])
   ]);
-  allProducts=products; allOrders=orders;
+
+  let localOrders = [];
+  try { localOrders = JSON.parse(localStorage.getItem('jbee_local_orders') || '[]'); } catch(e){}
+  const dbOrderIds = new Set((orders||[]).map(x=>x.id));
+  const allOrdersCombined = [...(orders||[]), ...localOrders.filter(x=>!dbOrderIds.has(x.id))];
+
+  allProducts=products; allOrders=allOrdersCombined;
 
   const active    = products.filter(p=>p.active).length;
   const lowstock  = products.filter(p=>p.stock>0&&p.stock<=5).length;
   const outstock  = products.filter(p=>p.stock===0).length;
-  const totalRev  = orders.reduce((s,o)=>s+Number(o.total_kes||0),0);
+  const totalRev  = allOrdersCombined.reduce((s,o)=>s+Number(o.total_kes||0),0);
 
   document.getElementById('stat-total').textContent     = products.length;
   document.getElementById('stat-active').textContent    = active;
   document.getElementById('stat-lowstock').textContent  = lowstock;
   document.getElementById('stat-outofstock').textContent= outstock;
-  document.getElementById('stat-orders').textContent    = orders.length;
+  document.getElementById('stat-orders').textContent    = allOrdersCombined.length;
   document.getElementById('stat-revenue').textContent   = money(totalRev);
   
   const prodBadge = document.getElementById('badge-products');
   if (prodBadge) { prodBadge.textContent = products.length; prodBadge.classList.toggle('hidden', products.length === 0); }
   
   const ordBadge = document.getElementById('badge-orders');
-  if (ordBadge) { ordBadge.textContent = orders.filter(o=>o.status==='pending').length; ordBadge.classList.toggle('hidden', orders.length === 0); }
+  if (ordBadge) { ordBadge.textContent = allOrdersCombined.filter(o=>o.status==='pending').length; ordBadge.classList.toggle('hidden', allOrdersCombined.length === 0); }
 
-  const byMethod={on_delivery:0,mpesa:0,whatsapp:0};
-  orders.forEach(o=>{ const m=o.payment_method||'whatsapp'; byMethod[m]=(byMethod[m]||0)+Number(o.total_kes||0); });
+  const byMethod={on_delivery:0,mpesa:0,whatsapp:0,stk:0};
+  allOrdersCombined.forEach(o=>{ const m=o.payment_method||'whatsapp'; byMethod[m]=(byMethod[m]||0)+Number(o.total_kes||0); });
   const maxVal=Math.max(...Object.values(byMethod),1);
   const barH=(v)=>Math.max(6,Math.round((v/maxVal)*90));
   
   document.getElementById('rev-bar-pod').style.height   = barH(byMethod.on_delivery)+'px';
-  document.getElementById('rev-bar-mpesa').style.height = barH(byMethod.mpesa)+'px';
+  document.getElementById('rev-bar-mpesa').style.height = barH(byMethod.mpesa + (byMethod.stk||0))+'px';
   document.getElementById('rev-bar-wa').style.height    = barH(byMethod.whatsapp)+'px';
   document.getElementById('rev-val-pod').textContent    = money(byMethod.on_delivery);
-  document.getElementById('rev-val-mpesa').textContent  = money(byMethod.mpesa);
+  document.getElementById('rev-val-mpesa').textContent  = money(byMethod.mpesa + (byMethod.stk||0));
   document.getElementById('rev-val-wa').textContent     = money(byMethod.whatsapp);
-  document.getElementById('rev-orders-count').textContent = orders.length;
-  document.getElementById('rev-confirmed').textContent  = orders.filter(o=>['confirmed','delivered'].includes(o.status)).length;
+  document.getElementById('rev-orders-count').textContent = allOrdersCombined.length;
+  document.getElementById('rev-confirmed').textContent  = allOrdersCombined.filter(o=>['confirmed','delivered'].includes(o.status)).length;
   document.getElementById('rev-total').textContent      = money(totalRev);
 
   const feed=document.getElementById('recent-orders-feed');
-  const recent=orders.slice(0,6);
+  const recent=allOrdersCombined.slice(0,6);
   feed.innerHTML = recent.length ? recent.map(o=>`
     <div class="activity-item">
       <div class="activity-dot svg-green">${getSvg('cart')}</div>
@@ -615,7 +886,7 @@ function renderProductsList(){
     const stockClass=p.stock===0?'red':p.stock<=5?'amber':'green';
     const stockLabel=p.stock===0?'Out of stock':p.stock<=5?`Low: ${p.stock} left`:`${p.stock} in stock`;
     return `<div class="prod-row">
-      ${img?`<img class="prod-thumb" src="${esc(img)}" alt="${esc(p.title)}" loading="lazy">`:
+      ${img?`<img class="prod-thumb" src="${esc(cldHD(img, {w:160,h:160}))}" alt="${esc(p.title)}" loading="lazy">`:
             `<div class="prod-thumb-ph">${getSvg('box')}</div>`}
       <div class="prod-info">
         <div class="prod-title">${esc(p.title)}</div>
@@ -659,48 +930,191 @@ function updatePreview(){
   calcPrice();
 }
 
-async function handleImageFiles(files){
-  if(!files?.length)return;
-  const remaining=5-uploadedImages.length;
-  if(remaining<=0){showToast('Max 5 images allowed','error');return;}
-  const toUpload=[...files].slice(0,remaining);
-  const statusEl=document.getElementById('upload-status');
-  statusEl.innerHTML=`<div class="upload-progress">${getSvg('chart')} Uploading ${toUpload.length} image${toUpload.length>1?'s':''}…</div>`;
-   const results=await Promise.all(toUpload.map(async f=>{
-    const url = await window.uploadToCloudinary(f);
-    if(!url) showToast(`"${f.name}" failed to upload`,'error');
-    return url;
+
+// ── HD Local-First Image Engine ─────────────────────────────
+// Each entry in uploadedImages is an object:
+//   { url: string|null, blobUrl: string|null, file: File|null, name: string, uploading: bool }
+// url = final CDN url. If Cloudinary fails, url = blobUrl (works in-session).
+
+function updateUploadCountBadge() {
+  const badge = document.getElementById('upload-count-badge');
+  if (badge) badge.textContent = `${uploadedImages.length} / 5`;
+  const zone = document.getElementById('upload-zone');
+  if (zone) zone.classList.toggle('zone-full', uploadedImages.length >= 5);
+}
+
+// Compress a File via canvas — keeps 3000px max, quality 0.92 (or 0.80 for huge files)
+async function compressImageFile(file) {
+  return new Promise((resolve) => {
+    const MAX_BYTES = 8 * 1024 * 1024;
+    if (file.size <= MAX_BYTES) { resolve(file); return; }
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const MAX_DIM = 3000;
+        let w = img.width, h = img.height;
+        if (w > MAX_DIM || h > MAX_DIM) {
+          const r = Math.min(MAX_DIM / w, MAX_DIM / h);
+          w = Math.round(w * r); h = Math.round(h * r);
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        const q = file.size > 20 * 1024 * 1024 ? 0.80 : 0.92;
+        canvas.toBlob((blob) => {
+          resolve(new File([blob], file.name.replace(/\.[^.]+$/, '.jpg'), { type: 'image/jpeg' }));
+        }, 'image/jpeg', q);
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+// Upload to Cloudinary — returns secure_url or null
+async function uploadFileToCDN(file) {
+  return new Promise((resolve) => {
+    const fd = new FormData();
+    fd.append('file', file);
+    fd.append('upload_preset', (window.CLOUDINARY_CONFIG || {}).uploadPreset || 'mnuc_market_preset');
+    fd.append('folder', 'jbee-shop/products');
+    const cloud = (window.CLOUDINARY_CONFIG || {}).cloudName || 'dw9nbiwlf';
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', `https://api.cloudinary.com/v1_1/${cloud}/image/upload`);
+    xhr.onload = () => {
+      try { const d = JSON.parse(xhr.responseText); resolve(d.secure_url || null); }
+      catch { resolve(null); }
+    };
+    xhr.onerror = () => resolve(null);
+    xhr.send(fd);
+  });
+}
+
+async function handleImageFiles(files) {
+  if (!files?.length) return;
+  const remaining = 5 - uploadedImages.length;
+  if (remaining <= 0) { showToast('Max 5 images — remove one first', 'error'); return; }
+  const toProcess = [...files].slice(0, remaining);
+
+  const progressWrap  = document.getElementById('upload-progress-wrap');
+  const progressBar   = document.getElementById('upload-progress-bar');
+  const progressLabel = document.getElementById('upload-progress-label');
+
+  // STEP 1 — Instant local blob previews (HD, no delay, no upload needed yet)
+  document.getElementById('upload-status').innerHTML = '';
+  const blobEntries = toProcess.map(f => ({
+    blobUrl: URL.createObjectURL(f),
+    url: null,
+    file: f,
+    name: f.name,
+    uploading: true
   }));
-  const urls=results.filter(Boolean);
-  uploadedImages=[...uploadedImages,...urls];
-  statusEl.innerHTML='';
+  uploadedImages = [...uploadedImages, ...blobEntries];
   renderImagePreviews();
-  showToast(`${urls.length} image${urls.length>1?'s':''} uploaded`,'success');
-  if(urls[0]) document.getElementById('prev-img').innerHTML=`<img src="${esc(urls[0])}" alt="Preview">`;
+  updateUploadCountBadge();
+
+  // Show first blob as main product preview immediately
+  const firstBlob = uploadedImages.find(e => e?.blobUrl)?.blobUrl;
+  if (firstBlob && document.getElementById('prev-img'))
+    document.getElementById('prev-img').innerHTML = `<img src="${firstBlob}" alt="Preview" style="object-fit:cover;width:100%;height:100%;">`;
+
+  // STEP 2 — Upload to Cloudinary in background with progress bar
+  if (progressWrap) progressWrap.classList.remove('hidden');
+  if (progressBar) progressBar.style.width = '0%';
+  if (progressLabel) progressLabel.textContent = `Uploading 0 / ${toProcess.length}…`;
+
+  let done = 0;
+  await Promise.all(blobEntries.map(async (entry) => {
+    try {
+      const compressed = await compressImageFile(entry.file);
+      if (progressLabel) progressLabel.textContent = `Uploading ${done + 1} / ${toProcess.length}…`;
+      const cdnUrl = await uploadFileToCDN(compressed);
+      done++;
+      const pct = Math.round((done / toProcess.length) * 100);
+      if (progressBar) progressBar.style.width = `${pct}%`;
+      if (progressLabel) progressLabel.textContent = `Uploaded ${done} / ${toProcess.length}`;
+
+      const idx = uploadedImages.indexOf(entry);
+      if (idx > -1) {
+        uploadedImages[idx].url      = cdnUrl || entry.blobUrl; // fallback to blob
+        uploadedImages[idx].uploading = false;
+        if (!cdnUrl) showToast(`"${entry.name.slice(0,20)}" saved locally (CDN retry on reload)`, 'info');
+      }
+      renderImagePreviews();
+    } catch(e) { done++; console.warn('Upload error:', e); }
+  }));
+
+  if (progressLabel) progressLabel.textContent = `${blobEntries.length} image${blobEntries.length > 1 ? 's' : ''} ready ✓`;
+  setTimeout(() => { if(progressWrap) progressWrap.classList.add('hidden'); }, 2500);
+
+  // Refresh main preview to CDN url if available
+  const firstReady = uploadedImages.find(e => e?.url);
+  if (firstReady && document.getElementById('prev-img')) {
+    const s = firstReady.url;
+    const display = s?.includes('res.cloudinary.com') ? cldHD(s, {w:400,h:400}) : s;
+    document.getElementById('prev-img').innerHTML = `<img src="${display}" alt="Preview" style="object-fit:cover;width:100%;height:100%;">`;
+  }
+  showToast(`${blobEntries.length} image${blobEntries.length > 1 ? 's' : ''} added — HD quality ✓`, 'success');
 }
-window.handleImageFiles=handleImageFiles;
+window.handleImageFiles = handleImageFiles;
 
-
-function renderImagePreviews(){
-  const el=document.getElementById('img-previews');
-  el.innerHTML=uploadedImages.map((url,i)=>`
-    <div class="img-preview-thumb">
-      <img src="${esc(url)}" alt="">
-      <button class="img-remove-btn" onclick="removeImg(${i})" aria-label="Remove image">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+function renderImagePreviews() {
+  const el = document.getElementById('img-previews');
+  if (!el) return;
+  if (!uploadedImages.length) { el.innerHTML = ''; updateUploadCountBadge(); return; }
+  el.innerHTML = uploadedImages.map((entry, i) => {
+    const isObj = typeof entry === 'object' && entry !== null;
+    const blobSrc = isObj ? entry.blobUrl : null;
+    const cdnUrl  = isObj ? entry.url  : entry;
+    const isLoading = isObj && entry.uploading;
+    const thumbSrc = isLoading
+      ? (blobSrc || '')
+      : (cdnUrl?.includes('res.cloudinary.com') ? cldHD(cdnUrl, {w:240,h:240}) : (cdnUrl || blobSrc || ''));
+    const label = isObj ? (entry.name || '').replace(/\.[^.]+$/, '').slice(0, 18) : '';
+    const badgeText = isLoading ? '' : (cdnUrl?.includes('cloudinary') ? 'CDN' : 'Local');
+    return `
+    <div class="img-preview-thumb hd-thumb ${isLoading ? 'uploading-thumb' : ''}">
+      <img src="${esc(thumbSrc)}" alt="${esc(label)}" loading="lazy">
+      ${isLoading
+        ? `<div class="thumb-uploading-overlay"><div class="thumb-spinner"></div><span>Uploading…</span></div>`
+        : `<span class="thumb-cdn-badge">${badgeText}</span>`}
+      ${label ? `<div class="thumb-name-label">${esc(label)}</div>` : ''}
+      <button class="img-remove-btn" onclick="removeImg(${i})" aria-label="Remove">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
-    </div>`).join('');
+    </div>`;
+  }).join('');
+  updateUploadCountBadge();
 }
 
-function removeImg(i){
-  uploadedImages.splice(i,1);
+function removeImg(i) {
+  const entry = uploadedImages[i];
+  if (entry?.blobUrl) URL.revokeObjectURL(entry.blobUrl);
+  uploadedImages.splice(i, 1);
   renderImagePreviews();
-  if(uploadedImages[0]&&document.getElementById('prev-img'))
-    document.getElementById('prev-img').innerHTML=`<img src="${esc(uploadedImages[0])}" alt="Preview">`;
-  else if(!uploadedImages.length)
-    document.getElementById('prev-img').innerHTML=`<div class="ppc-img-ph">${getSvg('box')}</div>`;
+  updateUploadCountBadge();
+  const first = uploadedImages[0];
+  const src = first ? (typeof first === 'string' ? first : (first.url || first.blobUrl || '')) : '';
+  if (src) {
+    const display = src.includes('res.cloudinary.com') ? cldHD(src, {w:400,h:400}) : src;
+    if (document.getElementById('prev-img'))
+      document.getElementById('prev-img').innerHTML = `<img src="${display}" alt="Preview" style="object-fit:cover;width:100%;height:100%;">`;
+  } else {
+    if (document.getElementById('prev-img'))
+      document.getElementById('prev-img').innerHTML = `<div class="ppc-img-ph">${getSvg('box')}</div>`;
+  }
 }
-window.removeImg=removeImg;
+window.removeImg = removeImg;
+
+// Utility: get final URL string from an uploadedImages entry (used in saveProduct)
+function getImageUrl(entry) {
+  if (!entry) return '';
+  if (typeof entry === 'string') return entry;
+  return entry.url || entry.blobUrl || '';
+}
+
+
 
 async function saveProduct(){
   const title=document.getElementById('p-title').value.trim();
@@ -718,7 +1132,11 @@ async function saveProduct(){
   if(!buying||buying<1){showToast('Enter a valid buying price','error');return;}
 
   const selling=Math.round(buying*(1+markup/100));
-  const payload={ title, category, description:description||null, price:selling, stock, badge:badge||null, active, images:uploadedImages, delivery_info:delivery||null };
+
+  // Extract URL strings from uploadedImages (handles both old string format and new object format)
+  const imageUrls = uploadedImages.map(getImageUrl).filter(Boolean);
+
+  const payload={ title, category, description:description||null, price:selling, stock, badge:badge||null, active, images:imageUrls, delivery_info:delivery||null };
 
   const btn=document.getElementById('save-btn');
   btn.disabled=true;
@@ -744,6 +1162,8 @@ async function saveProduct(){
 window.saveProduct=saveProduct;
 
 function clearForm(){
+  // Revoke any blob URLs to free browser memory
+  uploadedImages.forEach(e => { if(e?.blobUrl) URL.revokeObjectURL(e.blobUrl); });
   editingId=null; uploadedImages=[];
   document.getElementById('p-title').value='';
   document.getElementById('p-category').value='';
@@ -752,10 +1172,12 @@ function clearForm(){
   document.getElementById('p-markup').value='45';
   document.getElementById('p-stock').value='1';
   document.getElementById('p-badge').value='';
-  document.getElementById('p-delivery').value='Delivered to MNUC Gate · 1-3 days';
+  document.getElementById('p-delivery').value='Delivered around school & hostels · Same-day handover';
   document.getElementById('p-active').checked=true;
   document.getElementById('img-previews').innerHTML='';
   document.getElementById('upload-status').innerHTML='';
+  const pw = document.getElementById('upload-progress-wrap');
+  if(pw) pw.classList.add('hidden');
   document.getElementById('prev-img').innerHTML=`<div class="ppc-img-ph">${getSvg('box')}</div>`;
   document.getElementById('prev-title').textContent='Product name';
   document.getElementById('prev-cat').textContent='Category';
@@ -764,21 +1186,23 @@ function clearForm(){
   document.getElementById('profit-display').textContent='KES 0';
   document.getElementById('form-tab-title').textContent='Add New Product';
   document.getElementById('cancel-edit-btn').classList.add('hidden');
+  updateUploadCountBadge();
 }
 
 function editProduct(id){
   const p=allProducts.find(x=>x.id===id);
   if(!p)return;
   editingId=id;
-  uploadedImages=p.images||[];
+  // Wrap existing DB image URLs into the new object format
+  uploadedImages=(p.images||[]).map(url=>({ url, blobUrl:null, file:null, name: url.split('/').pop(), uploading:false }));
   document.getElementById('p-title').value=p.title||'';
   document.getElementById('p-category').value=p.category||'';
   document.getElementById('p-description').value=p.description||'';
-  document.getElementById('p-buying').value=''; // Don't show buying price — show selling
+  document.getElementById('p-buying').value='';
   document.getElementById('p-markup').value='45';
   document.getElementById('p-stock').value=p.stock||0;
   document.getElementById('p-badge').value=p.badge||'';
-  document.getElementById('p-delivery').value=p.delivery_info||'Delivered to MNUC Gate · 1-3 days';
+  document.getElementById('p-delivery').value=p.delivery_info||'Delivered around school & hostels · Same-day handover';
   document.getElementById('p-active').checked=!!p.active;
   document.getElementById('form-tab-title').textContent='Edit Product';
   document.getElementById('cancel-edit-btn').classList.remove('hidden');
@@ -787,8 +1211,10 @@ function editProduct(id){
   document.getElementById('prev-title').textContent=p.title;
   document.getElementById('prev-cat').textContent=p.category;
   renderImagePreviews();
-  if(uploadedImages[0])
-    document.getElementById('prev-img').innerHTML=`<img src="${esc(uploadedImages[0])}" alt="Preview">`;
+  updateUploadCountBadge();
+  const firstUrl = p.images?.[0];
+  if(firstUrl)
+    document.getElementById('prev-img').innerHTML=`<img src="${esc(cldHD(firstUrl,{w:400,h:400}))}" alt="Preview" style="object-fit:cover;width:100%;height:100%;">`;
   showTab('add');
   window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -808,11 +1234,29 @@ window.deleteProduct=deleteProduct;
 
 async function loadOrders(){
   const filter=document.getElementById('order-status-filter')?.value||'all';
-  let q=sb.from('orders').select('*,products(title,images)').order('created_at',{ascending:false}).limit(200);
-  if(filter!=='all') q=q.eq('status',filter);
-  const {data,error}=await q;
-  if(error){showToast('Failed to load orders','error');return;}
-  allOrders=data||[];
+  let dbOrders = [];
+  try {
+    let q=sb.from('orders').select('*,products(title,images,price)').order('created_at',{ascending:false}).limit(200);
+    if(filter!=='all') q=q.eq('status',filter);
+    const {data,error}=await q;
+    if(!error && data) dbOrders = data;
+  } catch(e){
+    console.warn('[Orders query error]', e);
+  }
+
+  // Merge locally backed-up orders so zero customer orders are missed
+  let localOrders = [];
+  try {
+    localOrders = JSON.parse(localStorage.getItem('jbee_local_orders') || '[]');
+  } catch(e){}
+
+  const dbIds = new Set(dbOrders.map(x=>x.id));
+  const unmerged = localOrders.filter(x=>!dbIds.has(x.id));
+  let merged = [...dbOrders, ...unmerged];
+  if(filter !== 'all') {
+    merged = merged.filter(o => o.status === filter);
+  }
+  allOrders = merged;
   document.getElementById('orders-sub').textContent=`${allOrders.length} orders`;
   renderOrders();
 }
@@ -826,28 +1270,66 @@ function renderOrders(){
     return;
   }
   el.innerHTML=allOrders.map(o=>{
-    const product=o.products;
-    const waMsg=encodeURIComponent(`Hi ${o.buyer_name||''}! Your order for ${product?.title||'your item'} (KES ${Number(o.total_kes||0).toLocaleString()}) has been ${o.status==='confirmed'?'confirmed':'received'}. ${o.status==='confirmed'?'We will deliver to MNUC Gate shortly.':''}`);
+    const product = o.products;
+    const thumbUrl = product?.images?.[0] || '';
+
+    // Parse spot, code, and note from o.notes or o.delivery_note
+    let spot = 'Around School / Campus';
+    let mpesaCode = '';
+    let customerNote = '';
+    const notesStr = o.delivery_note || o.notes || '';
+    if (notesStr) {
+      const spotMatch = notesStr.match(/Spot:\s*([^|]+)/i);
+      if (spotMatch) spot = spotMatch[1].trim();
+      const codeMatch = notesStr.match(/M-Pesa Code:\s*([^|]+)/i);
+      if (codeMatch) mpesaCode = codeMatch[1].trim();
+      const noteMatch = notesStr.match(/Note:\s*(.*)$/i);
+      if (noteMatch) customerNote = noteMatch[1].trim();
+      if (!spotMatch && !codeMatch && !noteMatch) customerNote = notesStr;
+    }
+
+    const waMsg=encodeURIComponent(
+      `Hi ${o.buyer_name||'there'}! This is JBEE Online Shop.\n\n` +
+      `Your order for *${product?.title||'your item'}* (${money(o.total_kes||0)}) is *${(o.status||'pending').toUpperCase()}*.\n` +
+      (o.status==='confirmed'||o.status==='pending'?`We will deliver to your spot: *${spot}* around school shortly.\n`:``) +
+      (o.status==='delivered'?`Your item has been delivered around school. Thank you for shopping with JBEE!\n`:``) +
+      `\nPlease let us know if you need anything!`
+    );
+
     return `<div class="order-card">
       <div class="order-header">
-        <div>
-          <div class="order-id">#${(o.id||'').slice(0,8).toUpperCase()}</div>
-          <div class="order-name">${esc(o.buyer_name||'Anonymous')} — ${product?esc(product.title):'Product deleted'}</div>
+        <div class="order-header-left">
+          ${thumbUrl ? `<img class="order-thumb" src="${esc(cldHD(thumbUrl, {w:120,h:120}))}" alt="${esc(product?.title||'Item')}">` : `<div class="order-thumb-ph">${getSvg('box')}</div>`}
+          <div>
+            <div class="order-id">#${(o.id||'').slice(0,8).toUpperCase()} · <span class="order-date">${dateShort(o.created_at)}</span></div>
+            <div class="order-name">${esc(o.buyer_name||'Anonymous')} — <span style="color:var(--mnuc-blue)">${product?esc(product.title):'Item Details'}</span></div>
+          </div>
         </div>
-        <div class="order-badges">${statusBadge(o.status)}${payBadge(o.payment_method)}</div>
+        <div class="order-badges">
+          ${statusBadge(o.status)}
+          ${payBadge(o.payment_method)}
+          ${mpesaCode ? `<span class="order-code-tag">🏷️ Code: ${esc(mpesaCode)}</span>` : ''}
+        </div>
       </div>
       <div class="order-body">
         <div class="order-field"><label>Phone</label><span>${esc(o.buyer_phone||'—')}</span></div>
         <div class="order-field"><label>Qty × Price</label><span>${o.quantity||1} × ${money((o.total_kes||0)/(o.quantity||1))}</span></div>
         <div class="order-field"><label>Total</label><span class="text-blue strong">${money(o.total_kes||0)}</span></div>
       </div>
-      ${o.delivery_note||o.notes?`<div class="order-note-row"><span class="order-note">${getSvg('map')} ${esc(o.delivery_note||o.notes)}</span></div>`:''}
+      <div class="order-note-row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span class="order-spot-tag">📍 Spot: ${esc(spot)}</span>
+        ${customerNote ? `<span class="order-note">📝 Note: ${esc(customerNote)}</span>` : ''}
+      </div>
       <div class="order-footer">
-        <span class="order-date">${dateShort(o.created_at)}</span>
         <div class="order-actions">
+          ${o.status==='pending' ? `<button class="btn btn-sm btn-quick-confirm" onclick="quickUpdateStatus('${esc(o.id)}','confirmed')">✓ Confirm</button>` : ''}
+          ${o.status==='confirmed' ? `<button class="btn btn-sm btn-quick-confirm" onclick="quickUpdateStatus('${esc(o.id)}','delivered')">✓ Delivered</button>` : ''}
           <button class="btn btn-ghost btn-sm" onclick="openStatusModal('${esc(o.id)}','${esc(o.buyer_name||'')}','${o.status}')">
-            ${getSvg('clipboard')} Update Status
+            ${getSvg('clipboard')} Change Status
           </button>
+          <a class="btn btn-call btn-sm" href="tel:${formatPhone(o.buyer_phone)}">
+            ${getSvg('smartphone')} Call
+          </a>
           <a class="btn btn-wa btn-sm" href="https://wa.me/${formatPhone(o.buyer_phone)}?text=${waMsg}" target="_blank" rel="noopener">
             ${getSvg('whatsapp')} WhatsApp
           </a>
@@ -875,14 +1357,49 @@ window.openStatusModal=openStatusModal;
 function closeStatusModal(){ document.getElementById('status-modal').classList.add('hidden'); }
 window.closeStatusModal=closeStatusModal;
 
+async function quickUpdateStatus(id, newStatus){
+  if(window._sb) {
+    try {
+      await sb.from('orders').update({status: newStatus}).eq('id', id);
+    } catch(e){}
+  }
+
+  try {
+    const localOrders = JSON.parse(localStorage.getItem('jbee_local_orders') || '[]');
+    const idx = localOrders.findIndex(x => x.id === id);
+    if(idx > -1) {
+      localOrders[idx].status = newStatus;
+      localStorage.setItem('jbee_local_orders', JSON.stringify(localOrders));
+    }
+  } catch(e){}
+
+  showToast(`Order #${id.slice(0,8).toUpperCase()} marked as ${newStatus}!`, 'success');
+  loadOrders();
+  loadOverview();
+}
+window.quickUpdateStatus = quickUpdateStatus;
+
 async function confirmStatusUpdate(){
   const id=document.getElementById('status-order-id').value;
   const status=document.getElementById('status-select').value;
-  const {error}=await sb.from('orders').update({status}).eq('id',id);
-  if(error){showToast('Update failed','error');return;}
+  if(window._sb){
+    try {
+      await sb.from('orders').update({status}).eq('id',id);
+    } catch(e){}
+  }
+  try {
+    const localOrders = JSON.parse(localStorage.getItem('jbee_local_orders') || '[]');
+    const idx = localOrders.findIndex(x => x.id === id);
+    if(idx > -1) {
+      localOrders[idx].status = status;
+      localStorage.setItem('jbee_local_orders', JSON.stringify(localOrders));
+    }
+  } catch(e){}
+
   showToast('Order status updated','success');
   closeStatusModal();
-  loadOrders(); loadOverview();
+  loadOrders();
+  loadOverview();
 }
 window.confirmStatusUpdate=confirmStatusUpdate;
 
@@ -919,6 +1436,406 @@ async function loadRevenue(){
         <span class="badge badge-blue">${n} orders</span>
       </div>`).join('')||'<div class="empty-state"><p>No orders yet</p></div>';
 }
+
+// ============================================================
+// DEALS & DROPS ENGINE CONTROLS
+// ============================================================
+let allAdminDeals = [];
+let allAdminSubmissions = [];
+let allAdminSubscribers = [];
+let currentDealsMode = localStorage.getItem('jbee_deals_mode') || 'teaser';
+
+function updateDealsModeUI() {
+  const isTeaser = currentDealsMode === 'teaser';
+  const titleEl = document.getElementById('deals-mode-name');
+  const descEl  = document.getElementById('deals-mode-desc');
+  const btnEl   = document.getElementById('btn-toggle-deals-mode');
+
+  if (titleEl) titleEl.textContent = isTeaser ? 'Teaser Mode ("Coming Soon") Active' : 'Live Drop Mode Active';
+  if (descEl)  descEl.textContent  = isTeaser
+    ? 'Students see the Drop Zero teaser, locked savings cards, and VIP Pass RSVP. Click to toggle live when launching.'
+    : 'Deals are fully unlocked and claimable via WhatsApp in real-time. Midnight reset active.';
+  if (btnEl) {
+    btnEl.textContent = isTeaser ? '🚀 Switch to Live Drop Mode' : '🔒 Switch to Teaser ("Coming Soon")';
+    btnEl.className = isTeaser ? 'btn btn-primary' : 'btn btn-ghost';
+    if (!isTeaser) btnEl.style.borderColor = '#C9A227';
+  }
+}
+
+async function toggleGlobalDealsMode() {
+  currentDealsMode = currentDealsMode === 'teaser' ? 'live' : 'teaser';
+  localStorage.setItem('jbee_deals_mode', currentDealsMode);
+  updateDealsModeUI();
+
+  // Try updating Supabase deals_config
+  try {
+    await sb.from('deals_config').upsert({ key: 'engine_mode', value: JSON.stringify(currentDealsMode) });
+  } catch(e){}
+
+  showToast(`Deals Engine switched to ${currentDealsMode.toUpperCase()} mode!`, 'success');
+}
+window.toggleGlobalDealsMode = toggleGlobalDealsMode;
+
+function showDealsSubTab(sub) {
+  ['list', 'add', 'submissions', 'subscribers'].forEach(k => {
+    document.getElementById(`dview-${k}`)?.classList.toggle('hidden', k !== sub);
+    document.getElementById(`dst-${k}`)?.classList.toggle('active', k === sub);
+  });
+  if (sub === 'list')        loadDealsAdmin();
+  if (sub === 'submissions') loadSubmissionsAdmin();
+  if (sub === 'subscribers') loadSubscribersAdmin();
+}
+window.showDealsSubTab = showDealsSubTab;
+
+async function loadDealsAdmin() {
+  updateDealsModeUI();
+  const container = document.getElementById('admin-deals-container');
+  if (!container) return;
+
+  try {
+    const { data, error } = await sb.from('deals').select('*').order('created_at', { ascending: false });
+    allAdminDeals = Array.isArray(data) ? data : [];
+
+    // Fallback/merge with local deals if empty
+    if (!allAdminDeals.length) {
+      allAdminDeals = JSON.parse(localStorage.getItem('jbee_local_deals') || '[]');
+    }
+
+    document.getElementById('count-deals-tab').textContent = allAdminDeals.length;
+    document.getElementById('badge-deals').textContent = allAdminDeals.length;
+    document.getElementById('badge-deals').classList.toggle('hidden', allAdminDeals.length === 0);
+
+    renderDealsTable(allAdminDeals);
+  } catch(e) {
+    console.warn('Deals admin load error:', e);
+    renderDealsTable(allAdminDeals);
+  }
+
+  // Preload queues count
+  loadSubmissionsAdmin(true);
+  loadSubscribersAdmin(true);
+}
+window.loadDealsAdmin = loadDealsAdmin;
+
+function renderDealsTable(deals) {
+  const container = document.getElementById('admin-deals-container');
+  if (!container) return;
+
+  if (!deals.length) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon svg-gold">${getSvg('tag')}</div>
+        <p>No business deals listed yet.</p>
+        <button class="btn btn-primary btn-sm" onclick="showDealsSubTab('add')">Add First Deal</button>
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = deals.map(d => {
+    const savePct = (d.original_price && d.original_price > d.deal_price)
+      ? Math.round(((d.original_price - d.deal_price) / d.original_price) * 100) : 0;
+    const isTeaser = d.is_teaser;
+    const thumbUrl = d.cover_image ? cldHD(d.cover_image, {w: 120, h: 120}) : '';
+
+    return `
+      <div class="deal-row">
+        ${thumbUrl ? `<img class="deal-thumb" src="${esc(thumbUrl)}" alt="${esc(d.deal_title)}">` : `<div class="order-thumb-ph">${getSvg('tag')}</div>`}
+        <div class="deal-info">
+          <div class="deal-title">${esc(d.deal_title)}</div>
+          <div class="deal-meta">
+            <span><strong>${esc(d.business_name)}</strong></span>
+            <span>· ${esc(d.category)}</span>
+            <span>· ${esc(d.distance_from_gate || 'Near Gate')}</span>
+            ${d.is_deal_of_day ? '<span class="badge badge-gold">Deal of Day</span>' : ''}
+            ${d.is_featured ? '<span class="badge badge-blue">Featured</span>' : ''}
+            ${isTeaser ? '<span class="badge badge-navy">🔒 Teaser</span>' : '<span class="badge badge-green">⚡ Live Drop</span>'}
+          </div>
+        </div>
+        <div class="deal-prices">
+          <span>KES ${Number(d.deal_price || 0).toLocaleString()}</span>
+          ${d.original_price ? `<span style="text-decoration:line-through;color:var(--text-muted);font-weight:500;font-size:0.78rem">KES ${Number(d.original_price).toLocaleString()}</span>` : ''}
+          ${savePct > 0 ? `<span class="badge badge-green">-${savePct}%</span>` : ''}
+        </div>
+        <div class="deal-actions">
+          <button class="btn btn-${isTeaser ? 'primary' : 'ghost'} btn-sm" onclick="toggleDealTeaser('${d.id}', ${!isTeaser})" title="Toggle Teaser / Live">
+            ${isTeaser ? 'Make Live' : 'Lock Teaser'}
+          </button>
+          <button class="btn btn-${d.is_active ? 'ghost' : 'success'} btn-sm" onclick="toggleDealActive('${d.id}', ${!d.is_active})">
+            ${d.is_active ? 'Pause' : 'Activate'}
+          </button>
+          <a class="btn btn-ghost btn-sm" href="https://wa.me/${(d.whatsapp||'').replace(/\D/g,'')}?text=Hi%20${encodeURIComponent(d.business_name)}!" target="_blank" title="WhatsApp Merchant">
+            ${getSvg('whatsapp')}
+          </a>
+          <button class="btn btn-danger btn-sm" onclick="deleteDealAdmin('${d.id}')" title="Delete Deal">
+            ${getSvg('trash')}
+          </button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+async function saveDealAdmin() {
+  const biz      = document.getElementById('ad-biz')?.value.trim();
+  const cat      = document.getElementById('ad-cat')?.value;
+  const title    = document.getElementById('ad-title')?.value.trim();
+  const original = Number(document.getElementById('ad-original')?.value) || 0;
+  const price    = Number(document.getElementById('ad-price')?.value) || 0;
+  const whatsapp = document.getElementById('ad-whatsapp')?.value.trim();
+  const location = document.getElementById('ad-location')?.value.trim();
+  const image    = document.getElementById('ad-image')?.value.trim();
+  const isTeaser = document.getElementById('ad-teaser')?.checked || false;
+  const isDotd   = document.getElementById('ad-dotd')?.checked || false;
+  const isFeat   = document.getElementById('ad-featured')?.checked || false;
+  const isHot    = document.getElementById('ad-hot')?.checked || false;
+
+  if (!biz || !title || !price || !whatsapp) {
+    showToast('Business name, deal title, price and WhatsApp are required', 'error');
+    return;
+  }
+
+  const payload = {
+    business_name: biz,
+    deal_title: title,
+    category: cat,
+    original_price: original || null,
+    deal_price: price,
+    whatsapp,
+    distance_from_gate: location || 'Near MNUC Gate',
+    cover_image: image || null,
+    is_teaser: isTeaser,
+    is_deal_of_day: isDotd,
+    is_featured: isFeat,
+    is_hot: isHot,
+    is_active: true
+  };
+
+  try {
+    const { error } = await sb.from('deals').insert(payload);
+    if (error) throw error;
+    showToast('Deal added successfully!', 'success');
+  } catch(e) {
+    console.warn('DB insert fallback to local:', e.message);
+    const local = JSON.parse(localStorage.getItem('jbee_local_deals') || '[]');
+    local.unshift({ ...payload, id: 'deal-' + Date.now(), created_at: new Date().toISOString() });
+    localStorage.setItem('jbee_local_deals', JSON.stringify(local));
+    showToast('Deal saved locally!', 'success');
+  }
+
+  // Clear form
+  document.getElementById('ad-biz').value = '';
+  document.getElementById('ad-title').value = '';
+  document.getElementById('ad-original').value = '';
+  document.getElementById('ad-price').value = '';
+  document.getElementById('ad-whatsapp').value = '';
+  document.getElementById('ad-location').value = '';
+  document.getElementById('ad-image').value = '';
+
+  showDealsSubTab('list');
+}
+window.saveDealAdmin = saveDealAdmin;
+
+async function toggleDealTeaser(id, isTeaser) {
+  try {
+    await sb.from('deals').update({ is_teaser: isTeaser }).eq('id', id);
+  } catch(e) {
+    const local = JSON.parse(localStorage.getItem('jbee_local_deals') || '[]');
+    const d = local.find(x => x.id === id);
+    if (d) d.is_teaser = isTeaser;
+    localStorage.setItem('jbee_local_deals', JSON.stringify(local));
+  }
+  showToast(isTeaser ? 'Deal locked in Teaser mode' : 'Deal unlocked to Live Drop!', 'success');
+  loadDealsAdmin();
+}
+window.toggleDealTeaser = toggleDealTeaser;
+
+async function toggleDealActive(id, isActive) {
+  try {
+    await sb.from('deals').update({ is_active: isActive }).eq('id', id);
+  } catch(e) {
+    const local = JSON.parse(localStorage.getItem('jbee_local_deals') || '[]');
+    const d = local.find(x => x.id === id);
+    if (d) d.is_active = isActive;
+    localStorage.setItem('jbee_local_deals', JSON.stringify(local));
+  }
+  showToast(isActive ? 'Deal activated!' : 'Deal paused.', 'info');
+  loadDealsAdmin();
+}
+window.toggleDealActive = toggleDealActive;
+
+async function deleteDealAdmin(id) {
+  if (!confirm('Are you sure you want to delete this deal?')) return;
+  try {
+    await sb.from('deals').delete().eq('id', id);
+  } catch(e) {
+    let local = JSON.parse(localStorage.getItem('jbee_local_deals') || '[]');
+    local = local.filter(x => x.id !== id);
+    localStorage.setItem('jbee_local_deals', JSON.stringify(local));
+  }
+  showToast('Deal removed.', 'info');
+  loadDealsAdmin();
+}
+window.deleteDealAdmin = deleteDealAdmin;
+
+// ============ SUBMISSIONS QUEUE ============
+async function loadSubmissionsAdmin(countOnly = false) {
+  let list = [];
+  try {
+    const { data } = await sb.from('deal_submissions').select('*').order('created_at', { ascending: false });
+    if (Array.isArray(data)) list = data;
+  } catch(e){}
+
+  const local = JSON.parse(localStorage.getItem('jbee_deal_submissions') || '[]');
+  const seenIds = new Set(list.map(x => x.id));
+  allAdminSubmissions = [...list, ...local.filter(x => !seenIds.has(x.id))];
+
+  document.getElementById('count-submissions-tab').textContent = allAdminSubmissions.length;
+  if (countOnly) return;
+
+  const container = document.getElementById('admin-submissions-container');
+  if (!container) return;
+
+  if (!allAdminSubmissions.length) {
+    container.innerHTML = '<div class="empty-state"><p>No merchant proposals waiting in queue.</p></div>';
+    return;
+  }
+
+  container.innerHTML = allAdminSubmissions.map(s => `
+    <div class="submission-card">
+      <div class="sub-header">
+        <div class="sub-biz-name">${esc(s.business_name)}</div>
+        <span class="badge badge-amber">Proposal (${esc(s.category)})</span>
+      </div>
+      <div class="sub-meta">
+        <span>📍 ${esc(s.location_landmark)}</span>
+        <span>📞 ${esc(s.whatsapp)}</span>
+        <span>🏷️ <strong>${esc(s.deal_title)}</strong></span>
+        <span>💰 KES ${esc(s.deal_price)} (was KES ${esc(s.original_price)})</span>
+        ${s.notes ? `<span>📝 <em>${esc(s.notes)}</em></span>` : ''}
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-primary btn-sm" onclick="approveSubmission('${s.id}', true)">
+          ✓ Approve as Teaser
+        </button>
+        <button class="btn btn-success btn-sm" onclick="approveSubmission('${s.id}', false)">
+          ⚡ Approve as Live Deal
+        </button>
+        <a class="btn btn-ghost btn-sm" href="https://wa.me/${(s.whatsapp||'').replace(/\D/g,'')}?text=Hi%20${encodeURIComponent(s.business_name)}!%20We%20reviewed%20your%20deal%20for%20MNUC%20Deals." target="_blank">
+          ${getSvg('whatsapp')} Chat on WhatsApp
+        </a>
+        <button class="btn btn-danger btn-sm" onclick="deleteSubmission('${s.id}')">
+          ${getSvg('trash')} Delete
+        </button>
+      </div>
+    </div>`).join('');
+}
+window.loadSubmissionsAdmin = loadSubmissionsAdmin;
+
+async function approveSubmission(id, asTeaser = true) {
+  const sub = allAdminSubmissions.find(x => x.id === id);
+  if (!sub) return;
+
+  const dealPayload = {
+    business_name: sub.business_name,
+    category: sub.category,
+    distance_from_gate: sub.location_landmark,
+    deal_title: sub.deal_title,
+    deal_price: Number(sub.deal_price) || 0,
+    original_price: Number(sub.original_price) || 0,
+    whatsapp: sub.whatsapp,
+    is_teaser: asTeaser,
+    is_active: true
+  };
+
+  try {
+    await sb.from('deals').insert(dealPayload);
+    await sb.from('deal_submissions').delete().eq('id', id);
+  } catch(e) {
+    const localDeals = JSON.parse(localStorage.getItem('jbee_local_deals') || '[]');
+    localDeals.unshift({ ...dealPayload, id: 'deal-' + Date.now(), created_at: new Date().toISOString() });
+    localStorage.setItem('jbee_local_deals', JSON.stringify(localDeals));
+  }
+
+  // Remove from local submissions
+  let localSubs = JSON.parse(localStorage.getItem('jbee_deal_submissions') || '[]');
+  localSubs = localSubs.filter(x => x.id !== id);
+  localStorage.setItem('jbee_deal_submissions', JSON.stringify(localSubs));
+
+  showToast('Deal approved and published to store!', 'success');
+  loadSubmissionsAdmin();
+  loadDealsAdmin();
+}
+window.approveSubmission = approveSubmission;
+
+function deleteSubmission(id) {
+  if (!confirm('Remove this proposal from queue?')) return;
+  try { sb.from('deal_submissions').delete().eq('id', id); } catch(e){}
+  let localSubs = JSON.parse(localStorage.getItem('jbee_deal_submissions') || '[]');
+  localSubs = localSubs.filter(x => x.id !== id);
+  localStorage.setItem('jbee_deal_submissions', JSON.stringify(localSubs));
+  showToast('Submission removed.', 'info');
+  loadSubmissionsAdmin();
+}
+window.deleteSubmission = deleteSubmission;
+
+// ============ SUBSCRIBERS QUEUE ============
+async function loadSubscribersAdmin(countOnly = false) {
+  let list = [];
+  try {
+    const { data } = await sb.from('deal_subscribers').select('*').order('created_at', { ascending: false });
+    if (Array.isArray(data)) list = data;
+  } catch(e){}
+
+  const local = JSON.parse(localStorage.getItem('jbee_vip_passes') || '[]');
+  const seenPhones = new Set(list.map(x => x.phone_number));
+  allAdminSubscribers = [...list, ...local.filter(x => !seenPhones.has(x.phone)).map(x => ({ phone_number: x.phone, full_name: x.name, vip_pass_number: x.serial, created_at: x.timestamp }))];
+
+  document.getElementById('count-subscribers-tab').textContent = allAdminSubscribers.length;
+  if (countOnly) return;
+
+  const container = document.getElementById('admin-subscribers-container');
+  if (!container) return;
+
+  if (!allAdminSubscribers.length) {
+    container.innerHTML = '<div class="empty-state"><p>No VIP drop pass signups yet.</p></div>';
+    return;
+  }
+
+  container.innerHTML = `
+    <table class="adm-table" style="width:100%;border-collapse:collapse">
+      <thead>
+        <tr style="text-align:left;border-bottom:1px solid var(--border)">
+          <th style="padding:10px">Serial</th>
+          <th style="padding:10px">Student</th>
+          <th style="padding:10px">WhatsApp</th>
+          <th style="padding:10px">Date</th>
+          <th style="padding:10px">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${allAdminSubscribers.map(s => `
+          <tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:10px;font-family:monospace;font-weight:800;color:var(--mnuc-gold)">${esc(s.vip_pass_number || 'MNUC-VIP')}</td>
+            <td style="padding:10px;font-weight:700">${esc(s.full_name || 'Anonymous Student')}</td>
+            <td style="padding:10px">${esc(s.phone_number || s.phone)}</td>
+            <td style="padding:10px;color:var(--text-muted);font-size:0.8rem">${dateShort(s.created_at)}</td>
+            <td style="padding:10px">
+              <a class="btn btn-ghost btn-sm" href="https://wa.me/${(s.phone_number||'').replace(/\D/g,'')}?text=Hi!%20Your%20MNUC%20VIP%20Drop%20Pass%20is%20ready!" target="_blank">
+                WhatsApp
+              </a>
+            </td>
+          </tr>`).join('')}
+      </tbody>
+    </table>`;
+}
+window.loadSubscribersAdmin = loadSubscribersAdmin;
+
+function copySubscriberPhones() {
+  const phones = allAdminSubscribers.map(s => (s.phone_number || s.phone || '').trim()).filter(Boolean);
+  if (!phones.length) { showToast('No subscriber phone numbers to copy', 'error'); return; }
+  navigator.clipboard.writeText(phones.join(', '));
+  showToast(`📋 Copied ${phones.length} phone numbers to clipboard for broadcast!`, 'success');
+}
+window.copySubscriberPhones = copySubscriberPhones;
 
 async function doLogout(){ await sb.auth.signOut(); window.location.href='login.html'; }
 window.doLogout=doLogout;

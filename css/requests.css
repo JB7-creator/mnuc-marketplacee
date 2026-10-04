@@ -182,12 +182,12 @@
   .form-urgency { grid-template-columns: 1fr; }
 
 }
-#modal-backdrop {
+#modal-backdrop, #opp-modal-backdrop {
   position: fixed; inset: 0; z-index: 9999;
   background: rgba(14,32,64,0.85); backdrop-filter: blur(4px);
   display: flex; align-items: flex-end; justify-content: center;
 }
-#modal-backdrop.hidden { display: none !important; }
+#modal-backdrop.hidden, #opp-modal-backdrop.hidden { display: none !important; }
 
 .modal-sheet {
   width: 100%; max-width: 640px;
@@ -195,4 +195,26 @@
   background: #fff; border-radius: 24px 24px 0 0;
   padding-bottom: 40px;
   -webkit-overflow-scrolling: touch;
-}
+}/* Opportunities: hero button, strip, type pills */
+.req-hero-stat-btn { background: rgba(201,162,39,0.15); border: 1px solid rgba(201,162,39,0.35); border-radius: 14px; padding: 8px 16px; cursor: pointer; text-align: left; font-family: var(--ff-body); transition: background .18s; }
+.req-hero-stat-btn:hover { background: rgba(201,162,39,0.28); }
+.req-hero-stat-btn strong { color: var(--mnuc-gold); }
+.req-hero-stat-btn span { color: var(--mnuc-gold); }
+
+.opp-strip { margin-bottom: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; }
+.opp-strip-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.opp-strip-head strong { display: block; font-family: var(--ff-head); font-size: 1rem; font-weight: 700; color: var(--mnuc-navy); }
+.opp-strip-head span { font-size: 0.78rem; color: var(--text-muted); }
+.opp-strip-all { background: none; border: none; color: var(--mnuc-blue); font: 800 0.82rem var(--ff-body); cursor: pointer; white-space: nowrap; }
+.opp-strip-row { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+.opp-strip-row::-webkit-scrollbar { display: none; }
+.opp-mini { flex: 0 0 220px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left; padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--bg); cursor: pointer; font-family: var(--ff-body); transition: border-color .18s, transform .18s; }
+.opp-mini:hover { border-color: rgba(0,82,255,0.25); transform: translateY(-2px); }
+.opp-mini strong { font-family: var(--ff-head); font-size: 0.92rem; font-weight: 700; color: var(--mnuc-navy); line-height: 1.3; }
+.opp-mini small { font-size: 0.76rem; color: var(--text-muted); }
+.opp-mini .req-cat-pill { font-size: 0.7rem; font-weight: 800; padding: 3px 10px; border-radius: 99px; }
+
+.req-opp-internship { background: rgba(0,82,255,0.08);   color: #0052FF; }
+.req-opp-parttime   { background: rgba(5,150,105,0.10);  color: #059669; }
+.req-opp-gig        { background: rgba(201,162,39,0.12); color: #9A7A1A; }
+.req-opp-other      { background: rgba(14,32,64,0.08);   color: #0E2040; }

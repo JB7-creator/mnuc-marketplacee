@@ -29,6 +29,7 @@
 
 <div id="profile-main" class="hidden">
   <div class="profile-banner"></div>
+  <div id="complete-card" class="hidden"></div>
 
   <div class="profile-card">
     <div class="profile-card-inner">
@@ -82,8 +83,8 @@
 <footer class="footer" id="footer"></footer>
 <div id="toast-container"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=mvp-profile-1"></script>
-<script src="js/app.js?v=mvp-profile-1"></script>
+<script src="js/config.js?v=mvp-profile-2"></script>
+<script src="js/app.js?v=mvp-profile-2"></script>
 <script>
 const sb = window._sb;
 function san(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;') }
@@ -110,8 +111,8 @@ function getRepTier(points) {
   return { name: 'Newcomer', next: 'Rising', target: 50, progress: (points/50)*100, cls: 'tier-newcomer' };
 }
 
-const params    = new URLSearchParams(location.search);
-const profileId = params.get('id') || '';
+const params = new URLSearchParams(location.search);
+let profileId = params.get('id') || '';
 let currentUser  = null;
 let profileData  = null;
 let isFollowing  = false;
@@ -121,6 +122,14 @@ async function initAuth(){
   if(!sb?.auth) return;
   const { data:{ session } } = await sb.auth.getSession();
   currentUser = session?.user || null;
+  // If no ?id= was given in the URL, default to the logged-in user's own profile
+  if(!profileId && currentUser?.id) {
+    profileId = currentUser.id;
+    // Rewrite the URL cleanly so bookmarks / sharing works
+    const url = new URL(location.href);
+    url.searchParams.set('id', profileId);
+    history.replaceState(null, '', url.toString());
+  }
   const navUser = currentUser && typeof sbUserToNavUser==='function' ? sbUserToNavUser(currentUser) : null;
   if(typeof renderNavbar==='function') renderNavbar(navUser);
   if(typeof renderFooter==='function') renderFooter();
@@ -149,6 +158,7 @@ async function loadProfile(){
 
   document.getElementById('profile-skeleton').classList.add('hidden');
   document.getElementById('profile-main').classList.remove('hidden');
+  renderCompletion();
   document.title = `${profileData.full_name||profileData.username||'Profile'} — MNUC Market`;
 }
 
@@ -192,7 +202,7 @@ async function renderProfile(){
   const tagsEl = document.getElementById('profile-tags-el');
   const tags = [];
   if(p.course) tags.push(`<span class="profile-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> ${san(p.course)}</span>`);
-  if(p.year_of_study) tags.push(`<span class="profile-tag green"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> Year ${san(p.year_of_study)}</span>`);
+  if(p.year_of_study) tags.push(`<span class="profile-tag green"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> ${san(p.year_of_study)}</span>`);
   if(p.user_type) tags.push(`<span class="profile-tag gold"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg> ${san(p.user_type)}</span>`);
   tagsEl.innerHTML = tags.join('');
   tagsEl.style.display = tags.length ? 'flex' : 'none';
@@ -330,7 +340,7 @@ function renderAbout(){
     { label:'Full Name',     value: p.full_name || '—' },
     { label:'Username',      value: p.username ? `@${p.username}` : '—' },
     { label:'Course',        value: p.course || '—' },
-    { label:'Year of Study', value: p.year_of_study ? `Year ${p.year_of_study}` : '—' },
+    { label:'Year of Study', value: p.year_of_study || '—' },
     { label:'Member Since',  value: memberSince(p.created_at) },
     { label:'Reputation',    value: `${p.reputation_points||0} points` },
   ];
@@ -401,6 +411,88 @@ window.switchTab = function(name, btn){
   if(name==='followers') loadFollowers();
 };
 
+function renderCompletion(){
+  const box = document.getElementById('complete-card');
+  if(!box || !isOwnProfile || typeof profileNeedsCompletion !== 'function') return;
+  if(!profileNeedsCompletion(profileData)){ box.classList.add('hidden'); return; }
+
+  const p = profileData;
+  const empty = v => v === null || v === undefined || String(v).trim() === '';
+  const needPhone  = empty(p.whatsapp_number);
+  const needCourse = p.user_type === 'student' && empty(p.course);
+  const needYear   = p.user_type === 'student' && empty(p.year_of_study);
+
+  if(!document.getElementById('cc-styles')){
+    const s = document.createElement('style');
+    s.id = 'cc-styles';
+    s.textContent = `
+      .complete-card{width:min(calc(100% - 40px),1100px);margin:20px auto 0;background:#fff;border:1.5px solid #C9A227;border-radius:16px;padding:22px 24px;box-shadow:0 8px 28px rgba(14,32,64,.08)}
+      .complete-card h3{font-family:var(--ff-head);color:#0E2040;font-size:1.15rem;margin:0 0 4px}
+      .complete-card .cc-sub{color:#6B7280;font-size:.88rem;margin:0 0 14px;line-height:1.5}
+      .cc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+      .complete-card label{display:block;font-size:.78rem;font-weight:700;color:#0E2040;margin-bottom:6px}
+      .complete-card input,.complete-card select{width:100%;box-sizing:border-box;height:46px;border:1.5px solid #E5E7EB;border-radius:10px;padding:0 12px;font-size:.95rem;font-family:inherit;background:#fff}
+      .cc-phone{display:flex;align-items:center;border:1.5px solid #E5E7EB;border-radius:10px;overflow:hidden}
+      .cc-phone span{padding:0 12px;height:46px;display:flex;align-items:center;background:#F9FAFB;border-right:1.5px solid #E5E7EB;font-weight:600;font-size:.9rem;color:#374151;white-space:nowrap}
+      .cc-phone input{border:none!important;border-radius:0!important}
+      #cc-err{color:#DC2626;font-size:.82rem;margin-top:10px;min-height:1em}
+      #cc-save{margin-top:14px;height:46px;padding:0 28px;border:none;border-radius:10px;background:#C9A227;color:#0E2040;font-weight:800;font-size:.9rem;cursor:pointer;font-family:inherit}
+      #cc-save:disabled{opacity:.6;cursor:default}
+    `;
+    document.head.appendChild(s);
+  }
+
+  box.className = 'complete-card';
+  box.innerHTML = `
+    <h3>Welcome to MNUC Market 👋 Let's finish your profile</h3>
+    <p class="cc-sub">Add these details so buyers and sellers can reach you. It takes 30 seconds, and you can skip it and do it later.</p>
+    <div class="cc-grid">
+      ${needPhone ? `<div><label for="cc-phone">WhatsApp number *</label>
+        <div class="cc-phone"><span>🇰🇪 +254</span><input id="cc-phone" type="tel" inputmode="numeric" maxlength="9" placeholder="7XX XXX XXX"></div></div>` : ''}
+      ${needCourse ? `<div><label for="cc-course">Course *</label>
+        <select id="cc-course"><option value="">Select course...</option>${COURSES.map(c=>`<option>${c}</option>`).join('')}</select></div>` : ''}
+      ${needYear ? `<div><label for="cc-year">Year of study</label>
+        <select id="cc-year"><option value="">Select year...</option>${YEAR_OPTIONS.map(y=>`<option>${y}</option>`).join('')}</select></div>` : ''}
+    </div>
+    <div id="cc-err" role="alert"></div>
+    <button id="cc-save" type="button">Save and continue</button>
+    <a href="index.html" style="margin-left:14px;color:#6B7280;font-weight:600;font-size:.88rem">Skip for now</a>`;
+
+  const phoneEl = document.getElementById('cc-phone');
+  if(phoneEl) phoneEl.addEventListener('input', () => { phoneEl.value = phoneEl.value.replace(/\D/g,''); });
+
+  document.getElementById('cc-save').addEventListener('click', async () => {
+    const err = document.getElementById('cc-err');
+    const updates = {};
+    if(needPhone){
+      const raw = phoneEl.value.trim();
+      if(!/^[71]\d{8}$/.test(raw)){ err.textContent = 'Enter a valid Kenyan number starting with 7 or 1 (9 digits).'; return; }
+      updates.whatsapp_number = '254' + raw;
+    }
+    if(needCourse){
+      const c = document.getElementById('cc-course').value;
+      if(!c){ err.textContent = 'Select your course.'; return; }
+      updates.course = c;
+    }
+    if(needYear){
+      const y = document.getElementById('cc-year').value;
+      if(y) updates.year_of_study = y;
+    }
+    // Mark onboarding complete
+    updates.onboarding_done = true;
+
+    const btn = document.getElementById('cc-save');
+    btn.disabled = true; btn.textContent = 'Saving...'; err.textContent = '';
+
+    const { error } = await sb.from('profiles').update(updates).eq('id', currentUser.id);
+    if(error){
+      err.textContent = error.message || 'Could not save. Please try again.';
+      btn.disabled = false; btn.textContent = 'Save and continue';
+      return;
+    }
+    window.location.href = 'index.html';
+  });
+}
 function showNotFound(){
   document.getElementById('profile-skeleton').classList.add('hidden');
   document.getElementById('profile-not-found').classList.remove('hidden');

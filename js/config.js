@@ -77,6 +77,25 @@ const MNUC_LOGO = '/assets/logo.png';
 const JBEE_WHATSAPP_PHONE = '254716356483';
 const SAVED_LISTINGS_KEY  = 'mnuc_saved_listing_ids';
 
+const YEAR_OPTIONS = ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Postgraduate', 'Staff'];
+const COURSES = [
+  'Computer Science', 'Business Administration', 'Accounting', 'Economics',
+  'Nursing', 'Education', 'Law', 'Engineering', 'Journalism', 'Other'
+];
+
+function profileNeedsCompletion(profile) {
+  if (!profile) return true;
+  const empty = v => v === null || v === undefined || String(v).trim() === '';
+  if (empty(profile.full_name) || empty(profile.username) || empty(profile.whatsapp_number)) return true;
+  const userType = profile.user_type || 'student';
+  if (userType === 'student' && (empty(profile.course) || empty(profile.year_of_study))) return true;
+  return false;
+}
+
+window.YEAR_OPTIONS = YEAR_OPTIONS;
+window.COURSES = COURSES;
+window.profileNeedsCompletion = profileNeedsCompletion;
+
 // ── Categories (with inline SVG icons) ─────────────────────
 // Using inline SVGs ensures icons render perfectly anywhere this array is used.
 const CATEGORIES = [
