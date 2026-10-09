@@ -79,8 +79,23 @@ const SAVED_LISTINGS_KEY  = 'mnuc_saved_listing_ids';
 
 const YEAR_OPTIONS = ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Postgraduate', 'Staff'];
 const COURSES = [
-  'Computer Science', 'Business Administration', 'Accounting', 'Economics',
-  'Nursing', 'Education', 'Law', 'Engineering', 'Journalism', 'Other'
+  'Bachelor of Commerce',
+  'Economics & Finance',
+  'Public Administration',
+  'Education',
+  'Law',
+  'Hospitality Management',
+  'Psychology',
+  'Computer Science',
+  'Information Technology',
+  'Programming',
+  'Statistics',
+  'Mathematics',
+  'Environmental Science',
+  'Nursing',
+  'Population Health',
+  'Health Records Management',
+  'Other'
 ];
 
 function profileNeedsCompletion(profile) {

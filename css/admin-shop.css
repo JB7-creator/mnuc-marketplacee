@@ -699,3 +699,21 @@
   color: #fff !important;
   border-color: #e53935 !important;
 }
+
+/* Responsive Deal Rows for Mobile */
+@media (max-width: 768px) {
+  .deal-row {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+  }
+  .deal-prices {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .deal-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}

@@ -8,18 +8,6 @@
   node_bundler          = "esbuild"
   external_node_modules = ["stripe", "node-fetch", "web-push", "node-cron"]
 
-[functions.agent-scan]
-  schedule = "0 0 * * *"
-
-[functions.agent-vault]
-  schedule = "0 3 * * *"
-
-[functions.agent-daily]
-  schedule = "0 4 * * *"
-
-  [functions.agent-telegram]
-  included_files = ["netlify/functions/agent-utils.js"]
-
 # ─── Pretty URLs ───────────────────────────────────────────────
 [[redirects]]
   from   = "/index.html"

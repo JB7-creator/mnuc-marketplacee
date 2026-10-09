@@ -263,8 +263,7 @@
     <div class="modal-body">
       <form id="opp-form" novalidate>
         <div class="form-group">
-          <label class="form-label" for="opp-title">
-             class="req-mark">*</span></label>
+          <label class="form-label" for="opp-title">Job Title <span class="req-mark">*</span></label>
           <input type="text" id="opp-title" class="form-input" placeholder="e.g. Campus brand rep, ICT attachment, volunteer drive" maxlength="120" required>
         </div>
         <div class="form-row">
@@ -397,13 +396,22 @@ async function loadRequests(reset = true) {
     if (moreBtn) moreBtn.classList.toggle('hidden', !hasMore);
 
     if (!rows?.length && reset) {
-      listEl.innerHTML = `
-        <div class="req-empty">
-          <div class="empty-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div>
-          <h3>${activeFilter ? 'No requests in this category' : 'No open requests yet'}</h3>
-          <p>${activeFilter ? 'Try a different category or post the first request here.' : 'Be the first to post a request — it\'s free and takes 30 seconds.'}</p>
-          <button class="btn btn-primary" onclick="openModal()">+ Post a Request</button>
-        </div>`;
+      if (!activeFilter) {
+        // Show two realistic campus seeds as examples when DB is empty
+        const SEED_REQUESTS = [
+          { id: 'seed-1', title: 'Need HP 65W Blue-Pin Laptop Charger urgently', category: 'electronics', status: 'urgent', contact: '0716356483', budget: 'KES 1,200', posted_by: 'Brian K. (BIT Yr 2)', description: 'My laptop charger blew out during revision week. Looking for an original HP smart AC adapter (4.5mm blue pin) today around Mutomo or Campus Gate B.' },
+          { id: 'seed-2', title: 'Looking for single bedsitter near Campus Gate A', category: 'rentals', status: 'open', contact: '0702032363', budget: 'KES 5,500/mo', posted_by: 'Faith M.', description: 'Looking for a secure bedsitter with reliable water and individual token meter within walking distance to Gate A. Ready to move in before next semester starts.' }
+        ];
+        listEl.innerHTML = SEED_REQUESTS.map(r => renderRequestCard(r)).join('');
+      } else {
+        listEl.innerHTML = `
+          <div class="req-empty">
+            <div class="empty-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div>
+            <h3>No requests in this category</h3>
+            <p>Try a different category or post the first request here.</p>
+            <button class="btn btn-primary" onclick="openModal()">+ Post a Request</button>
+          </div>`;
+      }
       return;
     }
 
@@ -550,15 +558,21 @@ async function loadOpps() {
   const el = document.getElementById('opp-list');
   if (!el || !sb) return;
   el.innerHTML = [1,2,3].map(() => `<div class="req-skeleton"><div class="sk-line w80"></div><div class="sk-line w60"></div><div class="sk-line w40"></div></div>`).join('');
+  const SEED_OPPS = [
+    { id: 'sopp-1', title: 'Campus Brand Ambassador — Semester 1', type: 'gig', company: 'MNUC Market Team', compensation: 'KES 500/day + commission', contact: '0716356483', is_active: true, description: 'Onboard student sellers and hostel tenants around Mutomo & Gate B. Flexible 2–3 hours daily between lecture breaks. Branded merch and airtime provided.', created_at: new Date().toISOString() },
+    { id: 'sopp-2', title: 'Junior Web & ICT Support Intern', type: 'internship', company: 'Campus Cyber & Tech Hub', compensation: 'KES 8,000/month stipend', contact: '0712345678', is_active: true, description: 'Part-time attachment role assisting students with computer maintenance, document printing, and basic networking near main gate. 3 days/week, 9am–2pm.', created_at: new Date().toISOString() }
+  ];
   try {
     const { data, error } = await sb.from('opportunities').select('*').eq('is_active', true).order('created_at', { ascending: false });
     if (error) throw error;
-    allOpps = data || [];
+    allOpps = (data && data.length) ? data : SEED_OPPS;
     paintOppStrip();
     renderOpps();
   } catch (e) {
     console.error(e);
-    el.innerHTML = `<div class="req-empty"><h3>Could not load opportunities</h3><p>${sanitize(e.message || 'Check your connection and try again.')}</p></div>`;
+    allOpps = SEED_OPPS;
+    paintOppStrip();
+    renderOpps();
   }
 }
 

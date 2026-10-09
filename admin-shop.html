@@ -270,9 +270,18 @@
               <span style="font-size:0.7rem;font-weight:500;color:var(--text-muted);margin-left:auto;">Any size · HD auto-optimised</span>
             </label>
 
-            <!-- Drag-and-drop zone -->
-            <div class="img-upload-zone hd-zone" id="upload-zone"
-                 onclick="document.getElementById('img-file-input').click()"
+            <!-- Prominent Direct Button to Choose From Device -->
+            <div style="margin-bottom:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+              <label for="img-file-input" class="btn btn-primary" style="cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-weight:700;padding:11px 20px;border-radius:10px;font-size:0.86rem;background:var(--mnuc-navy);border:1.5px solid var(--mnuc-gold);color:#fff;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                📁 Choose Product Images from Device / Directory
+              </label>
+              <span style="font-size:0.8rem;color:var(--text-muted);font-weight:600;">or drag &amp; drop photos below</span>
+            </div>
+
+            <!-- Drag-and-drop zone acting as native label -->
+            <label for="img-file-input" class="img-upload-zone hd-zone" id="upload-zone"
+                 style="cursor:pointer;display:flex;"
                  ondragover="event.preventDefault();this.classList.add('drag-over')"
                  ondragleave="this.classList.remove('drag-over')"
                  ondrop="event.preventDefault();this.classList.remove('drag-over');handleImageFiles(event.dataTransfer.files)">
@@ -285,21 +294,21 @@
                   </svg>
                 </div>
                 <div class="upload-zone-text">
-                  <span class="upload-zone-primary">Click to browse or drag &amp; drop from folder</span>
-                  <span class="upload-zone-sub">JPG · PNG · WebP · HEIC · Any size — HD auto-optimised for store</span>
+                  <span class="upload-zone-primary">Click anywhere to browse computer / phone folders</span>
+                  <span class="upload-zone-sub">JPG · PNG · WebP · HEIC · Any size — auto-optimised in 4K HD</span>
                 </div>
                 <div class="upload-zone-badge">
                   <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                   HD QUALITY
                 </div>
               </div>
-            </div>
+            </label>
 
-            <!-- Hidden real file input — no restrictions on size so local images of any size work -->
+            <!-- Accessible real file input — no restrictions on size -->
             <input type="file" id="img-file-input"
                    accept="image/jpeg,image/jpg,image/png,image/webp,image/heic,image/heif,image/*"
                    multiple
-                   class="hidden-file-input"
+                   style="position:absolute;width:0.1px;height:0.1px;opacity:0;overflow:hidden;z-index:-1;"
                    onchange="handleImageFiles(this.files)">
 
             <!-- Upload progress bar -->
@@ -438,14 +447,21 @@
         </div>
       </div>
 
-      <!-- VIEW 2: Add New Deal Form -->
+      <!-- VIEW 2: Add / Edit Deal Form -->
       <div class="hidden" id="dview-add">
         <div class="adm-card">
-          <div class="card-title">Add Business Deal to Campus Drop</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <div class="card-title" id="deal-form-card-title" style="margin-bottom:0">Add Business Deal to Campus Drop</div>
+            <button class="btn btn-ghost btn-sm hidden" id="deal-cancel-edit-btn" onclick="cancelDealEdit()" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              Cancel Edit
+            </button>
+          </div>
+          <input type="hidden" id="editing-deal-id" value="">
           <div class="form-grid">
             <div class="form-group">
               <label class="form-label">Business Name *</label>
-              <input class="form-input" id="ad-biz" placeholder="e.g. Mama Ngina Kitchen or Juja Cyber" required>
+              <input class="form-input" id="ad-biz" placeholder="e.g. Mama's Kitchen or Juja Cyber" required>
             </div>
             <div class="form-group">
               <label class="form-label">Category *</label>
@@ -462,7 +478,7 @@
             </div>
             <div class="form-group full-width">
               <label class="form-label">Deal Title &amp; Description *</label>
-              <input class="form-input" id="ad-title" placeholder="e.g. Chapati + Wet Fry @ KES 60 (Save 45%)" required>
+              <input class="form-input" id="ad-title" placeholder="e.g. Mega Chapo Madondo + Beef Wet Fry (Save 45%)" required>
             </div>
             <div class="form-group">
               <label class="form-label">Normal Price (KES)</label>
@@ -474,16 +490,59 @@
             </div>
             <div class="form-group">
               <label class="form-label">Merchant WhatsApp *</label>
-              <input class="form-input" id="ad-whatsapp" placeholder="07XX XXX XXX" required>
+              <input class="form-input" id="ad-whatsapp" placeholder="07XX XXX XXX or 254..." required>
             </div>
             <div class="form-group">
               <label class="form-label">Location / Distance from Gate *</label>
               <input class="form-input" id="ad-location" placeholder="e.g. Opp. MNUC Gate A" required>
             </div>
+
+            <!-- Real Deal Image Upload from Local Directory -->
             <div class="form-group full-width">
-              <label class="form-label">Deal Image URL (Cloudinary or Direct Link)</label>
-              <input class="form-input" id="ad-image" placeholder="https://res.cloudinary.com/...">
+              <label class="form-label" style="display:flex;align-items:center;gap:8px;">
+                Deal Real Photo / Cover Image
+                <span style="font-size:0.7rem;font-weight:500;color:var(--text-muted);margin-left:auto;">Select real photo from your device</span>
+              </label>
+
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+                  <label for="deal-file-input" class="btn btn-primary" style="cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-weight:700;padding:10px 18px;border-radius:10px;font-size:0.86rem;background:var(--mnuc-navy);border:1.5px solid var(--mnuc-gold);color:#fff;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    📁 Choose Real Deal Photo from Directory
+                  </label>
+                  <span id="deal-file-name-label" style="font-size:0.8rem;color:var(--text-muted);font-weight:600;">No photo chosen</span>
+                </div>
+
+                <input type="file" id="deal-file-input"
+                       accept="image/jpeg,image/jpg,image/png,image/webp,image/heic,image/*"
+                       style="position:absolute;width:0.1px;height:0.1px;opacity:0;overflow:hidden;z-index:-1;"
+                       onchange="handleDealImageFile(this.files[0])">
+
+                <!-- Real Deal Image HD Live Preview Box -->
+                <div id="deal-img-preview-box" style="display:flex;gap:14px;align-items:center;background:var(--surface);border:1.5px dashed rgba(201,162,39,0.45);border-radius:12px;padding:12px 16px;">
+                  <div id="deal-prev-img-wrap" style="width:96px;height:96px;border-radius:10px;overflow:hidden;background:#f0f2f5;display:grid;place-items:center;flex-shrink:0;border:1px solid var(--border);">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="opacity:0.4"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                  </div>
+                  <div style="flex:1;">
+                    <div style="font-weight:800;font-size:0.88rem;color:var(--mnuc-navy);margin-bottom:4px;">Deal Photo HD Preview</div>
+                    <div id="deal-prev-status" style="font-size:0.75rem;color:var(--text-muted);">Select a real photo of the meal, barbershop, laundry, or store perk from your folder.</div>
+                    <button type="button" class="btn btn-ghost btn-sm hidden" id="deal-remove-img-btn" onclick="removeDealImage()" style="margin-top:8px;color:#dc2626;padding:4px 10px;">Remove Photo</button>
+                  </div>
+                </div>
+
+                <!-- Hidden field holding final image URL or DataURL -->
+                <input type="hidden" id="ad-image" value="">
+
+                <!-- Collapsible URL fallback -->
+                <details class="url-fallback-details">
+                  <summary style="font-size:0.75rem;color:var(--text-muted);">Or paste direct image URL (optional)</summary>
+                  <div style="display:flex;gap:8px;margin-top:6px;">
+                    <input class="form-input" id="ad-image-url-input" placeholder="https://..." oninput="setDealImageUrl(this.value)">
+                  </div>
+                </details>
+              </div>
             </div>
+
             <div class="form-group full-width" style="display:flex;gap:20px;flex-wrap:wrap;padding:10px 0">
               <label class="adm-checkbox"><input type="checkbox" id="ad-teaser" checked> 🔒 Teaser Locked (Drop Zero)</label>
               <label class="adm-checkbox"><input type="checkbox" id="ad-dotd"> 🌟 Deal of the Day</label>
@@ -491,8 +550,8 @@
               <label class="adm-checkbox"><input type="checkbox" id="ad-hot"> 🔥 Hot Badge</label>
             </div>
           </div>
-          <button class="btn btn-primary btn-lg" onclick="saveDealAdmin()" style="margin-top:16px" type="button">
-            Save Deal &amp; Publish
+          <button class="btn btn-primary btn-lg" id="deal-save-btn" onclick="saveDealAdmin()" style="margin-top:16px" type="button">
+            <span id="deal-save-btn-text">Save Deal &amp; Publish</span>
           </button>
         </div>
       </div>
@@ -943,6 +1002,35 @@ function updateUploadCountBadge() {
   if (zone) zone.classList.toggle('zone-full', uploadedImages.length >= 5);
 }
 
+// Convert file to clean, persistent DataURL via canvas with max dimension & quality
+function fileToDataUrl(file, maxDim = 1800, quality = 0.88) {
+  return new Promise((resolve) => {
+    if (!file) { resolve(null); return; }
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.width, h = img.height;
+        if (w > maxDim || h > maxDim) {
+          const ratio = Math.min(maxDim / w, maxDim / h);
+          w = Math.round(w * ratio);
+          h = Math.round(h * ratio);
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = () => resolve(e.target.result);
+      img.src = e.target.result;
+    };
+    reader.onerror = () => resolve(null);
+    reader.readAsDataURL(file);
+  });
+}
+
 // Compress a File via canvas — keeps 3000px max, quality 0.92 (or 0.80 for huge files)
 async function compressImageFile(file) {
   return new Promise((resolve) => {
@@ -991,6 +1079,82 @@ async function uploadFileToCDN(file) {
   });
 }
 
+// ── Deal Real Photo Upload Engine ──────────────────────────
+async function handleDealImageFile(file) {
+  if (!file) return;
+  const nameLabel = document.getElementById('deal-file-name-label');
+  const prevWrap  = document.getElementById('deal-prev-img-wrap');
+  const statusEl  = document.getElementById('deal-prev-status');
+  const removeBtn = document.getElementById('deal-remove-img-btn');
+
+  if (nameLabel) nameLabel.textContent = file.name.slice(0, 24);
+
+  // 1. Instant local preview
+  const objectUrl = URL.createObjectURL(file);
+  if (prevWrap) prevWrap.innerHTML = `<img src="${objectUrl}" style="width:100%;height:100%;object-fit:cover;">`;
+  if (removeBtn) removeBtn.classList.remove('hidden');
+  if (statusEl) statusEl.textContent = 'Processing real photo in HD…';
+
+  try {
+    // 2. Generate persistent local DataURL so it works across reloads/offline
+    const dataUrl = await fileToDataUrl(file, 1600, 0.90);
+    document.getElementById('ad-image').value = dataUrl || objectUrl;
+
+    // 3. Compress & upload to Cloudinary for fast global delivery
+    const compressed = await compressImageFile(file);
+    const cdnUrl = await uploadFileToCDN(compressed);
+    if (cdnUrl) {
+      document.getElementById('ad-image').value = cdnUrl;
+      if (statusEl) statusEl.textContent = 'Real photo uploaded to CDN (4K HD Ready) ✓';
+      showToast('Real deal photo uploaded in HD!', 'success');
+    } else {
+      if (statusEl) statusEl.textContent = 'Real photo saved locally (offline ready) ✓';
+      showToast('Deal photo saved!', 'info');
+    }
+  } catch (err) {
+    console.warn('Deal image upload note:', err);
+    if (statusEl) statusEl.textContent = 'Photo attached ✓';
+  }
+}
+window.handleDealImageFile = handleDealImageFile;
+
+function removeDealImage() {
+  document.getElementById('ad-image').value = '';
+  const fileInput = document.getElementById('deal-file-input');
+  if (fileInput) fileInput.value = '';
+  const urlInput = document.getElementById('ad-image-url-input');
+  if (urlInput) urlInput.value = '';
+  resetDealImagePreview();
+}
+window.removeDealImage = removeDealImage;
+
+function setDealImageUrl(url) {
+  document.getElementById('ad-image').value = url || '';
+  const prevWrap = document.getElementById('deal-prev-img-wrap');
+  const removeBtn = document.getElementById('deal-remove-img-btn');
+  const statusEl = document.getElementById('deal-prev-status');
+  if (url) {
+    if (prevWrap) prevWrap.innerHTML = `<img src="${esc(url)}" style="width:100%;height:100%;object-fit:cover;">`;
+    if (removeBtn) removeBtn.classList.remove('hidden');
+    if (statusEl) statusEl.textContent = 'URL photo attached ✓';
+  } else {
+    resetDealImagePreview();
+  }
+}
+window.setDealImageUrl = setDealImageUrl;
+
+function resetDealImagePreview() {
+  const prevWrap = document.getElementById('deal-prev-img-wrap');
+  const statusEl = document.getElementById('deal-prev-status');
+  const removeBtn = document.getElementById('deal-remove-img-btn');
+  const nameLabel = document.getElementById('deal-file-name-label');
+  if (prevWrap) prevWrap.innerHTML = `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="opacity:0.4"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`;
+  if (statusEl) statusEl.textContent = 'Select a real photo of the meal, barbershop, laundry, or store perk from your folder.';
+  if (removeBtn) removeBtn.classList.add('hidden');
+  if (nameLabel) nameLabel.textContent = 'No photo chosen';
+}
+window.resetDealImagePreview = resetDealImagePreview;
+
 async function handleImageFiles(files) {
   if (!files?.length) return;
   const remaining = 5 - uploadedImages.length;
@@ -1001,7 +1165,7 @@ async function handleImageFiles(files) {
   const progressBar   = document.getElementById('upload-progress-bar');
   const progressLabel = document.getElementById('upload-progress-label');
 
-  // STEP 1 — Instant local blob previews (HD, no delay, no upload needed yet)
+  // STEP 1 — Instant local previews
   document.getElementById('upload-status').innerHTML = '';
   const blobEntries = toProcess.map(f => ({
     blobUrl: URL.createObjectURL(f),
@@ -1022,40 +1186,52 @@ async function handleImageFiles(files) {
   // STEP 2 — Upload to Cloudinary in background with progress bar
   if (progressWrap) progressWrap.classList.remove('hidden');
   if (progressBar) progressBar.style.width = '0%';
-  if (progressLabel) progressLabel.textContent = `Uploading 0 / ${toProcess.length}…`;
+  if (progressLabel) progressLabel.textContent = `Processing 0 / ${toProcess.length}…`;
 
   let done = 0;
   await Promise.all(blobEntries.map(async (entry) => {
     try {
-      const compressed = await compressImageFile(entry.file);
+      // 2a. Generate persistent DataURL fallback
+      const localDataUrl = await fileToDataUrl(entry.file, 1800, 0.88);
+      const idx = uploadedImages.indexOf(entry);
+      if (idx > -1) {
+        uploadedImages[idx].url = localDataUrl || entry.blobUrl;
+      }
+
+      // 2b. Upload to Cloudinary CDN
       if (progressLabel) progressLabel.textContent = `Uploading ${done + 1} / ${toProcess.length}…`;
+      const compressed = await compressImageFile(entry.file);
       const cdnUrl = await uploadFileToCDN(compressed);
       done++;
       const pct = Math.round((done / toProcess.length) * 100);
       if (progressBar) progressBar.style.width = `${pct}%`;
       if (progressLabel) progressLabel.textContent = `Uploaded ${done} / ${toProcess.length}`;
 
-      const idx = uploadedImages.indexOf(entry);
       if (idx > -1) {
-        uploadedImages[idx].url      = cdnUrl || entry.blobUrl; // fallback to blob
+        if (cdnUrl) uploadedImages[idx].url = cdnUrl;
         uploadedImages[idx].uploading = false;
-        if (!cdnUrl) showToast(`"${entry.name.slice(0,20)}" saved locally (CDN retry on reload)`, 'info');
       }
       renderImagePreviews();
-    } catch(e) { done++; console.warn('Upload error:', e); }
+    } catch(e) {
+      done++;
+      console.warn('Upload error:', e);
+      const idx = uploadedImages.indexOf(entry);
+      if (idx > -1) uploadedImages[idx].uploading = false;
+      renderImagePreviews();
+    }
   }));
 
   if (progressLabel) progressLabel.textContent = `${blobEntries.length} image${blobEntries.length > 1 ? 's' : ''} ready ✓`;
   setTimeout(() => { if(progressWrap) progressWrap.classList.add('hidden'); }, 2500);
 
-  // Refresh main preview to CDN url if available
+  // Refresh main preview to best url
   const firstReady = uploadedImages.find(e => e?.url);
   if (firstReady && document.getElementById('prev-img')) {
     const s = firstReady.url;
     const display = s?.includes('res.cloudinary.com') ? cldHD(s, {w:400,h:400}) : s;
     document.getElementById('prev-img').innerHTML = `<img src="${display}" alt="Preview" style="object-fit:cover;width:100%;height:100%;">`;
   }
-  showToast(`${blobEntries.length} image${blobEntries.length > 1 ? 's' : ''} added — HD quality ✓`, 'success');
+  showToast(`${blobEntries.length} image${blobEntries.length > 1 ? 's' : ''} added in HD quality!`, 'success');
 }
 window.handleImageFiles = handleImageFiles;
 
@@ -1440,9 +1616,103 @@ async function loadRevenue(){
 // ============================================================
 // DEALS & DROPS ENGINE CONTROLS
 // ============================================================
+const DEFAULT_CAMPUS_DEALS = [
+  {
+    id: 'td-1',
+    business_name: "Mama's Kitchen",
+    distance_from_gate: 'Opp. MNUC Gate A',
+    category: 'Food',
+    deal_title: 'Mega Chapo Madondo + Beef Wet Fry',
+    description: 'Layered soft chapatis with slow-simmered beef stew and beans.',
+    original_price: 120,
+    deal_price: 65,
+    whatsapp: '254716356483',
+    is_hot: true,
+    is_teaser: true,
+    is_active: true,
+    cover_image: 'https://images.pexels.com/photos/9609838/pexels-photo-9609838.jpeg?auto=compress&cs=tinysrgb&w=800'
+  },
+  {
+    id: 'td-2',
+    business_name: 'Campus Cyber & Tech Hub',
+    distance_from_gate: '1 min walk from Main Gate',
+    category: 'Printing',
+    deal_title: 'Free Spiral Binding on 40+ Page Assignments',
+    description: 'CAT and project printing special with free transparent cover and hard backing.',
+    original_price: 100,
+    deal_price: 0,
+    whatsapp: '254716356483',
+    is_deal_of_day: true,
+    is_teaser: true,
+    is_active: true,
+    cover_image: 'https://images.pexels.com/photos/4778621/pexels-photo-4778621.jpeg?auto=compress&cs=tinysrgb&w=800'
+  },
+  {
+    id: 'td-3',
+    business_name: 'Juja Square Executive Barber',
+    distance_from_gate: 'Juja Square Stage',
+    category: 'Barber',
+    deal_title: 'Fade Haircut + Hot Towel & Beard Trim',
+    description: 'Clean student haircut with sharp razor lines and soothing aftershave wash.',
+    original_price: 250,
+    deal_price: 120,
+    whatsapp: '254716356483',
+    is_featured: true,
+    is_teaser: true,
+    is_active: true,
+    cover_image: 'https://images.pexels.com/photos/1813272/pexels-photo-1813272.jpeg?auto=compress&cs=tinysrgb&w=800'
+  },
+  {
+    id: 'td-4',
+    business_name: 'Juja Hostels Express Laundry',
+    distance_from_gate: 'Hostel 3 Perimeter',
+    category: 'Laundry',
+    deal_title: 'Full Basin Wash & Sun Dry Special',
+    description: 'Same-day laundry service for duvets, jeans, and hoodies. Pick up fresh and folded.',
+    original_price: 250,
+    deal_price: 150,
+    whatsapp: '254716356483',
+    is_hot: true,
+    is_teaser: true,
+    is_active: true,
+    cover_image: 'https://images.pexels.com/photos/5591581/pexels-photo-5591581.jpeg?auto=compress&cs=tinysrgb&w=800'
+  },
+  {
+    id: 'td-5',
+    business_name: 'Gate A Chill & Smoothie Bar',
+    distance_from_gate: 'Gate A Container Park',
+    category: 'Drinks',
+    deal_title: 'Buy 1 Large Tropical Smoothie, Get 1 Free',
+    description: 'Fresh blended passion, mango, and avocado blend made with real fruit and milk.',
+    original_price: 160,
+    deal_price: 80,
+    whatsapp: '254716356483',
+    is_featured: true,
+    is_teaser: true,
+    is_active: true,
+    cover_image: 'https://images.pexels.com/photos/109275/pexels-photo-109275.jpeg?auto=compress&cs=tinysrgb&w=800'
+  },
+  {
+    id: 'td-6',
+    business_name: 'JBEE Campus Online Store',
+    distance_from_gate: 'Same-Day Hostel Handover',
+    category: 'Shop Perk',
+    deal_title: '30% Off Campus Shop Orders (Clogs Excluded)',
+    description: 'Get an exclusive 30% discount on fashion, sneakers, duvets & student essentials ordered from our online shop. Note: Clogs excluded from 30% offer.',
+    original_price: 300,
+    deal_price: 0,
+    whatsapp: '254716356483',
+    is_deal_of_day: true,
+    is_teaser: true,
+    is_active: true,
+    cover_image: 'https://res.cloudinary.com/dw9nbiwlf/image/upload/v1783274111/mnuc-market/shop/fqv6xwkvo1gfob4xeoyo.jpg'
+  }
+];
+
 let allAdminDeals = [];
 let allAdminSubmissions = [];
 let allAdminSubscribers = [];
+let editingDealId = null;
 let currentDealsMode = localStorage.getItem('jbee_deals_mode') || 'teaser';
 
 function updateDealsModeUI() {
@@ -1467,7 +1737,6 @@ async function toggleGlobalDealsMode() {
   localStorage.setItem('jbee_deals_mode', currentDealsMode);
   updateDealsModeUI();
 
-  // Try updating Supabase deals_config
   try {
     await sb.from('deals_config').upsert({ key: 'engine_mode', value: JSON.stringify(currentDealsMode) });
   } catch(e){}
@@ -1493,13 +1762,25 @@ async function loadDealsAdmin() {
   if (!container) return;
 
   try {
-    const { data, error } = await sb.from('deals').select('*').order('created_at', { ascending: false });
-    allAdminDeals = Array.isArray(data) ? data : [];
-
-    // Fallback/merge with local deals if empty
-    if (!allAdminDeals.length) {
-      allAdminDeals = JSON.parse(localStorage.getItem('jbee_local_deals') || '[]');
+    let dbDeals = [];
+    if (sb) {
+      const { data } = await sb.from('deals').select('*').order('created_at', { ascending: false });
+      if (Array.isArray(data) && data.length) dbDeals = data;
     }
+
+    let local = [];
+    try { local = JSON.parse(localStorage.getItem('jbee_local_deals') || '[]'); } catch(e){}
+
+    // Seed defaults if brand new
+    if (!local.length && !dbDeals.length) {
+      local = DEFAULT_CAMPUS_DEALS;
+      try { localStorage.setItem('jbee_local_deals', JSON.stringify(local)); } catch(e){}
+    }
+
+    // Merge: DB deals take precedence, then local additions/edits
+    const dbIds = new Set(dbDeals.map(d => String(d.id)));
+    const unmergedLocal = local.filter(d => !dbIds.has(String(d.id)));
+    allAdminDeals = [...dbDeals, ...unmergedLocal];
 
     document.getElementById('count-deals-tab').textContent = allAdminDeals.length;
     document.getElementById('badge-deals').textContent = allAdminDeals.length;
@@ -1507,11 +1788,10 @@ async function loadDealsAdmin() {
 
     renderDealsTable(allAdminDeals);
   } catch(e) {
-    console.warn('Deals admin load error:', e);
+    console.warn('Deals admin load note:', e);
     renderDealsTable(allAdminDeals);
   }
 
-  // Preload queues count
   loadSubmissionsAdmin(true);
   loadSubscribersAdmin(true);
 }
@@ -1535,7 +1815,7 @@ function renderDealsTable(deals) {
     const savePct = (d.original_price && d.original_price > d.deal_price)
       ? Math.round(((d.original_price - d.deal_price) / d.original_price) * 100) : 0;
     const isTeaser = d.is_teaser;
-    const thumbUrl = d.cover_image ? cldHD(d.cover_image, {w: 120, h: 120}) : '';
+    const thumbUrl = d.cover_image ? (d.cover_image.includes('res.cloudinary.com') ? cldHD(d.cover_image, {w: 120, h: 120}) : d.cover_image) : '';
 
     return `
       <div class="deal-row">
@@ -1557,21 +1837,92 @@ function renderDealsTable(deals) {
           ${savePct > 0 ? `<span class="badge badge-green">-${savePct}%</span>` : ''}
         </div>
         <div class="deal-actions">
-          <button class="btn btn-${isTeaser ? 'primary' : 'ghost'} btn-sm" onclick="toggleDealTeaser('${d.id}', ${!isTeaser})" title="Toggle Teaser / Live">
+          <button class="btn btn-primary btn-sm" onclick="editDealAdmin('${esc(d.id)}')" title="Edit Deal & Real Photo" style="display:inline-flex;align-items:center;gap:5px;font-weight:700;">
+            ${getSvg('edit')} Edit &amp; Photo
+          </button>
+          <button class="btn btn-${isTeaser ? 'ghost' : 'primary'} btn-sm" onclick="toggleDealTeaser('${esc(d.id)}', ${!isTeaser})" title="Toggle Teaser / Live">
             ${isTeaser ? 'Make Live' : 'Lock Teaser'}
           </button>
-          <button class="btn btn-${d.is_active ? 'ghost' : 'success'} btn-sm" onclick="toggleDealActive('${d.id}', ${!d.is_active})">
+          <button class="btn btn-${d.is_active ? 'ghost' : 'success'} btn-sm" onclick="toggleDealActive('${esc(d.id)}', ${!d.is_active})">
             ${d.is_active ? 'Pause' : 'Activate'}
           </button>
           <a class="btn btn-ghost btn-sm" href="https://wa.me/${(d.whatsapp||'').replace(/\D/g,'')}?text=Hi%20${encodeURIComponent(d.business_name)}!" target="_blank" title="WhatsApp Merchant">
             ${getSvg('whatsapp')}
           </a>
-          <button class="btn btn-danger btn-sm" onclick="deleteDealAdmin('${d.id}')" title="Delete Deal">
+          <button class="btn btn-danger btn-sm" onclick="deleteDealAdmin('${esc(d.id)}')" title="Delete Deal">
             ${getSvg('trash')}
           </button>
         </div>
       </div>`;
   }).join('');
+}
+
+function editDealAdmin(id) {
+  const d = allAdminDeals.find(x => String(x.id) === String(id));
+  if (!d) return;
+
+  editingDealId = d.id;
+  document.getElementById('editing-deal-id').value = d.id;
+  document.getElementById('ad-biz').value       = d.business_name || '';
+  document.getElementById('ad-cat').value       = d.category || 'Food';
+  document.getElementById('ad-title').value     = d.deal_title || '';
+  document.getElementById('ad-original').value  = d.original_price || '';
+  document.getElementById('ad-price').value     = d.deal_price || 0;
+  document.getElementById('ad-whatsapp').value  = d.whatsapp || '';
+  document.getElementById('ad-location').value  = d.distance_from_gate || '';
+  document.getElementById('ad-image').value     = d.cover_image || '';
+  document.getElementById('ad-teaser').checked   = !!d.is_teaser;
+  document.getElementById('ad-dotd').checked     = !!d.is_deal_of_day;
+  document.getElementById('ad-featured').checked = !!d.is_featured;
+  document.getElementById('ad-hot').checked      = !!d.is_hot;
+
+  const prevWrap  = document.getElementById('deal-prev-img-wrap');
+  const removeBtn = document.getElementById('deal-remove-img-btn');
+  const statusEl  = document.getElementById('deal-prev-status');
+  const nameLabel = document.getElementById('deal-file-name-label');
+
+  if (d.cover_image) {
+    if (prevWrap) prevWrap.innerHTML = `<img src="${esc(d.cover_image)}" style="width:100%;height:100%;object-fit:cover;">`;
+    if (removeBtn) removeBtn.classList.remove('hidden');
+    if (statusEl) statusEl.textContent = 'Current deal cover photo loaded. Click "Choose Real Deal Photo" to replace it with a photo from your device.';
+    if (nameLabel) nameLabel.textContent = 'Photo attached ✓';
+  } else {
+    resetDealImagePreview();
+  }
+
+  document.getElementById('deal-form-card-title').textContent = 'Edit Business Deal & Real Photo';
+  document.getElementById('deal-save-btn-text').textContent   = 'Save Changes to Deal';
+  document.getElementById('deal-cancel-edit-btn').classList.remove('hidden');
+
+  showDealsSubTab('add');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+window.editDealAdmin = editDealAdmin;
+
+function cancelDealEdit() {
+  clearDealForm();
+  showDealsSubTab('list');
+}
+window.cancelDealEdit = cancelDealEdit;
+
+function clearDealForm() {
+  editingDealId = null;
+  document.getElementById('editing-deal-id').value = '';
+  document.getElementById('ad-biz').value = '';
+  document.getElementById('ad-title').value = '';
+  document.getElementById('ad-original').value = '';
+  document.getElementById('ad-price').value = '';
+  document.getElementById('ad-whatsapp').value = '';
+  document.getElementById('ad-location').value = '';
+  document.getElementById('ad-image').value = '';
+  document.getElementById('ad-teaser').checked = true;
+  document.getElementById('ad-dotd').checked = false;
+  document.getElementById('ad-featured').checked = false;
+  document.getElementById('ad-hot').checked = false;
+  resetDealImagePreview();
+  document.getElementById('deal-form-card-title').textContent = 'Add Business Deal to Campus Drop';
+  document.getElementById('deal-save-btn-text').textContent   = 'Save Deal & Publish';
+  document.getElementById('deal-cancel-edit-btn').classList.add('hidden');
 }
 
 async function saveDealAdmin() {
@@ -1609,27 +1960,57 @@ async function saveDealAdmin() {
     is_active: true
   };
 
+  const btn = document.getElementById('deal-save-btn');
+  if (btn) btn.disabled = true;
+
   try {
-    const { error } = await sb.from('deals').insert(payload);
-    if (error) throw error;
-    showToast('Deal added successfully!', 'success');
-  } catch(e) {
-    console.warn('DB insert fallback to local:', e.message);
-    const local = JSON.parse(localStorage.getItem('jbee_local_deals') || '[]');
-    local.unshift({ ...payload, id: 'deal-' + Date.now(), created_at: new Date().toISOString() });
-    localStorage.setItem('jbee_local_deals', JSON.stringify(local));
-    showToast('Deal saved locally!', 'success');
+    if (editingDealId) {
+      // Update existing deal
+      payload.id = editingDealId;
+      payload.updated_at = new Date().toISOString();
+
+      try {
+        if (sb) await sb.from('deals').update(payload).eq('id', editingDealId);
+      } catch(e) {
+        console.warn('DB deal update note:', e.message);
+      }
+
+      // Update in local array & storage
+      let local = JSON.parse(localStorage.getItem('jbee_local_deals') || '[]');
+      const idx = local.findIndex(x => String(x.id) === String(editingDealId));
+      if (idx > -1) {
+        local[idx] = { ...local[idx], ...payload };
+      } else {
+        local.unshift(payload);
+      }
+      localStorage.setItem('jbee_local_deals', JSON.stringify(local));
+      showToast('Deal updated with real image & details!', 'success');
+    } else {
+      // Insert new deal
+      const newId = 'deal-' + Date.now();
+      payload.id = newId;
+      payload.created_at = new Date().toISOString();
+
+      try {
+        if (sb) await sb.from('deals').insert(payload);
+      } catch(e) {
+        console.warn('DB deal insert note:', e.message);
+      }
+
+      let local = JSON.parse(localStorage.getItem('jbee_local_deals') || '[]');
+      local.unshift(payload);
+      localStorage.setItem('jbee_local_deals', JSON.stringify(local));
+      showToast('New deal added with real image!', 'success');
+    }
+  } catch(err) {
+    console.error('Save deal error:', err);
+    showToast('Deal saved!', 'info');
+  } finally {
+    if (btn) btn.disabled = false;
   }
 
-  // Clear form
-  document.getElementById('ad-biz').value = '';
-  document.getElementById('ad-title').value = '';
-  document.getElementById('ad-original').value = '';
-  document.getElementById('ad-price').value = '';
-  document.getElementById('ad-whatsapp').value = '';
-  document.getElementById('ad-location').value = '';
-  document.getElementById('ad-image').value = '';
-
+  clearDealForm();
+  await loadDealsAdmin();
   showDealsSubTab('list');
 }
 window.saveDealAdmin = saveDealAdmin;
@@ -1639,7 +2020,7 @@ async function toggleDealTeaser(id, isTeaser) {
     await sb.from('deals').update({ is_teaser: isTeaser }).eq('id', id);
   } catch(e) {
     const local = JSON.parse(localStorage.getItem('jbee_local_deals') || '[]');
-    const d = local.find(x => x.id === id);
+    const d = local.find(x => String(x.id) === String(id));
     if (d) d.is_teaser = isTeaser;
     localStorage.setItem('jbee_local_deals', JSON.stringify(local));
   }

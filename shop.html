@@ -89,7 +89,7 @@
       </span>
       <div>
         <div class="deals-strip-title">Campus Deals &amp; Drops</div>
-        <div class="deals-strip-sub">Daily flash deals from local Juja businesses — food, services &amp; more</div>
+        <div class="deals-strip-sub">Daily flash deals from local Kiambu businesses — food, services &amp; more</div>
       </div>
     </div>
     <div class="deals-strip-cta">
@@ -224,7 +224,7 @@
           <option value="Hostel 3">Hostel 3</option>
           <option value="Hostel 4">Hostel 4</option>
           <option value="Science Complex / Workshop">Science Complex / Workshop</option>
-          <option value="Juja Town / Campus Environs">Juja Town / Campus Environs</option>
+          <option value="Kiambu Town / Campus Environs">Kiambu Town / Campus Environs</option>
           <option value="Custom Spot (Specify in Note)">Custom Spot (Specify in Note)</option>
         </select>
       </div>
@@ -266,14 +266,6 @@
         <div class="pay-card-desc">1-Tap chat &amp; order</div>
       </div>
 
-      <!-- 4. Instant M-Pesa STK Push -->
-      <div class="pay-card" id="pm-stk" onclick="selectPay('stk')">
-        <div class="pay-icon-box mpesa-box">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-        </div>
-        <div class="pay-card-title">M-Pesa STK</div>
-        <div class="pay-card-desc">PIN prompt on phone</div>
-      </div>
     </div>
 
     <!-- M-Pesa Till 4763113 Box (Active by default) -->
@@ -1038,6 +1030,11 @@ async function openOrder(id){
   updateOrderTotal();
   selectPay('mpesa');
 
+  const codeIn = document.getElementById('mpesa-code-input');
+  if (codeIn) codeIn.value = '';
+  const noteIn = document.getElementById('order-note');
+  if (noteIn) noteIn.value = '';
+
   // Autofill user details if logged in
   if (window._sb) {
     try {
@@ -1088,19 +1085,15 @@ function updateOrderTotal(){
 function selectPay(method){
   selectedPayMethod = method;
   document.querySelectorAll('.pay-card').forEach(el=>el.classList.remove('active'));
-  const idMap = {on_delivery:'pm-delivery', stk:'pm-stk', mpesa:'pm-mpesa', whatsapp:'pm-wa'};
-  document.getElementById(idMap[method])?.classList.add('active');
+  const idMap = {on_delivery:'pm-delivery', mpesa:'pm-mpesa', whatsapp:'pm-wa'};
+  document.getElementById(idMap[method] || 'pm-mpesa')?.classList.add('active');
   
-  document.getElementById('stk-push-box')?.classList.toggle('show', method==='stk');
   document.getElementById('mpesa-steps-box')?.classList.toggle('show', method==='mpesa');
   
   const btn = document.getElementById('order-submit-btn');
   if(method==='whatsapp'){ 
     btn.textContent='Open WhatsApp Order →'; 
     btn.className='order-confirm-btn wa-mode'; 
-  } else if(method==='stk'){
-    btn.textContent='Send M-Pesa STK Prompt ⚡'; 
-    btn.className='order-confirm-btn'; 
   } else if(method==='mpesa'){ 
     btn.textContent='Confirm Order (Till 4763113)'; 
     btn.className='order-confirm-btn'; 
@@ -1144,6 +1137,32 @@ async function submitOrder(){
 
   // 1. WhatsApp Order Mode
   if(selectedPayMethod==='whatsapp'){
+    // Persist to admin panel first so order is visible in dashboard
+    try {
+      const waPayload = {
+        product_id: p.id,
+        buyer_id: null,
+        buyer_name: name,
+        buyer_phone: phone,
+        quantity: orderQty,
+        total_kes: total,
+        status: 'pending',
+        payment_method: 'whatsapp',
+        notes: `Spot: ${spot}` + (note ? ` | Note: ${note}` : '')
+      };
+      if (window._sb) {
+        window._sb.from('orders').insert(waPayload).catch(()=>{});
+      }
+      const localOrders = JSON.parse(localStorage.getItem('jbee_local_orders') || '[]');
+      localOrders.unshift({
+        id: 'ORD-' + Date.now().toString(36).toUpperCase(),
+        ...waPayload,
+        created_at: new Date().toISOString(),
+        products: { title: p.title, images: p.images }
+      });
+      localStorage.setItem('jbee_local_orders', JSON.stringify(localOrders.slice(0, 50)));
+    } catch(e) {}
+
     const msg = encodeURIComponent(
       `🛍️ *NEW ORDER — JBEE ONLINE SHOP*\n` +
       `──────────────────────\n` +
@@ -1159,6 +1178,7 @@ async function submitOrder(){
     );
     window.open(`https://wa.me/${JBEE_WA}?text=${msg}`, '_blank');
     closeOrder();
+    showToast('Order received! WhatsApp opened to chat with admin.', 'success');
     return;
   }
 

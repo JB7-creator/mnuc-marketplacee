@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Campus Deals Near MNUC Juja | Secret Drops & Discounts</title>
-<meta name="description" content="Exclusive student deals on food, printing, laundry, barber, and salon services near Mama Ngina University College Juja. Unlocking on Drop Zero.">
+<title>Campus Deals Near MNUC, Juja | Secret Drops & Discounts</title>
+<meta name="description" content="Exclusive student deals on food, printing, laundry, barber, and salon services near Mama Ngina University College, Kiambu. Unlocking on Drop Zero.">
 <link rel="canonical" href="https://mnucmarketplace.me/deals.html">
 <meta property="og:title" content="Campus Deals — Secret Drops & Discounts | MNUC">
 <meta property="og:description" content="Steep 30%–60% student deals on food, printing, laundry, and hostel essentials around MNUC & Juja.">
@@ -381,8 +381,8 @@
       business_name: 'JBEE Campus Online Store',
       distance_from_gate: 'Same-Day Hostel Handover',
       category: 'Shop Perk',
-      deal_title: 'KES 300 Off Any Sneaker or Duvet Set',
-      description: 'Order any verified physical item from JBEE Store and redeem instant cash voucher.',
+      deal_title: '30% Off Campus Shop Orders (Clogs Excluded)',
+      description: 'Get an exclusive 30% discount on fashion, sneakers, duvets & student essentials ordered from our online shop. Note: Clogs excluded from 30% offer.',
       original_price: 300,
       deal_price: 0,
       is_deal_of_day: true,
@@ -488,19 +488,27 @@
         if (!error && Array.isArray(data)) dbDeals = data;
       }
 
-      // In teaser mode, merge curated teaser drops with any active db deals
-      if (DL.mode === 'teaser') {
-        const combined = [...dbDeals, ...TEASER_DEALS];
-        // Deduplicate
-        const seen = new Set();
-        DL.deals = combined.filter(d => {
-          const k = (d.deal_title || '').toLowerCase();
-          if (seen.has(k)) return false;
-          seen.add(k);
-          return true;
-        });
+      // Read admin-customized deals and real photos from localStorage
+      let localDeals = [];
+      try {
+        localDeals = JSON.parse(localStorage.getItem('jbee_local_deals') || '[]');
+      } catch (e) {}
+
+      // If no localDeals yet and no DB deals, seed from initial TEASER_DEALS
+      if (!localDeals.length && !dbDeals.length) {
+        localDeals = TEASER_DEALS;
+        try { localStorage.setItem('jbee_local_deals', JSON.stringify(TEASER_DEALS)); } catch(e){}
+      }
+
+      // Merge: DB deals take priority, then local admin-saved deals (with real images)
+      const dbIds = new Set(dbDeals.map(d => String(d.id)));
+      const unmergedLocal = localDeals.filter(d => !dbIds.has(String(d.id)));
+      const combined = [...dbDeals, ...unmergedLocal];
+
+      if (combined.length) {
+        DL.deals = combined.filter(d => d.is_active !== false);
       } else {
-        DL.deals = dbDeals.length ? dbDeals : TEASER_DEALS;
+        DL.deals = TEASER_DEALS;
       }
 
       DL.dotd = DL.deals.find(d => d.is_deal_of_day) || null;
@@ -521,6 +529,17 @@
       renderDeals();
     }
   }
+
+  // Real-time synchronization across browser tabs (Admin <-> Deals Page)
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'jbee_local_deals' || e.key === 'jbee_deals_mode') {
+      const savedMode = localStorage.getItem('jbee_deals_mode');
+      if (savedMode === 'live' || savedMode === 'teaser') {
+        DL.mode = savedMode;
+      }
+      loadDeals();
+    }
+  });
 
   // ============ RENDER DEAL OF THE DAY ============
   function renderDotD(d) {

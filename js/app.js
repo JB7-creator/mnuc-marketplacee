@@ -10,7 +10,7 @@ const ADMIN_CONTACT = {
   name:    'JBEECREATIONS',
   role:    'Campus Support',
   phone:   '+254716356483',
-  email:   'info@jbeecreations.co.ke',
+  email:   'vectoroneke@gmail.com',
   website: 'https://jbeecreations.co.ke'
 };
 
@@ -648,7 +648,10 @@ function updateNavAuthArea(user) {
         const isOpen = notifDropdown.classList.toggle('open');
         if (notifBackdrop) notifBackdrop.classList.toggle('open', isOpen);
         clearTimeout(_notifTimer);
-        if (isOpen) _notifTimer = setTimeout(closeNotif, 8000);
+        if (isOpen) {
+          _fetchNotifs();
+          _notifTimer = setTimeout(closeNotif, 8000);
+        }
       });
       document.getElementById('notif-close-btn')?.addEventListener('click', () => {
         notifDropdown.classList.remove('open');
@@ -741,17 +744,39 @@ function updateNavAuthArea(user) {
       // Fetch from DB
       async function _fetchNotifs() {
         if (!window._sb || !user?.uid) return;
-        const ago30 = new Date(Date.now() - 30*24*60*60*1000).toISOString();
-        const { count } = await window._sb.from('notifications')
-          .select('id', { count: 'exact', head: true })
-          .eq('user_id', user.uid).eq('is_read', false);
-        _updateBadge(count || 0);
+        try {
+          const ago30 = new Date(Date.now() - 30*24*60*60*1000).toISOString();
+          const { count, error: countErr } = await window._sb.from('notifications')
+            .select('id', { count: 'exact', head: true })
+            .eq('user_id', user.uid).eq('is_read', false);
+          if (!countErr) _updateBadge(count || 0);
 
-        const { data } = await window._sb.from('notifications')
-          .select('*').eq('user_id', user.uid)
-          .gt('created_at', ago30)
-          .order('created_at', { ascending: false }).limit(10);
-        _renderNotifs(data || []);
+          const { data, error: dataErr } = await window._sb.from('notifications')
+            .select('*').eq('user_id', user.uid)
+            .gt('created_at', ago30)
+            .order('created_at', { ascending: false }).limit(10);
+          
+          if (!dataErr && data && data.length) {
+            _renderNotifs(data);
+          } else {
+            // Local fallback welcome/campus update notification for new users
+            const localWelcome = [
+              {
+                id: 'welcome-1',
+                type: 'system',
+                title: 'Welcome to MNUC Market!',
+                body: 'Your student account is active. Browse textbooks, campus deals & room rentals.',
+                link: 'browse.html',
+                is_read: true,
+                created_at: new Date().toISOString()
+              }
+            ];
+            _renderNotifs(data && data.length ? data : localWelcome);
+          }
+        } catch (err) {
+          console.warn('[Notifications] Error fetching:', err);
+          _renderNotifs([]);
+        }
       }
 
       // Mark all read
@@ -952,7 +977,7 @@ function renderFooter() {
     <div>
       <img src="${MNUC_LOGO}" alt="MNUC" class="footer-brand-logo" onerror="this.style.display='none'">
       <div class="footer-brand-name">MNUC Market</div>
-      <div class="footer-brand-desc">The #1 Student Marketplace at MNUC, Juja. Buy, sell, and thrive.</div>
+      <div class="footer-brand-desc">The #1 Student Marketplace at MNUC, Kiambu. Buy, sell, and thrive.</div>
     </div>
     <div class="footer-col">
       <h4>Marketplace</h4>
@@ -982,7 +1007,7 @@ function renderFooter() {
     </div>
   </div>
   <div class="footer-bottom">
-    <p><strong style="color:#dcecff;font-family:var(--ff-head)">MNUC Market</strong> — Mama Ngina University College, Juja · © ${new Date().getFullYear()}</p>
+    <p><strong style="color:#dcecff;font-family:var(--ff-head)">MNUC Market</strong> — Mama Ngina University College, Kiambu · © ${new Date().getFullYear()}</p>
   </div>
   <div class="footer-credit">
     Developed by <a href="${ADMIN_CONTACT.website}" target="_blank" rel="noreferrer">JBEECREATIONS</a>
