@@ -279,6 +279,54 @@ async function loadListing() {
   renderListing();
   await Promise.all([loadSavedState([listing.id]), loadRelatedListings(), loadSellerListings(), loadSellerRating()]);
   if (typeof injectListingJsonLd === 'function') injectListingJsonLd(listing);
+
+  // ── Hook: WhatsApp contact click → notify seller ────────────
+  // When a buyer taps "WhatsApp Seller", the seller gets an in-app
+  // notification: "Someone is interested!" — pulling them back to check.
+  // This is the core variable reward loop for sellers.
+  const waBtn = document.getElementById('listing-wa-btn');
+  if (waBtn && listing?.sellerId && currentUser?.id !== listing.sellerId) {
+    let _waNotifSent = false; // fire only once per page load
+    waBtn.addEventListener('click', async () => {
+      // Track contact_clicks (fire-and-forget)
+      if (window._sb && listing?.id) {
+        window._sb.from('listings')
+          .update({ contact_clicks: (listing.contactClicks || 0) + 1 })
+          .eq('id', listing.id)
+          .then(() => { if (listing) listing.contactClicks = (listing.contactClicks || 0) + 1; })
+          .catch(() => {});
+      }
+      // Notify seller once per page load (server trigger handles saves/reviews)
+      if (!_waNotifSent && typeof notifyUser === 'function') {
+        _waNotifSent = true;
+        const buyerName = currentUser?.user_metadata?.full_name
+          || currentUser?.email?.split('@')[0]
+          || 'A student';
+        await notifyUser(
+          listing.sellerId,
+          'listing_contact',
+          '\uD83D\uDCF1 Someone is interested in your listing!',
+          buyerName + ' just tapped WhatsApp on "' + (listing.title || 'your listing').slice(0, 50) + '". Check your WhatsApp!',
+          '/listing.html?id=' + listing.id,
+          { listing_id: listing.id, buyer_user_id: currentUser?.id || null }
+        );
+      }
+    }, { passive: true });
+  }
+
+  // ── Hook: Save listing — buyer feedback toast ───────────────
+  // DB trigger (trg_saved_listing_notify) already notifies the seller.
+  // Here we give the BUYER a confirmation that reinforces their investment.
+  const saveBtn = document.querySelector('[data-save-listing="' + (listing?.id || '') + '"]');
+  if (saveBtn && !saveBtn.dataset.notifHooked) {
+    saveBtn.dataset.notifHooked = '1';
+    saveBtn.addEventListener('click', () => {
+      const alreadySaved = saveBtn.classList.contains('saved');
+      if (!alreadySaved && typeof toast === 'function') {
+        setTimeout(() => toast('\uD83D\uDC9E Saved! The seller has been notified.', 'success', 3500), 350);
+      }
+    }, { passive: true });
+  }
 }
 
 async function loadSellerProfile(sellerId) {

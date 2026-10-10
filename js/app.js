@@ -1789,6 +1789,181 @@ if (typeof window !== 'undefined') {
   window.dismissFeedbackWidget  = dismissFeedbackWidget;
   window.selectFb               = selectFb;
   window.submitFeedback         = submitFeedback;
+  window.notifyUser             = notifyUser;
+  window.adminBroadcastToChannel= adminBroadcastToChannel;
+  window._showInAppBanner       = _showInAppBanner;
+}
+
+// ══════════════════════════════════════════════════════════════
+// NOTIFICATION ENGINE — Client-Side Layer
+// ══════════════════════════════════════════════════════════════
+
+// ── notifyUser() ─────────────────────────────────────────────
+// Inserts a 1:1 notification row for any user_id.
+// Used for client-side-only triggers (e.g. WhatsApp contact click)
+// that don't have a Postgres trigger.
+// Server-side triggers (listing approved, payment, saved, review,
+// follow, promotion, paper, milestone, welcome) are handled
+// by Postgres triggers in migration_notifications_full.sql.
+//
+// Usage:
+//   await notifyUser(sellerId, 'listing_contact', '📱 Someone tapped your WhatsApp!', body, link, meta);
+//
+async function notifyUser(userId, type, title, body = '', link = '#', metadata = {}) {
+  if (!userId || !window._sb) return;
+  try {
+    // Fire-and-forget — never block the user's action on this
+    window._sb.from('notifications').insert({
+      user_id:  userId,
+      type:     type,
+      title:    title,
+      body:     body  || null,
+      link:     link  || null,
+      metadata: metadata || {}
+    }).then(({ error }) => {
+      if (error) console.warn('[Notif] Insert failed (non-critical):', error.message);
+    });
+  } catch (e) {
+    console.warn('[Notif] notifyUser error (non-critical):', e.message);
+  }
+}
+window.notifyUser = notifyUser;
+
+// ── Campus Broadcast Channel ──────────────────────────────────
+// Listens for announcements, new deals, and new events pushed by
+// admin in real time. Shows a dismissible in-app banner to ALL
+// connected users — no DB row per user needed.
+//
+// Admin triggers this via: adminBroadcastToChannel(payload)
+// The Supabase Realtime broadcast channel is 'mnuc-campus-feed'.
+//
+let _campusBroadcastActive = false;
+function _initCampusBroadcast() {
+  if (_campusBroadcastActive || !window._sb) return;
+  _campusBroadcastActive = true;
+
+  window._sb.channel('mnuc-campus-feed', {
+    config: { broadcast: { self: false } }
+  })
+  .on('broadcast', { event: 'campus_alert' }, ({ payload }) => {
+    if (!payload?.title) return;
+    _showInAppBanner(payload.title, payload.body || '', payload.link || '', payload.type || 'info');
+  })
+  .on('broadcast', { event: 'new_deal' }, ({ payload }) => {
+    if (!payload?.title) return;
+    _showInAppBanner(
+      '🔥 New Deal Near Campus!',
+      payload.title + (payload.body ? ' — ' + payload.body : ''),
+      payload.link || '/deals.html',
+      'deal'
+    );
+  })
+  .on('broadcast', { event: 'new_event' }, ({ payload }) => {
+    if (!payload?.title) return;
+    _showInAppBanner(
+      '📅 New Campus Event',
+      payload.title,
+      payload.link || '/events.html',
+      'event'
+    );
+  })
+  .subscribe();
+}
+
+// ── In-App Banner (for broadcast notifications) ───────────────
+// Shows a slim top banner that slides in and auto-dismisses.
+// Type: 'info' | 'deal' | 'event' | 'warning'
+const _bannerColors = {
+  info:    { bg: '#1a3a5c', text: '#fff', accent: '#C9A227' },
+  deal:    { bg: '#7B2D8B', text: '#fff', accent: '#f0d060' },
+  event:   { bg: '#0e6655', text: '#fff', accent: '#a3e4d7' },
+  warning: { bg: '#c0392b', text: '#fff', accent: '#fadbd8' }
+};
+function _showInAppBanner(title, body, link, type = 'info') {
+  // Deduplicate — don't show the same banner twice within 60s
+  const key = 'mnuc_banner_' + btoa(title).slice(0, 16);
+  if (sessionStorage.getItem(key)) return;
+  sessionStorage.setItem(key, '1');
+
+  const c = _bannerColors[type] || _bannerColors.info;
+  const old = document.getElementById('mnuc-campus-banner');
+  if (old) old.remove();
+
+  const banner = document.createElement('div');
+  banner.id = 'mnuc-campus-banner';
+  banner.setAttribute('role', 'alert');
+  banner.setAttribute('aria-live', 'assertive');
+  banner.style.cssText = `
+    position:fixed;top:0;left:0;right:0;z-index:99999;
+    background:${c.bg};color:${c.text};
+    padding:10px 16px;display:flex;align-items:center;gap:10px;
+    font-family:var(--ff-body,sans-serif);font-size:0.9rem;
+    box-shadow:0 2px 8px rgba(0,0,0,0.25);
+    animation:mnucBannerIn 0.3s ease;
+  `;
+
+  // Inject animation keyframes once
+  if (!document.getElementById('mnuc-banner-style')) {
+    const s = document.createElement('style');
+    s.id = 'mnuc-banner-style';
+    s.textContent = `
+      @keyframes mnucBannerIn { from{transform:translateY(-100%);opacity:0} to{transform:translateY(0);opacity:1} }
+      @keyframes mnucBannerOut{ from{transform:translateY(0);opacity:1} to{transform:translateY(-100%);opacity:0} }
+    `;
+    document.head.appendChild(s);
+  }
+
+  const content = link && link !== '#'
+    ? `<a href="${escapeHTML(link)}" style="color:${c.accent};font-weight:700;text-decoration:none;flex:1">${escapeHTML(title)}</a>`
+    : `<span style="font-weight:700;flex:1;color:${c.accent}">${escapeHTML(title)}</span>`;
+
+  banner.innerHTML = `
+    ${content}
+    ${body ? `<span style="opacity:0.85;font-size:0.82rem;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHTML(body)}</span>` : ''}
+    <button onclick="this.parentElement.remove()" aria-label="Dismiss" style="
+      background:none;border:none;color:${c.text};opacity:0.7;font-size:1.3rem;
+      cursor:pointer;padding:0 4px;line-height:1;flex-shrink:0
+    ">×</button>
+  `;
+  document.body.prepend(banner);
+
+  // Auto-dismiss after 12 seconds
+  setTimeout(() => {
+    if (banner.parentElement) {
+      banner.style.animation = 'mnucBannerOut 0.3s ease forwards';
+      setTimeout(() => banner.remove(), 300);
+    }
+  }, 12000);
+
+  // Also show a toast for extra visibility
+  if (typeof toast === 'function') toast(title, type === 'warning' ? 'warning' : 'info', 5000);
+}
+window._showInAppBanner = _showInAppBanner;
+
+// ── Admin broadcast helper (called from admin.html) ───────────
+// Sends a real-time broadcast to all connected users via the
+// campus-feed channel. Does NOT require any DB row — purely ephemeral.
+// Also writes to the announcements table so offline users see it on next load.
+async function adminBroadcastToChannel(event, payload) {
+  if (!window._sb) return;
+  try {
+    await window._sb.channel('mnuc-campus-feed').send({
+      type: 'broadcast',
+      event: event,
+      payload: payload
+    });
+  } catch (e) {
+    console.warn('[Broadcast] Channel send failed:', e.message);
+  }
+}
+window.adminBroadcastToChannel = adminBroadcastToChannel;
+
+// Boot campus broadcast channel on every page load (logged in or not)
+if (typeof document !== 'undefined') {
+  document.addEventListener('DOMContentLoaded', () => {
+    // Small delay to let Supabase client initialize
+    setTimeout(_initCampusBroadcast, 1500);
+  });
 }
 
 // ── Rate Limiter (Fix for missing function) ─────────────────

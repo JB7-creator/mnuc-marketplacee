@@ -1179,7 +1179,17 @@ window.toggleAllListingChecks = toggleAllListingChecks;
 async function adminSetListingStatus(id, status) {
   const {error} = await sb.from('listings').update({status}).eq('id',id);
   if (error) { notify(error.message,'error'); return; }
-  notify(`Listing set to ${status}.`,'success');
+
+  // The Postgres trigger trg_listing_status_notify fires automatically
+  // and sends the seller a notification. Confirm here.
+  const statusLabels = {
+    active:   '✅ Listing approved — seller notified automatically',
+    rejected: '❌ Listing rejected — seller notified automatically',
+    pending:  '⏸ Listing set to pending',
+    deleted:  '🗑 Listing deleted',
+    sold:     '✅ Marked as sold — seller notified'
+  };
+  notify(statusLabels[status] || `Listing set to ${status}.`, 'success');
   loadAdminListings();
 }
 window.adminSetListingStatus = adminSetListingStatus;
@@ -1485,7 +1495,18 @@ async function createAnnouncement() {
   if (!title||!body) { notify('Fill in title and message.','error'); return; }
   const {error} = await sb.from('announcements').insert({title,body,type,is_active:true,created_by:currentUser?.id});
   if (error) { notify(error.message,'error'); return; }
-  notify('Announcement posted!','success');
+
+  // Broadcast to ALL connected users in real time (no DB row per user needed)
+  if (typeof adminBroadcastToChannel === 'function') {
+    await adminBroadcastToChannel('campus_alert', {
+      title: title,
+      body:  body.slice(0, 120),
+      link:  '/dashboard.html?tab=announcements',
+      type:  type === 'warning' ? 'warning' : 'info'
+    });
+  }
+
+  notify('Announcement posted and broadcasted!','success');
   document.getElementById('bc-title').value='';
   document.getElementById('bc-body').value='';
   loadAdminAnnouncements();

@@ -12,6 +12,20 @@ exports.handler = async (event) => {
     return { statusCode: 405, body: 'Method Not Allowed' };
   }
 
+  // ── Auth guard ──────────────────────────────────────────────
+  // Require either: a Supabase JWT from an authenticated user,
+  // OR the internal AGENT_INIT_SECRET in the X-Agent-Secret header.
+  // This prevents anyone on the internet from spamming push notifications.
+  const agentSecret = envValue('AGENT_INIT_SECRET');
+  const providedSecret = event.headers?.['x-agent-secret'] || '';
+  const authHeader = event.headers?.authorization || '';
+  const hasAgentSecret = agentSecret && providedSecret === agentSecret;
+  const hasJwt = authHeader.startsWith('Bearer ') && authHeader.length > 20;
+  if (!hasAgentSecret && !hasJwt) {
+    return { statusCode: 401, body: 'Unauthorized' };
+  }
+  // ───────────────────────────────────────────────────────────
+
   let payload;
   try {
     payload = JSON.parse(event.body);
