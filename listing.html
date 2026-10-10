@@ -305,8 +305,8 @@ async function loadListing() {
         await notifyUser(
           listing.sellerId,
           'listing_contact',
-          '\uD83D\uDCF1 Someone is interested in your listing!',
-          buyerName + ' just tapped WhatsApp on "' + (listing.title || 'your listing').slice(0, 50) + '". Check your WhatsApp!',
+          'Inquiry on your listing',
+          buyerName + ' just initiated WhatsApp contact regarding "' + (listing.title || 'your listing').slice(0, 50) + '".',
           '/listing.html?id=' + listing.id,
           { listing_id: listing.id, buyer_user_id: currentUser?.id || null }
         );
