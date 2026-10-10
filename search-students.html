@@ -11,6 +11,71 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=mvp-search-1">
+<style>
+  .ss-intent-tabs {
+    display: flex;
+    gap: 8px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .ss-intent-tab {
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 999px;
+    padding: 7px 16px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ss-intent-tab:hover {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+  .ss-intent-tab.active {
+    background: var(--mnuc-gold, #C9A227);
+    color: #0E2040;
+    border-color: var(--mnuc-gold, #C9A227);
+    font-weight: 700;
+  }
+  .ss-card-perks {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: var(--text-muted, #64748b);
+    margin-top: 6px;
+    background: rgba(0, 0, 0, 0.03);
+    padding: 4px 8px;
+    border-radius: 6px;
+  }
+  .ss-card-perks svg {
+    flex-shrink: 0;
+    color: #059669;
+  }
+  .ss-feed-banner {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    font-size: 0.88rem;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .ss-feed-banner strong {
+    color: var(--mnuc-navy, #0E2040);
+  }
+</style>
 </head>
 <body class="search-page">
 
@@ -18,15 +83,25 @@
 
 <header class="ss-hero">
   <div class="ss-hero-content">
-    <span class="ss-kicker">MNUC Directory</span>
-    <h1>Find Your Campus Community</h1>
-    <p>Connect with MNUC students, follow sellers, and build your network.</p>
+    <span class="ss-kicker">MNUC Campus Directory</span>
+    <h1>Your Trusted Campus Network</h1>
+    <p>Follow sellers in your department to get instant alerts on deals, academic drops, and course essentials.</p>
     
     <div class="ss-search-wrap">
       <svg class="ss-search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
-      <input type="text" id="ss-search-input" placeholder="Search by name, course, username..." autocomplete="off">
+      <input type="text" id="ss-search-input" placeholder="Search by name, course, or username..." autocomplete="off">
     </div>
-    <div class="ss-live-count" id="ss-live-count">Loading students...</div>
+    
+    <!-- Intent Tabs: Curated feeds based on value proposition -->
+    <div class="ss-intent-tabs" id="ss-intent-tabs">
+      <button class="ss-intent-tab active" data-intent="all" type="button">All Community</button>
+      <button class="ss-intent-tab" data-intent="coursemates" type="button" id="tab-coursemates">My Course Peers</button>
+      <button class="ss-intent-tab" data-intent="sellers" type="button">Active Sellers</button>
+      <button class="ss-intent-tab" data-intent="trusted" type="button">Trusted & Verified</button>
+      <button class="ss-intent-tab" data-intent="following" type="button" id="tab-following">Following (<span id="ss-following-count">0</span>)</button>
+    </div>
+
+    <div class="ss-live-count" id="ss-live-count">Loading campus network...</div>
   </div>
 </header>
 
@@ -35,6 +110,7 @@
     <select class="ss-filter-select" id="ss-filter-course">
       <option value="">All Courses</option>
       <option value="Computer Science">Computer Science</option>
+      <option value="Information Technology">Information Technology</option>
       <option value="Business Administration">Business Administration</option>
       <option value="Accounting">Accounting</option>
       <option value="Economics">Economics</option>
@@ -42,32 +118,33 @@
       <option value="Education">Education</option>
       <option value="Law">Law</option>
       <option value="Engineering">Engineering</option>
-      <option value="Journalism">Journalism</option>
+      <option value="Hospitality Management">Hospitality Management</option>
+      <option value="Psychology">Psychology</option>
       <option value="Other">Other</option>
     </select>
     
     <select class="ss-filter-select" id="ss-filter-year">
-      <option value="">All Years</option>
-      <option value="Year 1">Year 1</option>
+      <option value="">All Cohorts</option>
+      <option value="Year 1">Year 1 (Freshers)</option>
       <option value="Year 2">Year 2</option>
       <option value="Year 3">Year 3</option>
-      <option value="Year 4">Year 4</option>
+      <option value="Year 4">Year 4 (Finalists)</option>
       <option value="Postgraduate">Postgraduate</option>
-      <option value="Staff">Staff</option>
+      <option value="Staff">Faculty / Staff</option>
     </select>
     
     <select class="ss-filter-select" id="ss-filter-type">
-      <option value="">All Types</option>
+      <option value="">All Member Types</option>
       <option value="student">Students</option>
       <option value="staff">Staff</option>
-      <option value="external">Vendors</option>
+      <option value="external">Verified Vendors</option>
     </select>
     
     <select class="ss-filter-select" id="ss-sort-by">
-      <option value="rep">Most Reputation</option>
-      <option value="newest">Newest Members</option>
-      <option value="listings">Most Listings</option>
-      <option value="az">A-Z</option>
+      <option value="rep">Top Reputation Points</option>
+      <option value="listings">Active Marketplace Listings</option>
+      <option value="newest">Recently Joined</option>
+      <option value="az">Alphabetical (A-Z)</option>
     </select>
   </div>
   <div class="ss-active-chips" id="ss-active-chips"></div>
@@ -108,6 +185,9 @@ let currentYear = '';
 let currentType = '';
 let currentSort = 'rep';
 
+let currentIntent = 'all';
+let userProfile = null;
+
 function san(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function initials(name) { return String(name||'?').split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2)||'?'; }
 function timeAgoLocal(d) {
@@ -140,8 +220,14 @@ async function initAuth() {
   if (typeof renderFooter === 'function') renderFooter();
   
   if (currentUser) {
-    const { data } = await sb.from('follows').select('following_id').eq('follower_id', currentUser.id);
-    if (data) data.forEach(f => followingSet.add(f.following_id));
+    const [{ data: follows }, { data: prof }] = await Promise.all([
+      sb.from('follows').select('following_id').eq('follower_id', currentUser.id),
+      sb.from('profiles').select('id,course,year_of_study').eq('id', currentUser.id).maybeSingle()
+    ]);
+    if (follows) follows.forEach(f => followingSet.add(f.following_id));
+    userProfile = prof || null;
+    const countEl = document.getElementById('ss-following-count');
+    if (countEl) countEl.textContent = followingSet.size;
   }
   fetchStudents();
 }
@@ -149,15 +235,31 @@ async function initAuth() {
 function buildQuery(countOnly = false) {
   let query = sb.from('profiles')
     .select(countOnly ? 'id' : 'id,full_name,username,avatar_url,course,year_of_study,is_verified,reputation_points,listing_count,created_at,user_type', { count: 'exact', head: countOnly })
-.eq('is_banned', false)
+    .eq('is_banned', false)
     .eq('is_admin', false);
+
   if (currentSearch) {
     const term = san(currentSearch.trim());
-      query = query.or(`full_name.ilike.%${term}%,course.ilike.%${term}%`);
+    query = query.or(`full_name.ilike.%${term}%,course.ilike.%${term}%`);
   }
   if (currentCourse) query = query.eq('course', currentCourse);
   if (currentYear) query = query.eq('year_of_study', currentYear);
   if (currentType) query = query.eq('user_type', currentType);
+
+  // Intent-based curation (Value Proposition Engine)
+  if (currentIntent === 'coursemates' && userProfile?.course) {
+    query = query.eq('course', userProfile.course);
+  } else if (currentIntent === 'sellers') {
+    query = query.gt('listing_count', 0);
+  } else if (currentIntent === 'trusted') {
+    query = query.or('is_verified.eq.true,reputation_points.gte.100');
+  } else if (currentIntent === 'following') {
+    if (followingSet.size > 0) {
+      query = query.in('id', [...followingSet]);
+    } else {
+      query = query.in('id', ['00000000-0000-0000-0000-000000000000']);
+    }
+  }
 
   if (!countOnly) {
     if (currentSort === 'rep') query = query.order('reputation_points', { ascending: false });
@@ -187,7 +289,15 @@ async function fetchStudents(isLoadMore = false) {
     const countQuery = buildQuery(true);
     const { count } = await countQuery;
     totalStudents = count || 0;
-    document.getElementById('ss-live-count').textContent = `${totalStudents} students on MNUC Market`;
+    
+    const countEl = document.getElementById('ss-live-count');
+    if (currentIntent === 'coursemates' && userProfile?.course) {
+      countEl.textContent = `${totalStudents} students in ${userProfile.course}`;
+    } else if (currentIntent === 'following') {
+      countEl.textContent = `You are following ${totalStudents} campus members`;
+    } else {
+      countEl.textContent = `${totalStudents} students on MNUC Market`;
+    }
 
     const dataQuery = buildQuery().range(offset, offset + PAGE_SIZE - 1);
     const { data, error } = await dataQuery;
@@ -197,13 +307,18 @@ async function fetchStudents(isLoadMore = false) {
     if (!isLoadMore) grid.innerHTML = '';
 
     if (!data?.length && !isLoadMore) {
+      const emptyMsg = currentIntent === 'following'
+        ? 'You haven\'t followed any sellers yet. Follow students in your course to get instant notifications when they post.'
+        : currentIntent === 'coursemates' && !userProfile?.course
+        ? 'Update your course in profile settings to see your direct classmates.'
+        : currentSearch ? `No matches for "${san(currentSearch)}".` : 'No students match these criteria.';
       grid.innerHTML = `
         <div class="ss-empty-state">
           <div class="ss-empty-icon">
             <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
           </div>
-          <h3>No students found</h3>
-          <p>${currentSearch ? `No matches for "${san(currentSearch)}".` : 'No students match these filters.'}</p>
+          <h3>${currentIntent === 'following' ? 'No Follows Yet' : 'No Students Found'}</h3>
+          <p>${emptyMsg}</p>
         </div>`;
     } else {
       loadedStudents.push(...data);
@@ -232,14 +347,15 @@ function renderCard(s) {
     ? `<img src="${san(s.avatar_url)}" alt="${san(s.full_name)}" loading="lazy">` 
     : `<span>${initials(s.full_name)}</span>`;
     
-const isAlreadyFollowing = followingSet.has(s.id);
-const isSelf = currentUser?.id === s.id;
+  const isAlreadyFollowing = followingSet.has(s.id);
+  const isSelf = currentUser?.id === s.id;
 
-const followBtn = currentUser
-  ? isSelf
-    ? `<span class="ss-btn-self">You</span>`
-    : `<button class="ss-btn-follow ${isAlreadyFollowing ? 'following' : ''}" onclick="toggleFollow('${s.id}', this)">${isAlreadyFollowing ? 'Following' : 'Follow'}</button>`
-  : `<button class="ss-btn-follow" onclick="window.location.href='login.html?next=${encodeURIComponent(window.location.href)}'">Follow</button>`;
+  const followBtn = currentUser
+    ? isSelf
+      ? `<span class="ss-btn-self">You</span>`
+      : `<button class="ss-btn-follow ${isAlreadyFollowing ? 'following' : ''}" onclick="toggleFollow('${s.id}', this)">${isAlreadyFollowing ? 'Following' : 'Follow'}</button>`
+    : `<button class="ss-btn-follow" onclick="window.location.href='login.html?next=${encodeURIComponent(window.location.href)}'">Follow</button>`;
+
   const card = document.createElement('div');
   card.className = 'ss-card';
   card.innerHTML = `
@@ -250,7 +366,7 @@ const followBtn = currentUser
           ${san(s.full_name || 'MNUC Student')}
           ${s.is_verified ? '<svg class="ss-tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
         </a>
-               <div class="ss-username">${s.username && s.username.length > 2 && !s.username.includes('@') ? '@' + san(s.username) : ''}</div>
+        <div class="ss-username">${s.username && s.username.length > 2 && !s.username.includes('@') ? '@' + san(s.username) : ''}</div>
       </div>
     </div>
     
@@ -262,6 +378,12 @@ const followBtn = currentUser
     <div class="ss-tier-badge ${tier.cls}">
       <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
       ${tier.name}
+    </div>
+
+    <!-- Value Perception Perk -->
+    <div class="ss-card-perks">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span>${isAlreadyFollowing ? 'Alerts active on new listings' : 'Follow to receive new drop alerts'}</span>
     </div>
     
     <div class="ss-meta">
@@ -295,8 +417,11 @@ window.toggleFollow = async function(studentId, btn) {
     followingSet.add(studentId);
     btn.classList.add('following');
     btn.textContent = 'Following';
-    if (typeof toast === 'function') toast('Following student', 'success');
+    if (typeof toast === 'function') toast('Following student — you will receive drop alerts', 'success');
   }
+
+  const countEl = document.getElementById('ss-following-count');
+  if (countEl) countEl.textContent = followingSet.size;
 
   try {
     if (isCurrentlyFollowing) {
@@ -305,7 +430,6 @@ window.toggleFollow = async function(studentId, btn) {
       await sb.from('follows').insert({ follower_id: currentUser.id, following_id: studentId });
     }
   } catch(e) {
-    // Revert on failure
     if (isCurrentlyFollowing) {
       followingSet.add(studentId);
       btn.classList.add('following');
@@ -315,6 +439,7 @@ window.toggleFollow = async function(studentId, btn) {
       btn.classList.remove('following');
       btn.textContent = 'Follow';
     }
+    if (countEl) countEl.textContent = followingSet.size;
     if (typeof toast === 'function') toast('Action failed. Try again.', 'error');
   }
 };
@@ -357,6 +482,17 @@ document.getElementById('ss-search-input').addEventListener('input', debounce((e
   currentSearch = e.target.value;
   fetchStudents();
 }, 350));
+
+// Intent tabs event delegation (Curated Feeds)
+document.getElementById('ss-intent-tabs').addEventListener('click', (e) => {
+  const btn = e.target.closest('.ss-intent-tab');
+  if (!btn) return;
+  document.querySelectorAll('.ss-intent-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentIntent = btn.dataset.intent || 'all';
+  offset = 0;
+  fetchStudents();
+});
 
 document.getElementById('ss-filter-course').addEventListener('change', (e) => { currentCourse = e.target.value; fetchStudents(); });
 document.getElementById('ss-filter-year').addEventListener('change', (e) => { currentYear = e.target.value; fetchStudents(); });
