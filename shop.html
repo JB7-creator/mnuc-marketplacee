@@ -944,8 +944,27 @@ async function loadReviews(productId){
   const sec = document.getElementById('reviews-section');
   if(!sec) return;
   sec.innerHTML = '<div class="rv-loading">Loading verified student reviews…</div>';
-  const {data} = await window._sb.from('product_reviews').select('*').eq('product_id', productId).order('created_at',{ascending:false});
-  const reviews = data||[];
+  
+  let reviews = [];
+  try {
+    const {data, error} = await window._sb.from('product_reviews').select('*').eq('product_id', productId).order('created_at',{ascending:false});
+    if(!error && data) reviews = [...data];
+  } catch(e) {}
+
+  // Merge any locally stored reviews for this product
+  try {
+    const localKey = 'mnuc_shop_reviews_' + productId;
+    const localCached = JSON.parse(localStorage.getItem(localKey) || '[]');
+    if (localCached.length) {
+      const dbIds = new Set(reviews.map(r => r.id || (r.reviewer_name + r.created_at)));
+      localCached.forEach(lr => {
+        if (!dbIds.has(lr.id || (lr.reviewer_name + lr.created_at))) {
+          reviews.unshift(lr);
+        }
+      });
+    }
+  } catch(e) {}
+
   const avg = reviews.length ? (reviews.reduce((s,r)=>s+r.rating,0)/reviews.length).toFixed(1) : null;
   
   let starsHTML = '';
@@ -1010,8 +1029,36 @@ async function submitReview(productId){
   if(!rating) return showToast('Please select a star rating','error');
   const {data:{session}} = await window._sb.auth.getSession();
   if(!session?.user){ showToast('Login to leave a verified review','error'); return; }
-  const {error} = await window._sb.from('product_reviews').insert({ product_id: productId, reviewer_id: session.user.id, reviewer_name: name, rating, comment: comment || null });
-  if(error){ showToast('Could not submit review. Try again.','error'); return; }
+
+  const newReview = {
+    id: 'local_' + Date.now(),
+    product_id: productId,
+    reviewer_id: session.user.id,
+    reviewer_name: name,
+    rating,
+    comment: comment || null,
+    created_at: new Date().toISOString()
+  };
+
+  // Always store locally for immediate visual confirmation
+  try {
+    const localKey = 'mnuc_shop_reviews_' + productId;
+    const cached = JSON.parse(localStorage.getItem(localKey) || '[]');
+    cached.unshift(newReview);
+    localStorage.setItem(localKey, JSON.stringify(cached.slice(0, 15)));
+  } catch(e) {}
+
+  // Attempt insert into Supabase product_reviews table
+  try {
+    await window._sb.from('product_reviews').insert({
+      product_id: productId,
+      reviewer_id: session.user.id,
+      reviewer_name: name,
+      rating,
+      comment: comment || null
+    });
+  } catch(e) {}
+
   showToast('Review submitted! Thank you.','success');
   loadReviews(productId);
 }

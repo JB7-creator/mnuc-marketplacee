@@ -81,7 +81,7 @@
         <button class="btn btn-primary btn-full" id="login-btn" type="button">Sign In</button>
       </div>
 
-      <div class="auth-switch">Don't have an account? <a href="signup.html">Create one free -></a></div>
+      <div class="auth-switch">Don't have an account? <a href="signup.html">Join for free &rarr;</a></div>
     </div>
   </main>
 </div>
@@ -154,6 +154,7 @@
     if (!email || !pass) { window.toast('Please fill in all fields.', 'error'); return; }
     var btn = document.getElementById('login-btn');
     btn.disabled = true; btn.textContent = 'Signing in...';
+    window.topProgress?.start(55);
     setAuthStatus('Checking your account...', 'info');
     try {
       var result = await window._sb.auth.signInWithPassword({ email: email, password: pass });
@@ -161,14 +162,18 @@
       var user = result.data && result.data.user;
       if (user && !user.email_confirmed_at) {
         await window._sb.auth.signOut();
+        window.topProgress?.done();
         setAuthStatus('Please verify your email first. Check your inbox for the confirmation link.', 'error');
         window.toast('Check your email and click the verification link before logging in.', 'error', 7000);
         btn.disabled = false; btn.textContent = 'Sign In';
         return;
       }
+      window.topProgress?.set(90);
       setAuthStatus('Login successful! Taking you to MNUC Market...', 'success');
       await redirectAfterAuth(user);
+      window.topProgress?.done();
     } catch(e) {
+      window.topProgress?.done();
       var message = authErrorMessage(e);
       setAuthStatus(message, 'error');
       window.toast(message, 'error', 6500);
@@ -178,6 +183,7 @@
 
   // ── Google OAuth ───────────────────────────────────────────
   document.getElementById('google-btn').onclick = async function() {
+    window.topProgress?.start(50);
     setAuthStatus('Opening Google sign-in...', 'info');
     var nextParam = new URLSearchParams(window.location.search).get('next');
     var redirectTarget = window.location.origin + '/index.html' + (nextParam ? '?next=' + encodeURIComponent(nextParam) : '');
@@ -188,6 +194,7 @@
       }
     });
     if (result.error) {
+      window.topProgress?.done();
       var msg = authErrorMessage(result.error);
       setAuthStatus(msg, 'error');
       window.toast(msg, 'error', 6500);

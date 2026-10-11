@@ -171,8 +171,10 @@
         <a class="hp-see-all" href="browse.html">View all</a>
       </div>
       <div class="listings-grid" id="recent-listings">
-        <div class="skeleton-card"></div><div class="skeleton-card"></div>
-        <div class="skeleton-card"></div><div class="skeleton-card"></div>
+        <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line short"></div><div class="skeleton-line"></div><div class="skeleton-line price"></div></div></div>
+        <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line short"></div><div class="skeleton-line"></div><div class="skeleton-line price"></div></div></div>
+        <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line short"></div><div class="skeleton-line"></div><div class="skeleton-line price"></div></div></div>
+        <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line short"></div><div class="skeleton-line"></div><div class="skeleton-line price"></div></div></div>
       </div>
     </div>
   </section>
@@ -300,7 +302,9 @@
         <a class="hp-see-all" href="browse.html?fresher=1">View all</a>
       </div>
       <div class="listings-grid" id="fresher-listings">
-        <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+        <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line short"></div><div class="skeleton-line"></div><div class="skeleton-line price"></div></div></div>
+        <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line short"></div><div class="skeleton-line"></div><div class="skeleton-line price"></div></div></div>
+        <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line short"></div><div class="skeleton-line"></div><div class="skeleton-line price"></div></div></div>
       </div>
     </div>
   </section>
@@ -445,9 +449,10 @@
   }
 
   /* ── Stats ── */
-  function animateCounter(el, target, duration=1400) {
+  function animateCounter(el, target) {
     if (!el) return;
     if (!target) { el.textContent = '0'; return; }
+    const duration = Math.min(750, Math.max(250, target * 25));
     const start = performance.now();
     const update = (t) => {
       const p = Math.min((t - start) / duration, 1);

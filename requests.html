@@ -44,6 +44,10 @@
 
 <div class="req-toolbar">
   <div class="container req-toolbar-inner">
+    <div class="req-search-wrap">
+      <svg class="req-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="req-search" class="req-search-input" placeholder="Search campus needs (e.g. charger, room)..." aria-label="Search requests">
+    </div>
     <div class="req-filter-pills" id="opp-filter-pills" style="display:none">
   <button class="req-pill active" data-type="">All</button>
   <button class="req-pill" data-type="internship">Internships</button>
@@ -160,14 +164,15 @@
 
     <div id="modal-form-state">
       <div class="modal-header">
+        <button type="button" class="modal-close-btn" id="modal-close-x" aria-label="Close modal">&times;</button>
         <div class="modal-title" id="modal-title">Post a Request</div>
-        <p class="modal-sub">Free to post · Other students and sellers will contact you directly</p>
+        <p class="modal-sub">Free to post · Students and sellers will contact you directly on WhatsApp</p>
       </div>
       <div class="modal-body">
         <form id="request-form" novalidate>
           <div class="form-group">
             <label class="form-label" for="req-title">What do you need? <span class="req-mark">*</span></label>
-            <input type="text" id="req-title" class="form-input" placeholder="e.g. Single bedsitter near MNUC gate, HP charger (blue pin)..." maxlength="120" required>
+            <input type="text" id="req-title" class="form-input" placeholder="e.g. Single bedsitter near Gate A, HP charger (blue pin)..." maxlength="120" required>
             <div class="form-hint" id="title-count">0 / 120 characters</div>
           </div>
 
@@ -192,15 +197,26 @@
             </div>
           </div>
 
-          <div class="form-group">
-            <label class="form-label" for="req-desc">More details <span class="label-muted">(optional)</span></label>
-            <textarea id="req-desc" class="form-input" rows="3" placeholder="Budget, location on campus, condition, timeframe... the more detail, the faster you'll get a response."></textarea>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="req-budget">Budget willing to pay (KES) <span class="label-muted">(optional)</span></label>
+              <input type="number" id="req-budget" class="form-input" placeholder="e.g. 1200" min="0">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="req-location">Hostel or Campus Gate <span class="label-muted">(optional)</span></label>
+              <input type="text" id="req-location" class="form-input" placeholder="e.g. Gate A, Mutomo, Riverside, Hall 3" maxlength="60">
+            </div>
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="req-contact">Your contact (WhatsApp or phone) <span class="label-muted">(optional)</span></label>
-            <input type="text" id="req-contact" class="form-input" placeholder="07XXXXXXXX">
-            <div class="form-hint">Shown on your request as a WhatsApp button, so anyone can message you</div>
+            <label class="form-label" for="req-desc">More details <span class="label-muted">(optional)</span></label>
+            <textarea id="req-desc" class="form-input" rows="3" placeholder="Condition, timeframe, specific brand... the more detail, the faster someone will fulfill it."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="req-contact">Your WhatsApp / Phone <span class="req-mark">*</span></label>
+            <input type="tel" id="req-contact" class="form-input" placeholder="07XXXXXXXX or 01XXXXXXXX" required>
+            <div class="form-hint">Used for the 1-tap WhatsApp button so students can fulfill your request instantly</div>
           </div>
 
           <div class="form-group">
@@ -328,13 +344,37 @@ function isToday(d) {
   return dt.getDate()===now.getDate() && dt.getMonth()===now.getMonth() && dt.getFullYear()===now.getFullYear();
 }
 
+let currentUser = null;
+let activeSearch = '';
+
+function prefillUser() {
+  if (!currentUser) return;
+  const nameInput = document.getElementById('req-name');
+  if (nameInput && !nameInput.value) {
+    nameInput.value = currentUser.user_metadata?.full_name || currentUser.email?.split('@')[0] || '';
+  }
+  const contactInput = document.getElementById('req-contact');
+  if (contactInput && !contactInput.value && currentUser.user_metadata?.phone) {
+    contactInput.value = currentUser.user_metadata.phone;
+  }
+}
+
 function initNav() {
   if (typeof renderNavbar !== 'function') { setTimeout(initNav, 50); return; }
   if (sb?.auth) {
-    sb.auth.onAuthStateChange((_e, session) => {
-      const navUser = session?.user ? sbUserToNavUser(session.user) : null;
+    sb.auth.getSession().then(({ data: { session } }) => {
+      currentUser = session?.user || null;
+      const navUser = currentUser ? sbUserToNavUser(currentUser) : null;
       renderNavbar(navUser);
       renderFooter();
+      prefillUser();
+    });
+    sb.auth.onAuthStateChange((_e, session) => {
+      currentUser = session?.user || null;
+      const navUser = currentUser ? sbUserToNavUser(currentUser) : null;
+      renderNavbar(navUser);
+      renderFooter();
+      prefillUser();
     });
     renderNavbar(null);
     renderFooter();
@@ -388,6 +428,7 @@ async function loadRequests(reset = true) {
       .range(currentPage * PAGE_SIZE, (currentPage + 1) * PAGE_SIZE - 1);
 
     if (activeFilter) query = query.eq('category', activeFilter);
+    if (activeSearch) query = query.or(`title.ilike.%${activeSearch}%,description.ilike.%${activeSearch}%`);
 
     const { data: rows, error, count } = await query;
     if (error) throw error;
@@ -396,19 +437,19 @@ async function loadRequests(reset = true) {
     if (moreBtn) moreBtn.classList.toggle('hidden', !hasMore);
 
     if (!rows?.length && reset) {
-      if (!activeFilter) {
-        // Show two realistic campus seeds as examples when DB is empty
+      if (!activeFilter && !activeSearch) {
+        // Show realistic campus seeds as examples when DB is empty
         const SEED_REQUESTS = [
-          { id: 'seed-1', title: 'Need HP 65W Blue-Pin Laptop Charger urgently', category: 'electronics', status: 'urgent', contact: '0716356483', budget: 'KES 1,200', posted_by: 'Brian K. (BIT Yr 2)', description: 'My laptop charger blew out during revision week. Looking for an original HP smart AC adapter (4.5mm blue pin) today around Mutomo or Campus Gate B.' },
-          { id: 'seed-2', title: 'Looking for single bedsitter near Campus Gate A', category: 'rentals', status: 'open', contact: '0702032363', budget: 'KES 5,500/mo', posted_by: 'Faith M.', description: 'Looking for a secure bedsitter with reliable water and individual token meter within walking distance to Gate A. Ready to move in before next semester starts.' }
+          { id: 'seed-1', title: 'Need HP 65W Blue-Pin Laptop Charger urgently', category: 'electronics', status: 'urgent', contact: '0716356483', budget: 1200, location: 'Gate B / Mutomo', posted_by: 'Brian K. (BIT Yr 2)', description: 'My laptop charger blew out during revision week. Looking for an original HP smart AC adapter (4.5mm blue pin) today around Mutomo or Campus Gate B.' },
+          { id: 'seed-2', title: 'Looking for single bedsitter near Campus Gate A', category: 'rentals', status: 'open', contact: '0702032363', budget: 5500, location: 'Gate A', posted_by: 'Faith M.', description: 'Looking for a secure bedsitter with reliable water and individual token meter within walking distance to Gate A. Ready to move in before next semester starts.' }
         ];
         listEl.innerHTML = SEED_REQUESTS.map(r => renderRequestCard(r)).join('');
       } else {
         listEl.innerHTML = `
           <div class="req-empty">
             <div class="empty-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div>
-            <h3>No requests in this category</h3>
-            <p>Try a different category or post the first request here.</p>
+            <h3>No matching requests found</h3>
+            <p>Try a different keyword or category, or post this request yourself.</p>
             <button class="btn btn-primary" onclick="openModal()">+ Post a Request</button>
           </div>`;
       }
@@ -431,34 +472,97 @@ function renderRequestCard(r) {
   const urgCls = isUrg ? 'req-status-urgent' : 'req-status-open';
   const urgLbl = isUrg ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Urgent' : '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Open';
   
-  const contactBtn = r.contact ? `
-    <button class="btn btn-wa btn-sm" data-contact="${sanitize(r.contact)}" data-title="${sanitize(r.title)}" onclick="contactSeller(this.dataset.contact,this.dataset.title)">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.557 4.122 1.533 5.856L.057 24l6.304-1.653A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
-      WhatsApp
+  const budgetBadge = r.budget ? `<span class="req-budget-tag">💰 KES ${Number(r.budget).toLocaleString()}</span>` : '';
+  const locBadge = r.location ? `<span class="req-loc-tag">📍 ${sanitize(r.location)}</span>` : '';
+
+  const cleanPhone = String(r.contact || '').replace(/\D/g, '');
+  const hasPhone = cleanPhone.length >= 9;
+
+  const fulfillBtn = hasPhone ? `
+    <button class="btn-fulfill" onclick="fulfillRequest('${sanitize(r.contact)}', '${sanitize(r.title)}', '${r.budget || ''}', '${sanitize(r.posted_by || '')}')">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      I Have This
+    </button>` : `
+    <span class="label-muted" style="font-size:0.75rem">No contact</span>`;
+
+  const shareBtn = `
+    <button class="btn-share-req" onclick="shareRequest('${sanitize(r.title)}', '${r.budget || ''}')" title="Share to WhatsApp group">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.557 4.122 1.533 5.856L.057 24l6.304-1.653A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+      Share
+    </button>`;
+
+  const isOwner = currentUser?.id && r.user_id === currentUser.id;
+  const resolveBtn = isOwner ? `
+    <button class="btn-resolve" onclick="resolveRequest('${r.id}')" title="Mark this request as fulfilled">
+      ✓ Resolved
     </button>` : '';
 
   return `
-    <div class="req-card">
+    <div class="req-card" id="req-card-${r.id}">
       <div class="req-card-top">
         <div class="req-cat-icon" style="background:${cat.bg}; color:${cat.color}">${catSvg}</div>
         <div class="req-card-meta">
           <div class="req-card-title">${sanitize(r.title)}</div>
           <div class="req-card-byline">
-            <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> ${sanitize(r.posted_by || 'Anonymous')}</span>
+            <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> ${sanitize(r.posted_by || 'Campus Student')}</span>
             <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> ${timeAgo(r.created_at)}</span>
           </div>
         </div>
       </div>
       ${r.description ? `<div class="req-card-desc">${sanitize(r.description)}</div>` : ''}
+      ${(budgetBadge || locBadge) ? `<div class="req-badges-row">${budgetBadge}${locBadge}</div>` : ''}
       <div class="req-card-bottom">
         <div class="req-card-tags">
           <span class="req-cat-pill ${cat.pillCls}">${sanitize(r.category || 'other')}</span>
           <span class="req-status-badge ${urgCls}">${urgLbl}</span>
         </div>
-        ${contactBtn}
+        <div class="req-card-actions">
+          ${resolveBtn}
+          ${shareBtn}
+          ${fulfillBtn}
+        </div>
       </div>
     </div>`;
 }
+
+window.fulfillRequest = function(contact, title, budget, name) {
+  if (!contact) {
+    notify('No phone number provided for this request.', 'info');
+    return;
+  }
+  let clean = String(contact).replace(/\D/g, '');
+  if (clean.startsWith('0')) clean = '254' + clean.slice(1);
+  if (!clean.startsWith('254') && clean.length === 9) clean = '254' + clean;
+
+  const budgetText = budget ? ` (Budget: KES ${Number(budget).toLocaleString()})` : '';
+  const greeting = name && name !== 'Anonymous' && name !== 'Campus Student' ? `Hi ${name}!` : 'Hi!';
+  const text = encodeURIComponent(`${greeting} Saw your request on MNUC Market: "${title}"${budgetText}. I have this available near campus right now. Can I bring it over?`);
+
+  window.open(`https://wa.me/${clean}?text=${text}`, '_blank', 'noopener,noreferrer');
+};
+
+window.shareRequest = function(title, budget) {
+  const budgetText = budget ? ` (Budget: KES ${Number(budget).toLocaleString()})` : '';
+  const shareText = encodeURIComponent(`🚨 Student Request on MNUC Market:\n"${title}"${budgetText}\n\nHave this? Fulfill it and earn M-Pesa on campus:\nhttps://mnucmarketplace.me/requests.html`);
+  window.open(`https://wa.me/?text=${shareText}`, '_blank', 'noopener,noreferrer');
+};
+
+window.resolveRequest = async function(id) {
+  if (!id || !sb) return;
+  if (!confirm('Mark this request as fulfilled/resolved? It will be archived from the board.')) return;
+  try {
+    const { error } = await sb.from('student_requests').update({
+      status: 'fulfilled',
+      fulfilled_at: new Date().toISOString()
+    }).eq('id', id);
+    if (error) throw error;
+    document.getElementById(`req-card-${id}`)?.remove();
+    notify('Request marked as resolved! 🎉', 'success');
+    loadStats();
+  } catch(e) {
+    notify('Could not update request: ' + e.message, 'error');
+  }
+};
 
 async function loadStats() {
   if (!sb) return;
@@ -723,10 +827,21 @@ document.getElementById('opp-form')?.addEventListener('submit', async function(e
 });
 
 if (location.hash.startsWith('#opportunities')) switchBoard('jobs');
+document.getElementById('modal-close-x')?.addEventListener('click', closeModal);
 document.getElementById('modal-backdrop')?.addEventListener('click', e => {
   if (e.target === document.getElementById('modal-backdrop')) closeModal();
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ── Search with debounce ──
+let searchTimer = null;
+document.getElementById('req-search')?.addEventListener('input', function() {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    activeSearch = this.value.trim();
+    loadRequests(true);
+  }, 280);
+});
 
 document.getElementById('req-title')?.addEventListener('input', function() {
   document.getElementById('title-count').textContent = `${this.value.length} / 120 characters`;
@@ -738,9 +853,20 @@ document.getElementById('request-form')?.addEventListener('submit', async functi
 
   const titleVal = document.getElementById('req-title').value.trim();
   const catVal = document.getElementById('req-category').value;
+  const contactVal = document.getElementById('req-contact').value.trim();
+  const rawBudget = document.getElementById('req-budget')?.value;
+  const budgetVal = rawBudget && !isNaN(rawBudget) ? Number(rawBudget) : null;
+  const locVal = document.getElementById('req-location')?.value.trim() || null;
 
   if (!titleVal) { notify('Please describe what you need.', 'error'); document.getElementById('req-title').focus(); return; }
   if (!catVal) { notify('Please select a category.', 'error'); document.getElementById('req-category').focus(); return; }
+  
+  const cleanPhone = contactVal.replace(/\D/g, '');
+  if (!contactVal || cleanPhone.length < 9) {
+    notify('Please enter a valid WhatsApp or phone number so students can contact you.', 'error');
+    document.getElementById('req-contact').focus();
+    return;
+  }
 
   const btn = document.getElementById('submit-btn');
   btn.disabled = true;
@@ -748,11 +874,14 @@ document.getElementById('request-form')?.addEventListener('submit', async functi
 
   try {
     const payload = {
+      user_id: currentUser?.id || null,
       title: titleVal,
       category: catVal,
+      budget: budgetVal,
+      location: locVal,
       description: document.getElementById('req-desc').value.trim() || null,
-      posted_by: document.getElementById('req-name').value.trim() || 'Anonymous',
-      contact: document.getElementById('req-contact').value.trim() || null,
+      posted_by: document.getElementById('req-name').value.trim() || 'Campus Student',
+      contact: contactVal,
       status: document.querySelector('input[name="urgency"]:checked')?.value || 'open'
     };
 

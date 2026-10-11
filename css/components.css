@@ -134,17 +134,32 @@
   box-shadow: var(--shadow-lg);
 }
 
-/* Skeletons */
-.skeleton-card { border-radius: var(--radius-lg); background: var(--white); overflow: hidden; border: 1px solid var(--border); }
-.skeleton-img, .skeleton-line { background: #EAEAEA; }
-.skeleton-img { height: 220px; }
-.skeleton-body { padding: 16px; display: grid; gap: 12px; }
-.skeleton-line { height: 14px; border-radius: 99px; width: 100%; }
-.skeleton-line.short { width: 60%; }
+/* Skeletons — Linear/Stripe Encapsulated Micro-Shimmer */
+.skeleton-card { 
+  position: relative; 
+  border-radius: var(--radius-lg); 
+  background: var(--white); 
+  overflow: hidden; 
+  border: 1px solid var(--border); 
+  box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+}
+.skeleton-img, .skeleton-line { 
+  position: relative; 
+  overflow: hidden; 
+  background: #F1F4F9; 
+}
+.skeleton-img { height: 200px; width: 100%; }
+.skeleton-body { padding: 16px; display: grid; gap: 10px; }
+.skeleton-line { height: 12px; border-radius: 99px; width: 100%; }
+.skeleton-line.short { width: 55%; }
+.skeleton-line.price { width: 35%; height: 15px; }
 .skeleton-img::after, .skeleton-line::after {
-  content: ''; position: absolute; inset: 0; transform: translateX(-100%);
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
-  animation: skeletonSweep 1.5s infinite;
+  content: ''; 
+  position: absolute; 
+  inset: 0; 
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent);
+  animation: skeletonSweep 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 /* WhatsApp Button */
 .btn-wa { background: var(--green); color: var(--white); }

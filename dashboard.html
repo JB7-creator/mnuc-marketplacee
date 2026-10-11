@@ -143,15 +143,6 @@
           <a href="post.html" class="btn btn-primary">+ Post Listing</a>
         </div>
 
-        <div class="verification-banner hidden" id="verify-banner">
-          <div class="verify-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-          </div>
-          <div>
-            <strong>Verify your account</strong>
-            <p>Your admission number is saved but admin approval is pending. Verified sellers get a trust badge on listings.</p>
-          </div>
-        </div>
 
         <div class="stats-grid">
           <div class="stat-card">
@@ -641,7 +632,6 @@ function p9UpdateChrome(){
     badge.textContent = verified ? 'Verified seller — badge active on all listings.' : 'Verification pending admin approval.'; 
     badge.classList.toggle('verified', verified); 
   }
-  document.getElementById('verify-banner')?.classList.toggle('hidden',verified);
 }
 
 /* ── Avatar gradient pool ── */

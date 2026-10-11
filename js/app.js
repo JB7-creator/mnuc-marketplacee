@@ -5,6 +5,58 @@
 //       are defined in config.js — do NOT redeclare them here.
 // ============================================================
 
+// ── Instant Top Progress Loader (Linear / Stripe style) ──────
+const topProgress = (function() {
+  let bar = null;
+  function getBar() {
+    if (typeof document === 'undefined') return null;
+    if (!bar) {
+      bar = document.getElementById('app-progress-bar');
+      if (!bar && document.body) {
+        bar = document.createElement('div');
+        bar.id = 'app-progress-bar';
+        document.body.prepend(bar);
+      }
+    }
+    return bar;
+  }
+  return {
+    start: function(pct = 35) {
+      const b = getBar();
+      if (!b) return;
+      b.classList.remove('done');
+      b.style.opacity = '1';
+      b.style.width = pct + '%';
+    },
+    set: function(pct) {
+      const b = getBar();
+      if (!b) return;
+      b.style.width = pct + '%';
+    },
+    done: function() {
+      const b = getBar();
+      if (!b) return;
+      b.style.width = '100%';
+      setTimeout(() => {
+        b.classList.add('done');
+        setTimeout(() => {
+          b.style.width = '0%';
+        }, 350);
+      }, 150);
+    }
+  };
+})();
+if (typeof window !== 'undefined') {
+  window.topProgress = topProgress;
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => topProgress.start(45));
+    } else {
+      topProgress.start(45);
+    }
+  }
+}
+
 // ── Admin contact (app.js-only, not a duplicate of config.js) ─
 const ADMIN_CONTACT = {
   name:    'JBEECREATIONS',
@@ -850,12 +902,12 @@ function updateNavAuthArea(user) {
     area.innerHTML = `
       <a href="dashboard.html?tab=saved" class="nav-icon-link" title="Wishlist" aria-label="Wishlist">${iconHTML('heart')}</a>
       <a href="login.html" class="btn btn-secondary btn-sm">Login</a>
-      <a href="signup.html" class="btn btn-primary btn-sm">Join Free</a>`;
+      <a href="signup.html" class="btn btn-primary btn-sm">Join for free</a>`;
 
     if (mobileSlot) {
       mobileSlot.innerHTML = `
         <a href="login.html">${iconHTML('user')} Login</a>
-        <a href="signup.html">${iconHTML('plus')} Join Free</a>`;
+        <a href="signup.html">${iconHTML('plus')} Join for free</a>`;
     }
   }
 }
@@ -1405,22 +1457,25 @@ if (typeof document !== 'undefined') {
 
     if (window._sb) {
       // ── Load session immediately on boot — kills the flash ──
-    window._sb.auth.getSession().then(({ data: { session } }) => {
-  const user = session?.user;
-  if (user && !user.email_confirmed_at) {
-    window._sb.auth.signOut();
-    renderNavbar(null);
-    document.body.classList.add('loaded');
-    return;
-  }
-  const navUser = user ? sbUserToNavUser(user) : null;
-  renderNavbar(navUser);
-  document.body.classList.add('loaded');
-  if (user) { registerServiceWorker(); enforceProfileCompletion(user); }
-}).catch(() => {
+      window._sb.auth.getSession().then(({ data: { session } }) => {
+        const user = session?.user;
+        if (user && !user.email_confirmed_at) {
+          window._sb.auth.signOut();
+          renderNavbar(null);
+          document.body.classList.add('loaded');
+          window.topProgress?.done();
+          return;
+        }
+        const navUser = user ? sbUserToNavUser(user) : null;
+        renderNavbar(navUser);
+        document.body.classList.add('loaded');
+        window.topProgress?.done();
+        if (user) { registerServiceWorker(); enforceProfileCompletion(user); }
+      }).catch(() => {
         // Never sign out on error — just show logged-out navbar silently
         renderNavbar(null);
         document.body.classList.add('loaded');
+        window.topProgress?.done();
       });
 
       // ── Keep navbar in sync on auth state changes ──
@@ -1428,9 +1483,11 @@ if (typeof document !== 'undefined') {
         const navUser = session?.user ? sbUserToNavUser(session.user) : null;
         renderNavbar(navUser);
         document.body.classList.add('loaded');
+        window.topProgress?.done();
       });
     } else {
       document.body.classList.add('loaded');
+      window.topProgress?.done();
     }
   });
 }
@@ -1994,6 +2051,7 @@ if (typeof module !== 'undefined' && module.exports) {
 if (typeof window !== 'undefined' && typeof document !== 'undefined') {
   setTimeout(function() {
     if (document.body) document.body.classList.add('loaded');
+    window.topProgress?.done();
   }, 800);
 }
 // ── Show/hide password toggle ─────────────────────────────────
