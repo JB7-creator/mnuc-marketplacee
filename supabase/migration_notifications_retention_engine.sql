@@ -181,7 +181,7 @@ BEGIN
 
     v_clean_title := LEFT(COALESCE(NEW.title, 'Past Examination Paper'), 60);
     v_clean_course := COALESCE(NEW.course_name, '');
-    v_clean_unit := COALESCE(NEW.course_code, NEW.unit_code, '');
+    v_clean_unit := COALESCE(NEW.course_code, '');
 
     -- Targeted Curiosity Loop:
     -- Find up to 40 students whose course matches this paper's course or unit code
@@ -197,19 +197,22 @@ BEGIN
         )
       ORDER BY p.updated_at DESC
       LIMIT 40
-    LOOP
-      PERFORM public.notify_user(
-        v_target_user.id,
-        'paper_approved',
-        CASE 
-          WHEN v_clean_unit != '' THEN 'New Vault drop: ' || v_clean_unit || ' past paper'
-          ELSE 'New paper uploaded for ' || COALESCE(v_target_user.course, 'your course')
-        END,
-        v_clean_title || ' was just verified in the Vault. Download before your upcoming CAT or revision.',
-        '/vault.html?q=' || urlencode(COALESCE(v_clean_unit, v_clean_title)),
-        jsonb_build_object('paper_id', NEW.id, 'course_code', v_clean_unit)
-      );
+      BEGIN
+        PERFORM public.notify_user(
+          v_target_user.id,
+          'paper_approved',
+          CASE 
+            WHEN v_clean_unit != '' THEN 'New Vault drop: ' || v_clean_unit || ' past paper'
+            ELSE 'New paper uploaded for ' || COALESCE(v_target_user.course, 'your course')
+          END,
+          v_clean_title || ' was just verified in the Vault. Download before your upcoming CAT or revision.',
+          '/vault.html?q=' || replace(COALESCE(v_clean_unit, v_clean_title), ' ', '+'),
+          jsonb_build_object('paper_id', NEW.id, 'course_code', v_clean_unit)
+        );
+      EXCEPTION WHEN OTHERS THEN NULL;
+      END;
     END LOOP;
+
 
   ELSIF (TG_OP = 'UPDATE' AND OLD.is_approved = true AND NEW.is_approved = false) THEN
     -- If rejected / unapproved

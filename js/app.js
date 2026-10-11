@@ -466,19 +466,27 @@ function listingCardHTML(item) {
   const promotedBadge = item.promoted
     ? `<span class="listing-badge promoted">Featured</span>`
     : '';
+  const isVerified = Boolean(item.sellerVerified || item.seller_verified);
+  const verifiedBadge = isVerified
+    ? `<span class="listing-badge verified" title="Verified Student Seller"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Verified</span>`
+    : '';
 
   const waPhone = item.sellerPhone || item.seller_phone || '';
+  const priceSub = item.priceType && item.priceType !== 'item' && item.priceType !== 'piece'
+    ? ` <small class="text-muted text-xs">/${safe(item.priceType)}</small>`
+    : '';
 
   return `
     <a href="listing.html?id=${encodeURIComponent(item.id)}" class="listing-card">
       <div class="listing-image-wrap">
         ${imageHTML}
         ${promotedBadge}
+        ${verifiedBadge}
         ${savedBtn}
       </div>
       <div class="listing-body">
         <div class="listing-title">${safe(item.title)}</div>
-        <div class="listing-price">${money}</div>
+        <div class="listing-price">${money}${priceSub}</div>
         <div class="listing-meta">
           ${item.condition ? `<span class="meta-tag">${safe(item.condition)}</span>` : ''}
           ${item.category  ? `<span class="meta-tag">${safe(item.category)}</span>`  : ''}

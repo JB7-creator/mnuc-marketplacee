@@ -164,9 +164,15 @@
         </div>
 
         <!-- ═══ Who's Active Strip ═══ -->
+        <!-- ═══ Suggested For You / Campus Network ═══ -->
         <div class="activity-section">
-          <div class="activity-section-label">Who's Active</div>
-       
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+            <div class="activity-section-label" style="margin-bottom:0">Suggested For You</div>
+            <a href="search-students.html" class="dash-card-link" style="font-size:0.75rem;font-weight:700">Find Students →</a>
+          </div>
+          <div class="activity-who-active-strip" id="activity-who-active-strip">
+            <div class="loading-screen" style="min-height:70px;width:100%"><div class="loader"></div></div>
+          </div>
         </div>
 
         <!-- ═══ Activity Feed ═══ -->
@@ -183,9 +189,6 @@
 
           <div id="activity-feed-items"><div class="loading-screen" style="min-height:80px"><div class="loader"></div></div></div>
         </div>
-          <div class="activity-who-active-strip" id="activity-who-active-strip">
-            <div class="loading-screen" style="min-height:70px;width:100%"><div class="loader"></div></div>
-          </div>
         <!-- Recent Listings -->
         <div class="card dash-card">
           <div class="dash-card-head">
@@ -646,29 +649,45 @@ const P9_GRAD_POOL = [
 ];
 function p9Grad(str){ let h=0; for(const c of String(str||'')) h=(h*31+c.charCodeAt(0))&0xffffffff; return P9_GRAD_POOL[Math.abs(h)%P9_GRAD_POOL.length]; }
 
-/* ── Who's Active Strip ── */
+/* ── Who's Active / Suggested For You Strip ── */
 async function p9LoadWhoActive(){
   const el = document.getElementById('activity-who-active-strip');
   if(!el) return;
   try{
-    const { data } = await sb9
+    const myId = phase9User?.id;
+    let myCourse = '';
+    if(myId){
+      const { data: myProf } = await sb9.from('profiles').select('course').eq('id', myId).maybeSingle();
+      myCourse = myProf?.course || '';
+    }
+
+    let query = sb9
       .from('profiles')
-      .select('id,full_name,username,avatar_url,is_banned')
-      .eq('is_banned', false)
-      .order('updated_at', { ascending: false })
-      .limit(10);
+      .select('id,full_name,username,avatar_url,course,year_of_study,is_banned')
+      .eq('is_banned', false);
+
+    if(myId) query = query.neq('id', myId);
+
+    // If user has a course, boost coursemates first
+    let { data } = await query.order('reputation_points', { ascending: false }).limit(16);
+
+    if(data?.length && myCourse){
+      data.sort((a,b) => (b.course === myCourse ? 1 : 0) - (a.course === myCourse ? 1 : 0));
+    }
+
     if(!data?.length){ el.innerHTML = ''; return; }
-    el.innerHTML = data.map((p,i) => {
+    el.innerHTML = data.slice(0, 10).map((p,i) => {
       const name = p.full_name || p.username || 'Student';
       const ini  = p9Init2(name);
       const grad = p9Grad(p.id);
-      const isActive = i < 4;
+      const isPeer = myCourse && p.course === myCourse;
       const av = p.avatar_url
         ? `<img src="${p9Safe(p9Img(p.avatar_url,80))}" alt="${p9Safe(name)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`
         : ini;
-      return `<a class="activity-avatar-link" href="profile.html?id=${p9Safe(p.id)}">
-        <div class="activity-avatar${isActive?' active':''}" style="background:${grad}">${av}</div>
+      return `<a class="activity-avatar-link" href="profile.html?id=${p9Safe(p.id)}" title="${p9Safe(name)}${p.course?' · '+p9Safe(p.course):''}">
+        <div class="activity-avatar${isPeer?' active':''}" style="background:${grad}">${av}</div>
         <span class="activity-avatar-name">${p9Safe(name.split(' ')[0])}</span>
+        ${isPeer ? '<span style="font-size:8px;font-weight:700;color:var(--mnuc-gold);line-height:1">Class</span>' : ''}
       </a>`;
     }).join('');
   } catch(e){ el.innerHTML = ''; }

@@ -4,78 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Find Students — MNUC Market</title>
-<meta name="description" content="Connect with MNUC students, follow sellers, and build your campus network.">
+<meta name="description" content="Connect with MNUC students, follow sellers in your course, and get first access to campus deals.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230E2040'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-size='46' font-family='Arial' font-weight='700' fill='%23C9A227'%3EM%3C/text%3E%3C/svg%3E">
 <meta name="theme-color" content="#0E2040">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=mvp-search-1">
-<style>
-  .ss-intent-tabs {
-    display: flex;
-    gap: 8px;
-    margin-top: 18px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .ss-intent-tab {
-    background: rgba(255, 255, 255, 0.08);
-    color: rgba(255, 255, 255, 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 999px;
-    padding: 7px 16px;
-    font-size: 0.84rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .ss-intent-tab:hover {
-    background: rgba(255, 255, 255, 0.16);
-    color: #fff;
-    border-color: rgba(255, 255, 255, 0.3);
-  }
-  .ss-intent-tab.active {
-    background: var(--mnuc-gold, #C9A227);
-    color: #0E2040;
-    border-color: var(--mnuc-gold, #C9A227);
-    font-weight: 700;
-  }
-  .ss-card-perks {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.75rem;
-    color: var(--text-muted, #64748b);
-    margin-top: 6px;
-    background: rgba(0, 0, 0, 0.03);
-    padding: 4px 8px;
-    border-radius: 6px;
-  }
-  .ss-card-perks svg {
-    flex-shrink: 0;
-    color: #059669;
-  }
-  .ss-feed-banner {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    padding: 12px 16px;
-    margin-bottom: 20px;
-    font-size: 0.88rem;
-    color: #334155;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .ss-feed-banner strong {
-    color: var(--mnuc-navy, #0E2040);
-  }
-</style>
+<link rel="stylesheet" href="css/style.css?v=mvp-search-5">
 </head>
 <body class="search-page">
 
@@ -83,80 +18,91 @@
 
 <header class="ss-hero">
   <div class="ss-hero-content">
-    <span class="ss-kicker">MNUC Campus Directory</span>
-    <h1>Your Trusted Campus Network</h1>
-    <p>Follow sellers in your department to get instant alerts on deals, academic drops, and course essentials.</p>
+    <span class="ss-kicker">MNUC Campus Network</span>
+    <h1>Find Your People</h1>
+    <p>Follow coursemates. Get first alerts on their deals, notes &amp; drops before anyone else.</p>
     
     <div class="ss-search-wrap">
-      <svg class="ss-search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
-      <input type="text" id="ss-search-input" placeholder="Search by name, course, or username..." autocomplete="off">
+      <svg class="ss-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+      <input type="text" id="ss-search-input" placeholder="Name, course, or username..." autocomplete="off" inputmode="search">
     </div>
     
-    <!-- Intent Tabs: Curated feeds based on value proposition -->
+    <!-- Intent Tabs: Curated feeds by value proposition (TikTok-style category bar) -->
     <div class="ss-intent-tabs" id="ss-intent-tabs">
-      <button class="ss-intent-tab active" data-intent="all" type="button">All Community</button>
-      <button class="ss-intent-tab" data-intent="coursemates" type="button" id="tab-coursemates">My Course Peers</button>
+      <button class="ss-intent-tab active" data-intent="all" type="button">All</button>
+      <button class="ss-intent-tab" data-intent="coursemates" type="button" id="tab-coursemates">My Course</button>
       <button class="ss-intent-tab" data-intent="sellers" type="button">Active Sellers</button>
-      <button class="ss-intent-tab" data-intent="trusted" type="button">Trusted & Verified</button>
+      <button class="ss-intent-tab" data-intent="trusted" type="button">Trusted</button>
       <button class="ss-intent-tab" data-intent="following" type="button" id="tab-following">Following (<span id="ss-following-count">0</span>)</button>
     </div>
 
-    <div class="ss-live-count" id="ss-live-count">Loading campus network...</div>
+    <div class="ss-live-count" id="ss-live-count">Loading...</div>
   </div>
 </header>
 
+<!-- Sticky filter bar: horizontal scroll pill row on mobile -->
 <div class="ss-filter-bar">
   <div class="ss-filter-inner">
     <select class="ss-filter-select" id="ss-filter-course">
       <option value="">All Courses</option>
       <option value="Computer Science">Computer Science</option>
-      <option value="Information Technology">Information Technology</option>
-      <option value="Business Administration">Business Administration</option>
+      <option value="Information Technology">IT</option>
+      <option value="Business Administration">Business Admin</option>
       <option value="Accounting">Accounting</option>
       <option value="Economics">Economics</option>
       <option value="Nursing">Nursing</option>
       <option value="Education">Education</option>
       <option value="Law">Law</option>
       <option value="Engineering">Engineering</option>
-      <option value="Hospitality Management">Hospitality Management</option>
+      <option value="Hospitality Management">Hospitality</option>
       <option value="Psychology">Psychology</option>
       <option value="Other">Other</option>
     </select>
     
     <select class="ss-filter-select" id="ss-filter-year">
-      <option value="">All Cohorts</option>
+      <option value="">All Years</option>
       <option value="Year 1">Year 1 (Freshers)</option>
       <option value="Year 2">Year 2</option>
       <option value="Year 3">Year 3</option>
       <option value="Year 4">Year 4 (Finalists)</option>
-      <option value="Postgraduate">Postgraduate</option>
-      <option value="Staff">Faculty / Staff</option>
+      <option value="Postgraduate">Postgrad</option>
     </select>
     
     <select class="ss-filter-select" id="ss-filter-type">
-      <option value="">All Member Types</option>
+      <option value="">All Types</option>
       <option value="student">Students</option>
       <option value="staff">Staff</option>
-      <option value="external">Verified Vendors</option>
+      <option value="external">Vendors</option>
     </select>
     
     <select class="ss-filter-select" id="ss-sort-by">
-      <option value="rep">Top Reputation Points</option>
-      <option value="listings">Active Marketplace Listings</option>
-      <option value="newest">Recently Joined</option>
-      <option value="az">Alphabetical (A-Z)</option>
+      <option value="rep">Top Reputation</option>
+      <option value="listings">Most Listings</option>
+      <option value="newest">Newest</option>
+      <option value="az">A-Z</option>
     </select>
   </div>
   <div class="ss-active-chips" id="ss-active-chips"></div>
 </div>
 
+<!-- Suggested For You: horizontal scroll strip injected by JS -->
+<div id="ss-suggested-section"></div>
+
+<!-- Viral Share Banner: Hormozi social proof hook -->
+<div id="ss-share-banner-wrap"></div>
+
 <main class="ss-main">
+  <div class="ss-section-head">
+    <span class="ss-section-title" id="ss-section-label">All Students</span>
+    <span class="ss-section-count" id="ss-section-count"></span>
+  </div>
   <div class="ss-students-grid" id="ss-students-grid">
-    <div class="ss-skel-card"></div><div class="ss-skel-card"></div><div class="ss-skel-card"></div><div class="ss-skel-card"></div>
+    <div class="ss-skel-card"></div><div class="ss-skel-card"></div>
+    <div class="ss-skel-card"></div><div class="ss-skel-card"></div>
   </div>
   
   <div class="ss-load-more-wrap hidden" id="ss-load-more-wrap">
-    <button class="btn btn-secondary" id="ss-load-more-btn">Load More Students</button>
+    <button class="btn btn-secondary" id="ss-load-more-btn">Load More</button>
     <div class="ss-load-meta" id="ss-load-meta"></div>
   </div>
 </main>
@@ -165,12 +111,12 @@
 <div id="toast-container"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=mvp-search-1"></script>
-<script src="js/app.js?v=mvp-search-1"></script>
+<script src="js/config.js?v=mvp-search-5"></script>
+<script src="js/app.js?v=mvp-search-5"></script>
 
 <script>
 const sb = window._sb;
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 24;
 
 let currentUser = null;
 let followingSet = new Set();
@@ -184,24 +130,12 @@ let currentCourse = '';
 let currentYear = '';
 let currentType = '';
 let currentSort = 'rep';
-
 let currentIntent = 'all';
 let userProfile = null;
 
+/* ── Utility ── */
 function san(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function initials(name) { return String(name||'?').split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2)||'?'; }
-function timeAgoLocal(d) {
-  if(!d) return 'Recently joined';
-  return new Date(d).toLocaleDateString('en-KE', { month: 'long', year: 'numeric' });
-}
-
-function getRepTier(points) {
-  if (points >= 250) return { name: 'Campus Legend', cls: 'tier-legend', color: '#C9A227' };
-  if (points >= 100) return { name: 'Trusted', cls: 'tier-trusted', color: '#059669' };
-  if (points >= 50)  return { name: 'Rising', cls: 'tier-rising', color: '#0052FF' };
-  return { name: 'Newcomer', cls: 'tier-newcomer', color: '#6B7280' };
-}
-
 function debounce(func, wait) {
   let timeout;
   return function executedFunction(...args) {
@@ -211,6 +145,14 @@ function debounce(func, wait) {
   };
 }
 
+function getRepTier(points) {
+  if (points >= 250) return { name: 'Campus Legend', cls: 'tier-legend' };
+  if (points >= 100) return { name: 'Trusted', cls: 'tier-trusted' };
+  if (points >= 50)  return { name: 'Rising', cls: 'tier-rising' };
+  return { name: 'Newcomer', cls: 'tier-newcomer' };
+}
+
+/* ── Auth init ── */
 async function initAuth() {
   if (!sb?.auth) return;
   const { data: { session } } = await sb.auth.getSession();
@@ -222,16 +164,131 @@ async function initAuth() {
   if (currentUser) {
     const [{ data: follows }, { data: prof }] = await Promise.all([
       sb.from('follows').select('following_id').eq('follower_id', currentUser.id),
-      sb.from('profiles').select('id,course,year_of_study').eq('id', currentUser.id).maybeSingle()
+      sb.from('profiles').select('id,full_name,course,year_of_study,avatar_url').eq('id', currentUser.id).maybeSingle()
     ]);
     if (follows) follows.forEach(f => followingSet.add(f.following_id));
     userProfile = prof || null;
     const countEl = document.getElementById('ss-following-count');
     if (countEl) countEl.textContent = followingSet.size;
   }
+
+  renderSuggestedSection();
+  renderShareBanner();
   fetchStudents();
 }
 
+/* ── Suggested For You strip (Instagram-style horizontal scroll) ── */
+async function renderSuggestedSection() {
+  const wrap = document.getElementById('ss-suggested-section');
+  if (!wrap) return;
+  
+  try {
+    let q = sb.from('profiles')
+      .select('id,full_name,avatar_url,course,year_of_study,reputation_points')
+      .eq('is_banned', false)
+      .eq('is_admin', false)
+      .order('reputation_points', { ascending: false })
+      .limit(18);
+
+    // Prioritise coursemates for personalised "Suggested for you"
+    if (userProfile?.course) {
+      q = sb.from('profiles')
+        .select('id,full_name,avatar_url,course,year_of_study,reputation_points')
+        .eq('is_banned', false)
+        .eq('is_admin', false)
+        .eq('course', userProfile.course)
+        .neq('id', currentUser?.id || '00000000-0000-0000-0000-000000000000')
+        .order('reputation_points', { ascending: false })
+        .limit(18);
+    }
+
+    const { data } = await q;
+    if (!data || data.length < 2) { wrap.innerHTML = ''; return; }
+
+    // Filter out already-following (show who to follow next — curiosity gap)
+    const candidates = data.filter(s => !followingSet.has(s.id) && s.id !== currentUser?.id);
+    if (candidates.length < 2) { wrap.innerHTML = ''; return; }
+
+    const courseLabel = userProfile?.course 
+      ? `${candidates.length} classmates in ${userProfile.course.split(' ').slice(0,2).join(' ')}`
+      : `${candidates.length} students to follow`;
+
+    const chipsHtml = candidates.map(s => {
+      const av = s.avatar_url
+        ? `<img src="${san(s.avatar_url)}" alt="${san(s.full_name)}" loading="lazy">`
+        : `<span>${initials(s.full_name)}</span>`;
+      const firstName = (s.full_name || 'Student').split(' ')[0];
+      const courseParts = (s.course || '').split(' ');
+      const shortCourse = courseParts.length > 2 ? courseParts.slice(0,2).join(' ') : s.course || '';
+      return `
+        <div class="ss-suggested-chip" data-id="${san(s.id)}">
+          <a href="profile.html?id=${san(s.id)}" class="ss-sug-avatar" style="display:grid;place-items:center;">${av}</a>
+          <div class="ss-sug-name">${san(firstName)}</div>
+          <div class="ss-sug-course">${san(shortCourse)}</div>
+          <button class="ss-sug-follow-btn" onclick="sugFollow('${san(s.id)}', this)" type="button">Follow</button>
+        </div>`;
+    }).join('');
+
+    wrap.innerHTML = `
+      <div class="ss-suggested-wrap">
+        <div class="ss-suggested-label">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Suggested — ${courseLabel}
+        </div>
+        <div class="ss-suggested-strip">${chipsHtml}</div>
+      </div>`;
+  } catch(e) {
+    wrap.innerHTML = '';
+  }
+}
+
+/* ── Viral Share Banner ── */
+function renderShareBanner() {
+  const wrap = document.getElementById('ss-share-banner-wrap');
+  if (!wrap) return;
+  const course = userProfile?.course || 'your course';
+  const shortCourse = course.split(' ').slice(0,3).join(' ');
+  const shareText = `Who from ${shortCourse} is selling on MNUC Market? Find classmates selling books, notes, electronics and more — with direct WhatsApp contact. Check who's on here`;
+  const shareUrl = `https://wa.me/?text=${encodeURIComponent(shareText + ': ' + window.location.origin + '/search-students.html')}`;
+  wrap.innerHTML = `
+    <div class="ss-share-banner">
+      <div class="ss-share-inner">
+        <div class="ss-share-text">
+          <strong>Get your course on here</strong>
+          Drop the link in your course WhatsApp group
+        </div>
+        <a href="${shareUrl}" target="_blank" rel="noopener" class="ss-share-btn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          Share to Course
+        </a>
+      </div>
+    </div>`;
+}
+
+/* ── Suggested follow (chip strip) ── */
+window.sugFollow = async function(studentId, btn) {
+  if (!currentUser) { window.location.href = 'login.html?next=' + encodeURIComponent(window.location.href); return; }
+  btn.disabled = true;
+  btn.textContent = '...';
+  try {
+    await sb.from('follows').insert({ follower_id: currentUser.id, following_id: studentId });
+    followingSet.add(studentId);
+    btn.textContent = 'Following';
+    btn.classList.add('following');
+    const countEl = document.getElementById('ss-following-count');
+    if (countEl) countEl.textContent = followingSet.size;
+    if (typeof toast === 'function') toast('Following — you\'ll get drop alerts', 'success');
+    // Refresh the chip's follow button in the main list too
+    document.querySelectorAll(`.ss-btn-follow[data-uid="${studentId}"]`).forEach(b => {
+      b.classList.add('following'); b.textContent = 'Following';
+    });
+  } catch(e) {
+    btn.textContent = 'Follow';
+  }
+  btn.disabled = false;
+};
+
+/* ── Query builder ── */
 function buildQuery(countOnly = false) {
   let query = sb.from('profiles')
     .select(countOnly ? 'id' : 'id,full_name,username,avatar_url,course,year_of_study,is_verified,reputation_points,listing_count,created_at,user_type', { count: 'exact', head: countOnly })
@@ -239,14 +296,13 @@ function buildQuery(countOnly = false) {
     .eq('is_admin', false);
 
   if (currentSearch) {
-    const term = san(currentSearch.trim());
-    query = query.or(`full_name.ilike.%${term}%,course.ilike.%${term}%`);
+    const term = currentSearch.trim().replace(/'/g, "''");
+    query = query.or(`full_name.ilike.%${term}%,course.ilike.%${term}%,username.ilike.%${term}%`);
   }
   if (currentCourse) query = query.eq('course', currentCourse);
   if (currentYear) query = query.eq('year_of_study', currentYear);
   if (currentType) query = query.eq('user_type', currentType);
 
-  // Intent-based curation (Value Proposition Engine)
   if (currentIntent === 'coursemates' && userProfile?.course) {
     query = query.eq('course', userProfile.course);
   } else if (currentIntent === 'sellers') {
@@ -254,11 +310,8 @@ function buildQuery(countOnly = false) {
   } else if (currentIntent === 'trusted') {
     query = query.or('is_verified.eq.true,reputation_points.gte.100');
   } else if (currentIntent === 'following') {
-    if (followingSet.size > 0) {
-      query = query.in('id', [...followingSet]);
-    } else {
-      query = query.in('id', ['00000000-0000-0000-0000-000000000000']);
-    }
+    const ids = followingSet.size > 0 ? [...followingSet] : ['00000000-0000-0000-0000-000000000000'];
+    query = query.in('id', ids);
   }
 
   if (!countOnly) {
@@ -271,6 +324,7 @@ function buildQuery(countOnly = false) {
   return query;
 }
 
+/* ── Fetch & render ── */
 async function fetchStudents(isLoadMore = false) {
   if (isLoading) return;
   isLoading = true;
@@ -286,36 +340,41 @@ async function fetchStudents(isLoadMore = false) {
   }
 
   try {
-    const countQuery = buildQuery(true);
-    const { count } = await countQuery;
+    const { count } = await buildQuery(true);
     totalStudents = count || 0;
     
-    const countEl = document.getElementById('ss-live-count');
+    const liveEl = document.getElementById('ss-live-count');
+    const countEl2 = document.getElementById('ss-section-count');
     if (currentIntent === 'coursemates' && userProfile?.course) {
-      countEl.textContent = `${totalStudents} students in ${userProfile.course}`;
+      const label = `${totalStudents} in ${userProfile.course.split(' ').slice(0,3).join(' ')}`;
+      if (liveEl) liveEl.textContent = label;
+      if (countEl2) countEl2.textContent = `${totalStudents} students`;
+      document.getElementById('ss-section-label').textContent = userProfile.course;
     } else if (currentIntent === 'following') {
-      countEl.textContent = `You are following ${totalStudents} campus members`;
+      if (liveEl) liveEl.textContent = `Following ${totalStudents} campus members`;
+      document.getElementById('ss-section-label').textContent = 'Following';
+      if (countEl2) countEl2.textContent = `${totalStudents}`;
     } else {
-      countEl.textContent = `${totalStudents} students on MNUC Market`;
+      if (liveEl) liveEl.textContent = `${totalStudents} students on MNUC Market`;
+      document.getElementById('ss-section-label').textContent = 'All Students';
+      if (countEl2) countEl2.textContent = `${totalStudents} total`;
     }
 
-    const dataQuery = buildQuery().range(offset, offset + PAGE_SIZE - 1);
-    const { data, error } = await dataQuery;
-
+    const { data, error } = await buildQuery().range(offset, offset + PAGE_SIZE - 1);
     if (error) throw error;
 
     if (!isLoadMore) grid.innerHTML = '';
 
     if (!data?.length && !isLoadMore) {
       const emptyMsg = currentIntent === 'following'
-        ? 'You haven\'t followed any sellers yet. Follow students in your course to get instant notifications when they post.'
+        ? 'Follow classmates to see their listings and get drop alerts in your feed.'
         : currentIntent === 'coursemates' && !userProfile?.course
-        ? 'Update your course in profile settings to see your direct classmates.'
-        : currentSearch ? `No matches for "${san(currentSearch)}".` : 'No students match these criteria.';
+        ? 'Set your course in Profile Settings to see your direct coursemates.'
+        : currentSearch ? `No matches for "${san(currentSearch)}".` : 'No students match these filters.';
       grid.innerHTML = `
         <div class="ss-empty-state">
           <div class="ss-empty-icon">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
           </div>
           <h3>${currentIntent === 'following' ? 'No Follows Yet' : 'No Students Found'}</h3>
           <p>${emptyMsg}</p>
@@ -326,23 +385,23 @@ async function fetchStudents(isLoadMore = false) {
       
       if (loadedStudents.length < totalStudents) {
         loadMoreWrap.classList.remove('hidden');
-        document.getElementById('ss-load-meta').textContent = `Showing ${loadedStudents.length} of ${totalStudents} students`;
+        document.getElementById('ss-load-meta').textContent = `Showing ${loadedStudents.length} of ${totalStudents}`;
       } else {
         loadMoreWrap.classList.add('hidden');
       }
     }
   } catch(e) {
-    console.error('Error fetching students:', e);
-    grid.innerHTML = `<div class="ss-empty-state"><h3>Could not load students</h3><p>Please check your connection and try again.</p></div>`;
+    console.error('Fetch error:', e);
+    grid.innerHTML = `<div class="ss-empty-state"><h3>Could not load</h3><p>Check your connection and try again.</p></div>`;
   } finally {
     isLoading = false;
     updateActiveChips();
   }
 }
 
+/* ── Render a single compact card ── */
 function renderCard(s) {
   const grid = document.getElementById('ss-students-grid');
-  const tier = getRepTier(s.reputation_points || 0);
   const av = s.avatar_url 
     ? `<img src="${san(s.avatar_url)}" alt="${san(s.full_name)}" loading="lazy">` 
     : `<span>${initials(s.full_name)}</span>`;
@@ -350,11 +409,17 @@ function renderCard(s) {
   const isAlreadyFollowing = followingSet.has(s.id);
   const isSelf = currentUser?.id === s.id;
 
+  // Course · Year sub-line (truncated inline)
+  const subParts = [];
+  if (s.course) subParts.push(san(s.course));
+  if (s.year_of_study) subParts.push(san(s.year_of_study));
+  const subLine = subParts.join('<span class="ss-dot">·</span>');
+
   const followBtn = currentUser
     ? isSelf
       ? `<span class="ss-btn-self">You</span>`
-      : `<button class="ss-btn-follow ${isAlreadyFollowing ? 'following' : ''}" onclick="toggleFollow('${s.id}', this)">${isAlreadyFollowing ? 'Following' : 'Follow'}</button>`
-    : `<button class="ss-btn-follow" onclick="window.location.href='login.html?next=${encodeURIComponent(window.location.href)}'">Follow</button>`;
+      : `<button class="ss-btn-follow ${isAlreadyFollowing ? 'following' : ''}" data-uid="${s.id}" onclick="toggleFollow('${s.id}', this)" type="button">${isAlreadyFollowing ? 'Following' : 'Follow'}</button>`
+    : `<button class="ss-btn-follow" onclick="window.location.href='login.html?next=${encodeURIComponent(window.location.href)}'" type="button">Follow</button>`;
 
   const card = document.createElement('div');
   card.className = 'ss-card';
@@ -364,41 +429,28 @@ function renderCard(s) {
       <div class="ss-info">
         <a href="profile.html?id=${san(s.id)}" class="ss-name">
           ${san(s.full_name || 'MNUC Student')}
-          ${s.is_verified ? '<svg class="ss-tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+          ${s.is_verified ? '<svg class="ss-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
         </a>
-        <div class="ss-username">${s.username && s.username.length > 2 && !s.username.includes('@') ? '@' + san(s.username) : ''}</div>
+        <div class="ss-sub">${subLine}</div>
+        <!-- Desktop extras (CSS shows these on ≥600px) -->
+        <div class="ss-tags">
+          ${s.course ? `<span class="ss-tag">${san(s.course)}</span>` : ''}
+          ${s.year_of_study ? `<span class="ss-tag green">${san(s.year_of_study)}</span>` : ''}
+        </div>
+        <div class="ss-card-perks">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span>${isAlreadyFollowing ? 'Drop alerts active' : 'Follow for deal alerts'}</span>
+        </div>
       </div>
     </div>
-    
-    <div class="ss-tags">
-      ${s.course ? `<span class="ss-tag">${san(s.course)}</span>` : ''}
-      ${s.year_of_study ? `<span class="ss-tag green">${san(s.year_of_study)}</span>` : ''}
-    </div>
-    
-    <div class="ss-tier-badge ${tier.cls}">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-      ${tier.name}
-    </div>
-
-    <!-- Value Perception Perk -->
-    <div class="ss-card-perks">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-      <span>${isAlreadyFollowing ? 'Alerts active on new listings' : 'Follow to receive new drop alerts'}</span>
-    </div>
-    
-    <div class="ss-meta">
-      <div><strong>${s.listing_count || 0}</strong> listings</div>
-      <div>Joined ${timeAgoLocal(s.created_at)}</div>
-    </div>
-    
     <div class="ss-actions">
-      <a href="profile.html?id=${san(s.id)}" class="btn btn-ghost btn-sm ss-btn-view">View Profile</a>
+      <a href="profile.html?id=${san(s.id)}" class="btn btn-ghost btn-sm ss-btn-view">View</a>
       ${followBtn}
-    </div>
-  `;
+    </div>`;
   grid.appendChild(card);
 }
 
+/* ── Follow toggle ── */
 window.toggleFollow = async function(studentId, btn) {
   if (!currentUser) return;
   if (btn.disabled) return;
@@ -417,7 +469,7 @@ window.toggleFollow = async function(studentId, btn) {
     followingSet.add(studentId);
     btn.classList.add('following');
     btn.textContent = 'Following';
-    if (typeof toast === 'function') toast('Following student — you will receive drop alerts', 'success');
+    if (typeof toast === 'function') toast('Following — you\'ll get drop alerts', 'success');
   }
 
   const countEl = document.getElementById('ss-following-count');
@@ -430,6 +482,7 @@ window.toggleFollow = async function(studentId, btn) {
       await sb.from('follows').insert({ follower_id: currentUser.id, following_id: studentId });
     }
   } catch(e) {
+    // Rollback
     if (isCurrentlyFollowing) {
       followingSet.add(studentId);
       btn.classList.add('following');
@@ -444,19 +497,15 @@ window.toggleFollow = async function(studentId, btn) {
   }
 };
 
+/* ── Active filter chips ── */
 function updateActiveChips() {
   const wrap = document.getElementById('ss-active-chips');
   let html = '';
-  
   if (currentSearch) html += `<div class="ss-chip">Search: "${san(currentSearch)}" <span onclick="clearFilter('search')">×</span></div>`;
   if (currentCourse) html += `<div class="ss-chip">${san(currentCourse)} <span onclick="clearFilter('course')">×</span></div>`;
   if (currentYear) html += `<div class="ss-chip">${san(currentYear)} <span onclick="clearFilter('year')">×</span></div>`;
   if (currentType) html += `<div class="ss-chip">${san(currentType)} <span onclick="clearFilter('type')">×</span></div>`;
-  
-  if (html) {
-    html += `<div class="ss-chip clear-all" onclick="clearAllFilters()">Clear All</div>`;
-  }
-  
+  if (html) html += `<div class="ss-chip clear-all" onclick="clearAllFilters()">Clear all</div>`;
   wrap.innerHTML = html;
 }
 
@@ -477,13 +526,12 @@ window.clearAllFilters = function() {
   fetchStudents();
 };
 
-// Event Listeners
+/* ── Event Listeners ── */
 document.getElementById('ss-search-input').addEventListener('input', debounce((e) => {
   currentSearch = e.target.value;
   fetchStudents();
 }, 350));
 
-// Intent tabs event delegation (Curated Feeds)
 document.getElementById('ss-intent-tabs').addEventListener('click', (e) => {
   const btn = e.target.closest('.ss-intent-tab');
   if (!btn) return;
@@ -504,7 +552,7 @@ document.getElementById('ss-load-more-btn').addEventListener('click', () => {
   fetchStudents(true);
 });
 
-// Init
+/* ── Boot ── */
 function waitForSb(cb, attempts = 0) {
   if (window._sb) { cb(); return; }
   if (attempts > 20) return;
