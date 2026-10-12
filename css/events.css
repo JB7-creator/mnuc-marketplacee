@@ -560,6 +560,147 @@
 .upload-hint { font-size: 0.72rem; color: var(--mnuc-muted); margin-top: 2px; }
 .img-preview { max-height: 200px; width: 100%; object-fit: contain; border-radius: 10px; }
 
+/* ── 7B. HIGH-CONVERTING CALL-TO-ACTION CARD ("Got a plan or event?") ── */
+.ev-post-cta {
+  position: relative;
+  margin: 44px 0 24px;
+  padding: 44px 36px;
+  background: linear-gradient(135deg, #0E2040 0%, #152d54 55%, #0a182c 100%);
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  border-radius: 24px;
+  box-shadow: 0 20px 48px rgba(14, 32, 64, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  text-align: center;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.ev-post-cta::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(201, 162, 39, 0.28) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ev-post-cta::after {
+  content: '';
+  position: absolute;
+  bottom: -60px;
+  left: -40px;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, rgba(74, 144, 226, 0.18) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ev-post-cta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(201, 162, 39, 0.16);
+  border: 1px solid rgba(201, 162, 39, 0.45);
+  color: #F6E05E;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.ev-post-cta-title {
+  font-family: var(--ff-head, 'Bricolage Grotesque', sans-serif);
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.ev-post-cta-sub {
+  font-size: 0.98rem;
+  color: #c4d5ea;
+  max-width: 520px;
+  margin: 0 auto 20px;
+  line-height: 1.55;
+  position: relative;
+  z-index: 1;
+}
+
+.ev-post-cta-perks {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+  position: relative;
+  z-index: 1;
+}
+
+.ev-post-cta-perks span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #edf2f7;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 5px 14px;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
+
+.ev-post-cta-perks svg {
+  width: 13px;
+  height: 13px;
+  color: #48bb78;
+  flex-shrink: 0;
+}
+
+.ev-post-cta-action {
+  position: relative;
+  z-index: 1;
+}
+
+.ev-post-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--mnuc-gold, #C9A227) !important;
+  color: var(--mnuc-navy, #0E2040) !important;
+  font-weight: 800 !important;
+  font-size: 0.98rem !important;
+  border: none !important;
+  padding: 15px 32px !important;
+  border-radius: 12px !important;
+  box-shadow: 0 6px 20px rgba(201, 162, 39, 0.4) !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  cursor: pointer;
+  letter-spacing: -0.01em;
+}
+
+.ev-post-cta-btn:hover {
+  background: #deb836 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(201, 162, 39, 0.55) !important;
+}
+
+.ev-post-cta-btn:active {
+  transform: translateY(0);
+}
+
 /* ═══════════════════════════════════════════════════════════
    8. MOBILE RESPONSIVENESS OVERRIDES
    ════════════════════════════════════════════════════════════ */
@@ -586,8 +727,12 @@
   .ev-tier-cards { grid-template-columns: 1fr; }
   .ev-modal { border-radius: 20px 20px 0 0; max-height: 92vh; padding: 20px 16px; }
   .modal-overlay { align-items: flex-end; padding: 0; }
-  .ev-post-cta { padding: 32px 20px; border-radius: 16px; }
-  .ev-post-cta-title { font-size: 1.3rem; }
+  .ev-post-cta { padding: 28px 18px; margin: 32px 0 16px; border-radius: 18px; }
+  .ev-post-cta-title { font-size: 1.35rem; }
+  .ev-post-cta-sub { font-size: 0.88rem; margin-bottom: 16px; }
+  .ev-post-cta-perks { gap: 8px; margin-bottom: 20px; }
+  .ev-post-cta-perks span { font-size: 0.74rem; padding: 4px 10px; }
+  .ev-post-cta-btn { width: 100%; padding: 13px 18px !important; font-size: 0.92rem !important; }
 }
 
 @media (max-width: 380px) {
