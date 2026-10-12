@@ -40,3 +40,6 @@
 /* 8. Admin Panels */
 @import url('admin.css');
 @import url('admin-shop.css');
+
+/* 9. Mobile Engagement Overrides (always last — highest specificity) */
+@import url('mobile-engage.css');

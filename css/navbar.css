@@ -1,42 +1,66 @@
 /* ============================================================
-   NAVBAR.CSS - Navigation & Menus (Desktop Fix)
+   NAVBAR.CSS - Navigation & Menus
    ============================================================ */
 
+/* ── Base navbar shell ────────────────────────────────────── */
 .navbar {
-  position: sticky; top: 0; z-index: 1000;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
   height: 68px;
-  display: flex; align-items: center;
+  display: flex;
+  align-items: center;
   background: rgba(255, 255, 255, 0.97);
   border-bottom: 1px solid var(--border);
+  /* Notch / Dynamic Island support */
+  padding-top: env(safe-area-inset-top, 0px);
 }
 @supports (backdrop-filter: blur(8px)) {
   .navbar {
     background: rgba(255, 255, 255, 0.88);
     backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
   }
 }
 
+/* ── Inner layout: Brand | Links | Actions ────────────────── */
 .navbar-inner {
   width: min(calc(100% - 48px), 1280px);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: auto 1fr auto; /* Brand | Links | Actions */
+  grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 16px;
 }
 
-.navbar-brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-.navbar-brand-logo { height: 36px; width: auto; object-fit: contain; }
+/* ── Brand ───────────────────────────────────────────────── */
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  /* CRITICAL: never let the brand shrink — it must always be visible */
+  flex-shrink: 0;
+  min-width: 0;
+}
+.navbar-brand-logo { height: 36px; width: auto; object-fit: contain; flex-shrink: 0; }
 .navbar-brand-sep { display: none; }
-.navbar-logo { font-family: var(--ff-head); font-size: 1.1rem; font-weight: 800; color: var(--mnuc-navy); white-space: nowrap; }
+.navbar-logo {
+  font-family: var(--ff-head);
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--mnuc-navy);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
 .navbar-logo span { color: var(--mnuc-gold); }
 
+/* ── Center Nav Links ─────────────────────────────────────── */
 .nav-center-links {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 2px;
-  overflow-x: auto; /* Allow scrolling if needed, but shouldn't break layout */
+  overflow-x: auto;
   scrollbar-width: none;
 }
 .nav-center-links::-webkit-scrollbar { display: none; }
@@ -44,7 +68,7 @@
 .nav-link {
   display: inline-flex;
   align-items: center;
-  white-space: nowrap; /* PREVENTS LINKS FROM WRAPPING TO TWO LINES */
+  white-space: nowrap;
   padding: 8px 12px;
   border-radius: var(--radius-sm);
   color: var(--mnuc-navy);
@@ -54,58 +78,171 @@
 }
 .nav-link:hover { background: var(--bg); color: var(--mnuc-blue); }
 .nav-link .ui-icon { width: 16px; height: 16px; margin-right: 6px; flex-shrink: 0; }
+.nav-link.active { background: var(--bg); color: var(--mnuc-blue); font-weight: 700; }
 
-.navbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-.nav-post-btn { background: var(--mnuc-gold); color: var(--mnuc-navy); padding: 8px 16px; border-radius: var(--radius-pill); font-weight: 700; white-space: nowrap; transition: background var(--trans); }
+/* ── Actions area ─────────────────────────────────────────── */
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  /* CRITICAL: never let actions area grow into brand space */
+  flex-shrink: 0;
+}
+.nav-post-btn {
+  background: var(--mnuc-gold);
+  color: var(--mnuc-navy);
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background var(--trans);
+}
 .nav-post-btn:hover { background: var(--mnuc-gold-lt); }
-.nav-icon-link { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--radius-pill); color: var(--mnuc-navy); }
+.nav-icon-link {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-pill);
+  color: var(--mnuc-navy);
+  flex-shrink: 0;
+}
 .nav-icon-link:hover { background: var(--bg); }
-.nav-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--mnuc-navy); color: var(--white); display: grid; place-items: center; font-weight: 700; cursor: pointer; }
+.nav-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--mnuc-navy);
+  color: var(--white);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
 
-.mobile-menu-toggle { display: none; font-size: 1.5rem; color: var(--mnuc-navy); background: none; border: none; cursor: pointer; }
+/* Auth area wrapper — always inline-flex, never block */
+#nav-auth-area {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  z-index: 1100;
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+}
 
-/* Mobile Bottom Nav & Overlay (Hidden on Desktop) */
+/* ── Mobile toggle (hidden on desktop) ───────────────────── */
+.mobile-menu-toggle {
+  display: none;
+  color: var(--mnuc-navy);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── Mobile Bottom Nav & Overlay (desktop: hidden) ────────── */
 .mobile-bottom-nav { display: none; }
 .mobile-nav-overlay { display: none; }
 
-/* ─── BREAKPOINT FIX ─── */
-/* Hide the 7 links on smaller laptops/tablets to prevent squishing */
-/* Fix Mobile Bottom Nav & Menu Toggle */
+/* ═══════════════════════════════════════════════════════════
+   TABLET / SMALL LAPTOP (≤1024px): hide center links
+   ════════════════════════════════════════════════════════════ */
 @media (max-width: 1024px) {
   .nav-center-links { display: none; }
   .mobile-menu-toggle { display: block; }
   .nav-post-btn { display: none; }
 }
 
+/* ═══════════════════════════════════════════════════════════
+   MOBILE (≤768px): Full mobile layout
+   KEY FIX: bell must never push the brand off-screen
+   ════════════════════════════════════════════════════════════ */
 @media (max-width: 768px) {
+  /* Navbar height accounts for notch on iPhone X+ */
+  .navbar {
+    height: auto;
+    min-height: 56px;
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
   .navbar-inner {
-    width: min(calc(100% - 32px), 100%);
+    /* Tighter horizontal padding on phones */
+    width: calc(100% - 28px);
+    gap: 8px;
+    /* Explicit column sizing:
+       - Brand: shrinks to fit content (logo + text) but never below 0
+       - Center: takes remaining space (empty on mobile)
+       - Actions: shrinks to fit its icons only */
     grid-template-columns: auto 1fr auto;
   }
-  
-  .mobile-bottom-nav {
-    display: flex; 
-    justify-content: space-around; 
-    align-items: center;
-    position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000;
-    height: 68px; 
-    padding: 8px 0 env(safe-area-inset-bottom);
-    background: rgba(255,255,255,0.98);
-    backdrop-filter: blur(20px);
-    border-top: 1px solid var(--border);
-    box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+
+  /* Brand: lock it in place */
+  .navbar-brand {
+    gap: 6px;
+    flex-shrink: 0;
   }
-  
-  .mobile-nav-item { 
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 4px; color: var(--text-muted); font-size: 0.65rem; font-weight: 700; text-decoration: none;
-    flex: 1; height: 100%;
+  .navbar-brand-logo { height: 28px; }
+  .navbar-logo { font-size: 0.95rem; }
+
+  /* Auth area: tighten gap, no growing */
+  #nav-auth-area {
+    gap: 4px !important;
+    flex-shrink: 0;
+  }
+
+  /* Hide wishlist heart on mobile — already in bottom nav (Saved tab) */
+  #nav-auth-area .nav-icon-link {
+    display: none !important;
+  }
+
+  /* Avatar: slightly smaller */
+  .nav-avatar { width: 34px; height: 34px; font-size: 0.8rem; }
+
+  /* ── Mobile Bottom Navigation Bar ───────────────────────── */
+  .mobile-bottom-nav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    /* Safe area for iPhone home bar */
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    height: calc(60px + env(safe-area-inset-bottom, 0px));
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+  }
+
+  .mobile-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    color: var(--text-muted);
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-decoration: none;
+    flex: 1;
+    height: 100%;
+    /* 44px minimum touch target (Apple HIG + WCAG 2.5.5) */
+    min-width: 44px;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 0.15s ease;
   }
   .mobile-nav-item.active { color: var(--mnuc-blue); }
   .mobile-nav-item .ui-icon { width: 22px; height: 22px; }
-  
-  /* ── Center Sell Button — premium gold squircle, navy icon, gold label ── */
-  .mobile-nav-sell { 
+
+  /* ── Center Sell Button — gold squircle ─────────────────── */
+  .mobile-nav-sell {
     background: transparent !important;
     border: none !important;
     border-radius: 0 !important;
@@ -116,23 +253,20 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    margin-top: 0 !important;
     overflow: visible !important;
   }
-  .mobile-nav-sell .ui-icon { 
+  .mobile-nav-sell .ui-icon {
     display: block;
-    width: 52px; 
+    width: 52px;
     height: 52px;
     background: var(--mnuc-gold);
-    /* Squircle — premium rounded-square, distinct from circles & pills */
-    border-radius: 14px;
-    margin-top: -24px;
-    /* Layered shadows: gold glow + depth + inset metallic highlight */
-    box-shadow: 
+    border-radius: 14px; /* Squircle */
+    margin-top: -20px;
+    box-shadow:
       0 6px 16px rgba(201, 162, 39, 0.35),
       0 2px 4px rgba(14, 32, 64, 0.1),
       inset 0 1.5px 0 rgba(255, 255, 255, 0.3);
-    border: 3px solid var(--surface);
+    border: 3px solid rgba(255, 255, 255, 0.98);
     padding: 10px;
     box-sizing: border-box;
     flex-shrink: 0;
@@ -142,26 +276,38 @@
   }
   .mobile-nav-sell:active .ui-icon {
     transform: scale(0.92);
-    box-shadow: 
-      0 2px 6px rgba(201, 162, 39, 0.3),
-      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    box-shadow: 0 2px 6px rgba(201, 162, 39, 0.3);
   }
   .mobile-nav-sell .ui-icon,
   .mobile-nav-sell .ui-icon * {
     stroke: #0E2040 !important;
     color: #0E2040 !important;
   }
-  .mobile-nav-sell span { 
+  .mobile-nav-sell span {
     display: block !important;
     color: var(--mnuc-gold) !important;
     font-size: 0.6rem !important;
     font-weight: 800 !important;
     margin-top: 4px !important;
-    visibility: visible !important;
-    opacity: 1 !important;
   }
 }
-/* ─── MOBILE DRAWER ─── */
+
+/* ═══════════════════════════════════════════════════════════
+   EXTRA-NARROW (iPhone SE, 320px, budget Androids at 360px)
+   ════════════════════════════════════════════════════════════ */
+@media (max-width: 360px) {
+  .navbar-inner { width: calc(100% - 20px); gap: 6px; }
+  .navbar-logo { font-size: 0.85rem; }
+  .navbar-brand-logo { height: 22px; }
+  .nav-avatar { width: 30px; height: 30px; font-size: 0.7rem; }
+  .notif-btn { width: 30px !important; height: 30px !important; }
+  .notif-btn svg { width: 17px !important; height: 17px !important; }
+  .mobile-menu-toggle { padding: 4px; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   MOBILE SIDE DRAWER
+   ════════════════════════════════════════════════════════════ */
 .mobile-nav-overlay {
   display: none;
   position: fixed;
@@ -169,32 +315,27 @@
   z-index: 1100;
   background: rgba(0, 0, 0, 0.45);
 }
-
-.mobile-nav-overlay.open {
-  display: block;
-}
+.mobile-nav-overlay.open { display: block; }
 
 .mobile-nav-drawer {
   position: absolute;
   top: 0;
   right: 0;
   width: min(300px, 80vw);
-  height: 100vh;
+  height: 100%;
   background: var(--surface, #fff);
-  padding: 24px 20px;
+  /* Push content below notch */
+  padding: calc(24px + env(safe-area-inset-top, 0px)) 20px 24px;
   overflow-y: auto;
   transform: translateX(100%);
   transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: -4px 0 24px rgba(0, 0, 0, 0.12);
 }
-
-.mobile-nav-overlay.open .mobile-nav-drawer {
-  transform: translateX(0);
-}
+.mobile-nav-overlay.open .mobile-nav-drawer { transform: translateX(0); }
 
 .mobile-nav-close {
   position: absolute;
-  top: 16px;
+  top: calc(16px + env(safe-area-inset-top, 0px));
   right: 16px;
   font-size: 1.6rem;
   background: none;
@@ -203,6 +344,7 @@
   color: var(--text-muted);
   line-height: 1;
   padding: 4px 8px;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .mobile-nav-links {
@@ -211,40 +353,28 @@
   gap: 4px;
   margin-top: 48px;
 }
-
 .mobile-nav-links a {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px 14px;
+  padding: 14px;
   border-radius: var(--radius-sm);
   color: var(--mnuc-navy);
   font-weight: 600;
   font-size: 0.95rem;
   transition: background 0.15s;
+  -webkit-tap-highlight-color: transparent;
 }
-
-.mobile-nav-links a:hover {
-  background: var(--bg);
-  color: var(--mnuc-blue);
-}
-
-.mobile-nav-links .ui-icon {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
-}
+.mobile-nav-links a:hover,
+.mobile-nav-links a:active { background: var(--bg); color: var(--mnuc-blue); }
+.mobile-nav-links .ui-icon { width: 20px; height: 20px; flex-shrink: 0; }
 
 /* Prevent body scroll when drawer is open */
-body.mobile-nav-open {
-  overflow: hidden;
-}
-.nav-link.active {
-  background: var(--bg);
-  color: var(--mnuc-blue);
-  font-weight: 700;
-}
-/* ─── NAV DROPDOWN ─── */
+body.mobile-nav-open { overflow: hidden; }
+
+/* ═══════════════════════════════════════════════════════════
+   NAV DROPDOWN (avatar menu)
+   ════════════════════════════════════════════════════════════ */
 .nav-dropdown {
   position: absolute;
   top: calc(100% + 8px);
@@ -253,18 +383,14 @@ body.mobile-nav-open {
   background: var(--surface, #fff);
   border: 1px solid var(--border, #eee);
   border-radius: 12px;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
   padding: 8px;
   z-index: 1200;
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
-
-.nav-dropdown.hidden {
-  display: none;
-}
-
+.nav-dropdown.hidden { display: none; }
 .nav-dropdown a {
   display: block;
   padding: 10px 14px;
@@ -277,70 +403,89 @@ body.mobile-nav-open {
   text-decoration: none;
   white-space: nowrap;
 }
+.nav-dropdown a:hover { background: var(--bg, #f5f5f5); color: var(--mnuc-blue, #0052ff); }
+.nav-dropdown hr { border: none; border-top: 1px solid var(--border, #eee); margin: 4px 0; }
+.nav-dropdown a[onclick*="doLogout"] { color: var(--red, #dc2626); }
+.nav-dropdown a[onclick*="doLogout"]:hover { background: rgba(220, 38, 38, 0.06); }
 
-.nav-dropdown a:hover {
-  background: var(--bg, #f5f5f5);
-  color: var(--mnuc-blue, #0052ff);
+/* ═══════════════════════════════════════════════════════════
+   NOTIFICATION BELL & DROPDOWN
+   ════════════════════════════════════════════════════════════ */
+.notif-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
 }
-
-.nav-dropdown hr {
-  border: none;
-  border-top: 1px solid var(--border, #eee);
-  margin: 4px 0;
-}
-
-.nav-dropdown a[onclick*="doLogout"] {
-  color: var(--red, #dc2626);
-}
-
-.nav-dropdown a[onclick*="doLogout"]:hover {
-  background: rgba(220, 38, 38, 0.06);
-}
-/* ============================================================
-   NOTIFICATION BELL & DROPDOWN (Premium UI)
-   ============================================================ */
-
-   .notif-wrap { position: relative; display: flex; align-items: center; }
 .notif-btn {
-  width: 40px; height: 40px; border-radius: 50%;
-  display: grid; place-items: center;
-  background: transparent; border: none;
-  cursor: pointer; color: var(--mnuc-navy);
-  position: relative; transition: background var(--trans);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--mnuc-navy);
+  position: relative;
+  transition: background var(--trans);
   -webkit-tap-highlight-color: transparent;
+  flex-shrink: 0;
 }
 .notif-btn:hover { background: var(--bg); }
 .notif-btn svg { width: 22px; height: 22px; stroke-width: 1.8; }
 .notif-btn:active { transform: scale(0.95); }
 
 .notif-badge {
-  position: absolute; top: 4px; right: 4px;
-  background: var(--mnuc-blue); color: #fff;
-  font-size: 9px; font-weight: 800;
-  min-width: 16px; height: 16px; padding: 0 4px;
-  border-radius: 99px; display: flex;
-  align-items: center; justify-content: center;
-  border: 2px solid #fff; line-height: 1;
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: var(--mnuc-blue);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 800;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 99px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+  line-height: 1;
 }
 .notif-badge.hidden { display: none; }
 
+/* Desktop dropdown */
 .notif-dropdown {
-  position: absolute; top: calc(100% + 8px); right: 0;
-  width: 340px; max-width: calc(100vw - 32px);
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 340px;
+  max-width: calc(100vw - 32px);
   background: #fff;
   border: 1px solid #e5e7eb;
   border-radius: 16px;
-  box-shadow: 0 24px 48px rgba(14,32,64,0.12);
-  z-index: 1100; opacity: 0; visibility: hidden;
+  box-shadow: 0 24px 48px rgba(14, 32, 64, 0.12);
+  z-index: 1100;
+  opacity: 0;
+  visibility: hidden;
   transform: translateY(-8px) scale(0.98);
   transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
   overflow: hidden;
 }
-.notif-dropdown.open { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+.notif-dropdown.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
 
 .notif-head {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 14px 16px; border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  border-bottom: 1px solid #e5e7eb;
   background: #fff;
 }
 .notif-head h4 { font-size: 0.9rem; font-weight: 800; color: #0E2040; margin: 0; }
@@ -353,29 +498,43 @@ body.mobile-nav-open {
 .notif-list::-webkit-scrollbar-thumb { background: #e5e7eb; border-radius: 99px; }
 
 .notif-item {
-  display: flex; gap: 12px; padding: 12px 16px;
+  display: flex;
+  gap: 12px;
+  padding: 12px 16px;
   border-bottom: 1px solid #f3f4f6;
-  cursor: pointer; transition: background 0.15s ease;
-  text-decoration: none; position: relative;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  text-decoration: none;
+  position: relative;
   background: #fff;
 }
 .notif-item:last-child { border-bottom: none; }
 .notif-item:hover { background: #f9fafb; }
 .notif-item.unread { background: #f0f5ff; }
 .notif-item.unread::before {
-  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
   background: var(--mnuc-blue);
 }
 
 .notif-icon {
-  width: 36px; height: 36px; border-radius: 50%;
-  display: grid; place-items: center; flex-shrink: 0;
-  background: #f3f4f6; color: #0E2040;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: #f3f4f6;
+  color: #0E2040;
 }
 .notif-icon svg { width: 18px; height: 18px; stroke-width: 1.8; }
-.notif-icon.type-listing { background: rgba(0,82,255,0.1); color: var(--mnuc-blue); }
-.notif-icon.type-paper { background: rgba(201,162,39,0.12); color: var(--mnuc-gold); }
-.notif-icon.type-saved { background: rgba(37,211,102,0.1); color: #25D366; }
+.notif-icon.type-listing { background: rgba(0, 82, 255, 0.1); color: var(--mnuc-blue); }
+.notif-icon.type-paper { background: rgba(201, 162, 39, 0.12); color: var(--mnuc-gold); }
+.notif-icon.type-saved { background: rgba(37, 211, 102, 0.1); color: #25D366; }
 
 .notif-body { flex: 1; min-width: 0; }
 .notif-title { font-size: 0.85rem; font-weight: 700; color: #0E2040; line-height: 1.3; }
@@ -388,35 +547,43 @@ body.mobile-nav-open {
 
 .notif-backdrop { display: none; }
 
+/* Mobile: notification panel slides down from top */
 @media (max-width: 768px) {
-  .notif-btn { width: 32px; height: 32px; }
-  .notif-btn svg { width: 18px; height: 18px; }
+  .notif-btn { width: 36px; height: 36px; }
+  .notif-btn svg { width: 20px; height: 20px; }
   .notif-badge { top: 2px; right: 2px; min-width: 14px; height: 14px; font-size: 8px; }
 
   .notif-backdrop {
     display: none;
-    position: fixed; inset: 0; z-index: 1090;
-    background: rgba(0,0,0,0.3);
+    position: fixed;
+    inset: 0;
+    z-index: 1090;
+    background: rgba(0, 0, 0, 0.3);
   }
   .notif-backdrop.open { display: block; }
 
   .notif-dropdown {
+    /* Anchored to top of screen below navbar, not relative to button */
     position: fixed;
-    top: 72px; left: 8px; right: 8px; bottom: auto;
-    width: auto; max-width: 100%;
+    top: calc(56px + env(safe-area-inset-top, 0px));
+    left: 8px;
+    right: 8px;
+    bottom: auto;
+    width: auto;
+    max-width: 100%;
     background: #fff;
     border: 1px solid #e5e7eb;
     border-radius: 20px;
-    box-shadow: 0 8px 40px rgba(14,32,64,0.2);
-    opacity: 0; visibility: hidden;
+    box-shadow: 0 8px 40px rgba(14, 32, 64, 0.2);
+    opacity: 0;
+    visibility: hidden;
     transform: translateY(-12px);
-    transition: transform 0.25s cubic-bezier(0.4,0,0.2,1), opacity 0.25s ease, visibility 0.25s;
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease, visibility 0.25s;
     max-height: 65vh;
     overflow: hidden;
     z-index: 1100;
   }
   .notif-dropdown.open { opacity: 1; visibility: visible; transform: translateY(0); }
-
   .notif-close-btn { display: block; }
   .notif-head { background: #fff; padding: 12px 16px; }
   .notif-list {

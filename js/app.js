@@ -477,7 +477,7 @@ function listingCardHTML(item) {
     : '';
 
   return `
-    <a href="listing.html?id=${encodeURIComponent(item.id)}" class="listing-card">
+    <a href="listing.html?id=${encodeURIComponent(item.id)}" class="listing-card fade-in-up">
       <div class="listing-image-wrap">
         ${imageHTML}
         ${promotedBadge}
@@ -1081,9 +1081,16 @@ function renderFooter() {
   </div>`;
 }
 
-// ── Mobile bottom nav ─────────────────────────────────────────
+// ── Mobile bottom nav ─────────────────────────────────────
 function createMobileBottomNav() {
   if (typeof document==='undefined' || document.getElementById('mobile-bottom-nav')) return;
+  // Don't show on admin, auth, or legal pages
+  const skipPages = ['admin.html','admin-shop.html','login.html','signup.html'];
+  const curPage = window.location.pathname.split('/').pop() || 'index.html';
+  if (skipPages.some(p => curPage.endsWith(p))) {
+    document.body.classList.add('no-bottom-nav');
+    return;
+  }
   const path   = window.location.pathname.split('/').pop() || 'index.html';
   const params = new URLSearchParams(window.location.search);
   const active =

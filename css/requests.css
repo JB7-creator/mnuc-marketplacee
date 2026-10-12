@@ -377,11 +377,18 @@
 @media(max-width: 900px) {
   .req-layout { grid-template-columns: 1fr; }
   .req-search-wrap { flex: 1 1 100%; order: -1; }
-  .req-main-section { padding-bottom: 100px; } /* Clears fixed bottom mobile bar */
+  /* Space above the mobile bottom nav */
+  .req-main-section { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+  .req-hero { padding: 48px 0 36px; border-bottom-left-radius: 28px; border-bottom-right-radius: 28px; }
+  .req-hero-title { font-size: clamp(1.6rem, 6vw, 2.4rem); }
+  .req-hero-sub { font-size: 0.9rem; margin-bottom: 24px; }
 }
 @media(max-width: 480px) {
   .form-row { grid-template-columns: 1fr; }
   .form-urgency { grid-template-columns: 1fr; }
   .req-hero-stats { gap: 16px; }
   .req-hero-stat strong { font-size: 1.4rem; }
+  /* Prevent iOS zoom on input focus */
+  input, select, textarea { font-size: 16px !important; }
+  .req-hero { padding: 36px 0 28px; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; }
 }

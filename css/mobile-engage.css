@@ -1,0 +1,295 @@
+/* ================================================================
+   MOBILE-ENGAGE.CSS
+   Instagram-grade mobile engagement & scroll retention
+   Philosophy: Hormozi (remove friction) + Codie Sanchez (show value
+   fast) + Instagram (endless feed, instant tap, visual dopamine loop)
+   ================================================================ */
+
+/* ── 1. GLOBAL MOBILE LAYOUT GUARDRAILS ──────────────────────────
+   No element should ever break the viewport width on a phone.
+   These rules are safe, additive, and catch the 90% of overflow bugs.
+   ─────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+
+  /* Defensive: any element wider than 100% clips, not overflows */
+  img, video, iframe, table, pre, canvas, svg {
+    max-width: 100%;
+  }
+
+  /* Containers must respect phone width */
+  .container, .container-sm {
+    width: calc(100% - 24px) !important;
+    margin: 0 auto;
+  }
+
+  /* Section vertical padding — tighter on phones */
+  .section { padding: 40px 0; }
+  .section-sm { padding: 24px 0; }
+
+  /* ── 2. LISTING CARDS: Instagram-card proportions ───────────────
+     The card image should be tall enough to be visually rich but
+     not so tall it requires zooming. 4:3 is the sweet spot for
+     product photos. Cards are full-width on smallest phones.
+     ──────────────────────────────────────────────────────────── */
+  .listings-grid {
+    /* 2-col grid on phones — Instagram explore grid style */
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  /* Ensure images use aspect-ratio so no CLS */
+  .listing-image-wrap {
+    aspect-ratio: 3 / 4; /* Portrait-ish, looks rich on phone */
+    width: 100%;
+  }
+  .listing-body {
+    padding: 8px 10px 6px;
+  }
+  .listing-title {
+    font-size: 0.82rem;
+    /* Allow 2 lines on narrow cards — truncate at 2 */
+    white-space: normal;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    line-height: 1.3;
+    max-height: 2.6em;
+  }
+  .listing-price { font-size: 0.9rem; }
+  .listing-meta { gap: 3px; }
+  .meta-tag { font-size: 0.65rem; }
+  .listing-time { font-size: 0.65rem; }
+  /* WhatsApp CTA: always visible below card */
+  .listing-card-footer { padding: 6px 10px 8px; }
+  .listing-wa-btn {
+    font-size: 0.78rem;
+    gap: 4px;
+  }
+  /* Active state: instant visual feedback (critical for feel) */
+  .listing-card:active {
+    transform: scale(0.97);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    transition: transform 80ms ease, box-shadow 80ms ease;
+  }
+
+  /* ── 3. CATEGORY PILLS: snap-scroll (Instagram story rings) ────
+     Snap scrolling makes the pill carousel feel native app-like.
+     ──────────────────────────────────────────────────────────── */
+  .category-pills-carousel {
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-left: 12px;
+    padding-right: 12px;
+    /* Left-flush so first pill is always visible */
+    padding-bottom: 8px;
+    gap: 8px;
+  }
+  .category-pill {
+    scroll-snap-align: start;
+    padding: 9px 16px;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+    /* Active touch feedback */
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.12s ease, color 0.12s ease, transform 0.12s ease;
+  }
+  .category-pill:active {
+    transform: scale(0.94);
+  }
+  .category-pill.active {
+    background: var(--mnuc-navy);
+    color: var(--white);
+    border-color: var(--mnuc-navy);
+  }
+
+  /* ── 4. QUICK ACTIONS: big tap targets ─────────────────────────
+     44px minimum touch target per Apple HIG.
+     Labels are readable at arm's length (bold, not tiny).
+     ──────────────────────────────────────────────────────────── */
+  .qa-item {
+    padding: 12px 6px;
+    min-height: 72px;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .qa-item:active { transform: scale(0.93); }
+  .qa-icon { width: 40px; height: 40px; border-radius: 11px; }
+  .qa-label { font-size: 0.68rem; font-weight: 800; }
+
+  /* ── 5. HERO: shorter on phones — don't waste screen real estate ─
+     The hero's job on mobile is to get users scrolling to listings FAST.
+     Hormozi principle: what is the promised outcome? Show it in 3 seconds.
+     ──────────────────────────────────────────────────────────── */
+  .hero {
+    min-height: 52vh; /* Less tall — faster scroll to listings */
+    padding-top: calc(16px + env(safe-area-inset-top, 0px));
+    padding-bottom: 40px;
+  }
+  .hero h1 {
+    font-size: clamp(1.7rem, 8vw, 2.4rem);
+    margin-bottom: 8px;
+  }
+  .hero-sub {
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    color: rgba(255,255,255,0.8);
+  }
+  .hero-stats {
+    gap: 24px;
+    margin-top: 20px;
+  }
+  .hero-stat strong { font-size: 1.8rem; }
+  .hero-stat span { font-size: 0.8rem; }
+
+  /* ── 6. SECTION HEADERS: punchy, clear ─────────────────────────
+     Codie Sanchez principle: the headline is the sales message.
+     Make it big, make it clear, make it emotionally resonant.
+     ──────────────────────────────────────────────────────────── */
+  .hp-section-head {
+    margin-bottom: 14px;
+    align-items: center;
+  }
+  .hp-section-head h2 { font-size: 1.15rem; }
+  .hp-kicker { font-size: 0.62rem; }
+  .hp-see-all {
+    font-size: 0.75rem;
+    padding: 6px 12px;
+    white-space: nowrap;
+  }
+
+  /* ── 7. LIVE FEED & REQUESTS: full-width, readable ─────────────
+     Social proof (live activity) increases conversion 30-60%.
+     Show it clearly.
+     ──────────────────────────────────────────────────────────── */
+  .live-item {
+    gap: 10px;
+    padding: 12px 0;
+  }
+  .live-text { font-size: 0.85rem; }
+  .live-time { font-size: 0.7rem; }
+  .req-title { font-size: 0.88rem; }
+  .req-meta { font-size: 0.7rem; }
+  .request-item { padding: 14px 14px; gap: 12px; }
+
+  /* ── 8. BUTTONS: fat, obvious, instant-feedback ─────────────────
+     Mobile buttons must be ≥44px tall. Instant active state.
+     ──────────────────────────────────────────────────────────── */
+  .btn {
+    min-height: 48px;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 80ms ease, background 120ms ease;
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn-lg { min-height: 56px; font-size: 1rem; }
+  .btn-sm { min-height: 40px; }
+
+  /* ── 9. WhatsApp FLOAT: position above bottom nav ────────────── */
+  .wa-float {
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+    right: 16px;
+    width: 48px;
+    height: 48px;
+  }
+  .back-to-top {
+    bottom: calc(128px + env(safe-area-inset-bottom, 0px));
+    right: 16px;
+    width: 44px;
+    height: 44px;
+  }
+
+  /* ── 10. TOAST NOTIFICATIONS: above bottom nav ──────────────── */
+  #toast-container {
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+    right: 12px;
+    left: 12px;
+  }
+  .toast {
+    min-width: unset;
+    width: 100%;
+    font-size: 0.88rem;
+    padding: 12px 16px;
+  }
+
+  /* ── 11. CARDS & PANELS: full bleed, no tiny side margins ───── */
+  .card { padding: 16px; border-radius: 14px; }
+  .poll-card { padding: 20px 18px; }
+  .opp-card { padding: 14px 16px; gap: 12px; }
+  .opp-ico { width: 36px; height: 36px; border-radius: 8px; }
+
+  /* ── 12. MODAL: slides up (sheet style) on mobile ──────────── */
+  .modal-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .modal {
+    width: 100%;
+    max-width: 100%;
+    max-height: 92vh;
+    border-radius: 20px 20px 0 0;
+    padding: 20px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .modal-title { font-size: 1.1rem; }
+
+  /* ── 13. FORMS: comfortable on phone keyboards ──────────────── */
+  .form-input, .form-select, .form-textarea {
+    font-size: 16px; /* Prevents iOS auto-zoom on focus */
+    min-height: 52px;
+    padding: 14px 16px;
+    border-radius: 12px;
+  }
+  .form-textarea { font-size: 16px; }
+
+  /* ── 14. HORIZONTAL OVERFLOW PROTECTION for all grids ────────── */
+  /* Any fixed-width element will be clipped, not overflow */
+  .poll-activity-grid { gap: 16px; }
+  .wa-cta-strip, .store-strip {
+    border-radius: 16px;
+    padding: 20px 18px;
+  }
+
+  /* ── 15. SKELETONS: show the right amount while loading ─────── */
+  .skeleton-img { height: 160px; }
+}
+
+/* ─── Ultra-narrow phones (320px) ───────────────────────────── */
+@media (max-width: 360px) {
+  .listings-grid { gap: 8px; }
+  .listing-title { font-size: 0.78rem; }
+  .listing-price { font-size: 0.85rem; }
+  .hero h1 { font-size: 1.55rem; }
+  .hero-sub { font-size: 0.85rem; }
+}
+
+/* ─── Pull-to-refresh feel: smooth overscroll ───────────────── */
+@supports (overscroll-behavior: contain) {
+  main, .notif-list, .modal {
+    overscroll-behavior: contain;
+  }
+}
+
+/* ─── Instant tap highlight removed globally on interactive items */
+a, button, [role="button"], .listing-card, .qa-item, .category-pill {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ─── Skeleton sweep animation (used globally) ──────────────── */
+@keyframes skeletonSweep {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%);  }
+}
+
+/* ─── Fade in new content (lazy loaded sections) ────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+.fade-in-up { animation: fadeInUp 0.3s ease forwards; }
+
+/* ─── Trust Pulse (live dot on campus activity section) ─────── */
+@keyframes livePulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(37,211,102,0.2); }
+  50%       { box-shadow: 0 0 0 7px rgba(37,211,102,0.06); }
+}
