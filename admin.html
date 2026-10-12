@@ -475,47 +475,50 @@
 
 <!-- Admin Create/Edit Event Modal -->
 <div id="ev-create-modal" class="modal-overlay hidden" onclick="if(event.target===this)closeCreateEventModal()">
-  <div class="modal-box" style="max-width:560px;width:95%">
-    <div class="modal-header">
-      <div class="modal-title" id="ev-modal-heading">Create New Event</div>
-      <button class="modal-close" onclick="closeCreateEventModal()">✕</button>
+  <div class="adm-modal" onclick="event.stopPropagation()">
+    <div class="adm-modal-header">
+      <div class="adm-modal-title" id="ev-modal-heading">Create New Event</div>
+      <button class="adm-modal-close" onclick="closeCreateEventModal()" aria-label="Close modal">✕</button>
     </div>
-    <div class="modal-body" style="display:flex;flex-direction:column;gap:14px;padding:20px 24px">
+    <div class="adm-modal-body" id="ev-modal-body">
       <input type="hidden" id="ev-modal-id">
       <div class="form-group">
         <label class="form-label">Event Title *</label>
         <input type="text" id="ev-modal-title-field" class="form-input" placeholder="e.g. End of Semester Bonfire" maxlength="120">
       </div>
-      <div style="display:flex;gap:12px">
-        <div class="form-group" style="flex:1">
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <div class="form-group" style="flex:1;min-width:140px">
           <label class="form-label">Category</label>
           <select id="ev-modal-category" class="form-select">
             <option value="academic">Academic</option>
-            <option value="social">Social</option>
+            <option value="party">Party / Social</option>
             <option value="sports">Sports</option>
             <option value="music">Music</option>
             <option value="food">Food</option>
+            <option value="job">Job / Career</option>
             <option value="faith">Faith</option>
+            <option value="announcement">Campus Notice</option>
             <option value="other">Other</option>
           </select>
         </div>
-        <div class="form-group" style="flex:1">
+        <div class="form-group" style="flex:1;min-width:140px">
           <label class="form-label">Scope</label>
           <select id="ev-modal-scope" class="form-select">
             <option value="oncampus">On Campus</option>
             <option value="nearcampus">Near Campus</option>
+            <option value="Juja">Juja</option>
             <option value="kiambu">Kiambu</option>
             <option value="nairobi">Nairobi</option>
             <option value="other">Other</option>
           </select>
         </div>
       </div>
-      <div style="display:flex;gap:12px">
-        <div class="form-group" style="flex:1">
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <div class="form-group" style="flex:1;min-width:140px">
           <label class="form-label">Date *</label>
           <input type="date" id="ev-modal-date" class="form-input">
         </div>
-        <div class="form-group" style="flex:1">
+        <div class="form-group" style="flex:1;min-width:140px">
           <label class="form-label">Time (optional)</label>
           <input type="time" id="ev-modal-time" class="form-input">
         </div>
@@ -535,44 +538,48 @@
       <div class="form-group">
         <label class="form-label">Event Poster — select from your device</label>
         <input type="file" id="ev-modal-img-file" class="form-input" accept="image/*" onchange="(function(f){if(!f)return;var r=new FileReader();r.onload=function(e){var p=document.getElementById('ev-modal-img-preview');p.src=e.target.result;p.style.display='block';};r.readAsDataURL(f);})(this.files[0])">
-        <img id="ev-modal-img-preview" src="" alt="Preview" style="display:none;width:100%;max-height:200px;object-fit:contain;border-radius:8px;margin-top:8px;border:1px solid var(--border)">
+        <img id="ev-modal-img-preview" src="" alt="Preview" style="display:none;width:100%;max-height:180px;object-fit:contain;border-radius:8px;margin-top:8px;border:1px solid var(--border)">
       </div>
-      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px">
-        <input type="checkbox" id="ev-modal-promoted"> <span>Feature / Promote this event</span>
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;padding:4px 0">
+        <input type="checkbox" id="ev-modal-promoted" style="width:18px;height:18px"> <span>Feature / Promote this event (★ VIP Boosted)</span>
       </label>
     </div>
-    <div class="modal-footer" style="display:flex;gap:10px;justify-content:flex-end;padding:16px 24px;border-top:1px solid var(--border)">
-      <button class="btn btn-ghost" onclick="closeCreateEventModal()">Cancel</button>
-      <button class="btn btn-primary" onclick="adminSaveEvent()">Save Event</button>
+    <div class="adm-modal-footer">
+      <button class="btn btn-ghost" type="button" onclick="closeCreateEventModal()">Cancel</button>
+      <button class="btn btn-primary" type="button" id="ev-save-btn" onclick="adminSaveEvent()">Save Event</button>
     </div>
   </div>
 </div>
 
 <!-- Reject Event Modal -->
-<div class="modal-overlay hidden" id="reject-modal">
-  <div class="modal">
-    <div class="modal-header">
-      <div class="modal-title">Reject this event</div>
-      <button class="modal-close" onclick="closeRejectModal()" aria-label="Close">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-      </button>
+<div class="modal-overlay hidden" id="reject-modal" onclick="if(event.target===this)closeRejectModal()">
+  <div class="adm-modal" style="max-width:440px" onclick="event.stopPropagation()">
+    <div class="adm-modal-header">
+      <div class="adm-modal-title">Reject this event</div>
+      <button class="adm-modal-close" onclick="closeRejectModal()" aria-label="Close modal">✕</button>
     </div>
-    <p class="adm-modal-sub">The submitter will not see your reason — this is for your records only.</p>
-    <label class="form-label">Reason for rejection</label>
-    <select class="form-select" id="reject-reason">
-      <option value="scam">Possible scam or misleading info</option>
-      <option value="prohibited">Prohibited content</option>
-      <option value="incomplete">Incomplete or unclear details</option>
-      <option value="duplicate">Duplicate event</option>
-      <option value="irrelevant">Not relevant to MNUC community</option>
-      <option value="other">Other</option>
-    </select>
-    <label class="form-label" style="margin-top:12px">Notes (optional)</label>
-    <textarea class="form-input" id="reject-notes" placeholder="Internal notes..."></textarea>
-    <input type="hidden" id="reject-event-id">
-    <div class="modal-actions" style="margin-top:16px">
-      <button class="btn btn-ghost" style="flex:1" onclick="closeRejectModal()">Cancel</button>
-      <button class="btn btn-danger" style="flex:2" onclick="confirmReject()">Confirm Rejection</button>
+    <div class="adm-modal-body">
+      <p class="adm-modal-sub" style="margin-bottom:8px">The submitter will not see your reason — this is for your records only.</p>
+      <div class="form-group">
+        <label class="form-label">Reason for rejection</label>
+        <select class="form-select" id="reject-reason">
+          <option value="scam">Possible scam or misleading info</option>
+          <option value="prohibited">Prohibited content</option>
+          <option value="incomplete">Incomplete or unclear details</option>
+          <option value="duplicate">Duplicate event</option>
+          <option value="irrelevant">Not relevant to MNUC community</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Notes (optional)</label>
+        <textarea class="form-input" id="reject-notes" placeholder="Internal notes..."></textarea>
+      </div>
+      <input type="hidden" id="reject-event-id">
+    </div>
+    <div class="adm-modal-footer">
+      <button class="btn btn-ghost" type="button" style="flex:1" onclick="closeRejectModal()">Cancel</button>
+      <button class="btn btn-danger" type="button" style="flex:2" onclick="confirmReject()">Confirm Rejection</button>
     </div>
   </div>
 </div>
@@ -982,10 +989,14 @@ function openRejectModal(id) {
   document.getElementById('reject-event-id').value = id;
   document.getElementById('reject-notes').value = '';
   document.getElementById('reject-modal').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
 }
 window.openRejectModal = openRejectModal;
 
-function closeRejectModal() { document.getElementById('reject-modal').classList.add('hidden'); }
+function closeRejectModal() { 
+  document.getElementById('reject-modal').classList.add('hidden'); 
+  document.body.style.overflow = '';
+}
 window.closeRejectModal = closeRejectModal;
 
 async function confirmReject() {
@@ -1027,7 +1038,11 @@ function openCreateEventModal() {
   const fi = document.getElementById('ev-modal-img-file');
   if (fi) fi.value = '';
   document.getElementById('ev-modal-heading').textContent = 'Create New Event';
-  document.getElementById('ev-create-modal').classList.remove('hidden');
+  const modal = document.getElementById('ev-create-modal');
+  modal.classList.remove('hidden');
+  const body = document.getElementById('ev-modal-body');
+  if (body) body.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
 }
 window.openCreateEventModal = openCreateEventModal;
 
@@ -1047,13 +1062,20 @@ async function openEditEventModal(id) {
   const prev = document.getElementById('ev-modal-img-preview');
   if (ev.image_url && prev) { prev.src = ev.image_url; prev.style.display = 'block'; }
   else if (prev) prev.style.display = 'none';
+  const fi = document.getElementById('ev-modal-img-file');
+  if (fi) fi.value = '';
   document.getElementById('ev-modal-heading').textContent = 'Edit Event';
-  document.getElementById('ev-create-modal').classList.remove('hidden');
+  const modal = document.getElementById('ev-create-modal');
+  modal.classList.remove('hidden');
+  const body = document.getElementById('ev-modal-body');
+  if (body) body.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
 }
 window.openEditEventModal = openEditEventModal;
 
 function closeCreateEventModal() {
   document.getElementById('ev-create-modal').classList.add('hidden');
+  document.body.style.overflow = '';
 }
 window.closeCreateEventModal = closeCreateEventModal;
 
@@ -1070,53 +1092,60 @@ async function adminSaveEvent() {
   const is_promoted = document.getElementById('ev-modal-promoted').checked;
   if (!title || !event_date || !location_name) { notify('Title, date and venue are required.','error'); return; }
 
-  let image_url = null;
-  const prev = document.getElementById('ev-modal-img-preview');
-  const fileInput = document.getElementById('ev-modal-img-file');
-  if (fileInput && fileInput.files && fileInput.files[0]) {
-    const file = fileInput.files[0];
-    // Canvas compress to max 1600px wide
-    image_url = await new Promise(resolve => {
-      const img = new Image();
-      const objUrl = URL.createObjectURL(file);
-      img.onload = () => {
-        const maxW = 1600; let w = img.width, h = img.height;
-        if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
-        const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
-        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-        URL.revokeObjectURL(objUrl);
-        resolve(canvas.toDataURL('image/jpeg', 0.88));
-      };
-      img.src = objUrl;
-    });
-    // Try upload to Supabase storage
-    try {
-      const ext = file.name.split('.').pop();
-      const path = `admin/${Date.now()}.${ext}`;
-      const { data: upData, error: upErr } = await sb.storage.from('event-poster').upload(path, file, { upsert: true, contentType: file.type });
-      if (!upErr && upData) {
-        const { data: urlData } = sb.storage.from('event-poster').getPublicUrl(upData.path);
-        if (urlData && urlData.publicUrl) image_url = urlData.publicUrl;
-      }
-    } catch(_) {} // fallback to dataURL if upload fails
-  } else if (prev && prev.src && prev.src.startsWith('http')) {
-    image_url = prev.src;
-  }
+  const saveBtn = document.getElementById('ev-save-btn');
+  if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = 'Saving...'; }
 
-  const payload = { title, description, event_date, event_time, location_name, whatsapp_contact, category, location_scope, is_promoted, status: 'active' };
-  if (image_url) payload.image_url = image_url;
+  try {
+    let image_url = null;
+    const prev = document.getElementById('ev-modal-img-preview');
+    const fileInput = document.getElementById('ev-modal-img-file');
+    if (fileInput && fileInput.files && fileInput.files[0]) {
+      const file = fileInput.files[0];
+      const hdBlob = await new Promise(resolve => {
+        const img = new Image();
+        const objUrl = URL.createObjectURL(file);
+        img.onload = () => {
+          const maxW = 1800; let w = img.width, h = img.height;
+          if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+          const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(img, 0, 0, w, h);
+          URL.revokeObjectURL(objUrl);
+          canvas.toBlob(b => resolve(b || file), 'image/jpeg', 0.90);
+        };
+        img.src = objUrl;
+      });
 
-  let error;
-  if (id) {
-    ({ error } = await sb.from('events').update(payload).eq('id', id));
-  } else {
-    payload.poster_id = currentUser.id;
-    ({ error } = await sb.from('events').insert(payload));
+      try {
+        const path = `admin/${Date.now()}.jpg`;
+        const { data: upData, error: upErr } = await sb.storage.from('event-poster').upload(path, hdBlob, { upsert: true, contentType: 'image/jpeg' });
+        if (!upErr && upData) {
+          const { data: urlData } = sb.storage.from('event-poster').getPublicUrl(upData.path);
+          if (urlData && urlData.publicUrl) image_url = urlData.publicUrl;
+        }
+      } catch(_) {}
+    } else if (prev && prev.src && prev.src.startsWith('http')) {
+      image_url = prev.src;
+    }
+
+    const payload = { title, description, event_date, event_time, location_name, whatsapp_contact, category, location_scope, is_promoted, status: 'active' };
+    if (image_url) payload.image_url = image_url;
+
+    let error;
+    if (id) {
+      ({ error } = await sb.from('events').update(payload).eq('id', id));
+    } else {
+      payload.poster_id = currentUser ? currentUser.id : null;
+      ({ error } = await sb.from('events').insert(payload));
+    }
+    if (error) { notify(error.message, 'error'); return; }
+    notify(id ? 'Event updated!' : 'Event created and live!', 'success');
+    closeCreateEventModal();
+    loadEvents();
+  } finally {
+    if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = 'Save Event'; }
   }
-  if (error) { notify(error.message, 'error'); return; }
-  notify(id ? 'Event updated!' : 'Event created and live!', 'success');
-  closeCreateEventModal();
-  loadEvents();
 }
 window.adminSaveEvent = adminSaveEvent;
 
