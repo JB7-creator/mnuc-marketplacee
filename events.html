@@ -17,305 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20261013-mvp">
-<style>
-:root {
-  --ff-head: 'Bricolage Grotesque', sans-serif;
-  --ff-body: 'Plus Jakarta Sans', sans-serif;
-  --mnuc-navy: #0E2040;
-  --mnuc-gold: #C9A227;
-  --mnuc-blue: #0052FF;
-  --mnuc-green: #059669;
-  --mnuc-white: #ffffff;
-  --mnuc-light: #F5F7FA;
-  --mnuc-border: rgba(14, 32, 64, 0.08);
-  --mnuc-text: #0E2040;
-  --mnuc-muted: rgba(14, 32, 64, 0.6);
-}
-
-.events-page { background: var(--mnuc-light); font-family: var(--ff-body); color: var(--mnuc-text); }
-.events-shell { max-width: 1140px; margin: 0 auto; padding: 0 20px 80px; }
-
-#ev-progress-bar {
-  position: fixed; top: 0; left: 0; height: 3px;
-  background: linear-gradient(90deg, var(--mnuc-gold), var(--mnuc-blue));
-  width: 0%; z-index: 9999; transition: width 0.3s ease, opacity 0.3s ease;
-}
-
-.ev-hero {
-  position: relative; border-radius: 0; overflow: hidden;
-  margin: 0 0 32px; min-height: 380px;
-  background: linear-gradient(135deg, var(--mnuc-navy) 0%, #001233 60%, #0a1628 100%);
-  border-top: 4px solid var(--mnuc-gold);
-  display: flex; align-items: center;
-}
-.ev-hero::before {
-  content: ''; position: absolute; inset: 0;
-  background-image: radial-gradient(circle, rgba(201,162,39,0.12) 1px, transparent 1px);
-  background-size: 28px 28px; pointer-events: none;
-}
-.ev-hero::after {
-  content: ''; position: absolute; top: -60px; right: -60px;
-  width: 300px; height: 300px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(201,162,39,0.08) 0%, transparent 70%);
-  pointer-events: none;
-}
-.ev-hero-content {
-  position: relative; z-index: 1; padding: 48px 40px; width: 100%;
-  display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
-}
-.ev-hero-left { flex: 1; min-width: 280px; }
-.ev-hero-logo { height: 40px; margin-bottom: 20px; filter: brightness(0) invert(1); }
-.ev-hero-kicker { display: flex; align-items: center; margin-bottom: 16px; }
-.ev-kicker-pill {
-  background: rgba(201,162,39,0.15); border: 1px solid rgba(201,162,39,0.4);
-  color: var(--mnuc-gold); padding: 6px 14px; border-radius: 99px;
-  font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
-  display: inline-flex; align-items: center; gap: 6px;
-}
-.ev-hero-title { font-family: var(--ff-head); font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; color: var(--mnuc-white); line-height: 1.1; margin-bottom: 12px; letter-spacing: -0.02em; }
-.ev-hero-sub { font-size: 1rem; color: rgba(255,255,255,0.75); line-height: 1.5; margin-bottom: 28px; max-width: 420px; }
-.ev-hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-.ev-trust {
-  display: inline-flex; align-items: center; gap: 8px; margin-top: 24px;
-  font-size: 0.8rem; font-weight: 700; color: rgba(255,255,255,0.8);
-}
-.ev-trust-dot {
-  width: 8px; height: 8px; border-radius: 50%; background: var(--mnuc-green);
-  animation: pulse-dot 2s infinite;
-}
-@keyframes pulse-dot {
-  0%,100% { box-shadow: 0 0 0 0 rgba(5,150,105,0.4); }
-  50% { box-shadow: 0 0 0 6px rgba(5,150,105,0); }
-}
-
-.ev-featured-card {
-  background: rgba(255,255,255,0.08); backdrop-filter: blur(12px);
-  border: 1px solid rgba(255,255,255,0.15); border-radius: 18px; padding: 18px;
-  min-width: 240px; max-width: 280px; flex-shrink: 0;
-}
-.ev-featured-label { display: flex; align-items: center; gap: 4px; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mnuc-gold); margin-bottom: 10px; }
-.ev-featured-img { width: 100%; height: 120px; border-radius: 10px; object-fit: cover; background: rgba(255,255,255,0.1); margin-bottom: 10px; display: flex; align-items: center; justify-content: center; color: var(--mnuc-white); }
-.ev-featured-img svg { width: 32px; height: 32px; }
-.ev-featured-title { font-family: var(--ff-head); font-size: 0.95rem; font-weight: 700; color: var(--mnuc-white); margin-bottom: 4px; }
-.ev-featured-meta { font-size: 0.76rem; color: rgba(255,255,255,0.6); }
-
-.ev-stats { display: flex; gap: 0; background: var(--mnuc-navy); border-radius: 0; border: none; margin: 0 0 40px; box-shadow: none; }
-.ev-stat { flex: 1; padding: 20px 0; text-align: center; border-right: 1px solid rgba(255,255,255,0.1); }
-.ev-stat:last-child { border-right: none; }
-.ev-stat-val { font-family: var(--ff-head); font-size: 1.7rem; font-weight: 800; color: var(--mnuc-gold); line-height: 1; }
-.ev-stat-lbl { font-size: 0.7rem; font-weight: 700; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 0.04em; margin-top: 4px; display: flex; align-items: center; justify-content: center; gap: 5px; }
-.ev-stat:first-child .ev-stat-lbl::before {
-  content: ''; display: inline-block; width: 7px; height: 7px;
-  background: var(--mnuc-green); border-radius: 50%; margin-right: 5px; vertical-align: middle;
-  animation: pulse-dot 2s infinite;
-}
-
-.ev-section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
-.ev-section-title { font-family: var(--ff-head); font-size: 1.2rem; font-weight: 700; color: var(--mnuc-navy); }
-.ev-section-sub { font-size: 0.82rem; color: var(--mnuc-muted); margin-top: 2px; }
-
-.ev-filter-bar {
-  position: sticky; top: 68px; z-index: 90;
-  background: var(--mnuc-white); border-bottom: 1px solid var(--mnuc-border);
-  box-shadow: 0 2px 8px rgba(0,0,0,0.06); padding: 12px 0; margin: 0 0 24px;
-}
-.ev-filter-bar-inner { max-width: 1140px; margin: 0 auto; padding: 0 20px; overflow-x: auto; }
-.ev-filters { display: flex; gap: 8px; flex-wrap: wrap; }
-.ev-filter {
-  padding: 8px 16px; border: 1px solid var(--mnuc-border); border-radius: 99px;
-  font-size: 0.82rem; font-weight: 700; color: var(--mnuc-muted); background: var(--mnuc-white);
-  cursor: pointer; transition: all 0.15s; white-space: nowrap; font-family: var(--ff-body);
-  display: inline-flex; align-items: center; gap: 6px;
-}
-.ev-filter svg { width: 14px; height: 14px; stroke-width: 2.5; }
-.ev-filter:hover { border-color: var(--mnuc-blue); color: var(--mnuc-blue); }
-.ev-filter.active { background: var(--mnuc-navy); color: var(--mnuc-gold); border-color: var(--mnuc-navy); }
-
-.ev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px 20px; margin-bottom: 40px; }
-
-.ev-card {
-  background: var(--mnuc-white); border: 1px solid var(--mnuc-border); border-radius: 16px;
-  overflow: hidden; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s, border-left 0.2s;
-  position: relative; display: flex; flex-direction: column; border-left: 3px solid transparent;
-}
-.ev-card:hover {
-  transform: translateY(-4px); box-shadow: 0 12px 36px rgba(14,32,64,0.12);
-  border-left-color: var(--mnuc-gold);
-}
-.ev-card.promoted { border-top: 3px solid var(--mnuc-gold); }
-.ev-card.promoted::before {
-  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-  background: linear-gradient(90deg, var(--mnuc-gold), #fff, var(--mnuc-gold)); background-size: 200%;
-  animation: shimmer-gold 2s linear infinite;
-}
-@keyframes shimmer-gold { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
-
-.ev-card-img-wrap {
-  position: relative; width: 100%; height: 200px;
-  overflow: hidden; flex-shrink: 0; border-radius: 16px 16px 0 0; background: #0E2040;
-}
-.ev-card-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
-.ev-card-fallback {
-  width: 100%; height: 100%; display: flex; flex-direction: column;
-  align-items: center; justify-content: center; gap: 10px; color: var(--mnuc-white);
-}
-.ev-card-fallback svg { width: 44px; height: 44px; opacity: 0.9; stroke-width: 1.5; }
-.ev-card-fallback span { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.85; }
-
-.ev-card-badges { position: absolute; top: 12px; left: 12px; display: flex; gap: 6px; flex-wrap: wrap; z-index: 2; }
-.ev-badge { padding: 4px 10px; border-radius: 99px; font-size: 0.65rem; font-weight: 800; letter-spacing: 0.02em; backdrop-filter: blur(8px); display: inline-flex; align-items: center; gap: 4px; color: #fff; }
-.ev-badge svg { width: 10px; height: 10px; stroke-width: 3; }
-.ev-badge-featured { background: rgba(201, 162, 39, 0.9); color: var(--mnuc-navy); }
-.ev-badge-featured svg { stroke: var(--mnuc-navy); }
-.ev-badge-ended { background: rgba(14, 32, 64, 0.6); }
-.ev-badge-cat { background: rgba(14,32,64,0.8); }
-.ev-badge-scope { background: rgba(0,82,255,0.8); }
-.ev-badge-hot { background: rgba(220,38,38,0.9); }
-.ev-badge-trend { background: rgba(201,162,39,0.9); color: var(--mnuc-navy); }
-.ev-badge-trend svg { stroke: var(--mnuc-navy); }
-
-.ev-card-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
-.ev-card-title { font-family: var(--ff-head); font-size: 1rem; font-weight: 700; color: var(--mnuc-navy); margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.ev-card-meta { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
-.ev-card-meta span { display: flex; align-items: center; gap: 6px; font-size: 0.76rem; color: var(--mnuc-muted); }
-.ev-card-meta span svg { width: 14px; height: 14px; stroke-width: 2; }
-.ev-card-meta span:first-child strong { color: var(--mnuc-gold); }
-.ev-countdown { font-weight: 700; font-size: 0.75rem; display: inline-flex; align-items: center; gap: 4px; }
-.ev-countdown svg { width: 12px; height: 12px; stroke-width: 2.5; }
-
-.ev-card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--mnuc-border); }
-.ev-rsvp-count { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--mnuc-muted); font-weight: 600; }
-.ev-rsvp-count svg { width: 14px; height: 14px; stroke-width: 2; }
-.ev-rsvp-num { color: var(--mnuc-navy); font-weight: 800; transition: color 0.2s; }
-.ev-rsvp-num.gold { color: var(--mnuc-gold); }
-
-.btn-rsvp {
-  height: 36px; padding: 0 16px; border-radius: 8px; font-size: 0.8rem; font-weight: 700;
-  background: var(--mnuc-navy); color: var(--mnuc-white); border: none; cursor: pointer; transition: all 0.15s;
-  font-family: inherit; position: relative; overflow: visible;
-  display: inline-flex; align-items: center; gap: 6px;
-}
-.btn-rsvp svg { width: 12px; height: 12px; stroke-width: 3; }
-.btn-rsvp:hover { background: var(--mnuc-blue); }
-.btn-rsvp.rsvpd { background: var(--mnuc-gold); color: var(--mnuc-navy); }
-.btn-rsvp.rsvpd:hover { background: var(--mnuc-green); color: var(--mnuc-white); }
-
-.rsvp-burst {
-  position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
-  color: var(--mnuc-gold); font-weight: 800; font-size: 0.85rem; pointer-events: none;
-  animation: float-up 0.7s ease forwards;
-}
-@keyframes float-up { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-32px); } }
-@keyframes rsvp-pop { 0% { transform: scale(1); } 50% { transform: scale(1.4); } 100% { transform: scale(1); } }
-
-.ev-section-divider { display: flex; align-items: center; gap: 16px; margin: 40px 0 32px; }
-.ev-divider-line { flex: 1; height: 1px; background: var(--mnuc-border); }
-.ev-divider-label {
-  background: var(--mnuc-navy); color: var(--mnuc-gold); padding: 8px 20px; border-radius: 99px;
-  font-size: 0.75rem; font-weight: 800; letter-spacing: 0.06em; white-space: nowrap;
-}
-
-.ev-skeleton { border-radius: 16px; overflow: hidden; border: 1px solid var(--mnuc-border); background: var(--mnuc-white); }
-.ev-skeleton::before {
-  content: ''; display: block; height: 180px;
-  background: linear-gradient(90deg, #F3F4F6 25%, rgba(14,32,64,0.08) 50%, #F3F4F6 75%);
-  background-size: 400%; animation: ev-shimmer 1.3s infinite;
-}
-.ev-skeleton::after {
-  content: ''; display: block; height: 80px; margin: 16px;
-  background: linear-gradient(90deg, #F3F4F6 25%, rgba(14,32,64,0.08) 50%, #F3F4F6 75%);
-  background-size: 400%; animation: ev-shimmer 1.3s infinite; border-radius: 8px;
-}
-@keyframes ev-shimmer { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
-
-.ev-empty { grid-column: 1/-1; text-align: center; padding: 60px 20px; }
-.ev-empty-icon {
-  width: 72px; height: 72px; border-radius: 50%;
-  background: rgba(201,162,39,0.08); border: 2px dashed rgba(201,162,39,0.3);
-  display: grid; place-items: center; margin: 0 auto 16px; color: var(--mnuc-gold);
-}
-.ev-empty-title { color: var(--mnuc-navy); font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
-.ev-empty-sub { color: var(--mnuc-muted); font-size: 0.85rem; margin-bottom: 20px; }
-
-.ev-post-cta {
-  background: var(--mnuc-navy); border-radius: 20px; padding: 48px 40px;
-  text-align: center; margin-top: 48px;
-}
-.ev-post-cta-title { color: var(--mnuc-gold); font-family: var(--ff-head); font-size: 1.6rem; font-weight: 800; margin-bottom: 8px; }
-.ev-post-cta-sub { color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-bottom: 24px; }
-
-.modal-overlay { display: flex; align-items: center; justify-content: center; position: fixed; inset: 0; z-index: 9998; background: rgba(14,32,64,0.8); backdrop-filter: blur(4px); }
-.ev-modal-actions { display: flex; gap: 10px; margin-top: 20px; }
-.ev-modal-actions .btn { flex: 1; }
-.ev-modal-sub { color: var(--mnuc-muted); font-size: 0.88rem; margin-bottom: 20px; }
-.ev-modal { border-radius: 20px; max-width: 560px; }
-.modal-title { color: var(--mnuc-navy); border-left: 3px solid var(--mnuc-gold); padding-left: 12px; }
-#submit-ev-btn { background: var(--mnuc-gold); color: var(--mnuc-navy); font-weight: 800; width: 100%; }
-#submit-ev-btn:hover { background: #b8911f; }
-.post-success { text-align: center; padding: 40px 20px; }
-.success-icon { color: var(--mnuc-green); margin-bottom: 16px; }
-.post-success-title { color: var(--mnuc-navy); font-size: 1.3rem; font-weight: 800; margin-bottom: 8px; }
-
-@media (max-width: 768px) {
-  .ev-hero { min-height: 280px; border-radius: 0; padding: 20px 0; }
-  .ev-hero-content { padding: 24px 20px; flex-direction: column; align-items: flex-start; }
-  .ev-featured-card { display: none; }
-  .ev-stats { flex-wrap: wrap; }
-  .ev-stat { flex: 1 1 50%; border-bottom: 1px solid rgba(255,255,255,0.1); }
-  .ev-filter-bar-inner { overflow-x: auto; }
-  .ev-filters { flex-wrap: nowrap; }
-   .ev-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .ev-post-cta { border-radius: 0; margin: 48px -20px 0; padding: 40px 20px; }
-}
-  .ev-card-body { padding: 10px; }
-  .ev-card-title { font-size: 0.82rem; margin-bottom: 4px; -webkit-line-clamp: 2; }
-  .ev-card-meta span { font-size: 0.68rem; }
-  .ev-card-footer { padding-top: 6px; }
-  .btn-rsvp { height: 28px; padding: 0 8px; font-size: 0.7rem; }
-  .ev-rsvp-count { font-size: 0.65rem; gap: 3px; }
-  .ev-card-img-wrap { height: 110px; }
-  .ev-detail-overlay {
-  position: fixed; inset: 0; z-index: 9999;
-  background: rgba(14,32,64,0.85); backdrop-filter: blur(4px);
-  display: flex; align-items: flex-end; justify-content: center;
-  padding: 0;
-}
-.ev-detail-sheet {
-  background: #fff; border-radius: 24px 24px 0 0;
-  width: 100%; max-width: 600px; max-height: 90vh;
-  overflow-y: auto; padding: 24px 20px 40px;
-}
-.ev-detail-img {
-  width: 100%; max-height: 360px; object-fit: contain;
-  object-position: center center; border-radius: 16px; margin-bottom: 16px;
-  display: block; background: #0E2040;
-}
-.ev-detail-icon {
-  width: 100%; height: 140px; border-radius: 16px; margin-bottom: 16px;
-  display: flex; align-items: center; justify-content: center;
-  background: linear-gradient(135deg, #0c2340, #0052FF); color: white;
-}
-.ev-detail-icon svg { width: 48px; height: 48px; }
-.ev-detail-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
-.ev-detail-title {
-  font-family: var(--ff-head); font-size: 1.4rem; font-weight: 800;
-  color: #0E2040; margin-bottom: 12px; line-height: 1.2;
-}
-.ev-detail-meta {
-  display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px;
-}
-.ev-detail-meta span {
-  display: flex; align-items: center; gap: 8px;
-  font-size: 0.85rem; color: #6B7280;
-}
-.ev-detail-meta span svg { width: 16px; height: 16px; flex-shrink: 0; }
-.ev-detail-desc {
-  font-size: 0.9rem; color: #374151; line-height: 1.6;
-  margin-bottom: 20px; white-space: pre-wrap;
-}
-.ev-detail-actions { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
-.ev-detail-close { margin-top: 4px; color: #6B7280; }
-</style>
+<link rel="stylesheet" href="css/events.css?v=20261013-mvp">
 </head>
 <body class="events-page">
 
@@ -497,19 +199,45 @@
           <label class="form-label">WhatsApp contact (for interested students)</label>
           <input class="form-input" type="tel" id="ev-whatsapp" placeholder="07XX XXX XXX">
         </div>
-        <div class="form-group full">
-          <label class="form-label">Event poster image (optional)</label>
-          <div class="img-upload-area" id="upload-area" onclick="document.getElementById('ev-image').click()">
-            <input type="file" id="ev-image" accept="image/*" onchange="previewImage(this)" class="hidden-file-input" style="display:none">
-            <div id="upload-placeholder" class="upload-placeholder-inner">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-              <div class="upload-text">Click to upload poster</div>
-              <div class="upload-hint">JPG, PNG · Max 3MB</div>
+          <div class="form-group full">
+            <label class="form-label">Event poster banner (HD Quality)</label>
+            <div class="img-upload-area" id="upload-area" onclick="document.getElementById('ev-image').click()">
+              <input type="file" id="ev-image" accept="image/*" onchange="previewImage(this)" class="hidden-file-input" style="display:none">
+              <div id="upload-placeholder" class="upload-placeholder-inner">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <div class="upload-text">Upload Event Banner</div>
+                <div class="upload-hint">Crystal clear HD display across all phones · JPG, PNG</div>
+              </div>
+              <img class="img-preview hidden" id="img-preview" alt="Preview">
             </div>
-            <img class="img-preview hidden" id="img-preview" alt="Preview">
           </div>
         </div>
-      </div>
+
+        <!-- Monetization / Boost Package (Hormozi / Codie Sanchez) -->
+        <div class="ev-promo-tier-box">
+          <div class="ev-promo-tier-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            Boost your turnout (Optional)
+          </div>
+          <div class="ev-promo-tier-sub">Get up to 5x more RSVPs by pinning your banner to the top of all campus feeds.</div>
+          <div class="ev-tier-cards">
+            <div class="ev-tier-card selected" id="tier-standard" onclick="selectEventTier('standard')">
+              <div class="ev-tier-head">
+                <span class="ev-tier-name">Free Listing</span>
+                <span class="ev-tier-price">KES 0</span>
+              </div>
+              <div class="ev-tier-desc">Standard review & listing in campus timeline. Verified before live.</div>
+            </div>
+            <div class="ev-tier-card" id="tier-promoted" onclick="selectEventTier('promoted')">
+              <div class="ev-tier-head">
+                <span class="ev-tier-name">Featured VIP</span>
+                <span class="ev-tier-price">KES 99</span>
+              </div>
+              <div class="ev-tier-desc">Pinned to Hero spot, gold glow banner, and push to campus feed.</div>
+            </div>
+          </div>
+          <input type="hidden" id="ev-selected-tier" value="standard">
+        </div>
       <div id="auth-warning" class="auth-warning hidden">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
         You need to <a href="login.html">log in</a> to post an event.
@@ -531,6 +259,20 @@
   </div>
 </div>
 
+<!-- Fullscreen HD Banner Lightbox -->
+<div class="ev-lightbox hidden" id="ev-lightbox" onclick="closeLightbox(event)">
+  <button class="ev-lightbox-close" onclick="closeLightbox()" aria-label="Close HD image">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <div class="ev-lightbox-img-wrap" onclick="event.stopPropagation()">
+    <img src="" alt="Event Poster HD" class="ev-lightbox-img" id="ev-lightbox-img">
+  </div>
+  <div class="ev-lightbox-caption" id="ev-lightbox-caption">
+    <div class="ev-lightbox-title" id="ev-lightbox-title"></div>
+    <div class="ev-lightbox-sub" id="ev-lightbox-sub">Tap anywhere outside image to close</div>
+  </div>
+</div>
+
 <footer class="footer" id="footer"></footer>
 <div id="toast-container"></div>
 
@@ -544,17 +286,17 @@ let userRsvps = new Set();
 let campusCatFilter = 'all';
 let imageFile = null;
 
-// All SVGs defined as strings to avoid emojis completely
+// All SVGs defined as strings
 const CAT_ICONS = {
-  party: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.8 11.3 2 22l10.7-3.8"/><path d="M4 3h16c0 6-6 10-8 10S4 9 4 3z"/></svg>',
-  sports: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>',
-  food: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>',
-  academic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
-  job: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
-  music: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
-  lost_found: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
-  nairobi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>',
-  announcement: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>'
+  party: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.8 11.3 2 22l10.7-3.8"/><path d="M4 3h16c0 6-6 10-8 10S4 9 4 3z"/></svg>',
+  sports: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>',
+  food: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>',
+  academic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+  job: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+  music: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+  lost_found: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+  nairobi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>',
+  announcement: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>'
 };
 const CAT_LABELS = { party:'Party', sports:'Sports', food:'Food', academic:'Academic', job:'Job', music:'Music', lost_found:'Lost & Found', nairobi:'Nairobi', announcement:'Notice' };
 const SCOPE_LABELS = { oncampus:'On-campus', Juja:'Juja', nairobi:'Nairobi', other:'Other' };
@@ -579,7 +321,7 @@ async function init() {
 
 async function loadEvents() {
   const pBar = document.getElementById('ev-progress-bar');
-  pBar.style.width = '10%';
+  pBar.style.width = '15%';
   pBar.style.opacity = '1';
 
   const { data, error } = await window._sb.from('events').select('*').in('status', ['active','ended']).order('is_promoted', { ascending: false }).order('event_date', { ascending: true });
@@ -623,8 +365,9 @@ function renderFeatured(ev) {
   const card = document.getElementById('featured-card');
   const img = document.getElementById('featured-img');
   card.classList.remove('hidden');
+  card.onclick = () => openEventDetail(ev.id);
   if (ev.image_url) {
-    img.innerHTML = `<img src="${escHtml(ev.image_url)}" alt="${escHtml(ev.title)}">`;
+    img.innerHTML = `<img src="${escHtml(ev.image_url)}" alt="${escHtml(ev.title)}" loading="eager">`;
   } else {
     img.innerHTML = CAT_ICONS[ev.category] || CAT_ICONS.announcement;
   }
@@ -661,24 +404,24 @@ function buildCard(ev) {
   const catLabel = CAT_LABELS[ev.category] || ev.category;
   const scopeLbl = SCOPE_LABELS[ev.location_scope] || ev.location_scope;
 
-const catGradients = {
-  party:        'linear-gradient(145deg, #1e0038 0%, #7c3aed 60%, #a855f7 100%)',
-  sports:       'linear-gradient(145deg, #022c14 0%, #15803d 60%, #22c55e 100%)',
-  food:         'linear-gradient(145deg, #3b0a00 0%, #c2410c 60%, #f97316 100%)',
-  academic:     'linear-gradient(145deg, #030e2e 0%, #1e40af 60%, #3b82f6 100%)',
-  job:          'linear-gradient(145deg, #020617 0%, #0052FF 60%, #60a5fa 100%)',
-  music:        'linear-gradient(145deg, #2d0030 0%, #be185d 60%, #ec4899 100%)',
-  lost_found:   'linear-gradient(145deg, #1c1917 0%, #57534e 60%, #a8a29e 100%)',
-  nairobi:      'linear-gradient(145deg, #0c1c38 0%, #0E2040 50%, #C9A227 100%)',
-  announcement: 'linear-gradient(145deg, #0c1a3e 0%, #0369a1 60%, #38bdf8 100%)',
-};
+  const catGradients = {
+    party:        'linear-gradient(145deg, #1e0038 0%, #7c3aed 60%, #a855f7 100%)',
+    sports:       'linear-gradient(145deg, #022c14 0%, #15803d 60%, #22c55e 100%)',
+    food:         'linear-gradient(145deg, #3b0a00 0%, #c2410c 60%, #f97316 100%)',
+    academic:     'linear-gradient(145deg, #030e2e 0%, #1e40af 60%, #3b82f6 100%)',
+    job:          'linear-gradient(145deg, #020617 0%, #0052FF 60%, #60a5fa 100%)',
+    music:        'linear-gradient(145deg, #2d0030 0%, #be185d 60%, #ec4899 100%)',
+    lost_found:   'linear-gradient(145deg, #1c1917 0%, #57534e 60%, #a8a29e 100%)',
+    nairobi:      'linear-gradient(145deg, #0c1c38 0%, #0E2040 50%, #C9A227 100%)',
+    announcement: 'linear-gradient(145deg, #0c1a3e 0%, #0369a1 60%, #38bdf8 100%)',
+  };
   const fallbackBg = catGradients[ev.category] || catGradients.announcement;
-  // Replaced emojis with SVG strings
+
   const hotIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>';
   const trendIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>';
 
   const badges = [
-    ev.is_promoted ? `<span class="ev-badge ev-badge-featured">Featured</span>` : '',
+    ev.is_promoted ? `<span class="ev-badge ev-badge-featured">Featured VIP</span>` : '',
     ended ? `<span class="ev-badge ev-badge-ended">Ended</span>` : '',
     ev.rsvp_count >= 10 ? `<span class="ev-badge ev-badge-hot">${hotIcon} Hot</span>` :
     ev.rsvp_count >= 5  ? `<span class="ev-badge ev-badge-trend">${trendIcon} Trending</span>` : '',
@@ -689,9 +432,7 @@ const catGradients = {
   const todayStr = new Date().toISOString().split('T')[0];
   const isToday = ev.event_date === todayStr;
   
-  // Replaced emoji with SVG for countdown
   const countdownIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>';
-  const liveIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/></svg>';
   
   const dateHTML = isToday && ev.event_time 
     ? `<span class="ev-countdown" data-time="${ev.event_date}T${ev.event_time}">${countdownIcon} <span class="cd-txt">Calculating...</span></span>`
@@ -699,21 +440,27 @@ const catGradients = {
 
   const rsvpNumClass = ev.rsvp_count > 5 ? 'ev-rsvp-num gold' : 'ev-rsvp-num';
 
-return `
+  // Zoom button for HD banner lightbox
+  const zoomBtn = ev.image_url 
+    ? `<button class="ev-card-zoom-btn" type="button" aria-label="View HD banner" onclick="event.stopPropagation();openLightbox('${escHtml(ev.image_url)}','${escHtml(ev.title)}','${formatDate(ev.event_date, ev.event_time)}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button>`
+    : '';
+
+  return `
     <div class="ev-card ${ended?'ended':''} ${ev.is_promoted ? 'promoted' : ''}" onclick="openEventDetail('${ev.id}')">
-  <div class="ev-card-img-wrap">
-  ${ev.image_url 
-    ? `<img src="${escHtml(ev.image_url)}" alt="${escHtml(ev.title)}" loading="lazy" class="ev-card-img-photo">`
-   : `<div class="ev-card-img-fallback" style="background:${fallbackBg}">
-    <div class="ev-fallback-art">
-      <div class="ev-fallback-icon">${catIcon}</div>
-      <div class="ev-fallback-label">${catLabel}</div>
-    </div>
-    <div class="ev-fallback-watermark">${catIcon}</div>
-  </div>`
-  }
-  <div class="ev-card-badges">${badges}</div>
-</div>
+      <div class="ev-card-img-wrap">
+        ${ev.image_url 
+          ? `<img src="${escHtml(ev.image_url)}" alt="${escHtml(ev.title)}" loading="lazy" class="ev-card-img-photo">`
+          : `<div class="ev-card-img-fallback" style="background:${fallbackBg}">
+              <div class="ev-fallback-art">
+                <div class="ev-fallback-icon">${catIcon}</div>
+                <div class="ev-fallback-label">${catLabel}</div>
+              </div>
+              <div class="ev-fallback-watermark">${catIcon}</div>
+            </div>`
+        }
+        <div class="ev-card-badges">${badges}</div>
+        ${zoomBtn}
+      </div>
       <div class="ev-card-body">
         <div class="ev-card-title">${escHtml(ev.title)}</div>
         <div class="ev-card-meta">
@@ -725,7 +472,7 @@ return `
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             <strong class="${rsvpNumClass}">${ev.rsvp_count||0}</strong> going
           </span>
-          ${!ended ? `<button class="btn-rsvp ${rsvpd?'rsvpd':''}" onclick="event.stopPropagation();toggleRsvp('${ev.id}',this)" data-id="${ev.id}">${rsvpd ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Going' : 'I\'m going'}</button>` : ''}
+          ${!ended ? `<button class="btn-rsvp ${rsvpd?'rsvpd':''}" onclick="event.stopPropagation();toggleRsvp('${ev.id}',this)" data-id="${ev.id}">${rsvpd ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Going' : "I'm going"}</button>` : ''}
         </div>
       </div>
     </div>`;
@@ -738,16 +485,20 @@ async function loadUserRsvps() {
 }
 
 window.toggleRsvp = async function(eventId, btn) {
-  if (!currentUser) { if (typeof toast === 'function') toast('Log in to RSVP for events.', 'error'); setTimeout(() => { window.location.href = 'login.html'; }, 1200); return; }
+  if (!currentUser) { 
+    if (typeof toast === 'function') toast('Log in to RSVP for events.', 'error'); 
+    setTimeout(() => { window.location.href = 'login.html'; }, 1200); 
+    return; 
+  }
   const isRsvpd = userRsvps.has(eventId);
   btn.disabled = true;
 
   const numEl = document.querySelector(`#rsvp-count-${eventId} .ev-rsvp-num`);
   if (numEl) {
     let newCount = isRsvpd ? (parseInt(numEl.textContent)-1) : (parseInt(numEl.textContent)+1);
-    numEl.textContent = newCount;
+    numEl.textContent = Math.max(0, newCount);
     numEl.style.animation = 'none';
-    numEl.offsetHeight; // trigger reflow
+    numEl.offsetHeight;
     numEl.style.animation = 'rsvp-pop 0.4s ease';
     
     if (newCount > 5) numEl.classList.add('gold');
@@ -767,7 +518,7 @@ window.toggleRsvp = async function(eventId, btn) {
     await window._sb.from('event_rsvps').delete().eq('event_id', eventId).eq('user_id', currentUser.id);
     userRsvps.delete(eventId);
     btn.classList.remove('rsvpd');
-    btn.innerHTML = 'I\'m going';
+    btn.innerHTML = "I'm going";
     if (typeof toast === 'function') toast('RSVP removed.', 'info');
   } else {
     const { error } = await window._sb.from('event_rsvps').insert({ event_id: eventId, user_id: currentUser.id });
@@ -775,6 +526,7 @@ window.toggleRsvp = async function(eventId, btn) {
       userRsvps.add(eventId);
       btn.classList.add('rsvpd');
       btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Going';
+      if (typeof toast === 'function') toast("You're on the guestlist! See you there.", 'success');
       const ev = allEvents.find(e => e.id === eventId);
       if (ev) openWaReminder(ev);
     }
@@ -806,11 +558,47 @@ function startCountdowns() {
 
 function openWaReminder(ev) {
   const date = formatDate(ev.event_date, ev.event_time);
-  const msg = `*REMINDER — Save this!*\n\n*${ev.title}*\n${date}\n${ev.location_name || ''}\n\nYou RSVPd on MNUC Market. Don't forget!\nmnucmarketplace.me/events.html`;
-  const phone = (ev.whatsapp_contact || '').replace(/\D/g,'').replace(/^0/,'254');
-  const url = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-  setTimeout(() => { if (confirm('Open WhatsApp to save a reminder for this event?')) window.open(url, '_blank'); }, 300);
+  const msg = `*SAVED TO MY PLANS — MNUC MARKET*\n\n🎉 *${ev.title}*\n📅 ${date}\n📍 ${ev.location_name || ''}\n\nRSVP confirmed via MNUC Market!\nhttps://mnucmarketplace.me/events.html`;
+  const url = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+  setTimeout(() => { 
+    if (confirm('Share or save this reminder to your WhatsApp chat?')) window.open(url, '_blank'); 
+  }, 400);
 }
+
+// ── Google Calendar export link ──
+function getGoogleCalUrl(ev) {
+  const title = encodeURIComponent(ev.title || 'Campus Event');
+  const details = encodeURIComponent((ev.description || '') + '\n\nOrganised on MNUC Market: https://mnucmarketplace.me/events.html');
+  const location = encodeURIComponent(ev.location_name || 'MNUC Campus');
+  let startStr = (ev.event_date || '').replace(/-/g, '');
+  if (ev.event_time) {
+    startStr += 'T' + ev.event_time.replace(/:/g, '') + '00';
+  } else {
+    startStr += 'T090000';
+  }
+  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${startStr}/${startStr}&details=${details}&location=${location}`;
+}
+
+// ── Fullscreen HD Lightbox ──
+window.openLightbox = function(imgUrl, title = '', meta = '') {
+  const box = document.getElementById('ev-lightbox');
+  const img = document.getElementById('ev-lightbox-img');
+  const titleEl = document.getElementById('ev-lightbox-title');
+  const subEl = document.getElementById('ev-lightbox-sub');
+  if (!box || !img) return;
+  img.src = imgUrl;
+  if (titleEl) titleEl.textContent = title;
+  if (subEl) subEl.textContent = meta || 'Tap outside to close';
+  box.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+};
+
+window.closeLightbox = function(e) {
+  if (e && e.target !== e.currentTarget && !e.target.closest('.ev-lightbox-close')) return;
+  const box = document.getElementById('ev-lightbox');
+  if (box) box.classList.add('hidden');
+  document.body.style.overflow = '';
+};
 
 window.openEventDetail = function(id) {
   const ev = allEvents.find(e => e.id === id);
@@ -823,29 +611,54 @@ window.openEventDetail = function(id) {
   const rsvpd = userRsvps.has(ev.id);
   const phone = (ev.whatsapp_contact||'').replace(/\D/g,'').replace(/^0/,'254');
   const waUrl = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(`Hi, I saw your event "${ev.title}" on MNUC Market!`)}` : '';
+  const shareMsg = `Check out "${ev.title}" happening ${formatDate(ev.event_date, ev.event_time)} at ${ev.location_name || 'MNUC'}!\nRSVP here: https://mnucmarketplace.me/events.html`;
+  const shareWaUrl = `https://wa.me/?text=${encodeURIComponent(shareMsg)}`;
+  const calUrl = getGoogleCalUrl(ev);
 
   const sheet = document.createElement('div');
   sheet.id = 'ev-detail-sheet';
   sheet.className = 'ev-detail-overlay';
   sheet.innerHTML = `
     <div class="ev-detail-sheet">
-      ${ev.image_url ? `<img src="${escHtml(ev.image_url)}" class="ev-detail-img" alt="${escHtml(ev.title)}">` : `<div class="ev-detail-icon">${catIcon}</div>`}
+      <div class="ev-sheet-handle"></div>
+      ${ev.image_url ? `
+        <div class="ev-detail-img-wrap" onclick="openLightbox('${escHtml(ev.image_url)}','${escHtml(ev.title)}','${formatDate(ev.event_date, ev.event_time)}')">
+          <img src="${escHtml(ev.image_url)}" class="ev-detail-img" alt="${escHtml(ev.title)}">
+          <div class="ev-detail-img-zoom-hint">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            Tap for Full HD
+          </div>
+        </div>
+      ` : `<div class="ev-detail-icon">${catIcon}</div>`}
       <div class="ev-detail-badges">
         <span class="ev-badge ev-badge-cat">${catIcon} ${CAT_LABELS[ev.category]||ev.category}</span>
         <span class="ev-badge ev-badge-scope">${scopeLbl}</span>
-        ${ev.is_promoted ? `<span class="ev-badge ev-badge-featured">Featured</span>` : ''}
+        ${ev.is_promoted ? `<span class="ev-badge ev-badge-featured">Featured VIP</span>` : ''}
       </div>
       <h2 class="ev-detail-title">${escHtml(ev.title)}</h2>
       <div class="ev-detail-meta">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> ${formatDate(ev.event_date, ev.event_time)}</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> ${escHtml(ev.location_name||'')}</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg> ${ev.rsvp_count||0} going</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> ${formatDate(ev.event_date, ev.event_time)}</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> ${escHtml(ev.location_name||'')}</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg> <strong>${ev.rsvp_count||0}</strong> students confirmed</span>
       </div>
       ${ev.description ? `<p class="ev-detail-desc">${escHtml(ev.description)}</p>` : ''}
+      
+      <!-- Viral & Retention Hook (Hormozi / Codie Sanchez) -->
+      <div class="ev-share-actions">
+        <a href="${shareWaUrl}" target="_blank" rel="noopener" class="btn btn-share-wa">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.557 4.122 1.533 5.856L.057 24l6.304-1.653A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894a9.877 9.877 0 0 1-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374A9.861 9.861 0 0 1 2.106 12C2.106 6.53 6.53 2.106 12 2.106c5.471 0 9.894 4.424 9.894 9.894 0 5.471-4.423 9.894-9.894 9.894z"/></svg>
+          Invite Friends
+        </a>
+        <a href="${calUrl}" target="_blank" rel="noopener" class="btn btn-cal">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Add to Calendar
+        </a>
+      </div>
+
       <div class="ev-detail-actions">
-        ${waUrl ? `<a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-wa btn-block">WhatsApp organiser</a>` : ''}
+        ${waUrl ? `<a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-wa btn-block">Chat with Organiser</a>` : ''}
         <button onclick="toggleRsvp('${ev.id}',this);document.getElementById('ev-detail-sheet').remove()" class="btn ${rsvpd?'btn-secondary':'btn-primary'} btn-block">
-          ${rsvpd ? 'Already going' : "I'm going"}
+          ${rsvpd ? 'Already going (Tap to change)' : "I'm going (+1)"}
         </button>
       </div>
       <button onclick="document.getElementById('ev-detail-sheet').remove()" class="btn btn-ghost btn-block ev-detail-close">Close</button>
@@ -870,10 +683,29 @@ window.openPostModal = function() {
 };
 window.closePostModal = function() { document.getElementById('post-modal').classList.add('hidden'); };
 
+window.selectEventTier = function(tier) {
+  const std = document.getElementById('tier-standard');
+  const pro = document.getElementById('tier-promoted');
+  const inp = document.getElementById('ev-selected-tier');
+  if (tier === 'promoted') {
+    pro.classList.add('selected');
+    std.classList.remove('selected');
+    if (inp) inp.value = 'promoted';
+  } else {
+    std.classList.add('selected');
+    pro.classList.remove('selected');
+    if (inp) inp.value = 'standard';
+  }
+};
+
 window.previewImage = function(input) {
   const file = input.files[0];
   if (!file) return;
-  if (file.size > 3 * 1024 * 1024) { if (typeof toast === 'function') toast('Image must be under 3MB.', 'error'); input.value = ''; return; }
+  if (file.size > 8 * 1024 * 1024) { 
+    if (typeof toast === 'function') toast('Poster must be under 8MB.', 'error'); 
+    input.value = ''; 
+    return; 
+  }
   imageFile = file;
   const preview = document.getElementById('img-preview');
   const placeholder = document.getElementById('upload-placeholder');
@@ -885,6 +717,36 @@ window.previewImage = function(input) {
   };
   reader.readAsDataURL(file);
 };
+
+// Client-side canvas compression: preserves crisp HD clarity up to 2000px wide
+function processHDImage(file) {
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const maxW = 2000;
+        let w = img.width, h = img.height;
+        if (w > maxW) {
+          h = Math.round((h * maxW) / w);
+          w = maxW;
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img, 0, 0, w, h);
+        canvas.toBlob((blob) => {
+          resolve(blob || file);
+        }, 'image/jpeg', 0.90); // 90% quality for crisp text & posters
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
 
 window.submitEvent = async function() {
   if (!currentUser) {
@@ -900,6 +762,7 @@ window.submitEvent = async function() {
   const time = document.getElementById('ev-time').value;
   const desc = document.getElementById('ev-description').value.trim();
   const whatsapp = document.getElementById('ev-whatsapp').value.trim();
+  const tier = document.getElementById('ev-selected-tier')?.value || 'standard';
 
   if (!title || !category || !location || !date || !desc) {
     if (typeof toast === 'function') toast('Please fill all required fields.', 'error');
@@ -914,18 +777,18 @@ window.submitEvent = async function() {
 
   const btn = document.getElementById('submit-ev-btn');
   btn.disabled = true;
-  btn.textContent = 'Submitting...';
+  btn.textContent = 'Optimising HD poster...';
 
   try {
     let imageUrl = null;
 
     if (imageFile) {
-      btn.textContent = 'Uploading image...';
-      const ext = imageFile.name.split('.').pop();
-      const path = `${currentUser.id}/${Date.now()}.${ext}`;
+      const hdBlob = await processHDImage(imageFile);
+      btn.textContent = 'Uploading banner...';
+      const path = `${currentUser.id}/${Date.now()}.jpg`;
       const { data: upData, error: upErr } = await window._sb.storage
         .from('event-poster')
-        .upload(path, imageFile, { upsert: true, contentType: imageFile.type });
+        .upload(path, hdBlob, { upsert: true, contentType: 'image/jpeg' });
 
       if (upErr) {
         console.error('Upload error:', upErr);
@@ -937,9 +800,10 @@ window.submitEvent = async function() {
       imageUrl = pubData?.publicUrl || null;
     }
 
-    btn.textContent = 'Submitting...';
+    btn.textContent = 'Submitting event...';
 
-    const { error } = await window._sb.from('events').insert({
+    const isPromoted = tier === 'promoted';
+    const { data: insertedEvent, error } = await window._sb.from('events').insert({
       poster_id: currentUser.id,
       title,
       description: desc || null,
@@ -950,13 +814,19 @@ window.submitEvent = async function() {
       event_time: time || null,
       image_url: imageUrl,
       whatsapp_contact: whatsapp || null,
+      is_promoted: isPromoted,
       status: 'pending',
-    });
+    }).select().single();
 
     if (error) {
       console.error('Insert error:', error);
       if (typeof toast === 'function') toast('Could not submit: ' + error.message, 'error');
       return;
+    }
+
+    // Grand slam prompt: if user opted for promotion, notify them of payment step
+    if (isPromoted) {
+      if (typeof toast === 'function') toast('VIP boost requested! Admin will review and verify your promotion.', 'info');
     }
 
     imageFile = null;
