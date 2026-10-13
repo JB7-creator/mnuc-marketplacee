@@ -64,9 +64,6 @@
       <a class="adm-nav-link" id="asl-opportunities" onclick="showTab('opportunities')">
         <span class="adm-nav-icon"></span> Opportunities
       </a>
-      <a class="adm-nav-link" id="asl-lostfound" onclick="showTab('lostfound')">
-        <span class="adm-nav-icon"></span> Lost & Found
-      </a>
       <a class="adm-nav-link" id="asl-matches" onclick="showTab('matches')">
         <span class="adm-nav-icon"></span> Match Days
       </a>
@@ -457,16 +454,6 @@
         <div class="adm-card adm-card-flush"><div id="admin-opp-table"><div class="adm-empty"><div class="adm-empty-icon svg-amber"></div><p>Loading...</p></div></div></div>
       </div>
 
-      <!-- TAB: Lost & Found -->
-      <div class="adm-tab" id="atab-lostfound">
-        <div class="adm-section-head">
-          <div><div class="adm-section-title">Lost & Found</div><div class="adm-section-sub">Items reported lost or found on campus</div></div>
-          <select id="lf-filter" class="form-select adm-select-sm" onchange="loadLostFoundAdmin()">
-            <option value="active">Active</option><option value="all">All</option><option value="deleted">Deleted</option>
-          </select>
-        </div>
-        <div class="adm-card adm-card-flush"><div id="admin-lf-table"><div class="adm-empty"><div class="adm-empty-icon svg-amber"></div><p>Loading...</p></div></div></div>
-      </div>
 
     </div>
   </div>

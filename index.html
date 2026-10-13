@@ -140,10 +140,6 @@
         <div class="qa-icon" style="background:#FEF3C7; color:#D97706;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
         <span class="qa-label">Opportunities</span>
       </a>
-      <a class="qa-item" href="browse.html?cat=lost-found">
-        <div class="qa-icon" style="background:#FCE7F3; color:#DB2777;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
-        <span class="qa-label">Lost & Found</span>
-      </a>
       <a class="qa-item" href="browse.html?cat=beddings">
         <div class="qa-icon" style="background:#FEE2E2; color:#DC2626;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/></svg></div>
         <span class="qa-label">Beddings</span>
@@ -262,21 +258,6 @@
 
   <hr class="hp-divider">
 
-  <!-- ════════════════ LOST & FOUND ════════════════ -->
-  <section class="section-sm" id="lostfound-section">
-    <div class="container">
-      <div class="hp-section-head">
-        <div>
-          <span class="hp-kicker">Lost & Found</span>
-          <h2>Recently Reported</h2>
-        </div>
-        <a class="hp-see-all" href="browse.html?cat=lost-found">See all</a>
-      </div>
-      <div class="lf-scroll" id="lf-cards"></div>
-    </div>
-  </section>
-
-  <hr class="hp-divider">
 
   <!-- ════════════════ JBEE STORE STRIP ════════════════ -->
   <section class="section-sm">
@@ -770,47 +751,6 @@
     }
   }
 
-  /* ══════════════════════════════════════════
-     LOST & FOUND
-  ══════════════════════════════════════════ */
-  async function loadLostAndFound() {
-    const el = document.getElementById('lf-cards');
-    if (!el || !sb) return;
-    try {
-      const { data: rows } = await sb.from('listings').select('id, title, images, location_address, created_at, description, seller_phone, seller_name, price_type').eq('category', 'lost-found').eq('status', 'active').order('created_at', { ascending: false }).limit(6);
-      const cards = (rows || []).map(r => {
-        const isFound = r.price_type === 'found' || r.title?.toLowerCase().startsWith('found');
-        const statusCls = isFound ? 'lf-status-found' : 'lf-status-lost';
-        const statusText = isFound ? '✅ Found' : '🔴 Lost';
-        const img = r.images?.[0];
-        const phone = (r.seller_phone || '').replace(/\D/g,'');
-        const waPhone = phone.startsWith('0') ? '254'+phone.slice(1) : phone;
-        const waMsg = isFound ? encodeURIComponent(`Hi! I saw you found "${r.title}" on MNUC Market. I think it might be mine. Can we talk?`) : encodeURIComponent(`Hi! I saw you lost "${r.title}" on MNUC Market. I think I may have found it. Can we talk?`);
-        const waUrl = waPhone ? `https://wa.me/${waPhone}?text=${waMsg}` : `listing.html?id=${encodeURIComponent(r.id)}`;
-        return `
-          <a class="lf-card" href="listing.html?id=${encodeURIComponent(r.id)}">
-            ${img ? `<img class="lf-img" src="${sanitize(img)}" alt="${sanitize(r.title)}" loading="lazy" style="object-fit:cover">` : `<div class="lf-img" style="font-size:2rem;display:flex;align-items:center;justify-content:center">${isFound ? '✅' : '🔍'}</div>`}
-            <div class="lf-body">
-              <div class="lf-status ${statusCls}">${statusText}</div>
-              <div class="lf-title">${sanitize(r.title)}</div>
-              <div class="lf-location">📍 ${sanitize(r.location_address || 'MNUC Campus')}</div>
-            </div>
-          </a>`;
-      }).join('');
-      const cta = `
-        <div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0">
-          <a class="lf-card" href="post.html?cat=lost-found&type=lost" style="border-style:dashed;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px 12px;text-align:center;min-height:140px">
-            <div style="font-size:1.4rem">🔴</div>
-            <div style="font-size:.72rem;font-weight:800;color:#DC2626;line-height:1.3">I Lost<br>Something</div>
-          </a>
-          <a class="lf-card" href="post.html?cat=lost-found&type=found" style="border-style:dashed;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px 12px;text-align:center;min-height:140px">
-            <div style="font-size:1.4rem">✅</div>
-            <div style="font-size:.72rem;font-weight:800;color:#059669;line-height:1.3">I Found<br>Something</div>
-          </a>
-        </div>`;
-      el.innerHTML = (cards || '') + cta;
-    } catch(e) { console.error('Lost & Found error:', e); }
-  }
 
   /* ── Search ── */
   window.heroSearch = function() {
@@ -880,7 +820,6 @@
   loadLiveFeed();
   loadStudentRequests();
   loadOpportunities();
-  loadLostAndFound();
   </script>
 </body>
 </html>
