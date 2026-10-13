@@ -696,13 +696,25 @@ window.submitListing=async function(){
     if(editId){
       result=await sb.from('listings').update(payload).eq('id',editId).eq('seller_id',currentUser.id).select('id').single();
     } else {
+      // 1. Primary: Standard Supabase insert
       result=await sb.from('listings').insert(payload).select('id').single();
-      // Resilient fallback: if SELECT representation check hits a restricted table/policy error, execute insert directly
-      if(result.error && (result.error.message?.includes('users') || result.error.code === '42501')){
-        console.warn('Representation select error, retrying standard insert:', result.error);
-        const retryRes = await sb.from('listings').insert([payload]);
-        if(!retryRes.error){
-          result = { data: { id: null }, error: null };
+      
+      // 2. Fallback: If table users or foreign-key permission error occurs, invoke secure RPC
+      if(result.error && (result.error.message?.includes('users') || result.error.code === '42501' || result.error.message?.includes('denied'))){
+        console.warn('Direct insert hit permission error. Invoking publish_listing RPC...', result.error);
+        try {
+          const { data: rpcId, error: rpcErr } = await sb.rpc('publish_listing', { p_listing: payload });
+          if(!rpcErr && rpcId){
+            result = { data: { id: rpcId }, error: null };
+          } else {
+            // 3. Fallback: Try insert without returning representation
+            const retryRes = await sb.from('listings').insert([payload]);
+            if(!retryRes.error){
+              result = { data: { id: null }, error: null };
+            }
+          }
+        } catch(rpcEx) {
+          console.warn('RPC exception:', rpcEx);
         }
       }
     }
