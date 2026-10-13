@@ -1385,34 +1385,63 @@ async function _savePushSub(sub, userId) {
 
 
 
-// ── Cloudinary upload ─────────────────────────────────────────
+// ── Cloudinary upload (Fast Compressed) ──────────────────────
 async function uploadToCloudinary(file) {
+  if (!file) return null;
   if (file.size > CLOUDINARY_CONFIG.maxFileSize) { toast('Image must be under 5MB','error'); return null; }
-  if (!['image/jpeg','image/png','image/webp'].includes(file.type)) { toast('Only JPG, PNG, WebP allowed','error'); return null; }
-  const compressed = await compressImage(file, 1600, 0.82);
+  const compressed = await compressImage(file, 1200, 0.8);
   if (!CLOUDINARY_CONFIG.uploadPreset) { toast('Image upload not configured','error'); return null; }
   const fd = new FormData();
   fd.append('file', compressed);
   fd.append('upload_preset', CLOUDINARY_CONFIG.uploadPreset);
   fd.append('folder', 'mnuc-market/listings');
-  const res  = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CONFIG.cloudName}/image/upload`, {method:'POST',body:fd});
+  const endpoint = 'https://api.cloudinary.com/v1_1/' + CLOUDINARY_CONFIG.cloudName + '/image/upload';
+  const res  = await fetch(endpoint, {method:'POST',body:fd});
   const data = await res.json();
   if (!data.secure_url) throw new Error(data.error?.message || 'Upload failed');
   return data.secure_url || buildCloudinaryUrl(data.public_id, data.cloud_name || CLOUDINARY_CONFIG.cloudName);
 }
 
-function compressImage(file, maxWidth=1600, quality=0.82) {
+function compressImage(file, maxWidth = 1200, quality = 0.8) {
   return new Promise(resolve => {
+    if (!file || !file.type || !file.type.startsWith('image/') || file.type === 'image/svg+xml' || file.type === 'image/gif') {
+      return resolve(file);
+    }
+    if (file.size <= 200 * 1024) {
+      return resolve(file);
+    }
     const reader = new FileReader();
+    reader.onerror = () => resolve(file);
     reader.onload = e => {
       const img = new Image();
+      img.onerror = () => resolve(file);
       img.onload = () => {
-        const scale = Math.min(1, maxWidth/img.width);
-        const w = Math.round(img.width*scale), h = Math.round(img.height*scale);
+        let w = img.width;
+        let h = img.height;
+        if (w > maxWidth || h > maxWidth) {
+          if (w > h) {
+            h = Math.round((h * maxWidth) / w);
+            w = maxWidth;
+          } else {
+            w = Math.round((w * maxWidth) / h);
+            h = maxWidth;
+          }
+        }
         const canvas = document.createElement('canvas');
-        canvas.width=w; canvas.height=h;
-        canvas.getContext('2d').drawImage(img,0,0,w,h);
-        canvas.toBlob(blob => resolve(blob||file), 'image/jpeg', quality);
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'medium';
+        ctx.drawImage(img, 0, 0, w, h);
+        canvas.toBlob(blob => {
+          if (blob && blob.size < file.size) {
+            const newName = (file.name || 'image').replace(/\.[^.]+$/, '.jpg');
+            resolve(new File([blob], newName, { type: 'image/jpeg' }));
+          } else {
+            resolve(file);
+          }
+        }, 'image/jpeg', quality);
       };
       img.src = e.target.result;
     };

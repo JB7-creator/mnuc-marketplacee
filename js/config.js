@@ -27,18 +27,73 @@ const CLOUDINARY_CONFIG = {
   pdfUploadPreset: 'mnuc_vault_pdfs'
 };
 
-// ── Shared Cloudinary Upload ────────────────────────────────
+// ── Fast Client-Side Image Compression ─────────────────────
+function compressImageFast(file, maxWidth = 1200, quality = 0.8) {
+  return new Promise((resolve) => {
+    if (!file || !file.type || !file.type.startsWith('image/') || file.type === 'image/svg+xml' || file.type === 'image/gif') {
+      return resolve(file);
+    }
+    if (file.size <= 200 * 1024) {
+      return resolve(file);
+    }
+    const reader = new FileReader();
+    reader.onerror = () => resolve(file);
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onerror = () => resolve(file);
+      img.onload = () => {
+        let w = img.width;
+        let h = img.height;
+        if (w > maxWidth || h > maxWidth) {
+          if (w > h) {
+            h = Math.round((h * maxWidth) / w);
+            w = maxWidth;
+          } else {
+            w = Math.round((w * maxWidth) / h);
+            h = maxWidth;
+          }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'medium';
+        ctx.drawImage(img, 0, 0, w, h);
+        canvas.toBlob(
+          (blob) => {
+            if (blob && blob.size < file.size) {
+              const newName = (file.name || 'image').replace(/\.[^.]+$/, '.jpg');
+              resolve(new File([blob], newName, { type: 'image/jpeg' }));
+            } else {
+              resolve(file);
+            }
+          },
+          'image/jpeg',
+          quality
+        );
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+// ── Shared Cloudinary Upload (Fast Compressed) ──────────────
 async function uploadToCloudinary(file) {
   try {
-    if (file.size > CLOUDINARY_CONFIG.maxFileSize) {
+    if (!file) return null;
+    const fileToUpload = await compressImageFast(file, 1200, 0.8);
+    if (fileToUpload.size > CLOUDINARY_CONFIG.maxFileSize) {
       console.warn('[MNUC] Image exceeds max size:', file.name);
       return null;
     }
     const fd = new FormData();
-    fd.append('file', file);
+    fd.append('file', fileToUpload);
     fd.append('upload_preset', CLOUDINARY_CONFIG.uploadPreset);
     fd.append('folder', 'mnuc-market/listings');
-    const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CONFIG.cloudName}/image/upload`, {
+    const endpoint = 'https://api.cloudinary.com/v1_1/' + CLOUDINARY_CONFIG.cloudName + '/image/upload';
+    const res = await fetch(endpoint, {
       method: 'POST',
       body: fd
     });
@@ -205,6 +260,7 @@ window.currentAuthToken  = currentAuthToken;
 window.CLOUDINARY_CONFIG = CLOUDINARY_CONFIG;
 window.CATEGORIES        = CATEGORIES;
 window.uploadToCloudinary = uploadToCloudinary;
+window.compressImageFast = compressImageFast;
 // ── Boot on every page load ────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
   keepSupabaseAlive();
