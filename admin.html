@@ -87,11 +87,12 @@
       </a>
       <a class="adm-nav-link" id="asl-support" onclick="showTab('support')">
         <span class="adm-nav-icon"></span> Support
+        <span class="adm-nav-badge amber hidden" id="badge-support">0</span>
       </a>
       <a class="adm-nav-link" id="asl-feedback" onclick="showTab('feedback')">
-  <span class="adm-nav-icon"></span> Beta Feedback
-  <span class="adm-nav-badge hidden" id="badge-feedback">0</span>
-</a>
+        <span class="adm-nav-icon"></span> Beta Feedback
+        <span class="adm-nav-badge hidden" id="badge-feedback">0</span>
+      </a>
 
       <span class="adm-nav-section-label">Money</span>
       <a class="adm-nav-link" id="asl-payments" onclick="showTab('payments')">
@@ -252,7 +253,18 @@
 
       <!-- TAB: Support -->
       <div class="adm-tab" id="atab-support">
-        <div class="adm-section-head"><div class="adm-section-title">Support Tickets</div></div>
+        <div class="adm-section-head">
+          <div>
+            <div class="adm-section-title">Support Tickets & Messages</div>
+            <div class="adm-section-sub">Student inquiries, dispute resolutions and messages</div>
+          </div>
+          <select id="support-filter" class="form-select adm-select-sm" onchange="loadAdminSupport()">
+            <option value="all">All</option>
+            <option value="open">Open</option>
+            <option value="resolved">Resolved</option>
+            <option value="closed">Closed</option>
+          </select>
+        </div>
         <div class="adm-card adm-card-flush"><div id="admin-support-table"><div class="adm-empty"><div class="adm-empty-icon svg-blue"></div><p>Support tickets will appear here.</p></div></div></div>
       </div>
 
@@ -729,6 +741,7 @@ function showTab(name) {
   if (name === 'lostfound')     loadLostFoundAdmin();
 
   if (name === 'deals')         loadAdminDeals();
+  if (name === 'support')       loadAdminSupport();
   if (name === 'feedback')      loadFeedback();
   if (name === 'verification')  loadVerification();
 }
@@ -775,8 +788,11 @@ async function loadPendingBadges() {
   const payBadge = document.getElementById('badge-payments');
   const payPending = await dbCount('listing_payments', q => q.eq('status','pending'));
   const fbTotal = await dbCount('beta_feedback');
-const fbBadge = document.getElementById('badge-feedback');
-if (fbBadge) { fbBadge.textContent = fbTotal; fbBadge.classList.toggle('hidden', fbTotal === 0); }
+  const fbBadge = document.getElementById('badge-feedback');
+  if (fbBadge) { fbBadge.textContent = fbTotal; fbBadge.classList.toggle('hidden', fbTotal === 0); }
+  const suppPending = await dbCount('support_tickets', q => q.eq('status','open'));
+  const suppBadge = document.getElementById('badge-support');
+  if (suppBadge) { suppBadge.textContent = suppPending; suppBadge.classList.toggle('hidden', suppPending === 0); }
   if (payBadge) { payBadge.textContent = payPending; payBadge.classList.toggle('hidden', payPending === 0); }
   if (evBadge) { evBadge.textContent = evPending; evBadge.classList.toggle('hidden', evPending === 0); }
   if (repBadge) { repBadge.textContent = repPending; repBadge.classList.toggle('hidden', repPending === 0); }
@@ -1368,7 +1384,8 @@ async function loadAdminReports() {
         <td><div class="adm-action-btns">
           ${r.listing_id?`<button class="btn btn-ghost btn-sm" onclick="adminViewListing('${h(r.listing_id)}')" title="View">${btnView}</button>`:''}
           <button class="btn btn-ghost btn-sm" onclick="adminDismissReport('${h(r.id)}')" title="Dismiss">${btnDismiss}</button>
-          ${r.listing_id?`<button class="btn btn-danger btn-sm" onclick="adminDeleteReportedListing('${h(r.id)}','${h(r.listing_id)}')" title="Delete Listing">${btnDelete}</button>`:''}
+          <button class="btn btn-danger btn-sm" onclick="adminDeleteReport('${h(r.id)}')" title="Delete report entirely">${btnDelete}</button>
+          ${r.listing_id?`<button class="btn btn-ghost btn-sm text-red" onclick="adminDeleteReportedListing('${h(r.id)}','${h(r.listing_id)}')" title="Delete Listing">Delete Item</button>`:''}
         </div></td>
       </tr>`;
     }),
@@ -1384,6 +1401,15 @@ async function adminDismissReport(id) {
   loadAdminReports();
 }
 window.adminDismissReport = adminDismissReport;
+
+async function adminDeleteReport(id) {
+  if (!confirm('Permanently delete this report record?')) return;
+  const {error} = await sb.from('reports').delete().eq('id',id);
+  if (error) { notify(error.message,'error'); return; }
+  notify('Report deleted.','success');
+  loadAdminReports();
+}
+window.adminDeleteReport = adminDeleteReport;
 
 async function adminDeleteReportedListing(reportId, listingId) {
   if (!confirm('Delete this listing?')) return;
@@ -1879,8 +1905,10 @@ async function loadFeedback() {
   const REC = { definitely:'✅ Definitely', maybe:'🤔 Maybe', no:'❌ No' };
   const FOUND = { yes:'✅ Yes', almost:'⚠️ Almost', no:'❌ No' };
 
+  const btnDelete = `${admSvg('trash')}`;
+
   el.innerHTML = tableWrap(
-    ['Experience', 'Found it?', 'Improve', 'Recommend', 'Other feedback', 'Page', 'Date'],
+    ['Experience', 'Found it?', 'Improve', 'Recommend', 'Feedback', 'Page', 'Date', 'Actions'],
     rows.map(r => `<tr>
       <td style="font-size:1.2rem">${EMOJI[r.experience] || '—'} <span style="font-size:.75rem;color:#6B7280">${h(r.experience||'')}</span></td>
       <td>${FOUND[r.found_what_looking_for] || '—'}</td>
@@ -1889,11 +1917,100 @@ async function loadFeedback() {
       <td style="max-width:200px;font-size:.8rem;color:#374151">${h(r.other_feedback || '—')}</td>
       <td class="td-muted" style="font-size:.72rem">${h(r.page_url || '—')}</td>
       <td class="td-muted">${dateShort(r.created_at)}</td>
+      <td>
+        <button class="btn btn-danger btn-sm" onclick="adminDeleteFeedback('${h(r.id)}')" title="Delete feedback entirely">
+          ${btnDelete}
+        </button>
+      </td>
     </tr>`),
     'No feedback submitted yet. The widget appears after 3 page views or 60 seconds.'
   );
 }
 window.loadFeedback = loadFeedback;
+
+async function adminDeleteFeedback(id) {
+  if (!confirm('Are you sure you want to permanently delete this feedback message?')) return;
+  const { error } = await sb.from('beta_feedback').delete().eq('id', id);
+  if (error) { notify(error.message, 'error'); return; }
+  notify('Feedback message deleted.', 'success');
+  loadFeedback();
+  loadPendingBadges();
+}
+window.adminDeleteFeedback = adminDeleteFeedback;
+
+// ── SUPPORT TICKETS & MESSAGES ──────────────────────────────
+async function loadAdminSupport() {
+  const el = document.getElementById('admin-support-table');
+  if (!el) return;
+  el.innerHTML = `<div class="adm-empty"><div class="adm-empty-icon svg-amber">${admSvg('clock')}</div><p>Loading support messages...</p></div>`;
+
+  const filter = document.getElementById('support-filter')?.value || 'all';
+
+  let rows = [];
+  try {
+    rows = await dbSelect('support_tickets', '*', q => {
+      let query = q.order('created_at', { ascending: false }).limit(200);
+      if (filter !== 'all') query = query.eq('status', filter);
+      return query;
+    });
+  } catch (err) {
+    console.warn('loadAdminSupport query error:', err);
+  }
+
+  const btnCheck = `${admSvg('check')}`;
+  const btnDelete = `${admSvg('trash')}`;
+
+  el.innerHTML = tableWrap(
+    ['Code / Subject', 'User', 'Category', 'Description', 'Status', 'Date', 'Actions'],
+    rows.map(r => {
+      const code = r.ticket_code ? `<strong style="color:var(--mnuc-blue)">${h(r.ticket_code)}</strong><br>` : '';
+      const subject = h(r.subject || 'No subject');
+      const user = h(r.user_email || r.user_id || 'Student');
+      const cat = h(r.category || 'general');
+      const desc = h(r.description || '—');
+      const isResolved = r.status === 'resolved' || r.status === 'closed';
+
+      return `<tr>
+        <td class="td-name">${code}${subject}</td>
+        <td style="font-size:0.8rem">${user}</td>
+        <td><span class="adm-badge adm-badge-blue">${cat}</span></td>
+        <td style="max-width:260px;font-size:0.8rem;color:#374151">${desc}</td>
+        <td>${badge(r.status || 'open')}</td>
+        <td class="td-muted">${dateShort(r.created_at)}</td>
+        <td><div class="adm-action-btns">
+          <button class="btn ${isResolved ? 'btn-ghost' : 'btn-success'} btn-sm" onclick="adminToggleSupportStatus('${h(r.id)}','${r.status || 'open'}')" title="${isResolved ? 'Reopen ticket' : 'Mark resolved'}">
+            ${btnCheck} ${isResolved ? 'Reopen' : 'Resolve'}
+          </button>
+          <button class="btn btn-danger btn-sm" onclick="adminDeleteSupportTicket('${h(r.id)}')" title="Delete message entirely">
+            ${btnDelete}
+          </button>
+        </div></td>
+      </tr>`;
+    }),
+    'No support messages found.'
+  );
+}
+window.loadAdminSupport = loadAdminSupport;
+
+async function adminToggleSupportStatus(id, currentStatus) {
+  const nextStatus = (currentStatus === 'resolved' || currentStatus === 'closed') ? 'open' : 'resolved';
+  const { error } = await sb.from('support_tickets').update({ status: nextStatus, updated_at: new Date().toISOString() }).eq('id', id);
+  if (error) { notify(error.message, 'error'); return; }
+  notify(`Ticket marked as ${nextStatus}.`, 'success');
+  loadAdminSupport();
+  loadPendingBadges();
+}
+window.adminToggleSupportStatus = adminToggleSupportStatus;
+
+async function adminDeleteSupportTicket(id) {
+  if (!confirm('Are you sure you want to permanently delete this message? This cannot be undone.')) return;
+  const { error } = await sb.from('support_tickets').delete().eq('id', id);
+  if (error) { notify(error.message, 'error'); return; }
+  notify('Message permanently deleted.', 'success');
+  loadAdminSupport();
+  loadPendingBadges();
+}
+window.adminDeleteSupportTicket = adminDeleteSupportTicket;
 async function lfDelete(id) {
   if (!confirm('Delete this Lost & Found item?')) return;
   const {error} = await sb.from('listings').update({status:'deleted'}).eq('id',id);

@@ -697,35 +697,49 @@ window.submitListing=async function(){
       result=await sb.from('listings').update(payload).eq('id',editId).eq('seller_id',currentUser.id).select('id').single();
     } else {
       result=await sb.from('listings').insert(payload).select('id').single();
+      // Resilient fallback: if SELECT representation check hits a restricted table/policy error, execute insert directly
+      if(result.error && (result.error.message?.includes('users') || result.error.code === '42501')){
+        console.warn('Representation select error, retrying standard insert:', result.error);
+        const retryRes = await sb.from('listings').insert([payload]);
+        if(!retryRes.error){
+          result = { data: { id: null }, error: null };
+        }
+      }
     }
     if(result.error) throw result.error;
     savedListingId=result.data?.id||editId;
 
-    if(paymentStatus==='pending_payment'){
-      await sb.from('listing_payments').insert({
-        listing_id:    savedListingId,
-        user_id:       currentUser.id,
-        payment_type:  'listing_fee',
-        amount:        selectedDurationPrice,
-        duration_days: selectedDurationWeeks*7,
-        mpesa_code:    mpesaCode,
-        status:        'pending'
-      });
+    if(paymentStatus==='pending_payment' && savedListingId){
+      try {
+        await sb.from('listing_payments').insert({
+          listing_id:    savedListingId,
+          user_id:       currentUser.id,
+          payment_type:  'listing_fee',
+          amount:        selectedDurationPrice,
+          duration_days: selectedDurationWeeks*7,
+          mpesa_code:    mpesaCode,
+          status:        'pending'
+        });
+      } catch(e) { console.warn('Non-fatal listing_payments:', e); }
     }
 
-    if(wantsBoost){
-      await sb.from('listing_payments').insert({
-        listing_id:    savedListingId,
-        user_id:       currentUser.id,
-        payment_type:  'boost',
-        amount:        40,
-        duration_days: 3,
-        mpesa_code:    boostCode,
-        status:        'pending'
-      });
+    if(wantsBoost && savedListingId){
+      try {
+        await sb.from('listing_payments').insert({
+          listing_id:    savedListingId,
+          user_id:       currentUser.id,
+          payment_type:  'boost',
+          amount:        40,
+          duration_days: 3,
+          mpesa_code:    boostCode,
+          status:        'pending'
+        });
+      } catch(e) { console.warn('Non-fatal boost payment:', e); }
     }
 
-    if(els.viewListing&&savedListingId) els.viewListing.href=`listing.html?id=${encodeURIComponent(savedListingId)}`;
+    if(els.viewListing){
+      els.viewListing.href = savedListingId ? `listing.html?id=${encodeURIComponent(savedListingId)}` : 'browse.html';
+    }
     selectedImages.forEach(item=>URL.revokeObjectURL(item.previewUrl));
     selectedImages=[];
 

@@ -152,13 +152,28 @@
    ════════════════════════════════════════════════════════════ */
 @media (max-width: 1024px) {
   .nav-center-links { display: none; }
-  .mobile-menu-toggle { display: block; }
+  .mobile-menu-toggle { display: block; flex-shrink: 0; }
   .nav-post-btn { display: none; }
+  .navbar-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: calc(100% - 32px);
+    gap: 8px;
+  }
+  .navbar-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
 }
 
 /* ═══════════════════════════════════════════════════════════
    MOBILE (≤768px): Full mobile layout
-   KEY FIX: bell must never push the brand off-screen
+   Native-app grade header: Brand left, Actions + Bell right
    ════════════════════════════════════════════════════════════ */
 @media (max-width: 768px) {
   /* Navbar height accounts for notch on iPhone X+ */
@@ -169,27 +184,47 @@
   }
 
   .navbar-inner {
-    /* Tighter horizontal padding on phones */
-    width: calc(100% - 28px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: calc(100% - 24px);
     gap: 8px;
-    /* Explicit column sizing:
-       - Brand: shrinks to fit content (logo + text) but never below 0
-       - Center: takes remaining space (empty on mobile)
-       - Actions: shrinks to fit its icons only */
-    grid-template-columns: auto 1fr auto;
   }
 
-  /* Brand: lock it in place */
+  /* Brand: stays cleanly on the left, never gets overridden */
   .navbar-brand {
+    display: flex;
+    align-items: center;
     gap: 6px;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .navbar-brand-logo { height: 28px; width: auto; flex-shrink: 0; }
+  .navbar-logo {
+    font-size: 0.95rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+
+  /* Actions area: clustered on the FAR RIGHT like Instagram / Twitter */
+  .navbar-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    margin-left: auto;
     flex-shrink: 0;
   }
-  .navbar-brand-logo { height: 28px; }
-  .navbar-logo { font-size: 0.95rem; }
 
-  /* Auth area: tighten gap, no growing */
+  /* Auth area: Bell and Avatar right-aligned */
   #nav-auth-area {
-    gap: 4px !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px !important;
     flex-shrink: 0;
   }
 
@@ -199,7 +234,13 @@
   }
 
   /* Avatar: slightly smaller */
-  .nav-avatar { width: 34px; height: 34px; font-size: 0.8rem; }
+  .nav-avatar { width: 34px; height: 34px; font-size: 0.8rem; flex-shrink: 0; }
+
+  /* Mobile toggle sits beside the avatar on the far right */
+  .mobile-menu-toggle {
+    margin-left: 2px;
+    flex-shrink: 0;
+  }
 
   /* ── Mobile Bottom Navigation Bar ───────────────────────── */
   .mobile-bottom-nav {
@@ -296,9 +337,18 @@
    EXTRA-NARROW (iPhone SE, 320px, budget Androids at 360px)
    ════════════════════════════════════════════════════════════ */
 @media (max-width: 360px) {
-  .navbar-inner { width: calc(100% - 20px); gap: 6px; }
-  .navbar-logo { font-size: 0.85rem; }
+  .navbar-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: calc(100% - 16px);
+    gap: 4px;
+  }
+  .navbar-brand { flex: 1; min-width: 0; gap: 4px; }
+  .navbar-logo { font-size: 0.82rem; }
   .navbar-brand-logo { height: 22px; }
+  .navbar-actions { gap: 4px; margin-left: auto; }
+  #nav-auth-area { gap: 4px !important; }
   .nav-avatar { width: 30px; height: 30px; font-size: 0.7rem; }
   .notif-btn { width: 30px !important; height: 30px !important; }
   .notif-btn svg { width: 17px !important; height: 17px !important; }
