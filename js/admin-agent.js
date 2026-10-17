@@ -23,7 +23,8 @@
     provider: 'groq', // 'groq' | 'openrouter' | 'nvidia' | 'builtin'
     groqApiKey: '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',
     groqModel: 'qwen/qwen3.8-27b',
-    openRouterApiKey: '',
+    openRouterApiKey: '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',
+    openRouterModel: 'nvidia/nemotron-3-ultra-550b-a55b:free', // Best free NVIDIA model via OpenRouter (550B params)
     nvidiaApiKey: '',
     autoScanIntervalDays: 4,
     lastScanTime: null
@@ -74,6 +75,13 @@
       }
       if (!agentConfig.groqModel) {
         agentConfig.groqModel = 'qwen/qwen3.8-27b';
+      }
+      // Auto-populate OpenRouter key & model if missing
+      if (!agentConfig.openRouterApiKey) {
+        agentConfig.openRouterApiKey = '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';
+      }
+      if (!agentConfig.openRouterModel) {
+        agentConfig.openRouterModel = 'nvidia/nemotron-3-ultra-550b-a55b:free';
       }
       if (agentConfig.provider === 'builtin' && agentConfig.groqApiKey) {
         agentConfig.provider = 'groq';
@@ -138,20 +146,25 @@
       model = agentConfig.groqModel || 'qwen/qwen3.8-27b';
     } else if (provider === 'openrouter') {
       endpoint = 'https://openrouter.ai/api/v1/chat/completions';
-      model = 'meta-llama/llama-3.3-70b-instruct:free';
+      model = agentConfig.openRouterModel || 'nvidia/nemotron-3-ultra-550b-a55b:free';
     } else if (provider === 'nvidia') {
       endpoint = 'https://integrate.api.nvidia.com/v1/chat/completions';
-      model = 'meta/llama-3.1-70b-instruct';
+      model = 'nvidia/llama-3.1-nemotron-70b-instruct';
     } else {
       return { ok: true, message: 'Built-in Varsity Engine is active (no key required).' };
     }
 
     try {
+      const extraHeaders = provider === 'openrouter' ? {
+        'HTTP-Referer': 'https://mnucmarket.co.ke',
+        'X-Title': 'MNUC Market'
+      } : {};
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${apiKey}`
+          'Authorization': `Bearer ${apiKey}`,
+          ...extraHeaders
         },
         body: JSON.stringify({
           model: model,
@@ -441,11 +454,11 @@
     } else if (provider === 'openrouter') {
       endpoint = 'https://openrouter.ai/api/v1/chat/completions';
       apiKey = agentConfig.openRouterApiKey;
-      model = 'meta-llama/llama-3.3-70b-instruct:free';
+      model = agentConfig.openRouterModel || 'nvidia/nemotron-3-ultra-550b-a55b:free';
     } else if (provider === 'nvidia') {
       endpoint = 'https://integrate.api.nvidia.com/v1/chat/completions';
       apiKey = agentConfig.nvidiaApiKey;
-      model = 'meta/llama-3.1-70b-instruct';
+      model = 'nvidia/llama-3.1-nemotron-70b-instruct';
     }
 
     if (!apiKey) {
@@ -453,11 +466,16 @@
     }
 
     try {
+      const extraHeaders = provider === 'openrouter' ? {
+        'HTTP-Referer': 'https://mnucmarket.co.ke',
+        'X-Title': 'MNUC Market'
+      } : {};
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${apiKey}`
+          'Authorization': `Bearer ${apiKey}`,
+          ...extraHeaders
         },
         body: JSON.stringify({
           model: model,
@@ -1803,8 +1821,18 @@ Output strict JSON with format:
             <button type="button" class="btn btn-ghost btn-sm" onclick="window.runKeyTest('openrouter')">Test Key</button>
           </div>
           <div id="test-res-openrouter" class="agent-key-test-res"></div>
-          <small class="form-hint" style="color:var(--text-muted);font-size:0.72rem">Access to LLaMA 3.3, Mistral, and Gemini free models.</small>
+          <div style="margin-top:8px">
+            <label class="form-label" style="font-size:0.75rem">Active OpenRouter Model (NVIDIA Free Tier)</label>
+            <select id="cfg-openrouter-model" class="form-select" style="font-size:0.8rem">
+              <option value="nvidia/nemotron-3-ultra-550b-a55b:free" ${(agentConfig.openRouterModel||'') === 'nvidia/nemotron-3-ultra-550b-a55b:free' ? 'selected' : ''}>NVIDIA Nemotron Ultra 550B — Best Quality (Recommended)</option>
+              <option value="nvidia/nemotron-3-super-120b-a12b:free" ${agentConfig.openRouterModel === 'nvidia/nemotron-3-super-120b-a12b:free' ? 'selected' : ''}>NVIDIA Nemotron Super 120B — Fast & High Quality</option>
+              <option value="nvidia/nemotron-3.5-lightning:free" ${agentConfig.openRouterModel === 'nvidia/nemotron-3.5-lightning:free' ? 'selected' : ''}>NVIDIA Nemotron Lightning — Ultra-fast Reasoning</option>
+              <option value="google/gemma-4-31b-it:free" ${agentConfig.openRouterModel === 'google/gemma-4-31b-it:free' ? 'selected' : ''}>Google Gemma 4 31B (may be rate-limited)</option>
+            </select>
+          </div>
+          <small class="form-hint" style="color:var(--text-muted);font-size:0.72rem">Access to NVIDIA's largest free models (up to 550B params). No extra NVIDIA key needed.</small>
         </div>
+
 
         <!-- NVIDIA NIM Key Wrap -->
         <div class="form-group" id="wrap-nvidia" style="${agentConfig.provider === 'nvidia' ? '' : 'display:none'}">
@@ -1882,6 +1910,8 @@ Output strict JSON with format:
     const gModel = document.getElementById('cfg-groq-model')?.value;
     if (gModel) agentConfig.groqModel = gModel;
     if (oKey !== undefined) agentConfig.openRouterApiKey = oKey;
+    const oModel = document.getElementById('cfg-openrouter-model')?.value;
+    if (oModel) agentConfig.openRouterModel = oModel;
     if (nKey !== undefined) agentConfig.nvidiaApiKey = nKey;
 
     agentConfig.autoScanIntervalDays = parseInt(document.getElementById('cfg-interval')?.value || '4', 10);
