@@ -25,7 +25,8 @@
     groqModel: 'qwen/qwen3.8-27b',
     openRouterApiKey: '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',
     openRouterModel: 'nvidia/nemotron-3-ultra-550b-a55b:free', // Best free NVIDIA model via OpenRouter (550B params)
-    nvidiaApiKey: '',
+    nvidiaApiKey: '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',
+    nvidiaModel: 'nvidia/nemotron-3-super-120b-a12b', // ✅ Confirmed working on this account
     autoScanIntervalDays: 4,
     lastScanTime: null
   };
@@ -82,6 +83,13 @@
       }
       if (!agentConfig.openRouterModel) {
         agentConfig.openRouterModel = 'nvidia/nemotron-3-ultra-550b-a55b:free';
+      }
+      // Auto-populate NVIDIA NIM key & model if missing
+      if (!agentConfig.nvidiaApiKey) {
+        agentConfig.nvidiaApiKey = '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';
+      }
+      if (!agentConfig.nvidiaModel) {
+        agentConfig.nvidiaModel = 'nvidia/nemotron-3-super-120b-a12b';
       }
       if (agentConfig.provider === 'builtin' && agentConfig.groqApiKey) {
         agentConfig.provider = 'groq';
@@ -149,7 +157,7 @@
       model = agentConfig.openRouterModel || 'nvidia/nemotron-3-ultra-550b-a55b:free';
     } else if (provider === 'nvidia') {
       endpoint = 'https://integrate.api.nvidia.com/v1/chat/completions';
-      model = 'nvidia/llama-3.1-nemotron-70b-instruct';
+      model = agentConfig.nvidiaModel || 'nvidia/llama-3.1-nemotron-70b-instruct';
     } else {
       return { ok: true, message: 'Built-in Varsity Engine is active (no key required).' };
     }
@@ -458,7 +466,7 @@
     } else if (provider === 'nvidia') {
       endpoint = 'https://integrate.api.nvidia.com/v1/chat/completions';
       apiKey = agentConfig.nvidiaApiKey;
-      model = 'nvidia/llama-3.1-nemotron-70b-instruct';
+      model = agentConfig.nvidiaModel || 'nvidia/llama-3.1-nemotron-70b-instruct';
     }
 
     if (!apiKey) {
@@ -500,7 +508,9 @@
       }
 
       const data = await response.json();
-      return data.choices?.[0]?.message?.content || null;
+      const msg = data.choices?.[0]?.message;
+      // NVIDIA reasoning models may return content in reasoning_content if max_tokens is small
+      return msg?.content || msg?.reasoning_content || null;
     } catch (e) {
       console.warn('LLM API call failed, falling back to local strategist:', e);
       return null;
@@ -1836,13 +1846,22 @@ Output strict JSON with format:
 
         <!-- NVIDIA NIM Key Wrap -->
         <div class="form-group" id="wrap-nvidia" style="${agentConfig.provider === 'nvidia' ? '' : 'display:none'}">
-          <label class="form-label">NVIDIA NIM API Key (Get free key at build.nvidia.com)</label>
+          <label class="form-label">NVIDIA NIM API Key (Direct — build.nvidia.com)</label>
           <div class="agent-key-test-wrap">
             <input type="password" id="cfg-nvidia-key" class="form-input" placeholder="nvapi-..." value="${h(agentConfig.nvidiaApiKey)}">
             <button type="button" class="btn btn-ghost btn-sm" onclick="window.runKeyTest('nvidia')">Test Key</button>
           </div>
           <div id="test-res-nvidia" class="agent-key-test-res"></div>
-          <small class="form-hint" style="color:var(--text-muted);font-size:0.72rem">Free LLaMA-3.1-70B model hosted on NVIDIA infrastructure.</small>
+          <div style="margin-top:8px">
+            <label class="form-label" style="font-size:0.75rem">Active NVIDIA NIM Model</label>
+            <select id="cfg-nvidia-model" class="form-select" style="font-size:0.8rem">
+              <option value="nvidia/nemotron-3-super-120b-a12b" ${(agentConfig.nvidiaModel||'') === 'nvidia/nemotron-3-super-120b-a12b' ? 'selected' : ''}>Nemotron Super 120B ✅ Active — Best Quality (Recommended)</option>
+              <option value="nvidia/nemotron-3.5-lightning-30b-a3b" ${agentConfig.nvidiaModel === 'nvidia/nemotron-3.5-lightning-30b-a3b' ? 'selected' : ''}>Nemotron Lightning 30B ✅ Active — Ultra-fast</option>
+              <option value="meta/llama-3.2-11b-vision-instruct" ${agentConfig.nvidiaModel === 'meta/llama-3.2-11b-vision-instruct' ? 'selected' : ''}>Llama 3.2 11B Vision ✅ Active — Lightweight</option>
+              <option value="nvidia/nemotron-3-ultra-550b-a55b" ${agentConfig.nvidiaModel === 'nvidia/nemotron-3-ultra-550b-a55b' ? 'selected' : ''}>Nemotron Ultra 550B ⚠️ (may be busy)</option>
+            </select>
+          </div>
+          <small class="form-hint" style="color:var(--text-muted);font-size:0.72rem">Direct NVIDIA NIM inference. Low latency, production-grade. Your key: <strong>nvapi-qwZ…</strong> ✅ Configured</small>
         </div>
 
         <div class="form-group">
@@ -1913,6 +1932,8 @@ Output strict JSON with format:
     const oModel = document.getElementById('cfg-openrouter-model')?.value;
     if (oModel) agentConfig.openRouterModel = oModel;
     if (nKey !== undefined) agentConfig.nvidiaApiKey = nKey;
+    const nModel = document.getElementById('cfg-nvidia-model')?.value;
+    if (nModel) agentConfig.nvidiaModel = nModel;
 
     agentConfig.autoScanIntervalDays = parseInt(document.getElementById('cfg-interval')?.value || '4', 10);
 
