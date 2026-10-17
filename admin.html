@@ -13,6 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20261013-mvp">
 <link rel="stylesheet" href="css/admin.css?v=20260601-mvp">
+<link rel="stylesheet" href="css/admin-agent.css?v=20261018-mvp">
 </head>
 <body class="no-bottom-nav">
 
@@ -44,6 +45,10 @@
       <span class="adm-nav-section-label">Main</span>
       <a class="adm-nav-link active" id="asl-overview" onclick="showTab('overview')">
         <span class="adm-nav-icon"></span> Overview
+      </a>
+      <a class="adm-nav-link" id="asl-agent" onclick="showTab('agent')">
+        <span class="adm-nav-icon"></span> AI Agent Radar
+        <span class="adm-nav-badge gold hidden" id="badge-agent">0</span>
       </a>
 
       <span class="adm-nav-section-label">Content</span>
@@ -188,6 +193,11 @@
           <div class="adm-card-title">Listings by category</div>
           <div id="cat-breakdown" class="cat-breakdown-grid"></div>
         </div>
+      </div>
+
+      <!-- TAB: AI Agent Radar -->
+      <div class="adm-tab" id="atab-agent">
+        <div class="adm-empty"><div class="adm-empty-icon svg-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><p>Initializing AI Agent Radar & Growth Room...</p></div>
       </div>
 
       <!-- TAB: Events -->
@@ -587,6 +597,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="js/config.js?v=20261013-mvp"></script>
 <script src="js/app.js?v=20261013-mvp"></script>
+<script src="js/admin-agent.js?v=20261018-mvp"></script>
 <script>
 const sb = window._sb;
 let currentUser = null;
@@ -596,6 +607,7 @@ let adminListingCounts = {};
 // SVG Icons Map
 const admSvg = (name) => {
   const icons = {
+    robot: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg>',
     chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
     box: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>',
     calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
@@ -637,7 +649,7 @@ const admSvg = (name) => {
 document.querySelectorAll('.adm-nav-link').forEach(link => {
   const id = link.id;
   const map = {
-    'asl-overview':'chart', 'asl-listings':'box', 'asl-events':'calendar', 
+    'asl-overview':'chart', 'asl-agent':'robot', 'asl-listings':'box', 'asl-events':'calendar', 
     'asl-vault':'book', 'asl-requests':'help', 'asl-opportunities':'briefcase',
     'asl-lostfound':'search', 'asl-matches':'circle', 'asl-banners':'image',
     'asl-announcements':'megaphone', 'asl-users':'users', 'asl-verification':'check',
@@ -710,7 +722,7 @@ function startClock() {
 
 // ── Tab switching ─────────────────────────────────────────────
 const TAB_TITLES = {
-  overview:'Overview', events:'Events Queue', listings:'All Listings',
+  overview:'Overview', agent:'AI Agent Radar & Growth Room', events:'Events Queue', listings:'All Listings',
   users:'All Users', verification:'Verification', reports:'Reports',
   support:'Support', payments:'Payments Queue', payouts:'Payouts',
  deals:'Deals Management', banners:'Banner Ads', matches:'Match Days',
@@ -729,6 +741,7 @@ function showTab(name) {
   if (titleEl) titleEl.textContent = TAB_TITLES[name] || name;
 
   if (name === 'overview')      loadOverview();
+  if (name === 'agent')         { if (typeof window.loadAgentTab === 'function') window.loadAgentTab(); }
   if (name === 'events')        loadEvents();
   if (name === 'listings')      loadAdminListings();
   if (name === 'users')         loadAdminUsers();
@@ -797,6 +810,7 @@ async function loadPendingBadges() {
   if (evBadge) { evBadge.textContent = evPending; evBadge.classList.toggle('hidden', evPending === 0); }
   if (repBadge) { repBadge.textContent = repPending; repBadge.classList.toggle('hidden', repPending === 0); }
   if (vaultBadge) { vaultBadge.textContent = vaultPending; vaultBadge.classList.toggle('hidden', vaultPending === 0); }
+  if (typeof window.updateAgentBadge === 'function') window.updateAgentBadge();
 }
 
 // ── Overview ──────────────────────────────────────────────────
