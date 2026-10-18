@@ -200,7 +200,7 @@
   function generateKenyanOpportunitiesRadar() {
     return [
       {
-        id: 'opp-rad-' + Date.now() + '-1',
+        id: 'opp-safaricom-intern-001',
         title: 'Safaricom Hook Tech & Digital Skills Internship',
         company: 'Safaricom Innovation & Youth Lab',
         type: 'internship',
@@ -213,7 +213,7 @@
         tags: ['Tech', 'Paid', 'Logbook Signed']
       },
       {
-        id: 'opp-rad-' + Date.now() + '-2',
+        id: 'opp-gdsc-hackathon-001',
         title: 'Google Developer Student Clubs (GDSC) Kiambu Hackathon',
         company: 'GDSC Kiambu & Nairobi Chapter',
         type: 'gig',
@@ -226,7 +226,7 @@
         tags: ['Hackathon', 'Cash Prize', 'Mentorship']
       },
       {
-        id: 'opp-rad-' + Date.now() + '-3',
+        id: 'opp-mnuc-brandrep-001',
         title: 'Campus Brand Ambassador & Merchant Onboarding',
         company: 'MNUC Market Growth Team',
         type: 'parttime',
@@ -239,7 +239,7 @@
         tags: ['Campus Rep', 'Flexible', 'Daily Pay']
       },
       {
-        id: 'opp-rad-' + Date.now() + '-4',
+        id: 'opp-gatundu-ict-001',
         title: 'Junior ICT & Cyber Cafe Technical Assistant',
         company: 'Gatundu Central ICT Hub',
         type: 'internship',
@@ -252,7 +252,7 @@
         tags: ['Attachment', 'Part-Time', 'Free WiFi']
       },
       {
-        id: 'opp-rad-' + Date.now() + '-5',
+        id: 'opp-creative-reels-001',
         title: 'Freelance Social Media Reel Creator & Graphic Designer',
         company: 'Nairobi Varsity Creatives',
         type: 'gig',
@@ -271,7 +271,7 @@
   function generateKenyanEventsRadar() {
     return [
       {
-        id: 'ev-rad-' + Date.now() + '-1',
+        id: 'ev-mnuc-tech-expo-001',
         title: 'Mama Ngina University Tech & Student Innovation Expo',
         category: 'academic',
         location_scope: 'oncampus',
@@ -285,7 +285,7 @@
         perks: 'Free entry, Certificates, Lunch provided'
       },
       {
-        id: 'ev-rad-' + Date.now() + '-2',
+        id: 'ev-jkuat-robotics-001',
         title: 'JKUAT Juja Tech Summit & Embedded Robotics Day',
         category: 'academic',
         location_scope: 'juja',
@@ -299,7 +299,7 @@
         perks: 'Hands-on IoT Lab, Networking'
       },
       {
-        id: 'ev-rad-' + Date.now() + '-3',
+        id: 'ev-ku-ideathon-001',
         title: 'Kenyatta University (KU) All-Varsity Ideathon 2026',
         category: 'academic',
         location_scope: 'nairobi',
@@ -313,8 +313,8 @@
         perks: 'Seed funding, Inter-varsity badge'
       },
       {
-        id: 'ev-rad-' + Date.now() + '-4',
-        title: 'Gatundu Fresher\'s Acoustic Bonfire & Nyama Choma Chill',
+        id: 'ev-gatundu-bonfire-001',
+        title: "Gatundu Fresher's Acoustic Bonfire & Nyama Choma Chill",
         category: 'party',
         location_scope: 'oncampus',
         location_name: 'Mutomo Green Lounge & Gardens (Near Campus Gate)',
@@ -327,7 +327,7 @@
         perks: 'Free entry with Student ID, Live DJ'
       },
       {
-        id: 'ev-rad-' + Date.now() + '-5',
+        id: 'ev-uon-career-fair-001',
         title: 'Nairobi All-Varsity Career Fair & Graduate Trainee Meet',
         category: 'job',
         location_scope: 'nairobi',
@@ -342,6 +342,7 @@
       }
     ];
   }
+
 
 
   // ── Engine C: Live Marketplace Security & Stale Scanner ───────
@@ -877,6 +878,7 @@ Output strict JSON with format:
         event_date: ev.event_date || getFutureDate(7),
         event_time: ev.event_time || '10:00',
         whatsapp_contact: ev.whatsapp_contact || null,
+        image_url: ev.banner_url || null,
         is_promoted: false,
         status: 'active'
       });
@@ -925,6 +927,7 @@ Output strict JSON with format:
       event_date: ev.event_date || getFutureDate(7),
       event_time: ev.event_time || '10:00',
       whatsapp_contact: ev.whatsapp_contact || null,
+      image_url: ev.banner_url || null,
       is_promoted: false,
       status: 'active'
     }));
@@ -1407,7 +1410,7 @@ Output strict JSON with format:
                   <button class="btn btn-success btn-sm" onclick="window.approveEvent('${ev.id}')" title="Approve & Publish to events.html">
                     ✓ Approve & Publish
                   </button>
-                  <button class="btn btn-ghost btn-sm" onclick="window.openEditEventModal('${ev.id}')" title="Edit Details">
+                  <button class="btn btn-ghost btn-sm" onclick="window.openEditStagedEventModal('${ev.id}')" title="Edit Details">
                     ✎ Edit
                   </button>
                   <button class="btn btn-danger btn-sm" onclick="window.dismissEvent('${ev.id}')" title="Dismiss">
@@ -1717,9 +1720,12 @@ Output strict JSON with format:
     if (typeof window.notify === 'function') window.notify('Staged opportunity updated.', 'success');
   }
 
-  function openEditEventModal(id) {
+  function openEditStagedEventModal(id) {
     const ev = agentState.events.find(e => e.id === id);
-    if (!ev) return;
+    if (!ev) {
+      if (typeof window.notify === 'function') window.notify('Staged event not found in radar queue.', 'amber');
+      return;
+    }
 
     let modal = document.getElementById('agent-edit-modal');
     if (!modal) {
@@ -1777,18 +1783,22 @@ Output strict JSON with format:
           <input type="text" id="edit-ev-wa" class="form-input" value="${h(ev.whatsapp_contact || '')}">
         </div>
         <div class="form-group">
+          <label class="form-label">Banner Image URL</label>
+          <input type="url" id="edit-ev-banner" class="form-input" placeholder="https://..." value="${h(ev.banner_url || '')}">
+        </div>
+        <div class="form-group">
           <label class="form-label">Description</label>
           <textarea id="edit-ev-desc" class="form-textarea" rows="3">${h(ev.description || '')}</textarea>
         </div>
         <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px">
           <button class="btn btn-ghost" onclick="document.getElementById('agent-edit-modal').remove()">Cancel</button>
-          <button class="btn btn-primary" onclick="window.saveEventEdit('${ev.id}')">Save & Update</button>
+          <button class="btn btn-primary" onclick="window.saveStagedEventEdit('${ev.id}')">Save & Update</button>
         </div>
       </div>
     `;
   }
 
-  function saveEventEdit(id) {
+  function saveStagedEventEdit(id) {
     const ev = agentState.events.find(e => e.id === id);
     if (!ev) return;
 
@@ -1799,6 +1809,7 @@ Output strict JSON with format:
     ev.event_date = document.getElementById('edit-ev-date').value;
     ev.event_time = document.getElementById('edit-ev-time').value;
     ev.whatsapp_contact = document.getElementById('edit-ev-wa').value.trim();
+    ev.banner_url = document.getElementById('edit-ev-banner').value.trim() || null;
     ev.description = document.getElementById('edit-ev-desc').value.trim();
 
     saveAgentState();
@@ -2032,8 +2043,8 @@ Output strict JSON with format:
   window.askGrowthAdvisor = askGrowthAdvisor;
   window.openEditOppModal = openEditOppModal;
   window.saveOppEdit = saveOppEdit;
-  window.openEditEventModal = openEditEventModal;
-  window.saveEventEdit = saveEventEdit;
+  window.openEditStagedEventModal = openEditStagedEventModal;
+  window.saveStagedEventEdit = saveStagedEventEdit;
   window.openAgentSettingsModal = openAgentSettingsModal;
   window.toggleProviderFields = toggleProviderFields;
   window.saveAgentConfig = saveAgentConfig;

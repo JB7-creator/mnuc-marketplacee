@@ -135,6 +135,8 @@ body { background: var(--bg); font-family: var(--ff-body); color: var(--text); }
 .adm-btn-sm { padding: 5px 10px; font-size: .73rem; border-radius: 7px; }
 .adm-action-btns { display: flex; gap: 4px; flex-wrap: wrap; }
 .adm-action-btns .btn { padding: 6px 8px; }
+.btn svg { width: 15px; height: 15px; vertical-align: middle; flex-shrink: 0; }
+.btn-sm svg { width: 13px; height: 13px; }
 .adm-action-btns .btn svg { width: 14px; height: 14px; }
 
 /* Event Approval Cards */

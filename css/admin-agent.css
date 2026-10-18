@@ -309,6 +309,11 @@
   align-items: center;
   gap: 4px;
 }
+.agent-source-tag svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
 .agent-card-title {
   font-family: var(--ff-head);
   font-size: 1.05rem;
@@ -325,6 +330,11 @@
   display: flex;
   align-items: center;
   gap: 6px;
+}
+.agent-card-org svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
 }
 .agent-card-compensation {
   background: rgba(201, 162, 39, 0.08);
@@ -750,4 +760,22 @@
   border-radius: 12px 12px 0 0;
   background: linear-gradient(135deg, var(--mnuc-navy) 0%, #1a3a6e 60%, var(--mnuc-gold) 100%);
   opacity: 0.18;
+}
+
+/* ── Agent Tab: Global SVG size safeguard ─────────────────────── */
+/* Prevents admSvg() inline SVGs from bloating to full block size   */
+#atab-agent svg {
+  max-width: 20px;
+  max-height: 20px;
+  vertical-align: middle;
+}
+/* Empty state icons are intentionally larger */
+#atab-agent .adm-empty-icon svg {
+  max-width: 40px;
+  max-height: 40px;
+}
+/* Agent hero area stats icons */
+#atab-agent .agent-stat-icon svg {
+  max-width: 32px;
+  max-height: 32px;
 }
