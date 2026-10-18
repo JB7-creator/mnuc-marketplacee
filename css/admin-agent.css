@@ -669,3 +669,85 @@
   color: #92400E;
   border: 1px solid #FDE68A;
 }
+
+/* ── Agent Card Banner Images ─────────────────────────────────── */
+.agent-card-banner {
+  position: relative;
+  width: calc(100% + 32px);        /* bleed past card padding */
+  margin: -16px -16px 0 -16px;
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--mnuc-navy) 0%, #1a3a6e 100%);
+  height: 180px;
+}
+
+.agent-card-banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.agent-staged-card:hover .agent-card-banner-img {
+  transform: scale(1.04);
+}
+
+.agent-card-banner-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 10px 12px;
+  background: linear-gradient(to top, rgba(14, 32, 64, 0.78) 0%, transparent 100%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Pill sitting on top of banner (slightly larger, white text always) */
+.agent-pill-overlay {
+  font-size: 0.68rem !important;
+  font-weight: 700 !important;
+  padding: 3px 9px !important;
+  border-radius: 20px !important;
+  border: 1.5px solid rgba(255,255,255,0.35) !important;
+  color: #fff !important;
+  background: rgba(201, 162, 39, 0.88) !important;
+  backdrop-filter: blur(4px);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+}
+
+/* Scope badge on banner overlay */
+.agent-pill-scope-overlay {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.92);
+  background: rgba(14,32,64,0.55);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 20px;
+  padding: 2px 8px;
+  backdrop-filter: blur(4px);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+/* When card has a banner, remove top border-radius from content area */
+.agent-staged-card:has(.agent-card-banner) {
+  padding-top: 0;
+}
+
+/* Adjust card title spacing when banner is present */
+.agent-staged-card .agent-card-banner + .agent-card-header + .agent-card-title,
+.agent-staged-card .agent-card-banner ~ .agent-card-title {
+  margin-top: 6px;
+}
+
+/* No-image fallback placeholder (for AI-ingested events without a URL) */
+.agent-card-banner-placeholder {
+  width: calc(100% + 32px);
+  margin: -16px -16px 12px -16px;
+  height: 60px;
+  border-radius: 12px 12px 0 0;
+  background: linear-gradient(135deg, var(--mnuc-navy) 0%, #1a3a6e 60%, var(--mnuc-gold) 100%);
+  opacity: 0.18;
+}

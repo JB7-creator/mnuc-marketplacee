@@ -209,6 +209,7 @@
         contact: '0722000000 / youth@safaricom.co.ke',
         description: 'Industrial attachment opportunity for university computing & business students. Hands-on training in web design, ICT troubleshooting, and customer software. Logbooks fully signed.',
         source: 'Safaricom Talent Portal',
+        banner_url: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?w=600&h=220&fit=crop&auto=format',
         tags: ['Tech', 'Paid', 'Logbook Signed']
       },
       {
@@ -221,6 +222,7 @@
         contact: 'gdsc.kiambu@gmail.com / 0716356483',
         description: '48-hour student hackathon tackling localized trade, student logistics, and education tools. Mentorship from senior Android & Cloud engineers. Open to all Kenyan undergraduates.',
         source: 'Google Developers Kenya',
+        banner_url: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=600&h=220&fit=crop&auto=format',
         tags: ['Hackathon', 'Cash Prize', 'Mentorship']
       },
       {
@@ -233,6 +235,7 @@
         contact: 'vectoroneke@gmail.com / 0716356483',
         description: 'Onboard student sellers and local Gatundu shops (food joints, cyber cafes, salons). Flexible 2 hours daily between lectures. Branded merchandise and airtime provided.',
         source: 'Campus Growth Cell',
+        banner_url: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600&h=220&fit=crop&auto=format',
         tags: ['Campus Rep', 'Flexible', 'Daily Pay']
       },
       {
@@ -245,6 +248,7 @@
         contact: '0721890123 / info@gatunduhub.co.ke',
         description: 'Part-time student attachment assisting students with document formatting, printing, online government portals, and basic PC repairs. 3 days a week.',
         source: 'Local Enterprise Radar',
+        banner_url: 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600&h=220&fit=crop&auto=format',
         tags: ['Attachment', 'Part-Time', 'Free WiFi']
       },
       {
@@ -257,6 +261,7 @@
         contact: '0798765432 / media@kenyancreatives.ke',
         description: 'Create short-form TikTok/Instagram reels and promotional flyers for campus brands and student entrepreneurs. Payment upon delivery via M-Pesa.',
         source: 'Gig Economy Radar',
+        banner_url: 'https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=600&h=220&fit=crop&auto=format',
         tags: ['Remote', 'Creative', 'Instant Pay']
       }
     ];
@@ -276,6 +281,7 @@
         whatsapp_contact: '0716356483',
         description: 'Student project showcase, startup pitch competition, and networking with tech mentors from Nairobi. Free lunch and certificates for registered teams.',
         source: 'MNUC Computing Club',
+        banner_url: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=700&h=260&fit=crop&auto=format',
         perks: 'Free entry, Certificates, Lunch provided'
       },
       {
@@ -289,6 +295,7 @@
         whatsapp_contact: '0712345678',
         description: 'Inter-university technology summit focusing on AI agents, IoT devices, and robotics. Open to MNUC, KU, and JKUAT engineering and computing students.',
         source: 'JKUAT Tech Hub',
+        banner_url: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=700&h=260&fit=crop&auto=format',
         perks: 'Hands-on IoT Lab, Networking'
       },
       {
@@ -302,11 +309,12 @@
         whatsapp_contact: '0722334455',
         description: 'Inter-university ideathon bringing students together to solve student commerce and hostel accommodation challenges. Top 5 ideas get seed grant funding.',
         source: 'KU Innovation Hub',
+        banner_url: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=700&h=260&fit=crop&auto=format',
         perks: 'Seed funding, Inter-varsity badge'
       },
       {
         id: 'ev-rad-' + Date.now() + '-4',
-        title: 'Gatundu Fresher’s Acoustic Bonfire & Nyama Choma Chill',
+        title: 'Gatundu Fresher\'s Acoustic Bonfire & Nyama Choma Chill',
         category: 'party',
         location_scope: 'oncampus',
         location_name: 'Mutomo Green Lounge & Gardens (Near Campus Gate)',
@@ -315,6 +323,7 @@
         whatsapp_contact: '0790112233',
         description: 'End-of-month student social night featuring live acoustic performances, roast meat, card tournaments, and student networking under the stars.',
         source: 'Campus Social Committee',
+        banner_url: 'https://images.unsplash.com/photo-1472653431158-6364773b2a56?w=700&h=260&fit=crop&auto=format',
         perks: 'Free entry with Student ID, Live DJ'
       },
       {
@@ -328,10 +337,12 @@
         whatsapp_contact: '0700112233',
         description: 'Over 40 leading Kenyan firms and tech startups recruiting for upcoming attachments, internships, and management trainee slots. Carry printed CVs.',
         source: 'UoN Career Services',
+        banner_url: 'https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=700&h=260&fit=crop&auto=format',
         perks: 'Direct employer interviews'
       }
     ];
   }
+
 
   // ── Engine C: Live Marketplace Security & Stale Scanner ───────
   async function scanMarketplaceSecurity() {
@@ -544,6 +555,7 @@ Your task is to analyze raw content (WhatsApp forward, flyer text, event poster,
     "location": "string",
     "contact": "string",
     "description": "string",
+    "banner_url": "string or null (extract any image URL found in the text, else null)",
     "source": "AI Ingested"
     // If event:
     "title": "string",
@@ -554,7 +566,8 @@ Your task is to analyze raw content (WhatsApp forward, flyer text, event poster,
     "event_time": "HH:MM",
     "whatsapp_contact": "string",
     "description": "string",
-    "perks": "string"
+    "perks": "string",
+    "banner_url": "string or null (extract any image URL found in the text, else null)"
   }
 }
 Output ONLY valid JSON. No conversational wrapper.`;
@@ -1290,8 +1303,17 @@ Output strict JSON with format:
           <div class="agent-queue-grid">
             ${opps.map(opp => `
               <div class="agent-staged-card">
-                <div class="agent-card-header">
-                  <span class="agent-pill ${opp.type || 'gig'}">${(opp.type || 'gig').toUpperCase()}</span>
+                ${opp.banner_url ? `
+                  <div class="agent-card-banner">
+                    <img src="${h(opp.banner_url)}" alt="${h(opp.title)}" class="agent-card-banner-img"
+                      onerror="this.closest('.agent-card-banner').style.display='none'">
+                    <div class="agent-card-banner-overlay">
+                      <span class="agent-pill ${opp.type || 'gig'} agent-pill-overlay">${(opp.type || 'gig').toUpperCase()}</span>
+                    </div>
+                  </div>
+                ` : ''}
+                <div class="agent-card-header" ${opp.banner_url ? 'style="padding-top:10px"' : ''}>
+                  ${!opp.banner_url ? `<span class="agent-pill ${opp.type || 'gig'}">${(opp.type || 'gig').toUpperCase()}</span>` : ''}
                   <span class="agent-source-tag">${admSvg('globe')} ${h(opp.source || 'Curated')}</span>
                 </div>
                 <div class="agent-card-title">${h(opp.title)}</div>
@@ -1353,8 +1375,18 @@ Output strict JSON with format:
           <div class="agent-queue-grid">
             ${evs.map(ev => `
               <div class="agent-staged-card">
-                <div class="agent-card-header">
-                  <span class="agent-pill event">${(ev.category || 'academic').toUpperCase()}</span>
+                ${ev.banner_url ? `
+                  <div class="agent-card-banner">
+                    <img src="${h(ev.banner_url)}" alt="${h(ev.title)}" class="agent-card-banner-img"
+                      onerror="this.closest('.agent-card-banner').style.display='none'">
+                    <div class="agent-card-banner-overlay">
+                      <span class="agent-pill event agent-pill-overlay">${(ev.category || 'academic').toUpperCase()}</span>
+                      <span class="agent-pill-scope-overlay">📍 ${(ev.location_scope || 'oncampus').toUpperCase()}</span>
+                    </div>
+                  </div>
+                ` : ''}
+                <div class="agent-card-header" ${ev.banner_url ? 'style="padding-top:10px"' : ''}>
+                  ${!ev.banner_url ? `<span class="agent-pill event">${(ev.category || 'academic').toUpperCase()}</span>` : ''}
                   <span class="agent-source-tag">📍 ${(ev.location_scope || 'oncampus').toUpperCase()}</span>
                 </div>
                 <div class="agent-card-title">${h(ev.title)}</div>
