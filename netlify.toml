@@ -2,11 +2,11 @@
 [build]
   publish   = "."
   functions = "netlify/functions"
-  command   = "npm run build"
+  command   = "npm --prefix netlify/functions install --omit=dev && npm run build"
 
 [functions]
   node_bundler          = "esbuild"
-  external_node_modules = ["node-fetch", "web-push"]
+  external_node_modules = ["stripe", "node-fetch", "web-push"]
 
 # ─── Pretty URLs ───────────────────────────────────────────────
 [[redirects]]
