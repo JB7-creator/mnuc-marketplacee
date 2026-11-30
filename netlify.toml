@@ -2,11 +2,11 @@
 [build]
   publish   = "."
   functions = "netlify/functions"
-  command   = ""
+  command   = "npm run build"
 
 [functions]
   node_bundler          = "esbuild"
-  external_node_modules = ["stripe", "node-fetch", "web-push", "node-cron"]
+  external_node_modules = ["node-fetch", "web-push"]
 
 # ─── Pretty URLs ───────────────────────────────────────────────
 [[redirects]]
@@ -53,6 +53,14 @@
 [[redirects]]
   from   = "/directory"
   to     = "/directory.html"
+  status = 200
+[[redirects]]
+  from   = "/devguild"
+  to     = "/devguild.html"
+  status = 200
+[[redirects]]
+  from   = "/profile"
+  to     = "/profile.html"
   status = 200
 [[redirects]]
   from   = "/*"

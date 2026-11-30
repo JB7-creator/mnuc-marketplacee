@@ -10,6 +10,8 @@ const SITE_URL = (envValue('SITE_URL') || 'https://mnucmarketplace.me').replace(
 const STATIC_PAGES = [
   'index.html',
   'browse.html',
+  'vault.html',
+  'devguild.html',
   'listing.html',
   'login.html',
   'signup.html',

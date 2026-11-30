@@ -27,8 +27,7 @@
     "dotenv":           "^16.6.1",
     "live-server":      "^1.2.2",
     "minimist":         "^1.2.8",
-    "node-fetch":       "^2.7.0",
-    "stripe":           "^17.7.0"
+    "node-fetch":       "^2.7.0"
   },
   "engines": {
     "node": ">=18"

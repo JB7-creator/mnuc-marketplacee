@@ -52,6 +52,7 @@
 
     <div class="profile-tabs">
       <button class="profile-tab active" onclick="switchTab('listings',this)">Listings</button>
+      <button class="profile-tab" onclick="switchTab('builder',this)">Builder Passport</button>
       <button class="profile-tab" onclick="switchTab('about',this)">About</button>
       <button class="profile-tab" onclick="switchTab('followers',this)">Followers</button>
     </div>
@@ -61,6 +62,9 @@
     <div class="tab-panel active" id="tab-listings">
       <div class="profile-listings-grid" id="listings-grid"></div>
       <div id="profile-reviews-section" class="profile-reviews-section hidden"></div>
+    </div>
+    <div class="tab-panel" id="tab-builder">
+      <div id="builder-passport-panel"></div>
     </div>
     <div class="tab-panel" id="tab-about">
       <div class="about-grid" id="about-grid"></div>
@@ -113,10 +117,19 @@ function getRepTier(points) {
 
 const params = new URLSearchParams(location.search);
 let profileId = params.get('id') || '';
+const profileUsername = params.get('u') || '';
 let currentUser  = null;
 let profileData  = null;
 let isFollowing  = false;
 let isOwnProfile = false;
+
+function safeHttpUrl(u) {
+  if (!u) return '';
+  try {
+    const parsed = new URL(u);
+    return (parsed.protocol === 'https:' || parsed.protocol === 'http:') ? parsed.href : '';
+  } catch { return ''; }
+}
 
 async function initAuth(){
   if(!sb?.auth) return;
@@ -136,16 +149,25 @@ async function initAuth(){
 }
 
 async function loadProfile(){
-  if(!profileId){ showNotFound(); return; }
+  if(!profileId && !profileUsername){ showNotFound(); return; }
 
-  const { data, error } = await sb
-    .from('profiles')
-    .select('id,full_name,username,avatar_url,bio,course,year_of_study,is_verified,reputation_points,listing_count,created_at,whatsapp_number,role,user_type')
-    .eq('id', profileId)
-    .maybeSingle();
+  const fullCols = 'id,full_name,username,avatar_url,bio,course,year_of_study,is_verified,is_admin,reputation_points,listing_count,created_at,whatsapp_number,role,user_type,builder_headline,tech_stack,github_url,huggingface_url,linkedin_url,portfolio_url,dev_karma,open_to_collab';
+  const baseCols = 'id,full_name,username,avatar_url,bio,course,year_of_study,is_verified,is_admin,reputation_points,listing_count,created_at,whatsapp_number,role,user_type';
+
+  const runQuery = async (cols) => {
+    let q = sb.from('profiles').select(cols);
+    q = profileId ? q.eq('id', profileId) : q.eq('username', profileUsername);
+    return q.maybeSingle();
+  };
+
+  let { data, error } = await runQuery(fullCols);
+  if (error) {
+    ({ data, error } = await runQuery(baseCols));
+  }
 
   if(error || !data){ showNotFound(); return; }
   profileData = data;
+  profileId = data.id;
   isOwnProfile = currentUser?.id === profileData.id;
 
   await Promise.all([
@@ -153,7 +175,8 @@ async function loadProfile(){
     loadListings(),
     loadFollowCounts(),
     loadFollowState(),
-    loadProfileRating()
+    loadProfileRating(),
+    loadBuilderPassport()
   ]);
 
   document.getElementById('profile-skeleton').classList.add('hidden');
@@ -192,7 +215,9 @@ async function renderProfile(){
 
   const badgesEl = document.getElementById('profile-badges-el');
   const badges = [];
-  if(p.role === 'admin' || p.role === 'moderator') badges.push(`<span class="badge-navy"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg> ${san(p.role)}</span>`);
+  if(p.is_admin) badges.push(`<span class="badge-navy"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg> Admin</span>`);
+  if(p.open_to_collab) badges.push(`<span class="profile-tag green">⚡ Open to Collaborate</span>`);
+  if((p.dev_karma || 0) >= 10) badges.push(`<span class="profile-tag gold">🛡️ DevGuild Builder (${Number(p.dev_karma)} Karma)</span>`);
   badgesEl.innerHTML = badges.join('');
 
   const bioEl = document.getElementById('profile-bio-el');
@@ -236,7 +261,7 @@ function renderActions(){
     html += `<button class="btn btn-follow btn-sm ${isFollowing?'following':''}" id="follow-btn" onclick="toggleFollow()">
       ${isFollowing ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Following' : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Follow'}
     </button>`;
-    if(waPhone){
+    if(waPhone && currentUser){
       html += `<a href="https://wa.me/${waPhone}?text=${waMsg}" target="_blank" rel="noopener" class="btn btn-wa btn-sm">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.557 4.122 1.533 5.856L.057 24l6.304-1.653A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
         WhatsApp
@@ -355,7 +380,7 @@ function renderAbout(){
   const waPhone = phone.startsWith('0') ? '254'+phone.slice(1) : phone;
   const waMsg = encodeURIComponent(`Hi ${p.full_name||''}! I found your profile on MNUC Market.`);
   
-  if(waPhone) {
+  if(waPhone && currentUser) {
     html += `
       <div class="about-item about-item-full about-contact">
         <label>Contact</label>
@@ -363,6 +388,12 @@ function renderAbout(){
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.557 4.122 1.533 5.856L.057 24l6.304-1.653A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
           Contact via WhatsApp
         </a>
+      </div>`;
+  } else if (waPhone && !currentUser) {
+    html += `
+      <div class="about-item about-item-full about-contact">
+        <label>Contact</label>
+        <a href="login.html?next=${encodeURIComponent(location.href)}" class="btn btn-outline btn-sm" style="margin-top:8px;">Sign in to view WhatsApp contact</a>
       </div>`;
   }
 
@@ -568,6 +599,91 @@ async function loadProfileReviews() {
       </div>`;
   }).join('');
 }
+
+async function loadBuilderPassport() {
+  const el = document.getElementById('builder-passport-panel');
+  if (!el || !profileData) return;
+  const p = profileData;
+  const stack = Array.isArray(p.tech_stack) ? p.tech_stack : [];
+  const links = [
+    { label: 'GitHub', url: safeHttpUrl(p.github_url) },
+    { label: 'HuggingFace', url: safeHttpUrl(p.huggingface_url) },
+    { label: 'LinkedIn', url: safeHttpUrl(p.linkedin_url) },
+    { label: 'Portfolio', url: safeHttpUrl(p.portfolio_url) }
+  ].filter(l => l.url);
+
+  let threads = [];
+  let models = [];
+  try {
+    const [tRes, mRes] = await Promise.all([
+      sb.from('dev_threads').select('id, channel, title, upvotes, created_at').eq('author_id', profileId).order('created_at', { ascending: false }).limit(5),
+      sb.from('ml_models').select('id, model_name, task_type, base_architecture').eq('creator_id', profileId).order('created_at', { ascending: false }).limit(5)
+    ]);
+    threads = tRes.data || [];
+    models = mRes.data || [];
+  } catch (_) {}
+
+  el.innerHTML = `
+    <div style="background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:20px;margin-bottom:16px">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px">
+        <div>
+          <h3 style="margin:0;font-family:var(--ff-head);color:#0E2040;font-size:1.1rem">Builder Passport</h3>
+          <p style="margin:4px 0 0;color:#6B7280;font-size:.88rem">${san(p.builder_headline || 'No builder headline set yet.')}</p>
+        </div>
+        ${isOwnProfile ? `<button type="button" class="btn btn-primary btn-sm" onclick="toggleBuilderEdit()">Edit Builder Passport</button>` : `<a href="devguild.html" class="btn btn-outline btn-sm">Open MNUC DevGuild →</a>`}
+      </div>
+      ${stack.length ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">${stack.map(s => `<span class="profile-tag">${san(s)}</span>`).join('')}</div>` : ''}
+      ${links.length ? `<div style="display:flex;flex-wrap:wrap;gap:8px">${links.map(l => `<a href="${san(l.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${san(l.label)} ↗</a>`).join('')}</div>` : `<div style="font-size:.84rem;color:#9CA3AF">No GitHub, HuggingFace, or Portfolio links added yet.</div>`}
+    </div>
+
+    ${isOwnProfile ? `
+    <div id="builder-edit-form" class="hidden" style="background:#fff;border:1.5px solid #C9A227;border-radius:14px;padding:20px;margin-bottom:16px">
+      <h4 style="margin:0 0 12px;font-family:var(--ff-head);color:#0E2040">Update Your Builder Passport</h4>
+      <div class="about-grid">
+        <div class="about-item"><label>Builder Headline</label><input id="bp-headline" type="text" maxlength="120" value="${san(p.builder_headline || '')}" placeholder="e.g. Full-Stack & AppSec Student | Python & Supabase" style="width:100%;padding:9px;border:1.5px solid #E5E7EB;border-radius:8px;margin-top:4px"></div>
+        <div class="about-item"><label>Tech Stack (comma-separated)</label><input id="bp-stack" type="text" value="${san(stack.join(', '))}" placeholder="Python, PyTorch, JS, Supabase" style="width:100%;padding:9px;border:1.5px solid #E5E7EB;border-radius:8px;margin-top:4px"></div>
+        <div class="about-item"><label>GitHub URL</label><input id="bp-github" type="url" value="${san(p.github_url || '')}" placeholder="https://github.com/username" style="width:100%;padding:9px;border:1.5px solid #E5E7EB;border-radius:8px;margin-top:4px"></div>
+        <div class="about-item"><label>HuggingFace URL</label><input id="bp-hf" type="url" value="${san(p.huggingface_url || '')}" placeholder="https://huggingface.co/username" style="width:100%;padding:9px;border:1.5px solid #E5E7EB;border-radius:8px;margin-top:4px"></div>
+        <div class="about-item"><label>LinkedIn URL</label><input id="bp-li" type="url" value="${san(p.linkedin_url || '')}" placeholder="https://linkedin.com/in/username" style="width:100%;padding:9px;border:1.5px solid #E5E7EB;border-radius:8px;margin-top:4px"></div>
+        <div class="about-item"><label>Portfolio URL</label><input id="bp-port" type="url" value="${san(p.portfolio_url || '')}" placeholder="https://yourportfolio.me" style="width:100%;padding:9px;border:1.5px solid #E5E7EB;border-radius:8px;margin-top:4px"></div>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;margin:12px 0;font-size:.88rem;font-weight:600;color:#0E2040">
+        <input id="bp-collab" type="checkbox" ${p.open_to_collab ? 'checked' : ''}> Open to Hackathon Teams, Collaborations &amp; Internships
+      </label>
+      <button type="button" class="btn btn-primary btn-sm" onclick="saveBuilderPassport()">Save Builder Passport</button>
+    </div>` : ''}
+
+    <div style="background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:20px">
+      <h4 style="margin:0 0 10px;font-family:var(--ff-head);color:#0E2040">DevGuild Contributions</h4>
+      ${threads.length ? threads.map(t => `<div style="padding:8px 0;border-bottom:1px solid #F3F4F6;font-size:.88rem"><strong>g/${san(t.channel)}</strong> · <a href="devguild.html" style="color:#0E2040;font-weight:600">${san(t.title)}</a> <span style="color:#6B7280">(▲ ${Number(t.upvotes||0)})</span></div>`).join('') : ''}
+      ${models.length ? models.map(m => `<div style="padding:8px 0;border-bottom:1px solid #F3F4F6;font-size:.88rem">🧠 <strong>${san(m.model_name)}</strong> (${san(m.base_architecture)})</div>`).join('') : ''}
+      ${(!threads.length && !models.length) ? `<p style="margin:0;font-size:.86rem;color:#6B7280">No DevGuild threads or ML models yet. <a href="devguild.html" style="color:#0E2040;font-weight:700">Visit MNUC DevGuild →</a></p>` : ''}
+    </div>`;
+}
+
+window.toggleBuilderEdit = function() {
+  document.getElementById('builder-edit-form')?.classList.toggle('hidden');
+};
+
+window.saveBuilderPassport = async function() {
+  if (!isOwnProfile || !currentUser) return;
+  const payload = {
+    builder_headline: document.getElementById('bp-headline').value.trim().slice(0, 120) || null,
+    tech_stack: document.getElementById('bp-stack').value.split(',').map(s => s.trim()).filter(Boolean).slice(0, 12),
+    github_url: safeHttpUrl(document.getElementById('bp-github').value.trim()) || null,
+    huggingface_url: safeHttpUrl(document.getElementById('bp-hf').value.trim()) || null,
+    linkedin_url: safeHttpUrl(document.getElementById('bp-li').value.trim()) || null,
+    portfolio_url: safeHttpUrl(document.getElementById('bp-port').value.trim()) || null,
+    open_to_collab: Boolean(document.getElementById('bp-collab').checked)
+  };
+  const { error } = await sb.from('profiles').update(payload).eq('id', currentUser.id);
+  if (error) {
+    toast?.(error.message.includes('column') ? 'Run migration_devguild_and_builder_passport.sql in Supabase first.' : error.message, 'error');
+    return;
+  }
+  toast?.('Builder Passport updated!', 'success');
+  await loadProfile();
+};
 
 function waitForSb(cb, attempts = 0) {
   if (window._sb) { cb(); return; }

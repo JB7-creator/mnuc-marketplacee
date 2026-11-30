@@ -546,6 +546,7 @@ function renderNavbar(user) {
         <a href="browse.html" class="nav-link">${iconHTML('search')} Browse</a>
         <a href="shop.html"   class="nav-link">${iconHTML('shop')} Shop</a>
         <a href="vault.html"  class="nav-link">${iconHTML('vault')} Vault</a>
+        <a href="devguild.html" class="nav-link">${iconHTML('code') || iconHTML('tag')} DevGuild</a>
         <a href="events.html" class="nav-link">${iconHTML('calendar')} Events</a>
         <a href="requests.html" class="nav-link">${iconHTML('clipboard')} Requests</a>
         <a href="deals.html"  class="nav-link">${iconHTML('tag')} Deals</a>
@@ -576,6 +577,7 @@ function renderNavbar(user) {
             <a href="browse.html">${iconHTML('search')} Browse</a>
             <a href="shop.html">${iconHTML('shop')} Shop</a>
             <a href="vault.html">${iconHTML('vault')} Vault</a>
+            <a href="devguild.html">${iconHTML('tag')} DevGuild</a>
             <a href="events.html">${iconHTML('calendar')} Events</a>
             <a href="deals.html">${iconHTML('tag')} Deals</a>
             <a href="requests.html">${iconHTML('clipboard')} Requests</a>
@@ -1058,6 +1060,7 @@ function renderFooter() {
       <a href="dashboard.html">My Dashboard</a>
       <a href="browse.html?fresher=1">Fresher Essentials</a>
       <a href="browse.html?cat=books">Study Resources</a>
+      <a href="devguild.html">MNUC DevGuild</a>
     </div>
     <div class="footer-col">
       <h4>Platform</h4>
@@ -1934,7 +1937,7 @@ async function notifyUser(userId, type, title, body = '', link = '#', metadata =
     console.warn('[Notif] notifyUser error (non-critical):', e.message);
   }
 }
-window.notifyUser = notifyUser;
+if (typeof window !== 'undefined') window.notifyUser = notifyUser;
 
 // ── Campus Broadcast Channel ──────────────────────────────────
 // Listens for announcements, new deals, and new events pushed by
@@ -2045,7 +2048,7 @@ function _showInAppBanner(title, body, link, type = 'info') {
   // Also show a toast for extra visibility
   if (typeof toast === 'function') toast(title, type === 'warning' ? 'warning' : 'info', 5000);
 }
-window._showInAppBanner = _showInAppBanner;
+if (typeof window !== 'undefined') window._showInAppBanner = _showInAppBanner;
 
 // ── Admin broadcast helper (called from admin.html) ───────────
 // Sends a real-time broadcast to all connected users via the
@@ -2063,7 +2066,7 @@ async function adminBroadcastToChannel(event, payload) {
     console.warn('[Broadcast] Channel send failed:', e.message);
   }
 }
-window.adminBroadcastToChannel = adminBroadcastToChannel;
+if (typeof window !== 'undefined') window.adminBroadcastToChannel = adminBroadcastToChannel;
 
 // Boot campus broadcast channel on every page load (logged in or not)
 if (typeof document !== 'undefined') {

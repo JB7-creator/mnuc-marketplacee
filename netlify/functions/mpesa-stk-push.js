@@ -65,9 +65,7 @@ exports.handler = async (event) => {
 
   if (!consumerKey || !consumerSecret || !passkey) {
     return json(503, {
-      error: 'M-Pesa Daraja credentials are not configured on this server.',
-      missing: ['MPESA_CONSUMER_KEY', 'MPESA_CONSUMER_SECRET', 'MPESA_PASSKEY'].filter(k => !envValue(k)),
-      hint: 'Add the env vars to Netlify site settings, then redeploy.',
+      error: 'M-Pesa payment service is currently unavailable. Please try again later or contact support.',
       code: 'MPESA_NOT_CONFIGURED'
     });
   }
