@@ -1541,6 +1541,7 @@ if (typeof document !== 'undefined') {
 
 // ── Beta Feedback Widget ──────────────────────────────────────
 function createFeedbackWidget() {
+  if (typeof document === 'undefined') return;
   if (document.getElementById('fb-widget')) return;
   if (sessionStorage.getItem('fb_submitted') === '1') return;
   if (sessionStorage.getItem('fb_dismissed') === '1') return;

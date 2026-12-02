@@ -69,6 +69,7 @@
   <section>
     <!-- Mobile Horizontal Community Strip -->
     <div id="mobile-comm-strip" class="mobile-comm-strip"></div>
+    <div id="mobile-comm-banner" class="rail-card hidden" style="margin-bottom:12px"></div>
 
     <!-- Threads-Style Composer -->
     <div class="composer-card">
@@ -307,8 +308,10 @@ function renderCommunitySelect() {
 
 function renderActiveCommunityCard() {
   const card = document.getElementById('active-comm-card');
+  const mobBanner = document.getElementById('mobile-comm-banner');
   const c = communities.find(x => x.slug === activeCommunity);
   if (!c) {
+    if (mobBanner) mobBanner.classList.add('hidden');
     card.innerHTML = `
       <div class="rail-head"><span class="rail-title">MNUC Campus Feed</span></div>
       <p style="font-size:.86rem;color:#475569;line-height:1.5;margin:0 0 12px">One place for campus conversations, product reviews, team building, and student life at Mama Ngina University College.</p>
@@ -317,7 +320,7 @@ function renderActiveCommunityCard() {
     return;
   }
   const isMember = joinedSlugs.has(c.slug);
-  card.innerHTML = `
+  const html = `
     <div class="rail-head"><span class="rail-title">c/${esc(c.slug)}</span><span class="comm-badge">${Number(c.members_count || 0)} members</span></div>
     <h3 style="margin:0 0 6px;font-family:var(--ff-head);font-size:1.05rem;color:#0E2040">${esc(c.name)}</h3>
     <p style="font-size:.85rem;color:#475569;line-height:1.5;margin:0 0 14px">${esc(c.description)}</p>
@@ -325,6 +328,13 @@ function renderActiveCommunityCard() {
       ${isMember ? 'Joined' : 'Join Community'}
     </button>
   `;
+  card.innerHTML = html;
+  if (mobBanner && window.innerWidth <= 820) {
+    mobBanner.innerHTML = html;
+    mobBanner.classList.remove('hidden');
+  } else if (mobBanner) {
+    mobBanner.classList.add('hidden');
+  }
 }
 
 window.selectCommunity = function(slug) {
@@ -394,8 +404,10 @@ window.publishPost = async function() {
   btn.textContent = 'Posting...';
   try {
     let media_url = null;
-    if (pendingImageFile && typeof uploadToCloudinary === 'function') {
+    if (pendingImageFile) {
+      if (typeof uploadToCloudinary !== 'function') throw new Error('Image uploader not ready.');
       media_url = await uploadToCloudinary(pendingImageFile);
+      if (!media_url) throw new Error('Image upload failed. Please try a smaller JPG/PNG/WebP image.');
     }
     const { error } = await sb.from('community_posts').insert({
       author_id: currentUser.id,
@@ -434,7 +446,7 @@ async function loadFeed(reset = false) {
     const { data: bms } = await sb.from('community_bookmarks').select('post_id').eq('user_id', currentUser.id).limit(30);
     const ids = (bms || []).map(b => b.post_id);
     if (!ids.length) { wrap.innerHTML = '<div class="post-card">No saved posts yet. Bookmark any thread to keep it here.</div>'; document.getElementById('feed-load-more-wrap').classList.add('hidden'); return; }
-    const { data } = await sb.from('community_posts').select('*, profiles(id, full_name, username, avatar_url, is_verified)').in('id', ids).eq('is_deleted', false);
+    const { data } = await sb.from('community_posts').select('*, profiles!community_posts_author_id_fkey(id, full_name, username, avatar_url, is_verified)').in('id', ids).eq('is_deleted', false);
     loadedPosts = data || [];
     await hydrateUserReactions(loadedPosts.map(p => p.id));
     renderPosts();
@@ -442,7 +454,7 @@ async function loadFeed(reset = false) {
   }
 
   let q = sb.from('community_posts')
-    .select('*, profiles(id, full_name, username, avatar_url, is_verified)')
+    .select('*, profiles!community_posts_author_id_fkey(id, full_name, username, avatar_url, is_verified)')
     .eq('is_deleted', false)
     .limit(PAGE_SIZE);
 
@@ -460,7 +472,7 @@ async function loadFeed(reset = false) {
   }
 
   const { data, error } = await q;
-  if (error) { wrap.innerHTML = `<div class="post-card">Run <code>supabase/migration_campus_feed.sql</code> in Supabase to activate the feed.</div>`; return; }
+  if (error) { wrap.innerHTML = `<div class="post-card" style="color:#B91C1C">Feed error: ${esc(error.message)}</div>`; return; }
 
   const batch = data || [];
   if (batch.length) lastCursor = batch[batch.length - 1].created_at;
@@ -603,7 +615,7 @@ window.openPostDetail = async function(postId) {
   activeDetailPostId = postId;
   let post = loadedPosts.find(p => p.id === postId);
   if (!post) {
-    const { data } = await sb.from('community_posts').select('*, profiles(id, full_name, username, avatar_url, is_verified)').eq('id', postId).maybeSingle();
+    const { data } = await sb.from('community_posts').select('*, profiles!community_posts_author_id_fkey(id, full_name, username, avatar_url, is_verified)').eq('id', postId).maybeSingle();
     if (!data) { toast?.('Post not found.', 'error'); return; }
     post = data;
     loadedPosts.push(post);
@@ -631,7 +643,7 @@ async function loadComments(postId) {
   const wrap = document.getElementById('pd-comments-list');
   wrap.innerHTML = '<div style="color:#64748B;font-size:.85rem">Loading replies...</div>';
   const { data } = await sb.from('community_comments')
-    .select('*, profiles(id, full_name, username)')
+    .select('*, profiles!author_id(id, full_name, username)')
     .eq('post_id', postId)
     .order('created_at', { ascending: true })
     .limit(50);
