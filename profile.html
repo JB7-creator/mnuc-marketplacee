@@ -52,8 +52,8 @@
 
     <div class="profile-tabs">
       <button class="profile-tab active" onclick="switchTab('listings',this)">Listings</button>
-      <button class="profile-tab" onclick="switchTab('builder',this)">Builder Passport</button>
-      <button class="profile-tab" onclick="switchTab('about',this)">About</button>
+      <button class="profile-tab" onclick="switchTab('builder',this)">Posts &amp; Skills</button>
+      <button class="profile-tab" onclick="switchTab('about',this)">Full Details</button>
       <button class="profile-tab" onclick="switchTab('followers',this)">Followers</button>
     </div>
   </div>
@@ -151,8 +151,8 @@ async function initAuth(){
 async function loadProfile(){
   if(!profileId && !profileUsername){ showNotFound(); return; }
 
-  const fullCols = 'id,full_name,username,avatar_url,bio,course,year_of_study,is_verified,is_admin,reputation_points,listing_count,created_at,whatsapp_number,role,user_type,builder_headline,tech_stack,github_url,huggingface_url,linkedin_url,portfolio_url,dev_karma,open_to_collab';
-  const baseCols = 'id,full_name,username,avatar_url,bio,course,year_of_study,is_verified,is_admin,reputation_points,listing_count,created_at,whatsapp_number,role,user_type';
+  const fullCols = 'id,full_name,username,avatar_url,bio,course,year_of_study,interests,is_verified,reputation_points,listing_count,created_at,whatsapp_number,role,user_type,builder_headline,tech_stack,github_url,huggingface_url,linkedin_url,portfolio_url,dev_karma,open_to_collab';
+  const baseCols = 'id,full_name,username,avatar_url,bio,course,year_of_study,interests,is_verified,reputation_points,listing_count,created_at,whatsapp_number,role,user_type';
 
   const runQuery = async (cols) => {
     let q = sb.from('profiles').select(cols);
@@ -215,20 +215,23 @@ async function renderProfile(){
 
   const badgesEl = document.getElementById('profile-badges-el');
   const badges = [];
-  if(p.is_admin) badges.push(`<span class="badge-navy"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg> Admin</span>`);
+  if(p.is_verified) badges.push(`<span class="badge-navy"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Verified MNUC Student</span>`);
   if(p.open_to_collab) badges.push(`<span class="profile-tag green">Open to Collaborate</span>`);
-  if((p.dev_karma || 0) >= 10) badges.push(`<span class="profile-tag gold">Verified Builder (${Number(p.dev_karma)} Karma)</span>`);
+  if((p.reputation_points || 0) >= 100) badges.push(`<span class="profile-tag gold">Recognized Campus Contributor</span>`);
+  if((p.listing_count || 0) >= 1) badges.push(`<span class="profile-tag">Active Seller</span>`);
   badgesEl.innerHTML = badges.join('');
 
   const bioEl = document.getElementById('profile-bio-el');
-  bioEl.textContent = p.bio || '';
-  bioEl.style.display = p.bio ? 'block' : 'none';
+  bioEl.textContent = p.bio || p.builder_headline || '';
+  bioEl.style.display = (p.bio || p.builder_headline) ? 'block' : 'none';
 
   const tagsEl = document.getElementById('profile-tags-el');
   const tags = [];
   if(p.course) tags.push(`<span class="profile-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> ${san(p.course)}</span>`);
   if(p.year_of_study) tags.push(`<span class="profile-tag green"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> ${san(p.year_of_study)}</span>`);
   if(p.user_type) tags.push(`<span class="profile-tag gold"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg> ${san(p.user_type)}</span>`);
+  (Array.isArray(p.interests) ? p.interests : []).slice(0, 4).forEach(i => tags.push(`<span class="profile-tag">${san(i)}</span>`));
+  (Array.isArray(p.tech_stack) ? p.tech_stack : []).slice(0, 4).forEach(s => tags.push(`<span class="profile-tag">${san(s)}</span>`));
   tagsEl.innerHTML = tags.join('');
   tagsEl.style.display = tags.length ? 'flex' : 'none';
 
@@ -366,8 +369,11 @@ function renderAbout(){
     { label:'Username',      value: p.username ? `@${p.username}` : '—' },
     { label:'Course',        value: p.course || '—' },
     { label:'Year of Study', value: p.year_of_study || '—' },
+    { label:'Campus Role',   value: p.user_type ? `${p.user_type}${p.role ? ' · ' + p.role : ''}` : 'Student' },
+    { label:'Verification',  value: p.is_verified ? 'Verified MNUC Student' : 'Standard Member' },
     { label:'Member Since',  value: memberSince(p.created_at) },
-    { label:'Reputation',    value: `${p.reputation_points||0} points` },
+    { label:'Reputation',    value: `${p.reputation_points||0} points (${getRepTier(p.reputation_points||0).name})` },
+    { label:'Interests & Skills', value: [...(p.interests||[]), ...(p.tech_stack||[])].join(', ') || '—' }
   ];
   
   let html = items.map(i=>`

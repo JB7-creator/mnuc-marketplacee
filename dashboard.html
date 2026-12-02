@@ -135,12 +135,19 @@
 
       <!-- ═══════════ OVERVIEW TAB ═══════════ -->
       <div class="tab-panel active" id="tab-overview">
-        <div class="admin-header">
-          <div>
-            <h2 class="admin-title">My Dashboard</h2>
-            <p class="admin-subtitle">Welcome back, <span id="ov-welcome-name">Student</span></p>
+        <div class="dash-welcome-hero">
+          <div class="dash-welcome-left">
+            <h2 class="dash-welcome-title">Welcome, <span id="ov-welcome-name">Student</span> to your dashboard</h2>
+            <p class="dash-welcome-sub" id="ov-welcome-sub">Mama Ngina University College</p>
+            <div class="dash-rec-row" id="dash-recognition-chips"></div>
+            <div class="dash-tier-bar-wrap"><div class="dash-tier-bar-fill" id="dash-tier-fill" style="width:10%"></div></div>
+            <div class="dash-tier-note" id="dash-tier-note">Loading your campus progress…</div>
           </div>
-          <a href="post.html" class="btn btn-primary">+ Post Listing</a>
+          <div class="dash-welcome-actions">
+            <a href="post.html" class="btn btn-primary btn-sm">+ Post Listing</a>
+            <a href="feed.html" class="btn btn-outline btn-sm" style="color:#fff;border-color:rgba(255,255,255,.35)">Campus Feed</a>
+            <a href="profile.html" id="ov-public-profile-link" class="btn btn-outline btn-sm" style="color:#fff;border-color:rgba(255,255,255,.35)">My Profile</a>
+          </div>
         </div>
 
 
@@ -196,6 +203,15 @@
             <a href="javascript:void(0)" onclick="showTab('listings')" class="dash-card-link">View All →</a>
           </div>
           <div id="overview-listings"><div class="loading-screen" style="min-height:120px"><div class="loader"></div></div></div>
+        </div>
+
+        <!-- Campus Feed Posts -->
+        <div class="card dash-card">
+          <div class="dash-card-head">
+            <h3>My Campus Feed Posts</h3>
+            <a href="feed.html" class="dash-card-link">Open Feed →</a>
+          </div>
+          <div id="overview-feed-posts"><div style="color:#6B7280;font-size:.88rem">Loading your feed posts…</div></div>
         </div>
 
         <!-- Boost Your Visibility -->
@@ -624,8 +640,35 @@ function p9UpdateChrome(){
   const verified = Boolean(phase9Profile?.is_verified);
   
   document.getElementById('sb-name').textContent = name;
-  document.getElementById('sb-role').textContent = verified ? 'Verified Seller' : 'Student · MNUC';
+  document.getElementById('sb-role').textContent = verified ? 'Verified Member' : 'Student · MNUC';
   document.getElementById('ov-welcome-name').textContent = name.split(' ')[0];
+
+  const subEl = document.getElementById('ov-welcome-sub');
+  if (subEl) {
+    const parts = [phase9Profile?.course, phase9Profile?.year_of_study].filter(Boolean);
+    subEl.textContent = parts.length ? parts.join(' · ') : 'Mama Ngina University College';
+  }
+  const profLink = document.getElementById('ov-public-profile-link');
+  if (profLink && phase9User?.id) profLink.href = `profile.html?id=${encodeURIComponent(phase9User.id)}`;
+
+  const pts = Number(phase9Profile?.reputation_points || 0);
+  const tier = pts >= 250 ? { name: 'Campus Legend', next: null, target: 250 }
+             : pts >= 100 ? { name: 'Trusted Member', next: 'Campus Legend', target: 250 }
+             : pts >= 50  ? { name: 'Rising Contributor', next: 'Trusted Member', target: 100 }
+             : { name: 'Newcomer', next: 'Rising Contributor', target: 50 };
+  const pct = Math.min(100, Math.max(6, Math.round((pts / tier.target) * 100)));
+  const fillEl = document.getElementById('dash-tier-fill');
+  if (fillEl) fillEl.style.width = `${pct}%`;
+  const noteEl = document.getElementById('dash-tier-note');
+  if (noteEl) noteEl.textContent = tier.next ? `${pts} pts · ${tier.target - pts} pts to ${tier.next}` : `${pts} pts · Maximum tier reached`;
+
+  const recEl = document.getElementById('dash-recognition-chips');
+  if (recEl) {
+    const chips = [`<span class="dash-rec-chip gold">${tier.name}</span>`];
+    if (verified) chips.push('<span class="dash-rec-chip">Verified Student</span>');
+    if (phase9Profile?.open_to_collab) chips.push('<span class="dash-rec-chip">Open to Collaborate</span>');
+    recEl.innerHTML = chips.join('');
+  }
   
   const sbAv = document.getElementById('sb-avatar');
   if(sbAv) sbAv.innerHTML = av ? `<img src="${p9Safe(p9Img(av,80))}" alt="Avatar">` : ini;
@@ -858,6 +901,7 @@ async function p9LoadOverview(){
     p9SetStat('st-whatsapp',whatsapp);
     p9SetStat('st-saved',saved.length);
     p9RenderRecent(listings.slice(0,4));
+    p9LoadMyFeedPosts();
     p9LoadPricingListings();
     p9LoadActivityFeed();
     p9LoadWhoActive();
@@ -865,6 +909,34 @@ async function p9LoadOverview(){
 }
 
 function p9SetStat(id,val){ const el=document.getElementById(id); if(el) el.textContent=Number(val||0).toLocaleString('en-KE'); }
+
+async function p9LoadMyFeedPosts() {
+  const wrap = document.getElementById('overview-feed-posts');
+  if (!wrap || !phase9User?.id) return;
+  try {
+    const { data, error } = await sb.from('community_posts')
+      .select('id, community_slug, title, body, likes_count, comments_count, created_at')
+      .eq('author_id', phase9User.id)
+      .eq('is_deleted', false)
+      .order('created_at', { ascending: false })
+      .limit(4);
+    if (error) throw error;
+    if (!data?.length) {
+      wrap.innerHTML = '<p style="margin:0;color:#6B7280;font-size:.88rem">You have not posted on the Campus Feed yet. <a href="feed.html" style="color:#0E2040;font-weight:700">Start a thread</a></p>';
+      return;
+    }
+    wrap.innerHTML = data.map(p => `
+      <a href="feed.html?post=${p9Safe(p.id)}" style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #F3F4F6;text-decoration:none;color:inherit">
+        <div style="min-width:0">
+          <div style="font-size:.75rem;font-weight:700;color:#0E2040">c/${p9Safe(p.community_slug)}</div>
+          <div style="font-weight:600;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p9Safe(p.title || p.body.slice(0, 70))}</div>
+        </div>
+        <span style="font-size:.78rem;color:#6B7280;white-space:nowrap">${Number(p.likes_count||0)} likes · ${Number(p.comments_count||0)} replies</span>
+      </a>`).join('');
+  } catch (_) {
+    wrap.innerHTML = '<p style="margin:0;color:#6B7280;font-size:.86rem">Visit <a href="feed.html" style="color:#0E2040;font-weight:700">Campus Feed</a> to post and join communities.</p>';
+  }
+}
 
 function p9RenderRecent(rows){
   const el=document.getElementById('overview-listings');

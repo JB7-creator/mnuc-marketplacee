@@ -702,6 +702,7 @@ async function loadTopBuilders() {
   const wrap = document.getElementById('top-builders-list');
   const { data } = await sb.from('profiles')
     .select('id, full_name, username, builder_headline, course, reputation_points')
+    .neq('is_admin', true)
     .order('reputation_points', { ascending: false })
     .limit(5);
   wrap.innerHTML = (data || []).map(b => `

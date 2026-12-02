@@ -6,6 +6,91 @@
 .dashboard-page { background: var(--bg); min-height: 100vh; }
 .hidden { display: none !important; }
 
+/* Welcome & Recognition Hero */
+.dash-welcome-hero {
+  background: linear-gradient(135deg, #0E2040 0%, #152D58 65%, #1B3A6F 100%);
+  color: #FFFFFF;
+  border-radius: 18px;
+  padding: 24px 26px;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  box-shadow: 0 12px 30px rgba(14, 32, 64, 0.14);
+}
+.dash-welcome-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 88% 15%, rgba(201, 162, 39, 0.2), transparent 52%);
+  pointer-events: none;
+}
+.dash-welcome-left { position: relative; z-index: 1; flex: 1; min-width: 240px; }
+.dash-welcome-title {
+  font-family: var(--ff-head);
+  font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+  font-weight: 800;
+  margin: 0 0 6px;
+  color: #FFFFFF;
+  animation: mnucTextReveal 0.45s var(--ease-editorial, ease) both;
+}
+.dash-welcome-title span { color: #C9A227; }
+.dash-welcome-sub {
+  margin: 0 0 14px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: .9rem;
+}
+.dash-rec-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.dash-rec-chip {
+  font-size: .74rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+}
+.dash-rec-chip.gold {
+  background: rgba(201, 162, 39, 0.22);
+  border-color: rgba(201, 162, 39, 0.55);
+  color: #FDE68A;
+}
+.dash-tier-bar-wrap {
+  max-width: 340px;
+  background: rgba(255, 255, 255, 0.14);
+  height: 7px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.dash-tier-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #C9A227, #F6DC7D);
+  border-radius: 999px;
+  transition: width 0.7s var(--ease-editorial, ease);
+}
+.dash-tier-note {
+  font-size: .76rem;
+  color: rgba(255, 255, 255, 0.72);
+  margin-top: 6px;
+}
+.dash-welcome-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 /* ============================================================
    AUTH GATE
    ============================================================ */

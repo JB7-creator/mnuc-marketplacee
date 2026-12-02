@@ -52,7 +52,6 @@ select
   user_type,
   bio,
   is_verified,
-  is_admin,
   reputation_points,
   listing_count,
   created_at

@@ -1,6 +1,11 @@
 /* ============================================================
-   ANIMATIONS.CSS - Keyframes & Motion
+   ANIMATIONS.CSS - GPU-Composited Keyframes & Motion
+   Fast, restraint-first editorial motion for MNUC Market MVP
    ============================================================ */
+
+:root {
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
 
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes skeletonSweep { to { transform: translateX(100%); } }
@@ -8,7 +13,12 @@
 @keyframes toast-out { to { opacity: 0; transform: translateX(40px); } }
 
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(20px); }
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes mnucTextReveal {
+  from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -38,14 +48,87 @@
   50% { box-shadow: 0 0 0 6px rgba(201,162,39,0.1); }
 }
 
-/* Animation Utilities */
-.animate-fade-up { animation: fadeUp 0.6s var(--trans-slow) both; }
+/* Global Editorial Text & Card Entrances (GPU-only) */
+.animate-fade-up { animation: fadeUp 0.48s var(--ease-editorial) both; }
+
+.hero-headline,
+.hero-sub,
+.dg-hero h1,
+.req-hero-title,
+.vault-hero-title,
+.admin-title,
+.profile-name {
+  animation: mnucTextReveal 0.45s var(--ease-editorial) both;
+}
+
+.hero-sub,
+.profile-username {
+  animation-delay: 0.06s;
+}
+
+/* Tabular Numerals for Crisp Metrics */
+.stat-val,
+.profile-stat strong,
+.hero-stat strong,
+.comm-badge {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature Metallic Gold Hairline Underline on Nav & Tabs */
+.nav-center-links .nav-link,
+.profile-tab {
+  position: relative;
+}
+.nav-center-links .nav-link::after,
+.profile-tab::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 2px;
+  height: 2px;
+  background: var(--mnuc-gold, #C9A227);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s var(--ease-editorial);
+}
+.nav-center-links .nav-link:hover::after,
+.nav-center-links .nav-link.active::after,
+.profile-tab:hover::after,
+.profile-tab.active::after {
+  transform: scaleX(1);
+}
+
+/* Smooth Image Hover Zoom Across Cards */
+.listing-card img,
+.profile-listing-card .plc-image-wrap img,
+.post-media img,
+.event-img {
+  transition: transform 0.5s var(--ease-editorial);
+  will-change: transform;
+}
+.listing-card:hover img,
+.profile-listing-card:hover .plc-image-wrap img,
+.post-media:hover img,
+.event-card:hover .event-img {
+  transform: scale(1.03);
+}
+
+/* Staggered Card Reveal */
+.stat-card,
+.post-card,
+.profile-listing-card {
+  animation: fadeUp 0.42s var(--ease-editorial) both;
+}
+.stat-card:nth-child(2) { animation-delay: 0.04s; }
+.stat-card:nth-child(3) { animation-delay: 0.08s; }
+.stat-card:nth-child(4) { animation-delay: 0.12s; }
 
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { 
-    scroll-behavior: auto !important; 
-    animation-duration: 0.001ms !important; 
-    transition-duration: 0.001ms !important; 
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
   }
 }
