@@ -546,7 +546,7 @@ function renderNavbar(user) {
         <a href="browse.html" class="nav-link">${iconHTML('search')} Browse</a>
         <a href="shop.html"   class="nav-link">${iconHTML('shop')} Shop</a>
         <a href="vault.html"  class="nav-link">${iconHTML('vault')} Vault</a>
-        <a href="devguild.html" class="nav-link">${iconHTML('code') || iconHTML('tag')} DevGuild</a>
+        <a href="feed.html" class="nav-link">${iconHTML('message') || iconHTML('tag')} Feed</a>
         <a href="events.html" class="nav-link">${iconHTML('calendar')} Events</a>
         <a href="requests.html" class="nav-link">${iconHTML('clipboard')} Requests</a>
         <a href="deals.html"  class="nav-link">${iconHTML('tag')} Deals</a>
@@ -577,7 +577,7 @@ function renderNavbar(user) {
             <a href="browse.html">${iconHTML('search')} Browse</a>
             <a href="shop.html">${iconHTML('shop')} Shop</a>
             <a href="vault.html">${iconHTML('vault')} Vault</a>
-            <a href="devguild.html">${iconHTML('tag')} DevGuild</a>
+            <a href="feed.html">${iconHTML('tag')} Feed</a>
             <a href="events.html">${iconHTML('calendar')} Events</a>
             <a href="deals.html">${iconHTML('tag')} Deals</a>
             <a href="requests.html">${iconHTML('clipboard')} Requests</a>
@@ -1060,7 +1060,7 @@ function renderFooter() {
       <a href="dashboard.html">My Dashboard</a>
       <a href="browse.html?fresher=1">Fresher Essentials</a>
       <a href="browse.html?cat=books">Study Resources</a>
-      <a href="devguild.html">MNUC DevGuild</a>
+      <a href="feed.html">Campus Feed</a>
     </div>
     <div class="footer-col">
       <h4>Platform</h4>

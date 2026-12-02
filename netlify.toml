@@ -55,8 +55,8 @@
   to     = "/directory.html"
   status = 200
 [[redirects]]
-  from   = "/devguild"
-  to     = "/devguild.html"
+  from   = "/feed"
+  to     = "/feed.html"
   status = 200
 [[redirects]]
   from   = "/profile"

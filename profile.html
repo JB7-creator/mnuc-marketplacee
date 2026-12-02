@@ -216,8 +216,8 @@ async function renderProfile(){
   const badgesEl = document.getElementById('profile-badges-el');
   const badges = [];
   if(p.is_admin) badges.push(`<span class="badge-navy"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg> Admin</span>`);
-  if(p.open_to_collab) badges.push(`<span class="profile-tag green">⚡ Open to Collaborate</span>`);
-  if((p.dev_karma || 0) >= 10) badges.push(`<span class="profile-tag gold">🛡️ DevGuild Builder (${Number(p.dev_karma)} Karma)</span>`);
+  if(p.open_to_collab) badges.push(`<span class="profile-tag green">Open to Collaborate</span>`);
+  if((p.dev_karma || 0) >= 10) badges.push(`<span class="profile-tag gold">Verified Builder (${Number(p.dev_karma)} Karma)</span>`);
   badgesEl.innerHTML = badges.join('');
 
   const bioEl = document.getElementById('profile-bio-el');
@@ -612,15 +612,15 @@ async function loadBuilderPassport() {
     { label: 'Portfolio', url: safeHttpUrl(p.portfolio_url) }
   ].filter(l => l.url);
 
-  let threads = [];
-  let models = [];
+  let posts = [];
   try {
-    const [tRes, mRes] = await Promise.all([
-      sb.from('dev_threads').select('id, channel, title, upvotes, created_at').eq('author_id', profileId).order('created_at', { ascending: false }).limit(5),
-      sb.from('ml_models').select('id, model_name, task_type, base_architecture').eq('creator_id', profileId).order('created_at', { ascending: false }).limit(5)
-    ]);
-    threads = tRes.data || [];
-    models = mRes.data || [];
+    const { data } = await sb.from('community_posts')
+      .select('id, community_slug, flair, title, body, likes_count, comments_count, created_at')
+      .eq('author_id', profileId)
+      .eq('is_deleted', false)
+      .order('created_at', { ascending: false })
+      .limit(8);
+    posts = data || [];
   } catch (_) {}
 
   el.innerHTML = `
@@ -630,10 +630,10 @@ async function loadBuilderPassport() {
           <h3 style="margin:0;font-family:var(--ff-head);color:#0E2040;font-size:1.1rem">Builder Passport</h3>
           <p style="margin:4px 0 0;color:#6B7280;font-size:.88rem">${san(p.builder_headline || 'No builder headline set yet.')}</p>
         </div>
-        ${isOwnProfile ? `<button type="button" class="btn btn-primary btn-sm" onclick="toggleBuilderEdit()">Edit Builder Passport</button>` : `<a href="devguild.html" class="btn btn-outline btn-sm">Open MNUC DevGuild →</a>`}
+        ${isOwnProfile ? `<button type="button" class="btn btn-primary btn-sm" onclick="toggleBuilderEdit()">Edit Builder Passport</button>` : `<a href="feed.html" class="btn btn-outline btn-sm">Open Campus Feed</a>`}
       </div>
       ${stack.length ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">${stack.map(s => `<span class="profile-tag">${san(s)}</span>`).join('')}</div>` : ''}
-      ${links.length ? `<div style="display:flex;flex-wrap:wrap;gap:8px">${links.map(l => `<a href="${san(l.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${san(l.label)} ↗</a>`).join('')}</div>` : `<div style="font-size:.84rem;color:#9CA3AF">No GitHub, HuggingFace, or Portfolio links added yet.</div>`}
+      ${links.length ? `<div style="display:flex;flex-wrap:wrap;gap:8px">${links.map(l => `<a href="${san(l.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${san(l.label)}</a>`).join('')}</div>` : `<div style="font-size:.84rem;color:#9CA3AF">No GitHub, HuggingFace, or Portfolio links added yet.</div>`}
     </div>
 
     ${isOwnProfile ? `
@@ -654,10 +654,8 @@ async function loadBuilderPassport() {
     </div>` : ''}
 
     <div style="background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:20px">
-      <h4 style="margin:0 0 10px;font-family:var(--ff-head);color:#0E2040">DevGuild Contributions</h4>
-      ${threads.length ? threads.map(t => `<div style="padding:8px 0;border-bottom:1px solid #F3F4F6;font-size:.88rem"><strong>g/${san(t.channel)}</strong> · <a href="devguild.html" style="color:#0E2040;font-weight:600">${san(t.title)}</a> <span style="color:#6B7280">(▲ ${Number(t.upvotes||0)})</span></div>`).join('') : ''}
-      ${models.length ? models.map(m => `<div style="padding:8px 0;border-bottom:1px solid #F3F4F6;font-size:.88rem">🧠 <strong>${san(m.model_name)}</strong> (${san(m.base_architecture)})</div>`).join('') : ''}
-      ${(!threads.length && !models.length) ? `<p style="margin:0;font-size:.86rem;color:#6B7280">No DevGuild threads or ML models yet. <a href="devguild.html" style="color:#0E2040;font-weight:700">Visit MNUC DevGuild →</a></p>` : ''}
+      <h4 style="margin:0 0 10px;font-family:var(--ff-head);color:#0E2040">Feed Posts &amp; Builds</h4>
+      ${posts.length ? posts.map(t => `<div style="padding:10px 0;border-bottom:1px solid #F3F4F6;font-size:.88rem"><span style="font-weight:700;color:#0E2040">c/${san(t.community_slug)}</span> · <a href="feed.html?post=${san(t.id)}" style="color:#0E2040;font-weight:600;text-decoration:none">${san(t.title || t.body.slice(0, 80))}</a> <span style="color:#6B7280">(${Number(t.likes_count||0)} likes · ${Number(t.comments_count||0)} replies)</span></div>`).join('') : `<p style="margin:0;font-size:.86rem;color:#6B7280">No feed posts yet. <a href="feed.html" style="color:#0E2040;font-weight:700">Post on Campus Feed</a></p>`}
     </div>`;
 }
 
@@ -678,7 +676,7 @@ window.saveBuilderPassport = async function() {
   };
   const { error } = await sb.from('profiles').update(payload).eq('id', currentUser.id);
   if (error) {
-    toast?.(error.message.includes('column') ? 'Run migration_devguild_and_builder_passport.sql in Supabase first.' : error.message, 'error');
+    toast?.(error.message.includes('column') ? 'Run migration_campus_feed.sql in Supabase first.' : error.message, 'error');
     return;
   }
   toast?.('Builder Passport updated!', 'success');

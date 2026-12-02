@@ -11,7 +11,7 @@ const STATIC_PAGES = [
   'index.html',
   'browse.html',
   'vault.html',
-  'devguild.html',
+  'feed.html',
   'listing.html',
   'login.html',
   'signup.html',
