@@ -278,16 +278,25 @@
     white-space: nowrap;
   }
   
-  /* Quick Actions Scroll */
+  /* Quick Actions: Airbnb-style 4x2 Portrait Grid */
   .quick-actions-grid {
-    display: flex;
-    overflow-x: auto;
-    gap: 12px;
-    padding-bottom: 16px;
-    scrollbar-width: none;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: -22px;
+    padding-bottom: 8px;
   }
-  .quick-actions-grid::-webkit-scrollbar { display: none; }
-  .qa-item { min-width: 80px; flex-shrink: 0; }
+  .qa-item {
+    min-width: 0;
+    padding: 10px 4px;
+    min-height: 68px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .qa-label { font-size: 0.68rem; line-height: 1.2; }
   
   /* Kill Janky Animations for Performance */
   .hero-mesh, .hero-campus-photo {
@@ -295,8 +304,5 @@
   }
   
   .poll-activity-grid { grid-template-columns: 1fr; }
-  .wa-cta-strip, .store-strip { flex-direction: column; align-items: flex-start; padding: 24px; }
-}
-@media (max-width: 380px) {
-  .quick-actions-grid { grid-template-columns: repeat(2, 1fr); }
+  .wa-cta-strip, .store-strip { flex-direction: column; align-items: flex-start; padding: 20px; }
 }

@@ -151,6 +151,7 @@ function iconHTML(name) {
     vault:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15Z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></svg>',
     calendar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',
     clipboard:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="18" rx="2"/><path d="M9 4V2h6v2"/></svg>',
+    message: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
     tag:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V5a2 2 0 0 1 2-2h7l9 9-9 9-9-9Z"/><circle cx="8" cy="8" r="1.5"/></svg>'
   };
   return `<span class="ui-icon" aria-hidden="true">${icons[name] || icons.package}</span>`;
@@ -577,7 +578,7 @@ function renderNavbar(user) {
             <a href="browse.html">${iconHTML('search')} Browse</a>
             <a href="shop.html">${iconHTML('shop')} Shop</a>
             <a href="vault.html">${iconHTML('vault')} Vault</a>
-            <a href="feed.html">${iconHTML('tag')} Feed</a>
+            <a href="feed.html">${iconHTML('message')} Feed</a>
             <a href="events.html">${iconHTML('calendar')} Events</a>
             <a href="deals.html">${iconHTML('tag')} Deals</a>
             <a href="requests.html">${iconHTML('clipboard')} Requests</a>
