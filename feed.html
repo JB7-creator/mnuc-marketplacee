@@ -83,13 +83,19 @@
     <div id="mobile-comm-strip" class="mobile-comm-strip"></div>
     <div id="mobile-comm-banner" class="rail-card hidden" style="margin-bottom:12px"></div>
 
+    <!-- Single-Post Deep-Link Bar -->
+    <div id="single-post-bar" class="single-post-bar hidden">
+      <button type="button" class="btn btn-outline btn-sm" onclick="exitSinglePost()">← Back to Feed</button>
+      <span style="font-size:.82rem;color:#64748B;font-weight:600">Viewing Thread</span>
+    </div>
+
     <!-- Threads-Style Composer -->
-    <div class="composer-card">
+    <div id="composer-card" class="composer-card is-collapsed">
       <div class="composer-top">
         <div id="comp-avatar" class="composer-avatar">M</div>
         <div class="composer-inputs">
           <input id="comp-title" type="text" class="composer-title-input" maxlength="160" placeholder="Optional headline (great for product launches or questions)">
-          <textarea id="comp-body" class="composer-body-input" maxlength="5000" placeholder="Start a thread, share a campus photo, or ask MNUC builders..."></textarea>
+          <textarea id="comp-body" class="composer-body-input" maxlength="5000" placeholder="Start a thread, share a campus photo, or ask MNUC builders..." onfocus="expandComposer()"></textarea>
         </div>
       </div>
 
@@ -197,24 +203,6 @@
   </div>
 </div>
 
-<!-- Modal: Post Detail & Nested Comments -->
-<div id="modal-post-detail" class="feed-modal-backdrop hidden">
-  <div class="feed-modal">
-    <div class="feed-modal-head">
-      <h2 id="pd-head-title">Thread</h2>
-      <button type="button" class="modal-close" onclick="closePostDetail()">×</button>
-    </div>
-    <div id="pd-content"></div>
-    <div class="comments-wrap">
-      <div style="display:flex;gap:8px;margin-bottom:14px">
-        <input id="pd-comment-input" type="text" placeholder="Write a reply..." style="flex:1;border:1.5px solid #CBD5E1;border-radius:10px;padding:9px 12px;font-family:inherit;font-size:.9rem">
-        <button type="button" class="btn btn-primary btn-sm" onclick="submitComment(null)">Reply</button>
-      </div>
-      <div id="pd-comments-list"></div>
-    </div>
-  </div>
-</div>
-
 <footer class="footer" id="footer"></footer>
 <div id="toast-container"></div>
 
@@ -233,9 +221,16 @@ let activeSort = 'new';
 let loadedPosts = [];
 let likedPostIds = new Set();
 let savedPostIds = new Set();
+let openCommentPostIds = new Set();
+let postCommentsCache = {};
+let likedCommentIds = new Set();
 let pendingImageFile = null;
 let lastCursor = null;
-let activeDetailPostId = null;
+let singlePostMode = false;
+
+window.expandComposer = function() {
+  document.getElementById('composer-card')?.classList.remove('is-collapsed');
+};
 
 function safeUrl(u) {
   if (!u) return '';
@@ -439,6 +434,7 @@ window.publishPost = async function() {
     document.getElementById('comp-repo').value = '';
     document.getElementById('comp-roles').value = '';
     clearComposerImage();
+    document.getElementById('composer-card')?.classList.add('is-collapsed');
     toast?.('Posted to c/' + community_slug, 'success');
     loadFeed(true);
   } catch (err) {
@@ -520,15 +516,17 @@ function renderPosts() {
   wrap.innerHTML = list.map(p => postCardHTML(p)).join('');
 }
 
-function postCardHTML(p, isDetail = false) {
+function postCardHTML(p) {
   const author = p.profiles || {};
   const name = author.full_name || author.username || 'MNUC Student';
   const av = author.avatar_url ? `<img src="${esc(author.avatar_url)}" alt="${esc(name)}" loading="lazy">` : initials(name);
   const liked = likedPostIds.has(p.id);
   const saved = savedPostIds.has(p.id);
+  const isOwner = currentUser && p.author_id === currentUser.id;
   const live = safeUrl(p.link_url);
   const repo = safeUrl(p.repo_url);
   const roles = Array.isArray(p.roles_needed) ? p.roles_needed : [];
+  const commentsOpen = openCommentPostIds.has(p.id);
 
   return `
     <article class="post-card" id="post-${esc(p.id)}">
@@ -548,13 +546,16 @@ function postCardHTML(p, isDetail = false) {
             </div>
           </div>
         </div>
-        <span class="flair-pill flair-${esc(p.flair || 'discussion')}">${esc((p.flair || 'discussion').replace('_', ' '))}</span>
+        <div style="display:flex;align-items:center;gap:6px">
+          <span class="flair-pill flair-${esc(p.flair || 'discussion')}">${esc((p.flair || 'discussion').replace('_', ' '))}</span>
+          ${isOwner ? `<button type="button" class="post-delete-btn" onclick="deletePost('${esc(p.id)}')" title="Delete post" aria-label="Delete post"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>` : ''}
+        </div>
       </div>
 
-      ${p.title ? `<h3 class="post-title" onclick="openPostDetail('${esc(p.id)}')">${esc(p.title)}</h3>` : ''}
+      ${p.title ? `<h3 class="post-title" onclick="toggleComments('${esc(p.id)}')">${esc(p.title)}</h3>` : ''}
       <p class="post-body">${esc(p.body)}</p>
 
-      ${safeUrl(p.media_url) ? `<div class="post-media" onclick="${isDetail ? '' : `openPostDetail('${esc(p.id)}')`}"><img src="${esc(safeUrl(p.media_url))}" alt="Post media" loading="lazy"></div>` : ''}
+      ${safeUrl(p.media_url) ? `<div class="post-media" onclick="toggleComments('${esc(p.id)}')"><img src="${esc(safeUrl(p.media_url))}" alt="Post media" loading="lazy"></div>` : ''}
 
       ${(live || repo || roles.length) ? `
         <div class="post-chips">
@@ -565,11 +566,11 @@ function postCardHTML(p, isDetail = false) {
 
       <div class="post-actions">
         <div class="post-actions-left">
-          <button type="button" class="act-btn ${liked ? 'liked' : ''}" onclick="toggleLikePost('${esc(p.id)}', this)">
+          <button type="button" class="act-btn ${liked ? 'liked' : ''}" onclick="toggleLikePost('${esc(p.id)}')">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="${liked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
             <span>${Number(p.likes_count || 0)}</span>
           </button>
-          <button type="button" class="act-btn" onclick="openPostDetail('${esc(p.id)}')">
+          <button type="button" class="act-btn" onclick="toggleComments('${esc(p.id)}')">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
             <span>${Number(p.comments_count || 0)}</span>
           </button>
@@ -578,9 +579,17 @@ function postCardHTML(p, isDetail = false) {
             Share
           </button>
         </div>
-        <button type="button" class="act-btn ${saved ? 'saved' : ''}" onclick="toggleSavePost('${esc(p.id)}', this)" aria-label="Save post">
+        <button type="button" class="act-btn ${saved ? 'saved' : ''}" onclick="toggleSavePost('${esc(p.id)}')" aria-label="Save post">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="${saved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
         </button>
+      </div>
+
+      <div id="comments-box-${esc(p.id)}" class="inline-comments-box ${commentsOpen ? '' : 'hidden'}">
+        <div class="inline-comment-composer">
+          <input id="c-input-${esc(p.id)}" type="text" placeholder="Write a comment..." onkeydown="if(event.key==='Enter'){event.preventDefault();submitInlineComment('${esc(p.id)}',null)}">
+          <button type="button" class="btn btn-primary btn-sm" onclick="submitInlineComment('${esc(p.id)}', null)">Post</button>
+        </div>
+        <div id="c-list-${esc(p.id)}">${commentsOpen ? renderCommentsHTML(p.id) : ''}</div>
       </div>
     </article>`;
 }
@@ -599,9 +608,15 @@ window.toggleLikePost = async function(postId) {
     renderPosts();
     await sb.from('community_likes').insert({ target_type: 'post', target_id: postId, user_id: currentUser.id });
   }
-  if (activeDetailPostId === postId && post) {
-    document.getElementById('pd-content').innerHTML = postCardHTML(post, true);
-  }
+};
+
+window.deletePost = async function(postId) {
+  if (!confirm('Delete this post?')) return;
+  const { error } = await sb.from('community_posts').delete().eq('id', postId).eq('author_id', currentUser.id);
+  if (error) { toast?.(error.message, 'error'); return; }
+  loadedPosts = loadedPosts.filter(p => p.id !== postId);
+  renderPosts();
+  toast?.('Post deleted', 'info');
 };
 
 window.toggleSavePost = async function(postId) {
@@ -623,37 +638,24 @@ window.sharePost = function(postId) {
   toast?.('Post link copied to clipboard', 'success');
 };
 
-window.openPostDetail = async function(postId) {
-  activeDetailPostId = postId;
-  let post = loadedPosts.find(p => p.id === postId);
-  if (!post) {
-    const { data } = await sb.from('community_posts').select('*, profiles!community_posts_author_id_fkey(id, full_name, username, avatar_url, is_verified)').eq('id', postId).maybeSingle();
-    if (!data) { toast?.('Post not found.', 'error'); return; }
-    post = data;
-    loadedPosts.push(post);
-    await hydrateUserReactions([post.id]);
+window.toggleComments = async function(postId) {
+  if (openCommentPostIds.has(postId)) {
+    openCommentPostIds.delete(postId);
+    document.getElementById(`comments-box-${postId}`)?.classList.add('hidden');
+    return;
   }
-  const url = new URL(location.href);
-  url.searchParams.set('post', postId);
-  history.replaceState(null, '', url.toString());
-
-  document.getElementById('pd-head-title').textContent = post.title || `c/${post.community_slug}`;
-  document.getElementById('pd-content').innerHTML = postCardHTML(post, true);
-  openModal('modal-post-detail');
-  await loadComments(postId);
+  openCommentPostIds.add(postId);
+  const box = document.getElementById(`comments-box-${postId}`);
+  box?.classList.remove('hidden');
+  document.getElementById(`c-input-${postId}`)?.focus();
+  await fetchComments(postId);
 };
 
-window.closePostDetail = function() {
-  activeDetailPostId = null;
-  const url = new URL(location.href);
-  url.searchParams.delete('post');
-  history.replaceState(null, '', url.toString());
-  closeModal('modal-post-detail');
-};
-
-async function loadComments(postId) {
-  const wrap = document.getElementById('pd-comments-list');
-  wrap.innerHTML = '<div style="color:#64748B;font-size:.85rem">Loading replies...</div>';
+async function fetchComments(postId) {
+  const listEl = document.getElementById(`c-list-${postId}`);
+  if (listEl && !postCommentsCache[postId]) {
+    listEl.innerHTML = '<div style="color:#64748B;font-size:.82rem;padding:4px 0">Loading replies...</div>';
+  }
   const { data } = await sb.from('community_comments')
     .select('*, profiles!author_id(id, full_name, username)')
     .eq('post_id', postId)
@@ -661,53 +663,132 @@ async function loadComments(postId) {
     .limit(50);
 
   const all = data || [];
-  if (!all.length) { wrap.innerHTML = '<div style="color:#64748B;font-size:.85rem">No replies yet. Start the thread!</div>'; return; }
+  postCommentsCache[postId] = all;
+  if (all.length) {
+    const cIds = all.map(c => c.id);
+    const { data: cLikes } = await sb.from('community_likes').select('target_id').eq('target_type', 'comment').eq('user_id', currentUser.id).in('target_id', cIds);
+    (cLikes || []).forEach(r => likedCommentIds.add(r.target_id));
+  }
+  if (listEl) listEl.innerHTML = renderCommentsHTML(postId);
+}
+
+function renderCommentsHTML(postId) {
+  const all = postCommentsCache[postId] || [];
+  if (!all.length) return '<div style="color:#64748B;font-size:.82rem">No replies yet. Be the first to reply!</div>';
 
   const roots = all.filter(c => !c.parent_id);
   const byParent = {};
   all.filter(c => c.parent_id).forEach(c => { (byParent[c.parent_id] ||= []).push(c); });
 
-  const renderNode = (c, isReply) => `
-    <div class="comment-node ${isReply ? 'is-reply' : ''}">
-      <div class="comment-head">
-        <a href="profile.html?id=${esc(c.author_id)}" class="post-author-name">${esc(c.profiles?.full_name || c.profiles?.username || 'Student')}</a>
-        <span>· ${ago(c.created_at)}</span>
-      </div>
-      <div class="comment-body">${esc(c.body)}</div>
-      <div class="comment-actions">
-        ${!isReply ? `<button type="button" onclick="replyToComment('${esc(c.id)}')">Reply</button>` : ''}
-      </div>
-      ${(byParent[c.id] || []).map(r => renderNode(r, true)).join('')}
-    </div>`;
+  const renderNode = (c, isReply) => {
+    const isLiked = likedCommentIds.has(c.id);
+    const isOwner = currentUser && c.author_id === currentUser.id;
+    const children = byParent[c.id] || [];
+    return `
+      <div class="comment-node ${isReply ? 'is-reply' : ''}" id="cnode-${esc(c.id)}">
+        <div class="comment-head">
+          <div class="comment-head-left">
+            <a href="profile.html?id=${esc(c.author_id)}" class="post-author-name">${esc(c.profiles?.full_name || c.profiles?.username || 'Student')}</a>
+            <span style="color:#64748B">· ${ago(c.created_at)}</span>
+          </div>
+          ${children.length ? `<button type="button" class="comment-collapse-btn" onclick="document.getElementById('cnode-${esc(c.id)}').classList.toggle('is-collapsed')">[–]</button>` : ''}
+        </div>
+        <div class="comment-body">${esc(c.body)}</div>
+        <div class="comment-actions">
+          <button type="button" class="${isLiked ? 'liked' : ''}" onclick="toggleCommentLike('${esc(postId)}', '${esc(c.id)}')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="${isLiked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            ${Number(c.likes_count || 0)}
+          </button>
+          ${!isReply ? `<button type="button" onclick="openInlineReply('${esc(c.id)}')">Reply</button>` : ''}
+          ${isOwner ? `<button type="button" onclick="deleteComment('${esc(postId)}', '${esc(c.id)}')">Delete</button>` : ''}
+        </div>
+        <div id="reply-form-${esc(c.id)}" class="inline-reply-form hidden">
+          <input id="reply-input-${esc(c.id)}" type="text" placeholder="Reply to ${esc(c.profiles?.full_name || 'comment')}..." onkeydown="if(event.key==='Enter'){event.preventDefault();submitInlineComment('${esc(postId)}','${esc(c.id)}')}">
+          <button type="button" class="btn btn-primary btn-sm" onclick="submitInlineComment('${esc(postId)}', '${esc(c.id)}')">Reply</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('reply-form-${esc(c.id)}').classList.add('hidden')">Cancel</button>
+        </div>
+        <div class="comment-children">${children.map(r => renderNode(r, true)).join('')}</div>
+      </div>`;
+  };
 
-  wrap.innerHTML = roots.map(r => renderNode(r, false)).join('');
+  return roots.map(r => renderNode(r, false)).join('');
 }
 
-window.replyToComment = function(parentId) {
-  const txt = prompt('Write your reply:');
-  if (txt && txt.trim()) submitComment(parentId, txt.trim());
+window.openInlineReply = function(commentId) {
+  const form = document.getElementById(`reply-form-${commentId}`);
+  if (!form) return;
+  form.classList.toggle('hidden');
+  if (!form.classList.contains('hidden')) document.getElementById(`reply-input-${commentId}`)?.focus();
 };
 
-window.submitComment = async function(parentId = null, overrideText = null) {
-  if (!activeDetailPostId) return;
-  const input = document.getElementById('pd-comment-input');
-  const body = overrideText || input.value.trim();
+window.toggleCommentLike = async function(postId, commentId) {
+  const list = postCommentsCache[postId] || [];
+  const c = list.find(x => x.id === commentId);
+  if (likedCommentIds.has(commentId)) {
+    likedCommentIds.delete(commentId);
+    if (c) c.likes_count = Math.max(0, (c.likes_count || 0) - 1);
+    document.getElementById(`c-list-${postId}`).innerHTML = renderCommentsHTML(postId);
+    await sb.from('community_likes').delete().eq('target_type', 'comment').eq('target_id', commentId).eq('user_id', currentUser.id);
+  } else {
+    likedCommentIds.add(commentId);
+    if (c) c.likes_count = (c.likes_count || 0) + 1;
+    document.getElementById(`c-list-${postId}`).innerHTML = renderCommentsHTML(postId);
+    await sb.from('community_likes').insert({ target_type: 'comment', target_id: commentId, user_id: currentUser.id });
+  }
+};
+
+window.deleteComment = async function(postId, commentId) {
+  const { error } = await sb.from('community_comments').delete().eq('id', commentId).eq('author_id', currentUser.id);
+  if (error) { toast?.(error.message, 'error'); return; }
+  const post = loadedPosts.find(p => p.id === postId);
+  if (post) post.comments_count = Math.max(0, (post.comments_count || 0) - 1);
+  await fetchComments(postId);
+  renderPosts();
+};
+
+window.submitInlineComment = async function(postId, parentId = null) {
+  const input = document.getElementById(parentId ? `reply-input-${parentId}` : `c-input-${postId}`);
+  const body = (input?.value || '').trim();
   if (!body) return;
   const { error } = await sb.from('community_comments').insert({
-    post_id: activeDetailPostId,
+    post_id: postId,
     parent_id: parentId,
     author_id: currentUser.id,
     body
   });
   if (error) { toast?.(error.message, 'error'); return; }
-  if (!overrideText) input.value = '';
-  const post = loadedPosts.find(p => p.id === activeDetailPostId);
+  if (input) input.value = '';
+  const post = loadedPosts.find(p => p.id === postId);
   if (post) {
     post.comments_count = (post.comments_count || 0) + 1;
-    renderPosts();
-    document.getElementById('pd-content').innerHTML = postCardHTML(post, true);
   }
-  await loadComments(activeDetailPostId);
+  openCommentPostIds.add(postId);
+  await fetchComments(postId);
+  renderPosts();
+};
+
+async function openSinglePostView(postId) {
+  singlePostMode = true;
+  document.getElementById('single-post-bar')?.classList.remove('hidden');
+  document.getElementById('composer-card')?.classList.add('hidden');
+  document.getElementById('feed-load-more-wrap')?.classList.add('hidden');
+  const { data } = await sb.from('community_posts').select('*, profiles!community_posts_author_id_fkey(id, full_name, username, avatar_url, is_verified)').eq('id', postId).maybeSingle();
+  if (!data) { toast?.('Post not found.', 'error'); exitSinglePost(); return; }
+  loadedPosts = [data];
+  openCommentPostIds.add(data.id);
+  await hydrateUserReactions([data.id]);
+  renderPosts();
+  await fetchComments(data.id);
+}
+
+window.exitSinglePost = function() {
+  singlePostMode = false;
+  document.getElementById('single-post-bar')?.classList.add('hidden');
+  document.getElementById('composer-card')?.classList.remove('hidden');
+  const url = new URL(location.href);
+  url.searchParams.delete('post');
+  history.replaceState(null, '', url.toString());
+  loadFeed(true);
 };
 
 async function loadTopBuilders() {
@@ -747,11 +828,14 @@ async function loadTopBuilders() {
     if (prof?.avatar_url) avEl.innerHTML = `<img src="${esc(prof.avatar_url)}" alt="">`;
     else avEl.textContent = initials(prof?.full_name || currentUser.email);
 
-    await Promise.all([loadCommunities(), loadTopBuilders()]);
-    await loadFeed(true);
-
     const deepPostId = new URLSearchParams(location.search).get('post');
-    if (deepPostId) openPostDetail(deepPostId);
+    if (deepPostId) {
+      await Promise.all([loadCommunities(), loadTopBuilders()]);
+      await openSinglePostView(deepPostId);
+    } else {
+      await Promise.all([loadCommunities(), loadTopBuilders()]);
+      await loadFeed(true);
+    }
   });
 })();
 </script>
