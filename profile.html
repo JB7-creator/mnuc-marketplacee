@@ -252,7 +252,7 @@ async function renderProfile(){
       { label: 'LinkedIn', url: safeHttpUrl(p.linkedin_url), icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>' },
       { label: 'Portfolio', url: safeHttpUrl(p.portfolio_url), icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>' }
     ].filter(s => s.url);
-    socialEl.innerHTML = socials.map(s => `<a href="${san(s.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="display:inline-flex;align-items:center;gap:6px;border-radius:999px">${s.icon} ${san(s.label)}</a>`).join('');
+    socialEl.innerHTML = socials.map(s => `<a href="${san(s.url)}" target="_blank" rel="noopener noreferrer" class="profile-social-pill">${`<span class="psp-ico">${s.icon}</span>`}<span>${san(s.label)}</span></a>`).join('');
     socialEl.style.display = socials.length ? 'flex' : 'none';
   }
 
@@ -650,25 +650,48 @@ async function loadBuilderPassport() {
     posts = data || [];
   } catch (_) {}
 
+  if (!document.getElementById('bp-brand-styles')) {
+    const st = document.createElement('style');
+    st.id = 'bp-brand-styles';
+    st.textContent = `
+      .profile-social-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 7px;border-radius:999px;background:#fff;border:1.5px solid rgba(14,32,64,.14);color:#0E2040;font-size:.82rem;font-weight:700;text-decoration:none;transition:transform .2s cubic-bezier(.22,1,.36,1),border-color .2s,box-shadow .2s}
+      .profile-social-pill:hover{transform:translateY(-2px);border-color:#C9A227;box-shadow:0 6px 16px rgba(14,32,64,.08)}
+      .psp-ico{width:24px;height:24px;border-radius:50%;background:rgba(201,162,39,.18);color:#0E2040;display:inline-flex;align-items:center;justify-content:center}
+      .bp-card{background:#fff;border:1px solid rgba(14,32,64,.1);border-top:3px solid #C9A227;border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 4px 18px rgba(14,32,64,.04)}
+      .bp-card-navy{background:linear-gradient(135deg,#0E2040 0%,#152D58 100%);color:#fff;border-radius:16px;padding:20px;margin-bottom:16px;position:relative;overflow:hidden}
+      .bp-card-navy::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 90% 15%,rgba(201,162,39,.22),transparent 52%);pointer-events:none}
+      .bp-stack-pill{display:inline-flex;align-items:center;padding:4px 11px;border-radius:999px;background:rgba(14,32,64,.06);border:1px solid rgba(14,32,64,.12);color:#0E2040;font-size:.78rem;font-weight:700}
+      .bp-feed-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 8px;border-bottom:1px solid rgba(14,32,64,.07);border-radius:10px;text-decoration:none;color:inherit;transition:background .15s}
+      .bp-feed-row:hover{background:#F8FAFC}
+      .bp-comm-tag{display:inline-block;padding:2px 9px;border-radius:999px;background:#0E2040;color:#C9A227;font-size:.72rem;font-weight:800;margin-right:6px}
+    `;
+    document.head.appendChild(st);
+  }
+
   el.innerHTML = `
-    <div style="background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:20px;margin-bottom:16px">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px">
+    <div class="bp-card-navy">
+      <div style="position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
         <div>
-          <h3 style="margin:0;font-family:var(--ff-head);color:#0E2040;font-size:1.1rem">Builder Passport</h3>
-          <p style="margin:4px 0 0;color:#6B7280;font-size:.88rem">${san(p.builder_headline || 'No builder headline set yet.')}</p>
+          <div style="font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#C9A227;margin-bottom:4px">Campus Identity &amp; Skills</div>
+          <h3 style="margin:0;font-family:var(--ff-head);color:#fff;font-size:1.18rem">${san(p.full_name || p.username || 'MNUC Student')}</h3>
+          <p style="margin:4px 0 0;color:rgba(255,255,255,.8);font-size:.88rem">${san(p.builder_headline || p.bio || 'No headline set yet.')}</p>
         </div>
-        ${isOwnProfile ? `<button type="button" class="btn btn-primary btn-sm" onclick="toggleBuilderEdit()">Edit Builder Passport</button>` : `<a href="feed.html" class="btn btn-outline btn-sm">Open Campus Feed</a>`}
+        ${isOwnProfile ? `<button type="button" class="btn btn-primary btn-sm" onclick="toggleBuilderEdit()" style="background:#C9A227;color:#0E2040;border-color:#C9A227;font-weight:800">Customize Profile</button>` : `<a href="feed.html" class="btn btn-outline btn-sm" style="color:#fff;border-color:rgba(255,255,255,.35)">Open Campus Feed</a>`}
       </div>
-      ${stack.length ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">${stack.map(s => `<span class="profile-tag">${san(s)}</span>`).join('')}</div>` : ''}
-      ${links.length ? `<div style="display:flex;flex-wrap:wrap;gap:8px">${links.map(l => `<a href="${san(l.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${san(l.label)}</a>`).join('')}</div>` : `<div style="font-size:.84rem;color:#9CA3AF">No GitHub, HuggingFace, or Portfolio links added yet.</div>`}
     </div>
+
+    ${(stack.length || links.length) ? `
+    <div class="bp-card">
+      ${stack.length ? `<div style="font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#64748B;margin-bottom:8px">Skills &amp; Stack</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:${links.length ? '14px' : '0'}">${stack.map(s => `<span class="bp-stack-pill">${san(s)}</span>`).join('')}</div>` : ''}
+      ${links.length ? `<div style="font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#64748B;margin-bottom:8px">Links</div><div style="display:flex;flex-wrap:wrap;gap:8px">${links.map(l => `<a href="${san(l.url)}" target="_blank" rel="noopener noreferrer" class="profile-social-pill"><span>${san(l.label)}</span></a>`).join('')}</div>` : ''}
+    </div>` : ''}
 
     ${isOwnProfile ? `
     <div id="builder-edit-form" class="hidden" style="background:#fff;border:1.5px solid #C9A227;border-radius:14px;padding:20px;margin-bottom:16px">
-      <h4 style="margin:0 0 12px;font-family:var(--ff-head);color:#0E2040">Update Your Builder Passport</h4>
+      <h4 style="margin:0 0 12px;font-family:var(--ff-head);color:#0E2040">Update Your Profile &amp; Social Links</h4>
       <div class="about-grid">
-        <div class="about-item"><label>Builder Headline</label><input id="bp-headline" type="text" maxlength="120" value="${san(p.builder_headline || '')}" placeholder="e.g. Full-Stack & AppSec Student | Python & Supabase" style="width:100%;padding:9px;border:1.5px solid #E5E7EB;border-radius:8px;margin-top:4px"></div>
-        <div class="about-item"><label>Tech Stack (comma-separated)</label><input id="bp-stack" type="text" value="${san(stack.join(', '))}" placeholder="Python, PyTorch, JS, Supabase" style="width:100%;padding:9px;border:1.5px solid #E5E7EB;border-radius:8px;margin-top:4px"></div>
+        <div class="about-item"><label>Headline</label><input id="bp-headline" type="text" maxlength="120" value="${san(p.builder_headline || '')}" placeholder="e.g. CS Student · UI Designer · Campus Hustler" style="width:100%;padding:9px;border:1.5px solid #E5E7EB;border-radius:8px;margin-top:4px"></div>
+        <div class="about-item"><label>Skills / Stack (comma-separated)</label><input id="bp-stack" type="text" value="${san(stack.join(', '))}" placeholder="Python, PyTorch, JS, Supabase" style="width:100%;padding:9px;border:1.5px solid #E5E7EB;border-radius:8px;margin-top:4px"></div>
         <div class="about-item"><label>Instagram (@handle or URL)</label><input id="bp-ig" type="text" value="${san(p.instagram_url || '')}" placeholder="@yourhandle" style="width:100%;padding:9px;border:1.5px solid #E5E7EB;border-radius:8px;margin-top:4px"></div>
         <div class="about-item"><label>X / Twitter (@handle or URL)</label><input id="bp-tw" type="text" value="${san(p.twitter_url || '')}" placeholder="@yourhandle" style="width:100%;padding:9px;border:1.5px solid #E5E7EB;border-radius:8px;margin-top:4px"></div>
         <div class="about-item"><label>GitHub URL</label><input id="bp-github" type="url" value="${san(p.github_url || '')}" placeholder="https://github.com/username" style="width:100%;padding:9px;border:1.5px solid #E5E7EB;border-radius:8px;margin-top:4px"></div>
@@ -679,12 +702,12 @@ async function loadBuilderPassport() {
       <label style="display:flex;align-items:center;gap:8px;margin:12px 0;font-size:.88rem;font-weight:600;color:#0E2040">
         <input id="bp-collab" type="checkbox" ${p.open_to_collab ? 'checked' : ''}> Open to Hackathon Teams, Collaborations &amp; Internships
       </label>
-      <button type="button" class="btn btn-primary btn-sm" onclick="saveBuilderPassport()">Save Builder Passport</button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="saveBuilderPassport()">Save Changes</button>
     </div>` : ''}
 
-    <div style="background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:20px">
+    <div class="bp-card">
       <h4 style="margin:0 0 10px;font-family:var(--ff-head);color:#0E2040">Feed Posts &amp; Builds</h4>
-      ${posts.length ? posts.map(t => `<div style="padding:10px 0;border-bottom:1px solid #F3F4F6;font-size:.88rem"><span style="font-weight:700;color:#0E2040">c/${san(t.community_slug)}</span> · <a href="feed.html?post=${san(t.id)}" style="color:#0E2040;font-weight:600;text-decoration:none">${san(t.title || t.body.slice(0, 80))}</a> <span style="color:#6B7280">(${Number(t.likes_count||0)} likes · ${Number(t.comments_count||0)} replies)</span></div>`).join('') : `<p style="margin:0;font-size:.86rem;color:#6B7280">No feed posts yet. <a href="feed.html" style="color:#0E2040;font-weight:700">Post on Campus Feed</a></p>`}
+      ${posts.length ? posts.map(t => `<a class="bp-feed-row" href="feed.html?post=${san(t.id)}"><div style="min-width:0"><span class="bp-comm-tag">c/${san(t.community_slug)}</span><span style="color:#0E2040;font-weight:600;font-size:.9rem">${san(t.title || t.body.slice(0, 80))}</span></div><span style="color:#6B7280;font-size:.78rem;white-space:nowrap">${Number(t.likes_count||0)} likes · ${Number(t.comments_count||0)} replies</span></a>`).join('') : `<p style="margin:0;font-size:.86rem;color:#6B7280">No feed posts yet. <a href="feed.html" style="color:#0E2040;font-weight:700">Post on Campus Feed</a></p>`}
     </div>`;
 }
 
