@@ -1285,7 +1285,11 @@
 }
 
 @media (max-width: 900px) {
-  .dashboard-main { padding: 20px 16px 100px; }
+  .dashboard-layout { grid-template-columns: minmax(0, 1fr); }
+  .dashboard-main { min-width: 0; max-width: 100%; padding: 16px 12px 100px; }
+  .dash-welcome-hero { padding: 18px 16px; border-radius: 14px; gap: 14px; }
+  .dash-welcome-actions { width: 100%; }
+  .dash-welcome-actions .btn { flex: 1 1 auto; justify-content: center; }
   .admin-header { flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
   .admin-title { font-size: 22px; }
   .stats-grid { grid-template-columns: 1fr 1fr; gap: 12px; }

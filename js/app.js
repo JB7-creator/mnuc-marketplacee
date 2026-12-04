@@ -1100,6 +1100,7 @@ function createMobileBottomNav() {
     path==='index.html'          ? 'home'    :
     path==='browse.html'         ? 'browse'  :
     path==='post.html'           ? 'sell'    :
+    path==='feed.html'           ? 'feed'    :
     (path==='dashboard.html' && (params.get('tab')==='saved'||params.get('t')==='saved')) ? 'saved' :
     path==='profile.html'        ? 'profile' :
     path==='dashboard.html'      ? 'profile' : '';
@@ -1127,11 +1128,11 @@ function createMobileBottomNav() {
       ${iconHTML('plus')}
       <span>Sell</span>
     </a>
-    <a href="dashboard.html?t=saved"
-       class="mobile-nav-item ${active==='saved'?'active':''}"
-       data-page="saved">
-      ${iconHTML('heart')}
-      <span>Saved</span>
+    <a href="feed.html"
+       class="mobile-nav-item ${active==='feed'?'active':''}"
+       data-page="feed">
+      ${iconHTML('message') || iconHTML('tag')}
+      <span>Feed</span>
     </a>
     <a href="dashboard.html"
        class="mobile-nav-item ${active==='profile'?'active':''}"

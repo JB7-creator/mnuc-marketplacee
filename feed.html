@@ -67,6 +67,18 @@
 
   <!-- CENTER: Composer + Feed -->
   <section>
+    <!-- Mobile Controls: Scope + Create Community -->
+    <div class="mobile-feed-controls">
+      <div class="mobile-scope-pills">
+        <button type="button" class="mobile-pill active" data-mscope="all" onclick="setScope('all', this)">All</button>
+        <button type="button" class="mobile-pill" data-mscope="joined" onclick="setScope('joined', this)">Joined</button>
+        <button type="button" class="mobile-pill" data-mscope="saved" onclick="setScope('saved', this)">Saved</button>
+      </div>
+      <button type="button" class="rail-create-btn" onclick="openCreateCommunity()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        New Community
+      </button>
+    </div>
     <!-- Mobile Horizontal Community Strip -->
     <div id="mobile-comm-strip" class="mobile-comm-strip"></div>
     <div id="mobile-comm-banner" class="rail-card hidden" style="margin-bottom:12px"></div>
@@ -347,8 +359,8 @@ window.selectCommunity = function(slug) {
 
 window.setScope = function(scope, btn) {
   activeScope = scope;
-  document.querySelectorAll('.scope-btn').forEach(b => b.classList.remove('active'));
-  btn?.classList.add('active');
+  document.querySelectorAll('.scope-btn, [data-mscope]').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll(`[data-scope="${scope}"], [data-mscope="${scope}"]`).forEach(b => b.classList.add('active'));
   loadFeed(true);
 };
 
