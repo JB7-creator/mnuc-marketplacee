@@ -170,16 +170,24 @@
           </div>
         </div>
 
-        <!-- ═══ Who's Active Strip ═══ -->
-        <!-- ═══ Suggested For You / Campus Network ═══ -->
+        <!-- ═══ People Like You (Shared Interests) ═══ -->
         <div class="activity-section">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
-            <div class="activity-section-label" style="margin-bottom:0">Suggested For You</div>
+            <div class="activity-section-label" style="margin-bottom:0">People Like You · Shared Interests</div>
             <a href="search-students.html" class="dash-card-link" style="font-size:0.75rem;font-weight:700">Find Students →</a>
           </div>
           <div class="activity-who-active-strip" id="activity-who-active-strip">
             <div class="loading-screen" style="min-height:70px;width:100%"><div class="loader"></div></div>
           </div>
+        </div>
+
+        <!-- ═══ Push Alerts Opt-In ═══ -->
+        <div id="push-optin-card" class="card dash-card hidden" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-left:4px solid var(--mnuc-gold)">
+          <div>
+            <div style="font-family:var(--ff-head);font-weight:700;color:var(--mnuc-navy);font-size:.98rem">Get Instant Campus Alerts</div>
+            <div style="font-size:.82rem;color:var(--text-muted)">Know immediately when someone replies to your thread, likes your post, or messages you.</div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="enableCampusPush()">Enable Alerts</button>
         </div>
 
         <!-- ═══ Activity Feed ═══ -->
@@ -370,8 +378,41 @@
 
               <div class="form-group">
                 <label class="form-label">Bio <span class="label-muted">(shown on your public profile)</span></label>
-                <textarea class="form-input" id="p-bio" name="bio" rows="3" maxlength="200" placeholder="Tell other students what you sell or offer..."></textarea>
+                <textarea class="form-input" id="p-bio" name="bio" rows="3" maxlength="200" placeholder="Tell other students what you sell, study, or build..."></textarea>
               </div>
+
+              <div class="form-group">
+                <label class="form-label">Headline <span class="label-muted">(e.g. CS Student · UI Designer · Campus Hustler)</span></label>
+                <input type="text" class="form-input" id="p-headline" name="builder_headline" maxlength="120" placeholder="What are you known for on campus?">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Interests &amp; Skills <span class="label-muted">(comma-separated — powers People Like You)</span></label>
+                <input type="text" class="form-input" id="p-interests" name="interests" placeholder="e.g. Python, Photography, Football, Business, UI/UX">
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label">Instagram (@handle or URL)</label>
+                  <input type="text" class="form-input" id="p-instagram" name="instagram_url" placeholder="@yourhandle">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">X / Twitter (@handle or URL)</label>
+                  <input type="text" class="form-input" id="p-twitter" name="twitter_url" placeholder="@yourhandle">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">GitHub (optional)</label>
+                  <input type="text" class="form-input" id="p-github" name="github_url" placeholder="https://github.com/username">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">LinkedIn / Portfolio (optional)</label>
+                  <input type="text" class="form-input" id="p-linkedin" name="linkedin_url" placeholder="https://linkedin.com/in/username">
+                </div>
+              </div>
+
+              <label style="display:flex;align-items:center;gap:8px;margin:8px 0 16px;font-size:.88rem;font-weight:600;color:var(--mnuc-navy)">
+                <input type="checkbox" id="p-collab" name="open_to_collab"> Open to Collaborate on projects, study groups, or gigs
+              </label>
 
               <div id="public-profile-link-wrap" class="hidden">
                 <a id="public-profile-link" href="#" target="_blank" class="btn btn-ghost btn-sm">
@@ -692,49 +733,71 @@ const P9_GRAD_POOL = [
 ];
 function p9Grad(str){ let h=0; for(const c of String(str||'')) h=(h*31+c.charCodeAt(0))&0xffffffff; return P9_GRAD_POOL[Math.abs(h)%P9_GRAD_POOL.length]; }
 
-/* ── Who's Active / Suggested For You Strip ── */
+/* ── People Like You (Shared Interests) Strip ── */
 async function p9LoadWhoActive(){
   const el = document.getElementById('activity-who-active-strip');
   if(!el) return;
   try{
     const myId = phase9User?.id;
-    let myCourse = '';
-    if(myId){
-      const { data: myProf } = await sb9.from('profiles').select('course').eq('id', myId).maybeSingle();
-      myCourse = myProf?.course || '';
+    let peers = null;
+    if (myId) {
+      const { data: rpcData, error: rpcErr } = await sb9.rpc('get_suggested_peers', { p_user_id: myId, p_limit: 10 });
+      if (!rpcErr && Array.isArray(rpcData)) peers = rpcData;
     }
 
-    let query = sb9
-      .from('profiles')
-      .select('id,full_name,username,avatar_url,course,year_of_study,is_banned')
-      .eq('is_banned', false);
-
-    if(myId) query = query.neq('id', myId);
-
-    // If user has a course, boost coursemates first
-    let { data } = await query.order('reputation_points', { ascending: false }).limit(16);
-
-    if(data?.length && myCourse){
-      data.sort((a,b) => (b.course === myCourse ? 1 : 0) - (a.course === myCourse ? 1 : 0));
+    if (!peers) {
+      const myCourse = phase9Profile?.course || '';
+      let query = sb9
+        .from('profiles')
+        .select('id,full_name,username,avatar_url,course,year_of_study,is_banned,is_admin')
+        .eq('is_banned', false)
+        .neq('is_admin', true);
+      if(myId) query = query.neq('id', myId);
+      const { data } = await query.order('reputation_points', { ascending: false }).limit(16);
+      peers = (data || []).map(p => ({
+        ...p,
+        match_reasons: myCourse && p.course === myCourse ? ['Same course'] : (p.course ? [p.course] : [])
+      }));
+      if(myCourse) peers.sort((a,b) => (b.course === myCourse ? 1 : 0) - (a.course === myCourse ? 1 : 0));
     }
 
-    if(!data?.length){ el.innerHTML = ''; return; }
-    el.innerHTML = data.slice(0, 10).map((p,i) => {
+    if(!peers?.length){ el.innerHTML = '<div style="font-size:.82rem;color:var(--text-muted)">Add your course and interests in Profile to see matching peers.</div>'; return; }
+    el.innerHTML = peers.slice(0, 10).map(p => {
       const name = p.full_name || p.username || 'Student';
       const ini  = p9Init2(name);
       const grad = p9Grad(p.id);
-      const isPeer = myCourse && p.course === myCourse;
+      const reason = Array.isArray(p.match_reasons) && p.match_reasons[0] ? p.match_reasons[0] : (p.course || '');
+      const hasMatch = (p.match_score || 0) > 0 || (phase9Profile?.course && p.course === phase9Profile.course);
       const av = p.avatar_url
         ? `<img src="${p9Safe(p9Img(p.avatar_url,80))}" alt="${p9Safe(name)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`
         : ini;
-      return `<a class="activity-avatar-link" href="profile.html?id=${p9Safe(p.id)}" title="${p9Safe(name)}${p.course?' · '+p9Safe(p.course):''}">
-        <div class="activity-avatar${isPeer?' active':''}" style="background:${grad}">${av}</div>
+      return `<a class="activity-avatar-link" href="profile.html?id=${p9Safe(p.id)}" title="${p9Safe(name)}${reason?' · '+p9Safe(reason):''}">
+        <div class="activity-avatar${hasMatch?' active':''}" style="background:${grad}">${av}</div>
         <span class="activity-avatar-name">${p9Safe(name.split(' ')[0])}</span>
-        ${isPeer ? '<span style="font-size:8px;font-weight:700;color:var(--mnuc-gold);line-height:1">Class</span>' : ''}
+        ${reason ? `<span style="font-size:9px;font-weight:700;color:var(--mnuc-gold);line-height:1.1;max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${p9Safe(reason)}</span>` : ''}
       </a>`;
     }).join('');
   } catch(e){ el.innerHTML = ''; }
 }
+
+function p9CheckPushBanner() {
+  const card = document.getElementById('push-optin-card');
+  if (!card || typeof Notification === 'undefined') return;
+  if (Notification.permission === 'default') card.classList.remove('hidden');
+}
+
+window.enableCampusPush = async function() {
+  try {
+    if (typeof Notification === 'undefined') { p9Toast('Notifications are not supported on this browser.', 'info'); return; }
+    const perm = await Notification.requestPermission();
+    if (perm === 'granted') {
+      document.getElementById('push-optin-card')?.classList.add('hidden');
+      p9Toast('Campus Alerts enabled!', 'success');
+    } else {
+      p9Toast('Permission denied. You can enable alerts in browser settings.', 'info');
+    }
+  } catch (e) { p9Toast(e.message, 'error'); }
+};
 
 /* ── Activity Feed ── */
 async function p9LoadActivityFeed(){
@@ -905,6 +968,7 @@ async function p9LoadOverview(){
     p9LoadPricingListings();
     p9LoadActivityFeed();
     p9LoadWhoActive();
+    p9CheckPushBanner();
     } catch(e){ if(recent) recent.innerHTML = navigator.onLine ? `<p class="text-muted">Could not load: ${p9Safe(e.message)}</p>` : (typeof offlineHTML==='function'?offlineHTML():'<p class="text-muted">You\'re offline</p>'); }
 }
 
@@ -1071,11 +1135,20 @@ function p9LoadProfileForm(){
     course: phase9Profile.course,
     year_of_study: phase9Profile.year_of_study,
     bio: phase9Profile.bio,
+    builder_headline: phase9Profile.builder_headline,
+    instagram_url: phase9Profile.instagram_url,
+    twitter_url: phase9Profile.twitter_url,
+    github_url: phase9Profile.github_url,
+    linkedin_url: phase9Profile.linkedin_url
   };
   Object.entries(fields).forEach(([name, val]) => {
     const el = document.querySelector(`[name="${name}"]`);
     if(el) el.value = val || '';
   });
+  const intEl = document.getElementById('p-interests');
+  if (intEl) intEl.value = Array.isArray(phase9Profile.interests) ? phase9Profile.interests.join(', ') : '';
+  const colEl = document.getElementById('p-collab');
+  if (colEl) colEl.checked = Boolean(phase9Profile.open_to_collab);
 
   // Avatar preview
   const preview = document.getElementById('p-avatar-preview');
@@ -1117,6 +1190,13 @@ window.saveProfile = async function(){
   if(rawPhone.startsWith('0')) rawPhone = '254' + rawPhone.slice(1);
   else if(!rawPhone.startsWith('254') && rawPhone.length === 9) rawPhone = '254' + rawPhone;
 
+  const normSocial = (v, prefix) => {
+    const s = String(v || '').trim();
+    if (!s) return null;
+    if (/^https?:\/\//i.test(s)) return s;
+    const h = s.replace(/^@+/, '').replace(/[^a-zA-Z0-9._-]/g, '');
+    return h ? `${prefix}${h}` : null;
+  };
   const payload = {
     username: resolvedUsername,
     full_name: document.querySelector('[name=full_name]')?.value.trim() || '',
@@ -1124,6 +1204,13 @@ window.saveProfile = async function(){
     course: document.querySelector('[name=course]')?.value || '',
     year_of_study: document.querySelector('[name=year_of_study]')?.value || '',
     bio: document.querySelector('[name=bio]')?.value.trim() || '',
+    builder_headline: document.getElementById('p-headline')?.value.trim().slice(0, 120) || null,
+    interests: (document.getElementById('p-interests')?.value || '').split(',').map(s => s.trim()).filter(Boolean).slice(0, 12),
+    instagram_url: normSocial(document.getElementById('p-instagram')?.value, 'https://instagram.com/'),
+    twitter_url: normSocial(document.getElementById('p-twitter')?.value, 'https://x.com/'),
+    github_url: normSocial(document.getElementById('p-github')?.value, 'https://github.com/'),
+    linkedin_url: normSocial(document.getElementById('p-linkedin')?.value, 'https://linkedin.com/in/'),
+    open_to_collab: Boolean(document.getElementById('p-collab')?.checked)
   };
 
   // Mark onboarding complete if all key fields are now filled

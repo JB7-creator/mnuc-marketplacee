@@ -46,6 +46,7 @@
       <div id="profile-badges-el" class="profile-badges"></div>
       <div id="profile-bio-el" class="profile-bio"></div>
       <div id="profile-tags-el" class="profile-tags"></div>
+      <div id="profile-social-el" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px"></div>
 
       <div class="profile-stats" id="profile-stats-el"></div>
     </div>
@@ -130,6 +131,13 @@ function safeHttpUrl(u) {
     return (parsed.protocol === 'https:' || parsed.protocol === 'http:') ? parsed.href : '';
   } catch { return ''; }
 }
+function normalizeSocialUrl(val, prefix) {
+  const s = String(val || '').trim();
+  if (!s) return '';
+  if (/^https?:\/\//i.test(s)) return safeHttpUrl(s);
+  const handle = s.replace(/^@+/, '').replace(/[^a-zA-Z0-9._-]/g, '');
+  return handle ? `${prefix}${handle}` : '';
+}
 
 async function initAuth(){
   if(!sb?.auth) return;
@@ -151,7 +159,7 @@ async function initAuth(){
 async function loadProfile(){
   if(!profileId && !profileUsername){ showNotFound(); return; }
 
-  const fullCols = 'id,full_name,username,avatar_url,bio,course,year_of_study,interests,is_verified,reputation_points,listing_count,created_at,whatsapp_number,role,user_type,builder_headline,tech_stack,github_url,huggingface_url,linkedin_url,portfolio_url,dev_karma,open_to_collab';
+  const fullCols = 'id,full_name,username,avatar_url,bio,course,year_of_study,interests,is_verified,reputation_points,listing_count,created_at,whatsapp_number,role,user_type,builder_headline,tech_stack,github_url,huggingface_url,linkedin_url,portfolio_url,instagram_url,twitter_url,dev_karma,open_to_collab';
   const baseCols = 'id,full_name,username,avatar_url,bio,course,year_of_study,interests,is_verified,reputation_points,listing_count,created_at,whatsapp_number,role,user_type';
 
   const runQuery = async (cols) => {
@@ -234,6 +242,19 @@ async function renderProfile(){
   (Array.isArray(p.tech_stack) ? p.tech_stack : []).slice(0, 4).forEach(s => tags.push(`<span class="profile-tag">${san(s)}</span>`));
   tagsEl.innerHTML = tags.join('');
   tagsEl.style.display = tags.length ? 'flex' : 'none';
+
+  const socialEl = document.getElementById('profile-social-el');
+  if (socialEl) {
+    const socials = [
+      { label: 'Instagram', url: safeHttpUrl(p.instagram_url), icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>' },
+      { label: 'X / Twitter', url: safeHttpUrl(p.twitter_url), icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l16 16M20 4L4 20"/></svg>' },
+      { label: 'GitHub', url: safeHttpUrl(p.github_url), icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>' },
+      { label: 'LinkedIn', url: safeHttpUrl(p.linkedin_url), icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>' },
+      { label: 'Portfolio', url: safeHttpUrl(p.portfolio_url), icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>' }
+    ].filter(s => s.url);
+    socialEl.innerHTML = socials.map(s => `<a href="${san(s.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="display:inline-flex;align-items:center;gap:6px;border-radius:999px">${s.icon} ${san(s.label)}</a>`).join('');
+    socialEl.style.display = socials.length ? 'flex' : 'none';
+  }
 
   renderActions();
   renderAbout();
@@ -648,6 +669,8 @@ async function loadBuilderPassport() {
       <div class="about-grid">
         <div class="about-item"><label>Builder Headline</label><input id="bp-headline" type="text" maxlength="120" value="${san(p.builder_headline || '')}" placeholder="e.g. Full-Stack & AppSec Student | Python & Supabase" style="width:100%;padding:9px;border:1.5px solid #E5E7EB;border-radius:8px;margin-top:4px"></div>
         <div class="about-item"><label>Tech Stack (comma-separated)</label><input id="bp-stack" type="text" value="${san(stack.join(', '))}" placeholder="Python, PyTorch, JS, Supabase" style="width:100%;padding:9px;border:1.5px solid #E5E7EB;border-radius:8px;margin-top:4px"></div>
+        <div class="about-item"><label>Instagram (@handle or URL)</label><input id="bp-ig" type="text" value="${san(p.instagram_url || '')}" placeholder="@yourhandle" style="width:100%;padding:9px;border:1.5px solid #E5E7EB;border-radius:8px;margin-top:4px"></div>
+        <div class="about-item"><label>X / Twitter (@handle or URL)</label><input id="bp-tw" type="text" value="${san(p.twitter_url || '')}" placeholder="@yourhandle" style="width:100%;padding:9px;border:1.5px solid #E5E7EB;border-radius:8px;margin-top:4px"></div>
         <div class="about-item"><label>GitHub URL</label><input id="bp-github" type="url" value="${san(p.github_url || '')}" placeholder="https://github.com/username" style="width:100%;padding:9px;border:1.5px solid #E5E7EB;border-radius:8px;margin-top:4px"></div>
         <div class="about-item"><label>HuggingFace URL</label><input id="bp-hf" type="url" value="${san(p.huggingface_url || '')}" placeholder="https://huggingface.co/username" style="width:100%;padding:9px;border:1.5px solid #E5E7EB;border-radius:8px;margin-top:4px"></div>
         <div class="about-item"><label>LinkedIn URL</label><input id="bp-li" type="url" value="${san(p.linkedin_url || '')}" placeholder="https://linkedin.com/in/username" style="width:100%;padding:9px;border:1.5px solid #E5E7EB;border-radius:8px;margin-top:4px"></div>
@@ -674,7 +697,9 @@ window.saveBuilderPassport = async function() {
   const payload = {
     builder_headline: document.getElementById('bp-headline').value.trim().slice(0, 120) || null,
     tech_stack: document.getElementById('bp-stack').value.split(',').map(s => s.trim()).filter(Boolean).slice(0, 12),
-    github_url: safeHttpUrl(document.getElementById('bp-github').value.trim()) || null,
+    instagram_url: normalizeSocialUrl(document.getElementById('bp-ig')?.value, 'https://instagram.com/') || null,
+    twitter_url: normalizeSocialUrl(document.getElementById('bp-tw')?.value, 'https://x.com/') || null,
+    github_url: normalizeSocialUrl(document.getElementById('bp-github').value, 'https://github.com/') || null,
     huggingface_url: safeHttpUrl(document.getElementById('bp-hf').value.trim()) || null,
     linkedin_url: safeHttpUrl(document.getElementById('bp-li').value.trim()) || null,
     portfolio_url: safeHttpUrl(document.getElementById('bp-port').value.trim()) || null,
