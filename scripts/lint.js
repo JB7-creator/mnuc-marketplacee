@@ -12,7 +12,6 @@ const files = [
   'scripts/lint.js',
   'scripts/check-inline-modules.js',
   'scripts/env-utils.js',
-  'netlify/functions/create-checkout-session.js',
   'netlify/functions/mpesa-stk-push.js'
 ];
 

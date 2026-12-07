@@ -545,12 +545,10 @@ function renderNavbar(user) {
       <nav class="nav-center-links" aria-label="Primary navigation">
         <a href="index.html"  class="nav-link">${iconHTML('home')} Home</a>
         <a href="browse.html" class="nav-link">${iconHTML('search')} Browse</a>
-        <a href="shop.html"   class="nav-link">${iconHTML('shop')} Shop</a>
         <a href="vault.html"  class="nav-link">${iconHTML('vault')} Vault</a>
-        <a href="feed.html" class="nav-link">${iconHTML('message') || iconHTML('tag')} Feed</a>
-        <a href="events.html" class="nav-link">${iconHTML('calendar')} Events</a>
+        <a href="feed.html"   class="nav-link">${iconHTML('message')} Feed</a>
         <a href="requests.html" class="nav-link">${iconHTML('clipboard')} Requests</a>
-        <a href="deals.html"  class="nav-link">${iconHTML('tag')} Deals</a>
+        <a href="shop.html"   class="nav-link">${iconHTML('shop')} Shop</a>
       </nav>
       <div class="navbar-actions">
         <a href="post.html" class="btn btn-primary btn-sm nav-post-btn">${iconHTML('plus')} Post Listing</a>
@@ -613,11 +611,18 @@ function updateNavAuthArea(user) {
   if (user) {
     const profileLabel    = escapeHTML(user.displayName || user.email || 'Profile');
     const profileInitials = escapeHTML(initials(user.displayName || user.email || 'U'));
+    let cachedAv = '';
+    try { cachedAv = user.uid ? (localStorage.getItem('mnuc_av_' + user.uid) || '') : ''; } catch (_) {}
+    const avatarUrl = user.photoURL || cachedAv || '';
+    const avatarInner = avatarUrl
+      ? `<img src="${escapeHTML(avatarUrl)}" alt="${profileLabel}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block">`
+      : profileInitials;
 
-    if (!document.getElementById('nav-avatar-btn')) {
+    const existingBtn = document.getElementById('nav-avatar-btn');
+    if (!existingBtn) {
       area.innerHTML = `
         <a href="dashboard.html?tab=saved" class="nav-icon-link" title="Wishlist" aria-label="Wishlist">${iconHTML('heart')}</a>
-        <button class="nav-avatar" id="nav-avatar-btn" title="${profileLabel}" aria-label="My Profile" type="button">${profileInitials}</button>
+        <button class="nav-avatar" id="nav-avatar-btn" title="${profileLabel}" aria-label="My Profile" type="button" style="overflow:hidden;padding:0">${avatarInner}</button>
         <div class="nav-dropdown hidden" id="nav-dropdown">
           <a onclick="navigate('dashboard.html')">My Dashboard</a>
           <a href="profile.html?id=${escapeHTML(user.uid || '')}">My Profile</a>
@@ -642,6 +647,15 @@ function updateNavAuthArea(user) {
           }
         });
       }
+    } else {
+      existingBtn.innerHTML = avatarInner;
+      existingBtn.title = profileLabel;
+    }
+
+    const mobProf = document.getElementById('mobile-nav-profile');
+    if (mobProf && avatarUrl) {
+      const ico = mobProf.querySelector('.ui-icon, img.mob-nav-av');
+      if (ico) ico.outerHTML = `<img class="mob-nav-av" src="${escapeHTML(avatarUrl)}" alt="Profile" style="width:22px;height:22px;border-radius:50%;object-fit:cover;border:1.5px solid var(--mnuc-gold)">`;
     }
 
     // Mobile auth slot
@@ -1519,7 +1533,15 @@ if (typeof document !== 'undefined') {
         renderNavbar(navUser);
         document.body.classList.add('loaded');
         window.topProgress?.done();
-        if (user) { registerServiceWorker(); enforceProfileCompletion(user); }
+        if (user) {
+          registerServiceWorker();
+          enforceProfileCompletion(user);
+          if (!user.user_metadata?.avatar_url) {
+            window._sb.from('profiles').select('avatar_url').eq('id', user.id).maybeSingle().then(({ data }) => {
+              if (data?.avatar_url) window.syncUserAvatar?.(data.avatar_url, user.id);
+            });
+          }
+        }
       }).catch(() => {
         // Never sign out on error — just show logged-out navbar silently
         renderNavbar(null);
@@ -1940,6 +1962,19 @@ async function notifyUser(userId, type, title, body = '', link = '#', metadata =
     console.warn('[Notif] notifyUser error (non-critical):', e.message);
   }
 }
+function syncUserAvatar(url, uid) {
+  if (!url) return;
+  try { if (uid) localStorage.setItem('mnuc_av_' + uid, url); } catch (_) {}
+  const btn = document.getElementById('nav-avatar-btn');
+  if (btn) btn.innerHTML = `<img src="${escapeHTML(url)}" alt="Profile" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block">`;
+  const mob = document.getElementById('mobile-nav-profile');
+  if (mob) {
+    const ico = mob.querySelector('.ui-icon, img.mob-nav-av');
+    if (ico) ico.outerHTML = `<img class="mob-nav-av" src="${escapeHTML(url)}" alt="Profile" style="width:22px;height:22px;border-radius:50%;object-fit:cover;border:1.5px solid var(--mnuc-gold)">`;
+  }
+}
+if (typeof window !== 'undefined') window.syncUserAvatar = syncUserAvatar;
+
 if (typeof window !== 'undefined') window.notifyUser = notifyUser;
 
 // ── Campus Broadcast Channel ──────────────────────────────────

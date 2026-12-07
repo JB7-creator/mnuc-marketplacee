@@ -234,7 +234,7 @@
   }
 
   /* Avatar: slightly smaller */
-  .nav-avatar { width: 34px; height: 34px; font-size: 0.8rem; flex-shrink: 0; }
+  .nav-avatar { width: 44px; height: 44px; font-size: 0.82rem; flex-shrink: 0; }
 
   /* Mobile toggle sits beside the avatar on the far right */
   .mobile-menu-toggle {
@@ -349,10 +349,10 @@
   .navbar-brand-logo { height: 22px; }
   .navbar-actions { gap: 4px; margin-left: auto; }
   #nav-auth-area { gap: 4px !important; }
-  .nav-avatar { width: 30px; height: 30px; font-size: 0.7rem; }
-  .notif-btn { width: 30px !important; height: 30px !important; }
-  .notif-btn svg { width: 17px !important; height: 17px !important; }
-  .mobile-menu-toggle { padding: 4px; }
+  .nav-avatar { width: 44px; height: 44px; font-size: 0.78rem; }
+  .notif-btn { width: 44px !important; height: 44px !important; }
+  .notif-btn svg { width: 20px !important; height: 20px !important; }
+  .mobile-menu-toggle { padding: 10px; min-width: 44px; min-height: 44px; }
 }
 
 /* ═══════════════════════════════════════════════════════════
@@ -599,7 +599,7 @@ body.mobile-nav-open { overflow: hidden; }
 
 /* Mobile: notification panel slides down from top */
 @media (max-width: 768px) {
-  .notif-btn { width: 36px; height: 36px; }
+  .notif-btn { width: 44px; height: 44px; }
   .notif-btn svg { width: 20px; height: 20px; }
   .notif-badge { top: 2px; right: 2px; min-width: 14px; height: 14px; font-size: 8px; }
 

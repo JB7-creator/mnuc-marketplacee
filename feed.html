@@ -257,8 +257,15 @@ function ago(d) {
 function openModal(id) { document.getElementById(id)?.classList.remove('hidden'); }
 function closeModal(id) { document.getElementById(id)?.classList.add('hidden'); }
 
-function openCreateCommunity() { openModal('modal-community'); }
-function toggleDevFields() { document.getElementById('comp-dev-fields')?.classList.toggle('hidden'); }
+function requireFeedAuth(action = 'participate') {
+  if (currentUser) return true;
+  toast?.(`Sign in to ${action} on MNUC Feed.`, 'info');
+  setTimeout(() => { location.href = `login.html?next=${encodeURIComponent(location.pathname + location.search)}`; }, 700);
+  return false;
+}
+
+function openCreateCommunity() { if (!requireFeedAuth('create a community')) return; openModal('modal-community'); }
+function toggleDevFields() { if (!requireFeedAuth('add links')) return; document.getElementById('comp-dev-fields')?.classList.toggle('hidden'); }
 
 function handleImageSelect(input) {
   const file = input.files?.[0];
@@ -279,12 +286,12 @@ function clearComposerImage() {
 }
 
 async function loadCommunities() {
-  const [{ data: comms }, { data: mems }] = await Promise.all([
+  const [commsRes, memsRes] = await Promise.all([
     sb.from('communities').select('*').order('members_count', { ascending: false }),
-    sb.from('community_members').select('community_slug').eq('user_id', currentUser.id)
+    currentUser ? sb.from('community_members').select('community_slug').eq('user_id', currentUser.id) : Promise.resolve({ data: [] })
   ]);
-  communities = comms || [];
-  joinedSlugs = new Set((mems || []).map(m => m.community_slug));
+  communities = commsRes.data || [];
+  joinedSlugs = new Set((memsRes.data || []).map(m => m.community_slug));
   renderCommunities();
   renderCommunitySelect();
   renderActiveCommunityCard();
@@ -322,7 +329,7 @@ function renderActiveCommunityCard() {
     card.innerHTML = `
       <div class="rail-head"><span class="rail-title">MNUC Campus Feed</span></div>
       <p style="font-size:.86rem;color:#475569;line-height:1.5;margin:0 0 12px">One place for campus conversations, product reviews, team building, and student life at Mama Ngina University College.</p>
-      <a href="profile.html?id=${esc(currentUser.id)}" class="btn btn-outline btn-sm btn-block">My Builder Passport</a>
+      <a href="${currentUser ? `profile.html?id=${esc(currentUser.id)}` : 'login.html?next=feed.html'}" class="btn btn-outline btn-sm btn-block">${currentUser ? 'My Profile' : 'Sign In to Post'}</a>
     `;
     return;
   }
@@ -353,6 +360,7 @@ window.selectCommunity = function(slug) {
 };
 
 window.setScope = function(scope, btn) {
+  if ((scope === 'joined' || scope === 'saved') && !requireFeedAuth('view your personal feeds')) return;
   activeScope = scope;
   document.querySelectorAll('.scope-btn, [data-mscope]').forEach(b => b.classList.remove('active'));
   document.querySelectorAll(`[data-scope="${scope}"], [data-mscope="${scope}"]`).forEach(b => b.classList.add('active'));
@@ -367,6 +375,7 @@ window.setSort = function(sort, btn) {
 };
 
 window.toggleJoinCommunity = async function(slug) {
+  if (!requireFeedAuth('join communities')) return;
   if (joinedSlugs.has(slug)) {
     await sb.from('community_members').delete().eq('community_slug', slug).eq('user_id', currentUser.id);
     joinedSlugs.delete(slug);
@@ -395,6 +404,7 @@ window.createCommunity = async function() {
 };
 
 window.publishPost = async function() {
+  if (!requireFeedAuth('publish a post')) return;
   const btn = document.getElementById('comp-submit');
   const title = document.getElementById('comp-title').value.trim() || null;
   const body = document.getElementById('comp-body').value.trim();
@@ -494,7 +504,7 @@ async function loadFeed(reset = false) {
 window.loadMorePosts = () => loadFeed(false);
 
 async function hydrateUserReactions(ids) {
-  if (!ids.length) return;
+  if (!ids.length || !currentUser) return;
   const [likesRes, savesRes] = await Promise.all([
     sb.from('community_likes').select('target_id').eq('target_type', 'post').eq('user_id', currentUser.id).in('target_id', ids),
     sb.from('community_bookmarks').select('post_id').eq('user_id', currentUser.id).in('post_id', ids)
@@ -598,6 +608,7 @@ function postCardHTML(p) {
 }
 
 window.toggleLikePost = async function(postId) {
+  if (!requireFeedAuth('like posts')) return;
   const post = loadedPosts.find(p => p.id === postId);
   const wasLiked = likedPostIds.has(postId);
   if (wasLiked) {
@@ -623,6 +634,7 @@ window.deletePost = async function(postId) {
 };
 
 window.toggleSavePost = async function(postId) {
+  if (!requireFeedAuth('save posts')) return;
   if (savedPostIds.has(postId)) {
     savedPostIds.delete(postId);
     renderPosts();
@@ -667,7 +679,7 @@ async function fetchComments(postId) {
 
   const all = data || [];
   postCommentsCache[postId] = all;
-  if (all.length) {
+  if (all.length && currentUser) {
     const cIds = all.map(c => c.id);
     const { data: cLikes } = await sb.from('community_likes').select('target_id').eq('target_type', 'comment').eq('user_id', currentUser.id).in('target_id', cIds);
     (cLikes || []).forEach(r => likedCommentIds.add(r.target_id));
@@ -725,6 +737,7 @@ window.openInlineReply = function(commentId) {
 };
 
 window.toggleCommentLike = async function(postId, commentId) {
+  if (!requireFeedAuth('like comments')) return;
   const list = postCommentsCache[postId] || [];
   const c = list.find(x => x.id === commentId);
   if (likedCommentIds.has(commentId)) {
@@ -750,6 +763,7 @@ window.deleteComment = async function(postId, commentId) {
 };
 
 window.submitInlineComment = async function(postId, parentId = null) {
+  if (!requireFeedAuth('reply')) return;
   const input = document.getElementById(parentId ? `reply-input-${parentId}` : `c-input-${postId}`);
   const body = (input?.value || '').trim();
   if (!body) return;
@@ -818,18 +832,17 @@ async function loadTopBuilders() {
     if (typeof renderNavbar === 'function') renderNavbar(currentUser ? sbUserToNavUser?.(currentUser) : null);
     if (typeof renderFooter === 'function') renderFooter();
 
-    if (!currentUser) {
-      document.getElementById('gate-login-link').href = `login.html?next=${encodeURIComponent(location.pathname + location.search)}`;
-      document.getElementById('feed-auth-gate').classList.remove('hidden');
-      return;
-    }
-
     document.getElementById('feed-app').classList.remove('hidden');
-    const { data: prof } = await sb.from('profiles').select('id, full_name, username, avatar_url').eq('id', currentUser.id).maybeSingle();
-    currentProfile = prof;
-    const avEl = document.getElementById('comp-avatar');
-    if (prof?.avatar_url) avEl.innerHTML = `<img src="${esc(prof.avatar_url)}" alt="">`;
-    else avEl.textContent = initials(prof?.full_name || currentUser.email);
+    if (currentUser) {
+      const { data: prof } = await sb.from('profiles').select('id, full_name, username, avatar_url').eq('id', currentUser.id).maybeSingle();
+      currentProfile = prof;
+      const avEl = document.getElementById('comp-avatar');
+      if (prof?.avatar_url) avEl.innerHTML = `<img src="${esc(prof.avatar_url)}" alt="">`;
+      else avEl.textContent = initials(prof?.full_name || currentUser.email);
+    } else {
+      const compBody = document.getElementById('comp-body');
+      if (compBody) compBody.placeholder = 'Sign in to post a thread, photo, or question...';
+    }
 
     const deepPostId = new URLSearchParams(location.search).get('post');
     if (deepPostId) {

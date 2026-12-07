@@ -537,7 +537,7 @@ const phase9InitialTab = phase9Params.get('tab') || 'overview';
 const p9Safe = v => typeof escapeHTML==='function' ? escapeHTML(v??''): String(v??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 const p9Money = v => typeof formatKES==='function' ? formatKES(v||0) : `KES ${Number(v||0).toLocaleString('en-KE')}`;
 const p9Toast = (m,t='info') => typeof toast==='function' ? toast(m,t) : console.log(m);
-const p9Img   = (url,w=300) => url && typeof cloudinaryFetchUrl==='function' ? cloudinaryFetchUrl(url,w) : url;
+const p9Img   = (url,w=300) => (!url || url.startsWith('data:')) ? url : (typeof cloudinaryFetchUrl==='function' ? cloudinaryFetchUrl(url,w) : url);
 const p9Ago   = v => { const ms=v?new Date(v).getTime():Date.now(); return typeof timeAgo==='function'?timeAgo(ms):new Date(ms).toLocaleDateString('en-KE'); };
 const p9Init2 = name => String(name||'?').split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2)||'?';
 
@@ -1235,6 +1235,10 @@ window.saveProfile = async function(){
     // Use UPDATE not UPSERT — avoids null username constraint crash
     const { error } = await sb9.from('profiles').update(payload).eq('id', phase9User.id);
     if(error) throw error;
+    if (payload.avatar_url) {
+      await sb9.auth.updateUser({ data: { avatar_url: payload.avatar_url } }).catch(() => {});
+      window.syncUserAvatar?.(payload.avatar_url, phase9User.id);
+    }
     phase9Profile = { ...phase9Profile, ...payload };
     p9UpdateChrome();
     p9Toast('Profile saved! ✓', 'success');

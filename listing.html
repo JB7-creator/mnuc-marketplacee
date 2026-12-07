@@ -55,12 +55,8 @@
       </button>
     </div>
     <div class="payment-methods">
-      <label class="payment-method active" id="pm-stripe">
-        <input type="radio" name="payment-method" value="stripe" checked onchange="selectPaymentMethod('stripe')">
-        Stripe
-      </label>
-      <label class="payment-method" id="pm-mpesa">
-        <input type="radio" name="payment-method" value="mpesa" onchange="selectPaymentMethod('mpesa')">
+      <label class="payment-method active" id="pm-mpesa">
+        <input type="radio" name="payment-method" value="mpesa" checked onchange="selectPaymentMethod('mpesa')">
         M-Pesa
       </label>
     </div>
@@ -68,7 +64,7 @@
       <span id="payment-summary-label">Amount</span>
       <strong id="payment-summary-amount">KES 0</strong>
     </div>
-    <div class="payment-panel hidden" id="mpesa-panel">
+    <div class="payment-panel" id="mpesa-panel">
       <div class="form-group">
         <label class="form-label">M-Pesa phone number</label>
         <input class="form-input" id="mpesa-phone" placeholder="07XXXXXXXX">

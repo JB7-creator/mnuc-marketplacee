@@ -34,9 +34,11 @@
   <div class="profile-card">
     <div class="profile-card-inner">
       <div class="profile-avatar-row">
-        <div class="profile-avatar" id="profile-avatar-el"></div>
+        <div class="profile-avatar" id="profile-avatar-el" style="position:relative"></div>
+        <input type="file" id="inline-avatar-file" accept="image/jpeg,image/png,image/webp" hidden onchange="handleInlineAvatarUpload(this)">
         <div class="profile-actions" id="profile-actions-el"></div>
       </div>
+      <div id="profile-strength-wrap" class="hidden" style="margin-bottom:14px;padding:12px 14px;border-radius:12px;background:#F8FAFC;border:1px solid #E2E8F0"></div>
 
       <div id="profile-name-el" class="profile-name"></div>
       <div id="profile-username-el" class="profile-username"></div>
@@ -196,11 +198,14 @@ async function loadProfile(){
 async function renderProfile(){
   const p = profileData;
   const avEl = document.getElementById('profile-avatar-el');
-  if(p.avatar_url){
-    avEl.innerHTML = `<img src="${san(p.avatar_url)}" alt="${san(p.full_name||'')}" loading="lazy">`;
-  } else {
-    avEl.textContent = initials(p.full_name||p.username||'?');
-  }
+  const avInner = p.avatar_url
+    ? `<img src="${san(p.avatar_url)}" alt="${san(p.full_name||'')}" loading="lazy">`
+    : `<span>${initials(p.full_name||p.username||'?')}</span>`;
+  const camBtn = isOwnProfile
+    ? `<button type="button" onclick="document.getElementById('inline-avatar-file').click()" title="Update profile photo" aria-label="Update profile photo" style="position:absolute;right:-2px;bottom:-2px;width:32px;height:32px;border-radius:50%;border:2px solid #fff;background:#0E2040;color:#C9A227;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.22)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>`
+    : '';
+  avEl.innerHTML = avInner + camBtn;
+  renderProfileStrength();
 
   const nameEl = document.getElementById('profile-name-el');
   nameEl.innerHTML = `${san(p.full_name || p.username || 'MNUC Student')} ${p.is_verified ? '<svg class="verify-tick" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}`;
@@ -223,7 +228,8 @@ async function renderProfile(){
 
   const badgesEl = document.getElementById('profile-badges-el');
   const badges = [];
-  if(p.is_verified) badges.push(`<span class="badge-navy"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Verified MNUC Student</span>`);
+  if(p.user_type === 'staff' && p.is_verified) badges.push(`<span class="badge-navy" style="background:#0E2040;color:#C9A227"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/></svg> Verified Lecturer</span>`);
+  else if(p.is_verified) badges.push(`<span class="badge-navy"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Verified MNUC Student</span>`);
   if(p.open_to_collab) badges.push(`<span class="profile-tag green">Open to Collaborate</span>`);
   if((p.reputation_points || 0) >= 100) badges.push(`<span class="profile-tag gold">Recognized Campus Contributor</span>`);
   if((p.listing_count || 0) >= 1) badges.push(`<span class="profile-tag">Active Seller</span>`);
@@ -735,6 +741,66 @@ window.saveBuilderPassport = async function() {
   }
   toast?.('Builder Passport updated!', 'success');
   await loadProfile();
+};
+
+function renderProfileStrength() {
+  const wrap = document.getElementById('profile-strength-wrap');
+  if (!wrap || !isOwnProfile || !profileData) return;
+  const p = profileData;
+  const checks = [
+    { label: '+ Add Photo', done: Boolean(p.avatar_url), act: "document.getElementById('inline-avatar-file').click()" },
+    { label: '+ Course & Year', done: Boolean(p.course && p.year_of_study), act: "location.href='dashboard.html?tab=profile'" },
+    { label: '+ Bio / Headline', done: Boolean(p.bio || p.builder_headline), act: "switchTab('builder',document.querySelectorAll('.profile-tab')[1]);toggleBuilderEdit()" },
+    { label: '+ Interests / Skills', done: Boolean((p.interests||[]).length || (p.tech_stack||[]).length), act: "switchTab('builder',document.querySelectorAll('.profile-tab')[1]);toggleBuilderEdit()" },
+    { label: '+ Social / WhatsApp', done: Boolean(p.whatsapp_number || p.instagram_url || p.github_url || p.linkedin_url), act: "switchTab('builder',document.querySelectorAll('.profile-tab')[1]);toggleBuilderEdit()" }
+  ];
+  const score = checks.filter(c => c.done).length * 20;
+  if (score >= 100) { wrap.classList.add('hidden'); return; }
+  wrap.classList.remove('hidden');
+  const nextChips = checks.filter(c => !c.done).slice(0, 3).map(c => `<button type="button" onclick="${c.act}" style="padding:4px 10px;border-radius:999px;border:1px solid #C9A227;background:#FFFBEB;color:#0E2040;font-size:.74rem;font-weight:700;cursor:pointer">${c.label}</button>`).join('');
+  wrap.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:.8rem;font-weight:700;color:#0E2040">
+      <span>Profile Strength: ${score}%</span>
+      <span style="color:#64748B;font-weight:600">Complete to unlock better peer matching</span>
+    </div>
+    <div style="height:6px;background:#E2E8F0;border-radius:999px;overflow:hidden;margin-bottom:8px">
+      <div style="width:${score}%;height:100%;background:linear-gradient(90deg,#0E2040,#C9A227);border-radius:999px;transition:width .5s ease"></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px">${nextChips}</div>`;
+}
+
+window.handleInlineAvatarUpload = async function(input) {
+  const file = input?.files?.[0];
+  if (!file || !isOwnProfile || !currentUser) return;
+  const prevUrl = profileData.avatar_url || '';
+  const localUrl = URL.createObjectURL(file);
+  const avEl = document.getElementById('profile-avatar-el');
+  const prevHtml = avEl.innerHTML;
+  const camBtn = `<button type="button" onclick="document.getElementById('inline-avatar-file').click()" title="Update profile photo" style="position:absolute;right:-2px;bottom:-2px;width:32px;height:32px;border-radius:50%;border:2px solid #fff;background:#0E2040;color:#C9A227;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>`;
+
+  avEl.innerHTML = `<img src="${localUrl}" alt="Uploading..." style="opacity:.85">` + camBtn;
+  window.syncUserAvatar?.(localUrl, currentUser.id);
+  toast?.('Updating your photo...', 'info');
+
+  try {
+    if (typeof uploadToCloudinary !== 'function') throw new Error('Uploader unavailable');
+    const cdnUrl = await uploadToCloudinary(file);
+    if (!cdnUrl) throw new Error('Photo upload failed');
+    const { error } = await sb.from('profiles').update({ avatar_url: cdnUrl }).eq('id', currentUser.id);
+    if (error) throw error;
+    await sb.auth.updateUser({ data: { avatar_url: cdnUrl } }).catch(() => {});
+    profileData.avatar_url = cdnUrl;
+    avEl.innerHTML = `<img src="${san(cdnUrl)}" alt="${san(profileData.full_name||'')}">` + camBtn;
+    window.syncUserAvatar?.(cdnUrl, currentUser.id);
+    renderProfileStrength();
+    toast?.('Looking good! Profile photo updated everywhere.', 'success');
+  } catch (err) {
+    avEl.innerHTML = prevHtml;
+    if (prevUrl) window.syncUserAvatar?.(prevUrl, currentUser.id);
+    toast?.(err.message || 'Could not update photo.', 'error');
+  } finally {
+    input.value = '';
+  }
 };
 
 function waitForSb(cb, attempts = 0) {

@@ -110,6 +110,16 @@
   </div>
 </div>
 
+<!-- ═══════════ ZONE 5 · SCHOOL & REVISION QUICK TABS ═══════════ -->
+<div class="container" style="padding-top:4px">
+  <div class="vault-quick-tabs" id="vault-quick-tabs">
+    <button type="button" class="vq-tab active" data-vq="all" onclick="setVaultQuickMode('all', this)">All Papers</button>
+    <button type="button" class="vq-tab hidden" id="vq-my-course" data-vq="my_course" onclick="setVaultQuickMode('my_course', this)">My Course Units</button>
+    <button type="button" class="vq-tab" data-vq="lecturer" onclick="setVaultQuickMode('lecturer', this)">Verified by Lecturer</button>
+    <button type="button" class="vq-tab" data-vq="saved" onclick="setVaultQuickMode('saved', this)">My Revision Pack</button>
+  </div>
+</div>
+
 <!-- ═══════════ ZONE 5 · COURSE STRIP — hierarchy level 1 ═══════════ -->
 <div class="course-strip" id="course-strip">
   <div class="strip-head">
@@ -640,7 +650,23 @@ document.addEventListener('DOMContentLoaded', async function () {
   setupKeyboardShortcuts();
   setupDelegations();
 
-  /* 9. Data — course groups must exist before papers load so a
+  /* 9. Load user profile & saved papers for personalized Vault + Lecturer tools */
+  if (vaultState.currentUser && window._sb) {
+    try {
+      const [profRes, savedRes] = await Promise.all([
+        window._sb.from('profiles').select('course, user_type, is_verified, is_admin').eq('id', vaultState.currentUser.id).maybeSingle(),
+        window._sb.from('saved_papers').select('paper_id').eq('user_id', vaultState.currentUser.id)
+      ]);
+      userVaultProfile = profRes.data || null;
+      savedPaperIds = new Set((savedRes.data || []).map(r => r.paper_id));
+      if (userVaultProfile?.course) {
+        const mcBtn = document.getElementById('vq-my-course');
+        if (mcBtn) { mcBtn.classList.remove('hidden'); mcBtn.textContent = 'My Course (' + userVaultProfile.course.split(' ').slice(0, 2).join(' ') + ')'; }
+      }
+    } catch (_) {}
+  }
+
+  /* 10. Data — course groups must exist before papers load so a
         restored ?course= URL can resolve its unit codes. */
   await loadVaultMeta();
   await Promise.all([loadPapers(false), loadLeaderboard()]);
@@ -1107,6 +1133,20 @@ async function loadPapers(append) {
 
     let q = window._sb.from('exam_papers').select('*', { count: 'exact' }).eq('is_approved', true);
 
+    if (vaultQuickMode === 'lecturer') {
+      q = q.eq('is_lecturer_verified', true);
+    } else if (vaultQuickMode === 'saved') {
+      const ids = [...savedPaperIds];
+      if (!ids.length) {
+        vaultState.total = 0; vaultState.offset = 0; vaultState.rawPapers = [];
+        renderCards([], false); updateResultsHeader();
+        document.getElementById('load-more-btn').classList.add('hidden');
+        vaultState.loading = false;
+        return;
+      }
+      q = q.in('id', ids);
+    }
+
     /* Course filter — exact unit-code list from the client-side groups */
     if (vaultState.course) {
       const g = findCourseGroup(vaultState.course);
@@ -1150,6 +1190,38 @@ async function loadPapers(append) {
   }
 }
 
+let userVaultProfile = null;
+let savedPaperIds = new Set();
+let vaultQuickMode = 'all';
+
+function derivePdfThumb(fileUrl) {
+  if (!fileUrl) return '';
+  if (fileUrl.includes('res.cloudinary.com') && fileUrl.includes('/upload/')) {
+    return fileUrl.replace('/upload/', '/upload/pg_1,w_480,h_260,c_fill,f_jpg/').replace(/\.pdf$/i, '.jpg');
+  }
+  return '';
+}
+
+function schoolColorClass(p) {
+  const c = (String(p.course_code || '') + ' ' + String(p.course_name || '')).toUpperCase();
+  if (/HNR|HSM|NURS|HEALTH/.test(c)) return 'school-health';
+  if (/BAC|BCOM|EET|ECON|BHM|BUS/.test(c)) return 'school-biz';
+  return '';
+}
+
+window.setVaultQuickMode = function(mode, btn) {
+  vaultQuickMode = mode;
+  document.querySelectorAll('.vq-tab').forEach(b => b.classList.remove('active'));
+  btn?.classList.add('active');
+  if (mode === 'my_course' && userVaultProfile?.course) {
+    vaultState.course = userVaultProfile.course;
+  } else if (mode === 'all') {
+    vaultState.course = '';
+  }
+  if (typeof renderCourseStrip === 'function') renderCourseStrip();
+  loadPapers(false);
+};
+
 function showSkeletons() {
   document.getElementById('papers-grid').innerHTML = Array(8).fill(
     '<div class="paper-skeleton"><div class="skel-shimmer w-40"></div><div class="skel-shimmer w-90"></div><div class="skel-shimmer w-60"></div></div>'
@@ -1181,9 +1253,11 @@ function renderCards(papers, append) {
     const hot = (p.download_count || 0) >= POPULAR_THRESHOLD;
     el.className = 'paper-card' + (hot ? ' hot' : '');
     el.innerHTML = paperCardHTML(p);
-    el.querySelector('.paper-code').addEventListener('click', function () { openUnitPackModal(p.course_code); });
+    el.querySelector('.paper-cover-code')?.addEventListener('click', function (ev) { ev.stopPropagation(); openUnitPackModal(p.course_code); });
     el.querySelector('.btn-dl').addEventListener('click', function () { downloadPaper(p); });
     el.querySelector('.btn-pv').addEventListener('click', function () { openDetailModal(p); });
+    el.querySelector('.paper-cover')?.addEventListener('click', function () { openDetailModal(p); });
+    el.querySelector('.btn-save-paper')?.addEventListener('click', function (ev) { ev.stopPropagation(); toggleSavePaper(p, this); });
     frag.appendChild(el);
   });
   container.appendChild(frag);
@@ -1197,26 +1271,35 @@ function paperCardHTML(p) {
   const sem = SEMESTER_SHORT[p.semester] || p.semester || '';
   const dls = p.download_count || 0;
   const hot = dls >= POPULAR_THRESHOLD;
+  const thumb = p.thumbnail_url || derivePdfThumb(p.file_url);
+  const isSaved = savedPaperIds.has(p.id);
 
-  const dlIcon = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
-  const flameIcon = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>';
+  const dlIcon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+  const bmIcon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="' + (isSaved ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
 
   return '' +
-  '<div class="paper-card-left">' +
-    '<button type="button" class="paper-code" title="View all ' + code + ' papers">' + code + '</button>' +
+  '<div class="paper-cover ' + schoolColorClass(p) + '">' +
+    (thumb ? '<img class="paper-cover-thumb" src="' + escapeHTMLSafe(thumb) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : '') +
+    '<div class="paper-cover-top">' +
+      '<span class="paper-cover-type">' + escapeHTMLSafe(sem || 'Paper') + (p.year ? ' · ' + escapeHTMLSafe(p.year) : '') + '</span>' +
+      '<span class="card-dl-count' + (hot ? ' hot' : '') + '">' + dlIcon + dls + '</span>' +
+    '</div>' +
+    '<div class="paper-cover-code">' + code + '</div>' +
+  '</div>' +
+  '<div class="paper-card-body">' +
     '<div class="paper-unit-name" title="' + unitName + '">' + unitName + '</div>' +
     '<div class="paper-name" title="' + name + '">' + name + '</div>' +
     '<div class="paper-badges">' +
       '<span class="badge-inst ' + instBadgeClass(inst) + '">' + escapeHTMLSafe(inst) + '</span>' +
-      '<span class="badge-year">' + escapeHTMLSafe(p.year || '') + '</span>' +
-      (sem ? '<span class="badge-sem">' + escapeHTMLSafe(sem) + '</span>' : '') +
+      (p.is_lecturer_verified ? '<span class="badge-lecturer">Verified Lecturer</span>' : '') +
+      (p.is_pinned ? '<span class="badge-pinned">Pinned</span>' : '') +
+      (p.helpful_count ? '<span class="badge-sem">' + Number(p.helpful_count) + ' helpful</span>' : '') +
     '</div>' +
   '</div>' +
-  '<div class="paper-card-actions">' +
-    '<span class="card-dl-count' + (hot ? ' hot' : '') + '" title="' + dls + ' download' + plural(dls, '') + (hot ? ' — trending' : '') + '">' +
-      (hot ? flameIcon : dlIcon) + dls + '</span>' +
-    '<button type="button" class="btn-dl">' + dlIcon + 'Download</button>' +
+  '<div class="paper-card-footer">' +
+    '<button type="button" class="btn-dl">' + dlIcon + ' Download</button>' +
     '<button type="button" class="btn-pv">Preview</button>' +
+    '<button type="button" class="btn-save-paper' + (isSaved ? ' saved' : '') + '" title="Save to Revision Pack" aria-label="Save paper">' + bmIcon + '</button>' +
   '</div>';
 }
 
@@ -1241,10 +1324,8 @@ async function downloadPaper(paper) {
     return;
   }
   try {
-    await window._sb.from('exam_papers')
-      .update({ download_count: (paper.download_count || 0) + 1 })
-      .eq('id', paper.id);
-  } catch (e) { /* count increment is best-effort */ }
+    await window._sb.rpc('increment_paper_download', { p_paper_id: paper.id });
+  } catch (e) { /* best-effort */ }
   window.open(paper.file_url, '_blank', 'noopener');
   vaultToast('Downloading ' + (paper.course_code || 'paper') + '…', 'success');
 }
@@ -1278,7 +1359,14 @@ function openDetailModal(paper) {
     '<span class="meta-dl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> ' +
     dls + ' downloads</span>';
 
+  const previewUrl = paper.file_url && paper.file_url !== 'https://placeholder.pdf'
+    ? 'https://docs.google.com/gview?embedded=true&url=' + encodeURIComponent(paper.file_url)
+    : '';
+  const isStaff = userVaultProfile && ((userVaultProfile.user_type === 'staff' && userVaultProfile.is_verified) || userVaultProfile.is_admin);
+
   document.getElementById('detail-modal-body').innerHTML =
+    (previewUrl ? '<iframe class="pdf-preview-frame" src="' + escapeHTMLSafe(previewUrl) + '" title="PDF Preview" loading="lazy"></iframe>' : '') +
+    (isStaff && !paper.is_lecturer_verified ? '<div style="margin-bottom:12px"><button type="button" class="btn btn-primary btn-sm" onclick="lecturerEndorseActivePaper()">Verify Accuracy (Lecturer)</button></div>' : '') +
     '<div class="paper-detail-grid-flex">' +
     detailItem('Unit Code', paper.course_code) +
     detailItem('Unit Name', paper.unit_name || paper.course_name || displayTitle(paper)) +
@@ -1300,10 +1388,59 @@ function closeDetailModal() {
   document.body.style.overflow = '';
 }
 
-function voteHelpful(v) {
-  vaultToast(v ? 'Awesome — glad it helped!' : 'Thanks for the feedback.', 'info');
+async function voteHelpful(v) {
+  const p = vaultState.activePaper;
+  if (!vaultState.currentUser) {
+    vaultToast('Sign in to vote on papers.', 'info');
+    return;
+  }
   document.getElementById('helpful-yes-btn').disabled = true;
   document.getElementById('helpful-no-btn').disabled = true;
+  try {
+    if (p?.id) {
+      await window._sb.from('paper_votes').upsert({
+        paper_id: p.id,
+        user_id: vaultState.currentUser.id,
+        is_helpful: Boolean(v)
+      }, { onConflict: 'paper_id,user_id' });
+    }
+  } catch (_) {}
+  vaultToast(v ? 'Marked helpful — thank you!' : 'Thanks for the feedback.', 'success');
+}
+
+async function toggleSavePaper(paper, btn) {
+  if (!vaultState.currentUser) {
+    vaultToast('Sign in to save papers to your Revision Pack.', 'info');
+    return;
+  }
+  const wasSaved = savedPaperIds.has(paper.id);
+  if (wasSaved) {
+    savedPaperIds.delete(paper.id);
+    btn?.classList.remove('saved');
+    await window._sb.from('saved_papers').delete().eq('paper_id', paper.id).eq('user_id', vaultState.currentUser.id);
+    vaultToast('Removed from Revision Pack', 'info');
+  } else {
+    savedPaperIds.add(paper.id);
+    btn?.classList.add('saved');
+    await window._sb.from('saved_papers').upsert({ paper_id: paper.id, user_id: vaultState.currentUser.id }, { onConflict: 'paper_id,user_id' });
+    vaultToast('Saved to My Revision Pack!', 'success');
+  }
+}
+
+async function lecturerEndorseActivePaper() {
+  const p = vaultState.activePaper;
+  if (!p?.id) return;
+  try {
+    const { error } = await window._sb.rpc('lecturer_verify_paper', { p_paper_id: p.id, p_pin: true });
+    if (error) throw error;
+    p.is_lecturer_verified = true;
+    p.is_pinned = true;
+    vaultToast('Paper verified & pinned for students!', 'success');
+    openDetailModal(p);
+    if (typeof resetAndLoadPapers === 'function') resetAndLoadPapers();
+  } catch (e) {
+    vaultToast(e.message || 'Verification failed.', 'error');
+  }
 }
 
 /* ─────────────── UNIT PACK MODAL ─────────────── */
@@ -1542,7 +1679,7 @@ function resetUploadForm() {
 async function loadVaultMeta() {
   try {
     const { data, error } = await window._sb.from('exam_papers')
-      .select('course_code, course_name, title, download_count, programme')
+      .select('course_code, course_name, title, download_count')
       .eq('is_approved', true);
     if (error) {
       console.error('loadVaultMeta error:', error.message, error.code, error.details);
