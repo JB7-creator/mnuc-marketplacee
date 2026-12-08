@@ -547,6 +547,8 @@ function renderNavbar(user) {
         <a href="browse.html" class="nav-link">${iconHTML('search')} Browse</a>
         <a href="vault.html"  class="nav-link">${iconHTML('vault')} Vault</a>
         <a href="feed.html"   class="nav-link">${iconHTML('message')} Feed</a>
+        <a href="events.html" class="nav-link">${iconHTML('calendar')} Events</a>
+        <a href="deals.html"  class="nav-link">${iconHTML('tag')} Deals</a>
         <a href="requests.html" class="nav-link">${iconHTML('clipboard')} Requests</a>
         <a href="shop.html"   class="nav-link">${iconHTML('shop')} Shop</a>
       </nav>
